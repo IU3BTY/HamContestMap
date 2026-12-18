@@ -1,0 +1,133 @@
+# Ham Contest Map
+
+🇬🇧 English · 🇮🇹 [Italiano](README.it.md)
+
+**A real-time map of the geographic multipliers of HF contests, linked live to N1MM Logger+.**
+by **IU3BTY** — Valerio Spagnolo
+
+![Ham Contest Map – dark theme](docs/screenshot-dark.png)
+
+Every QSO you log in N1MM+ colours the subdivision you worked (province, voivodeship, canton,
+département, state, county…) in yellow. The contest and your role (**DX** or **local** station) are
+detected automatically, and the map follows the rules: what counts, for whom, per band or per band and mode.
+Windows, one executable, no installation, MIT licence.
+
+Interface languages: English, Italian, Spanish, Portuguese, French, German, Japanese, Russian
+(the last six are first drafts: corrections from native-speaking hams are welcome).
+
+## Quick start
+
+1. Download `HamContestMap_vX.Y.Z.zip` from **Releases** and **extract it** to a folder
+   (e.g. `Documents\HamContestMap`). Do not run it from inside the zip.
+2. Start `HamContestMap.exe` (Windows may show a SmartScreen warning the first time: see below).
+3. Follow the **Guided setup**: language, N1MM+ check (the **Set up N1MM+ for me** button writes the right
+   settings into N1MM+, with a backup copy) and a UDP test.
+4. Open N1MM+ with your contest: it is recognised automatically.
+5. Log a QSO: the subdivision turns yellow.
+
+## Windows SmartScreen warning
+
+The exe is not signed with a paid code-signing certificate, so the first time Windows may show
+*"Windows protected your PC"*. Click **More info** → **Run anyway**. It happens only once.
+To be sure the file is the original one, check its fingerprint (see *Verify the exe* below):
+the exe in the Releases is built by GitHub from these sources.
+When Windows Firewall asks, allow at least **private networks** (needed only if N1MM+ runs on another PC).
+
+## N1MM+ settings (once)
+
+`Config → Configure Ports, Mode Control, Winkey, etc → Broadcast Data tab`
+
+- tick **Radio**, **Spots**, **Contacts** and **Score**;
+- address: `127.0.0.1:12060` (if there is already another address, add this one separated by a space);
+- OK. Then in N1MM+ **Config** tick **Enable Call History Lookup**.
+
+The guided setup checks all of this for you. One-click QSY uses the N1MM+ command port (default `13064`).
+
+## Supported contests
+
+ARI 40/80, ARI International DX, SP DX, YO DX HF, HA DX, PACC, Helvetia, S.M. El Rey de España CW/SSB,
+Coupe du REF CW/SSB, Russian DX, Ukrainian DX, ARRL International DX CW/SSB, CQ WW 160 m CW/SSB,
+JIDX CW/SSB, LZ DX, Portugal Day, RAC Canada Day/Winter, YU DX, UBA DX CW/SSB, OK/OM DX CW/SSB,
+UK/EI DX CW/SSB, Worked All Germany, 42 US QSO Parties (counties), and the RTTY contests EA RTTY,
+México RTTY, ARRL RTTY Roundup, NAQP RTTY, CQ WW RTTY, Russian WW RTTY, Ukrainian DX DIGI.
+The full table (N1MM+ contest name, map, what counts for DX and local stations) is in the
+[Italian README](README.it.md#contest-supportati-v11). Contest profiles live in [`web/profiles.json`](web/profiles.json).
+
+## Features
+
+- **Auto contest and station** – reads the contest open in N1MM+ and your call (`mycall`): loads the right map,
+  bands and modes, and knows if you are a DX or a local station. You can also choose by hand.
+- **Rules-aware** – the map and the advisor follow the contest rules (once, per band, per band and mode) and the
+  band-change rule of your category (🔒 with the minutes left).
+- **Mults Advisor** – *Qsy*: after each QSO a pop-up shows the bands/modes where that multiplier is still missing,
+  so you can ask for a QSY; *Rare*: alert and blinking map when a rare missing multiplier is spotted.
+  One click on a spot or a blinking subdivision = QSY in N1MM+.
+- **Rarity** – a 0–100 score per subdivision from the call history; N1MM+ call history files are downloaded
+  and installed automatically.
+- **Online scores** – top 10 from [contestonlinescore.com](https://contestonlinescore.com/) for your contest and
+  category; your call is highlighted, and if you are not on the site your score from N1MM+ is shown in red with
+  the calculated position.
+- **Free layout** – drag boxes by their title, resize them from the corner, everything snaps to a grid;
+  right click anywhere to choose which boxes to show (none = map only); ⤺ restores everything.
+- **Looks** – Modern or Classic skin, dark or light theme, colour-blind palette, new-multiplier sound,
+  ready-made layouts (Compact, Large scores, Map only).
+- **Help when something is wrong** – connection status (green / yellow waiting / red error), diagnostics with the fix,
+  *Copy diagnostics* to paste into an e-mail or a GitHub issue, update notice from GitHub Releases.
+
+## Online scores
+
+![Online scores box](docs/screenshot-scores.png)
+
+The *Online scores* box shows the top 10 of the live scoreboard of [contestonlinescore.com](https://contestonlinescore.com/)
+for the contest open in N1MM+ and your category (both *Auto*, or chosen from the two drop-down lists):
+rank, call, score, QSOs and multipliers, refreshed about every 2 minutes.
+
+- Your call is highlighted in yellow; if you are below 10th place it is shown after "⋯" with your rank.
+- **Not on the site?** If your logger does not send the score (or it has not arrived yet), your row appears
+  in **red** with score, QSOs and multipliers taken from N1MM+ and the rank calculated from the online scores.
+  This needs the **Score** broadcast in N1MM+ (the guided setup turns it on).
+- ▴ in the title collapses the box (nothing is downloaded while it is collapsed); drag the invisible borders
+  between columns to resize them.
+- The site has no official API: the public page is read like a browser does, with credit to the source.
+
+## Mouse tips
+
+![Right-click menu](docs/screenshot-menu.png)
+
+- **Right click** anywhere: choose which boxes to show. Turn them all off and only the map remains.
+- **Move a box**: drag it by its title (⠿) in the panel or onto the map; double click on the title puts it back.
+- **Resize**: drag the bottom-right corner (double click = automatic). − / + change the text size.
+- **Table columns** (Online scores, Last QSOs): drag the invisible border between two columns (double click = automatic).
+- **Map**: mouse wheel to zoom, drag to move, double click or ⟲ for the whole map. Click on a blinking subdivision = QSY.
+- **⤺** at the top: back to the original layout, hidden boxes included.
+- Settings → General: colour-blind colours, new multiplier sound, ready-made layouts. Settings → Info → Tips.
+
+| Colour-blind palette | Light theme, panel below the map |
+|---|---|
+| ![Colour-blind palette](docs/screenshot-colorblind.png) | ![Light theme](docs/screenshot-light.png) |
+
+## Verify the exe
+
+Release executables are **built by GitHub Actions** from these sources (`.github/workflows/release.yml`).
+Compare the hash with `SHA256SUMS.txt` (`Get-FileHash .\HamContestMap.exe -Algorithm SHA256`) or verify the
+attestation with `gh attestation verify HamContestMap.exe --repo iu3bty/HamContestMap`.
+
+## Build from source
+
+Go 1.24 or later, no external dependencies:
+
+```bash
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui -buildid=" -o HamContestMap.exe .
+```
+
+## Translations
+
+Built-in translations are in `web/lang/*.json`. To fix one or add a language, put a JSON file in a `lang`
+folder next to the exe, starting from `lang/template.json` (keys are the Italian texts, values the translation;
+missing texts are shown in English). Pull requests and issues are welcome.
+
+## Licence
+
+**MIT** – see [LICENSE](LICENSE). Maps: react-italy-map (MIT, ISTAT) and Natural Earth (public domain) –
+see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Online scores are read from the public pages of
+contestonlinescore.com and belong to their authors.

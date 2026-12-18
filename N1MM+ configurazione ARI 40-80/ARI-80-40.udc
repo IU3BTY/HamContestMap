@@ -1,0 +1,118 @@
+[Author]
+AuthorName = Les
+Callsign = g4ogb
+Email = g4ogb@tiscali.co.uk
+[File]
+Revision =1.0.0
+LastUpdate =2026-12-07
+Description =ARI 80/40 Contest 2nd weekend Dec, Exchange: RS(T)+Italian Prov Code. CW 3, SSB 1, RTTY 2. Italian stations only. 
+[Contest]
+Name =ARI-80-40
+DisplayName =ARI 80/40 Contest 
+CabrilloName =ARI-80-40
+Mode = BOTH
+DupeType =3
+Multiplier1Name = Sect
+Multiplier2Name =
+Multiplier3Name = 
+Period = 
+PointsPerContact = CW, 3, RTTY, 2, SSB, 1
+
+PointsMultByBand = 
+PointsMultByMode = 
+PointsMultByContinent = 
+PointsMultByCountry = 
+PointsMultByCategory =
+
+PointMultAtTimeLocal = 
+PointMultAtTimeGMT = 
+
+PowerMult = 
+
+ZoneType = 
+MultSqlString = Section
+MultSqlString2 = 
+MultSqlString3 = 
+MultWindowType = ARI
+
+IsMultPer = 3
+IsMult1Per = 
+IsMult2Per = 
+IsMult3Per = 
+
+DoNotCountMeAsMult = 
+DoNotCountMeAsMult2 = 
+DoNotCountMeAsMult3 = 
+
+CountMultOnlyFor = 
+CountMultOnlyFor2 =
+CountMultOnlyFor3 = 
+
+CountMultOnlyForSec =
+CountMultOnlyForSec2 = 
+CountMultOnlyForSec3 =
+
+DoNotCountMultOnlyFor =
+DoNotCountMultOnlyFor2 = 
+DoNotCountMultOnlyFor3 = 
+
+ShowMyCountryStations =
+ShowWarcBands =
+
+MultiplierBands =
+CQZoneMultContest =
+NumMults = 1
+BonusPoints = 
+BonusPoints2 = 
+
+QsoErrorString = Any_not_Empty
+EntryWindowInfo =SNTText, 450, RCVText, 450, Exchange1Text, 500
+FrameText =SntRpt RcvRpt Exch
+LogInfo = SentReport, 500, ReceiveReport, 500, Exchange1, 500, IsMultiplier1, 300, Points, 400
+DefaultContestExchange =SeeRules
+
+CabrilloVersion =3.0
+CabrilloFormat = 99
+OverlayCategory = 
+
+CabrilloString =SNT, 4, SentExch, 6, CallSign, 13, RCV, 4, Exchange1, 6
+GenericPrintString =S
+GenericPrintStringHeader =Date     Time   Freq   Mode MyCall       Sent                 Call            Rcvd Exchange        Points  S/P Ctry
+
+IsWorkable = I
+SpecialInstructions = 
+
+DupeSqlString = 
+StartOfContest =
+EndOfContest =
+MinimumOffTime =
+UsesWAECountries = 
+QsoNumbersByBand = 
+SetSentTimeForContact =
+
+ScoreSummaryMultNames = MLT
+WebAddress = https://www.ari.it/en/contest-hf/contest-4080.html
+DigitalModeSqlString =
+MultipleSessions = 
+ResetMultsEverySession = 
+ResetSNEverySession =
+
+MultMult =  
+MultMult2 = 
+MultMult3 = 
+
+SingleOpCountableBandChange =
+MultiOpCountableBandChange =
+CountBandOrModeChange =
+SOBandChangeCountMax =
+MOBandChangeCountMax =
+CountBandChangesPerContest =
+CountBandChangesPerPeriod =
+SOBandChangeTimerDuration =
+MOBandChangeTimerDuration =
+
+DupeQSOMinutesAgo =
+
+UsesLASTEXCHmacro =
+
+SelfSpotAllowed = 

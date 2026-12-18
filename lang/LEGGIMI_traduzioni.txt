@@ -1,0 +1,24 @@
+TRADUZIONI / TRANSLATIONS - Ham Contest Map
+
+IT  Lingue incluse nel programma: italiano, inglese e, come prima traduzione
+    automatica da rivedere, spagnolo, portoghese, francese, tedesco, giapponese e russo.
+    Per correggerne una: prendi il file della lingua dal repository GitHub
+    (web/lang/es.json, de.json...), correggilo e mettilo in questa cartella
+    "lang": sostituisce quello incluso. Per una lingua nuova: copia
+    template.json, rinominalo con il codice della lingua (es. nl.json), metti
+    lo stesso codice in "code", traduci solo i testi a destra, lascia uguali le
+    chiavi a sinistra, i segnaposto {0} {1} e i tag HTML come <b>...</b>.
+    Riavvia il programma e scegli la lingua in Impostazioni > Generale.
+    I testi mancanti compaiono in inglese. Mandami il file per includerlo.
+
+EN  Languages included in the program: Italian, English and, as a first
+    machine draft to be reviewed, Spanish, Portuguese, French, German,
+    Japanese and Russian. To fix one: take the language file from the GitHub repository
+    (web/lang/es.json, de.json...), correct it and put it in this "lang"
+    folder: it replaces the included one. For a new language: copy
+    template.json, rename it with the language code (e.g. nl.json), set the
+    same code in "code", translate only the values on the right, keep the keys
+    on the left, the {0} {1} placeholders and HTML tags like <b>...</b>.
+    Restart the program and choose the language in Settings > General.
+    Missing strings are shown in English. Please send me the file so it can be
+    included for everybody.
