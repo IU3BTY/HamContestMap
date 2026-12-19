@@ -98,11 +98,9 @@ func phoneHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	ok := func(s string) bool { return s != "" && subtle.ConstantTimeCompare([]byte(s), []byte(tok)) == 1 }
 	if k := r.URL.Query().Get("k"); ok(k) {
-		http.SetCookie(w, &http.Cookie{Name: "hcmk", Value: k, Path: "/", HttpOnly: true, SameSite: http.SameSiteStrictMode, MaxAge: 86400 * 30})
-		if r.URL.Path == "/" {
-			http.Redirect(w, r, "/", http.StatusFound) // toglie la chiave dalla barra degli indirizzi
-			return
-		}
+		// Lax, non Strict: il link arriva dalla fotocamera (un'altra app) e con Strict il browser
+		// non manderebbe il cookie. Niente redirect: la pagina toglie da sola la chiave dalla barra.
+		http.SetCookie(w, &http.Cookie{Name: "hcmk", Value: k, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: 86400 * 30})
 	} else if c, err := r.Cookie("hcmk"); err != nil || !ok(c.Value) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.WriteHeader(http.StatusUnauthorized)
@@ -116,7 +114,7 @@ func phoneHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	if p == "/" {
 		b, _ := webFS.ReadFile("web/index.html")
-		s := strings.Replace(string(b), "<head>", "<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><script>window.HCM_REMOTE=true</script>", 1)
+		s := strings.Replace(string(b), "<head>", "<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><script>window.HCM_REMOTE=true;try{if(location.search.indexOf(\"k=\")>=0)history.replaceState(null,\"\",\"/\")}catch(e){}</script>", 1)
 		h.Set("Content-Type", "text/html; charset=utf-8")
 		fmt.Fprint(w, s)
 		return
