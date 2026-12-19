@@ -11,7 +11,16 @@ if (window.HCM_REMOTE) {
     if (url.startsWith("/api/settings")) return Promise.resolve(new Response(m === "GET" ? "{}" : "ok"));
     if (url.startsWith("/api/state")) return of("/api/state");
     if (m !== "GET" && m !== "HEAD") return Promise.resolve(new Response("{}", { status: 403 }));
-    return of(u, o);
+    const o2 = Object.assign({}, o || {}); o2.headers = Object.assign({}, (o && o.headers) || {}, { "X-HCM-Key": window.HCM_KEY || "" });
+    return of(u, o2).then(r => { if (r.status === 401 && url.startsWith("/api/")) remoteNoKey(); return r; });
+  };
+  // chiave mancante o cambiata: messaggio a tutto schermo (si risolve inquadrando di nuovo il QR code)
+  window.remoteNoKey = () => {
+    if (document.getElementById("remoteNoKey")) return;
+    const d = document.createElement("div"); d.id = "remoteNoKey";
+    d.style.cssText = "position:fixed;inset:0;z-index:99999;background:#0b1222;color:#e8ecf4;font:17px sans-serif;padding:28px;line-height:1.45";
+    d.innerHTML = "<b style='color:#ffd400;font-size:20px'>Ham Contest Map</b><br><br>Inquadra di nuovo il QR code sul PC (Impostazioni &rarr; Smartphone). Il telefono deve essere collegato via Wi-Fi alla stessa rete del PC.<br><br>Scan the QR code on the PC again (Settings &rarr; Smartphone). The phone must be on the same Wi-Fi network as the PC.";
+    (document.body || document.documentElement).appendChild(d);
   };
   try { navigator.sendBeacon = () => true; } catch (e) {}
   try { localStorage.setItem("hcmwizard", "done"); localStorage.removeItem("hcmwizopen"); } catch (e) {}
