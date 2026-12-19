@@ -97,29 +97,64 @@ func phoneHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	ok := func(s string) bool { return s != "" && subtle.ConstantTimeCompare([]byte(s), []byte(tok)) == 1 }
-	if k := r.URL.Query().Get("k"); ok(k) {
-		// Lax, non Strict: il link arriva dalla fotocamera (un'altra app) e con Strict il browser
-		// non manderebbe il cookie. Niente redirect: la pagina toglie da sola la chiave dalla barra.
-		http.SetCookie(w, &http.Cookie{Name: "hcmk", Value: k, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: 86400 * 30})
-	} else if c, err := r.Cookie("hcmk"); err != nil || !ok(c.Value) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.WriteHeader(http.StatusUnauthorized)
-		fmt.Fprint(w, `<meta name="viewport" content="width=device-width"><p style="font:16px sans-serif;padding:1em">Ham Contest Map: inquadra di nuovo il QR code (Impostazioni &rarr; Smartphone), con il telefono collegato via Wi-Fi alla stessa rete del PC.<br>Scan the QR code again (Settings &rarr; Smartphone), with the phone on the same Wi-Fi network as the PC.</p>`)
+	p := r.URL.Path
+	// pagina, mappe, caratteri e lingue non sono dati: si aprono sempre (la pagina chiede poi la chiave);
+	// i dati (/api/...) vogliono la chiave del QR code: nell'indirizzo (?k=), nell'intestazione
+	// X-HCM-Key (la pagina la tiene nel telefono, cosi' non dipende dai cookie) o nel cookie.
+	public := p == "/" || p == "/icon.png" || p == "/profiles.json" || p == "/qrcode.js" || p == "/api/langs" || p == "/api/lang" ||
+		strings.HasPrefix(p, "/maps/") || strings.HasPrefix(p, "/fonts/")
+	if !public && !phoneAllowed[p] {
+		http.Error(w, "sola lettura", http.StatusForbidden)
 		return
 	}
-	p := r.URL.Path
-	if !phoneAllowed[p] && !strings.HasPrefix(p, "/maps/") && !strings.HasPrefix(p, "/fonts/") && p != "/qrcode.js" {
-		http.Error(w, "sola lettura", http.StatusForbidden)
+	k := r.URL.Query().Get("k")
+	if k == "" {
+		k = r.Header.Get("X-HCM-Key")
+	}
+	if k == "" {
+		if c, err := r.Cookie("hcmk"); err == nil {
+			k = c.Value
+		}
+	}
+	if ok(k) && r.URL.Query().Get("k") != "" {
+		http.SetCookie(w, &http.Cookie{Name: "hcmk", Value: k, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: 86400 * 30})
+	}
+	if !public && !ok(k) {
+		phoneDenied(r, k)
+		http.Error(w, "chiave mancante o sbagliata: inquadra di nuovo il QR code", http.StatusUnauthorized)
 		return
 	}
 	if p == "/" {
 		b, _ := webFS.ReadFile("web/index.html")
-		s := strings.Replace(string(b), "<head>", "<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><script>window.HCM_REMOTE=true;try{if(location.search.indexOf(\"k=\")>=0)history.replaceState(null,\"\",\"/\")}catch(e){}</script>", 1)
+		s := strings.Replace(string(b), "<head>", "<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"+phoneHeadScript, 1)
 		h.Set("Content-Type", "text/html; charset=utf-8")
 		fmt.Fprint(w, s)
 		return
 	}
 	mux.ServeHTTP(w, r)
+}
+
+// in testa alla pagina per il telefono: prende la chiave dall'indirizzo (QR code), la conserva nel
+// telefono e la toglie dalla barra degli indirizzi
+const phoneHeadScript = `<script>window.HCM_REMOTE=true;(function(){var k="";try{k=new URLSearchParams(location.search).get("k")||"";}catch(e){}
+try{if(k)localStorage.setItem("hcmkey",k);else k=localStorage.getItem("hcmkey")||"";}catch(e){}
+window.HCM_KEY=k;try{if(location.search.indexOf("k=")>=0)history.replaceState(null,"","/");}catch(e){}})();</script>`
+
+var phoneDeniedAt time.Time
+
+// registra (al massimo una volta al minuto) perche' un telefono e' stato rifiutato: aiuta la diagnosi
+func phoneDenied(r *http.Request, k string) {
+	phone.mu.Lock()
+	defer phone.mu.Unlock()
+	if time.Since(phoneDeniedAt) < time.Minute {
+		return
+	}
+	phoneDeniedAt = time.Now()
+	why := "nessuna chiave"
+	if k != "" {
+		why = "chiave diversa da quella del QR code attuale"
+	}
+	log.Printf("Vista smartphone: richiesta rifiutata da %s (%s, %s)", r.RemoteAddr, why, r.URL.Path)
 }
 
 func phoneSave() {
