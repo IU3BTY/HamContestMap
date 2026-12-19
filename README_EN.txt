@@ -45,7 +45,8 @@ NEW IN v1.2
     work, the phone must be connected via Wi-Fi to the same network as the
     PC (the first time, allow private networks in the Windows firewall).
     Read-only: the phone shows map, multipliers and spots and cannot
-    change anything. "New key" disconnects the phones already connected.
+    change anything. Anyone on the same Wi-Fi network can see the map while
+    the view is on: turn it off when you do not need it.
 
 NEW IN v1.1.1
   - New contest: 9A DX Contest (Croatian DX), third weekend of December.

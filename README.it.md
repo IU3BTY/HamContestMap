@@ -85,7 +85,7 @@ senza contorno.
 
 Vista da smartphone (v1.2): Impostazioni → Smartphone mostra un QR code; inquadrandolo la mappa si apre sul telefono o
 tablet in sola lettura (niente impostazioni, QSY, import o cancellazioni). Per funzionare il telefono deve essere collegato
-via Wi-Fi alla stessa rete del PC; il collegamento usa una chiave casuale contenuta nel QR code.
+via Wi-Fi alla stessa rete del PC. Finché la vista è attiva chiunque sia sulla stessa rete può vedere la mappa: spegnila quando non serve.
 
 Mappe mondiali (v1.2): nei CQ WW le zone CQ si prendono dallo scambio ricevuto (oppure dalla zona calcolata da N1MM+);
 nell'IARU la zona ITU, mentre le stazioni HQ (ARI, DARC ...) non sono sulla mappa; nella mappa DXCC l'entità è quella
