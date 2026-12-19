@@ -25,7 +25,7 @@ e la mappa segue il regolamento: cosa conta, per chi, per banda o anche per modo
 
 ---
 
-## Contest supportati (v1.1)
+## Contest supportati (v1.2)
 
 | Contest | Nome in N1MM+ | Mappa | Conta per chi è DX | Conta per chi è locale |
 |---|---|---|---|---|
@@ -59,14 +59,46 @@ e la mappa segue il regolamento: cosa conta, per chi, per banda o anche per modo
 | Russian WW RTTY | RUSDXRTTY | oblast (lista SRR) | per banda | per banda |
 | Ukrainian DX DIGI | UKRAINDIGI | 27 oblast | banda e modo (RTTY/PSK) | banda e modo |
 | UK/EI DX CW / SSB | UKEIDXCW / UKEIDXSSB | 155 distretti UK/EI, colorati su regione GB, contea EI, NI, isole della Corona | per banda | per banda |
+| 9A DX (Croatian DX) | 9ADX | 34 zone targa 9A (aree di registrazione, NN 130/2017) | banda e modo | — (zone ITU + DXCC/WAE) |
 | Worked All Germany | WAG | 24 distretti DARC (lettera del DOK) + Z (VFDB) | banda e modo | — (DXCC/WAE) |
-| 42 QSO Party USA | QSOP_xx (es. QSOP_CA, QSOP_7QP, QSOP_NEWE) | contee dello stato (7QP e New England: più stati) | come da regolamento: una volta, per banda, per modo o banda e modo | — |
+| NAQP CW / SSB (v1.2) | NAQPCW / NAQPSSB | 50 stati + DC + province VE | per banda | per banda |
+| ARRL 10 m (v1.2) | ARRL10 | 48 stati + DC + 13 VE + 32 stati XE (+ AK, HI, LB) | per modo (CW, SSB) | per modo |
+| ARRL Sweepstakes CW / SSB (v1.2) | SSCW / SSSSB | 85 sezioni ARRL/RAC | una volta nel contest | una volta nel contest |
+| ARRL 160 m (v1.2) | ARRL160 | sezioni ARRL/RAC | una volta nel contest | una volta nel contest |
+| NA Sprint CW / SSB / RTTY (v1.2) | SPRINTCW / SPRINTSSB / SPRINTRTTY | 48 stati + DC + province VE | una volta nel contest | una volta nel contest |
+| Russian 160 m (v1.2) | RUSSIAN160 | oblast (lista SRR) | per modo (CW, SSB) | per modo |
+| EA PSK63 (v1.2) | EAPSK63 | 52 province ES + HQ | per banda | per banda |
+| SP DX RTTY (v1.2) | SPDXRTTY | 16 voivodati PL | per banda | per banda |
+| CQ WW CW / SSB (v1.2) | CQWWCW / CQWWSSB | 40 zone CQ (mondo) | per banda | per banda |
+| CQ WW RTTY · zone (v1.2) | CQWWRTTY-ZONES (scelta a mano) | 40 zone CQ | per banda | per banda |
+| CQ WW CW / SSB · DXCC (v1.2) | scelta a mano | 340 entità DXCC (mondo) | per banda | per banda |
+| DXCC, qualsiasi contest (v1.2) | scelta a mano | 340 entità DXCC | per banda | per banda |
+| IARU HF Championship (v1.2) | IARU | 90 zone ITU (mondo) | per banda (non per modo) | per banda |
+| 43 QSO Party USA | QSOP_xx (es. QSOP_CA, QSOP_7QP, QSOP_NEWE, QSOP_WV) | contee dello stato (7QP e New England: più stati) | come da regolamento: una volta, per banda, per modo o banda e modo | — |
 
-Nel WAG i confini dei distretti DARC sono ricostruiti dai Kreise (NUTS 3) e sono indicativi. Nei contest UBA e OK/OM
+Nel 9A DX le zone targa sono ricostruite unendo i comuni (OpenStreetMap) secondo l'elenco ufficiale delle aree di
+registrazione: i confini sono indicativi. Nel WAG i confini dei distretti DARC sono ricostruiti dai Kreise (NUTS 3) e sono indicativi. Nei contest UBA e OK/OM
 il moltiplicatore è la sezione / l'okres: la mappa colora la provincia / il kraj a cui appartiene. QSO Party non inclusi
-perché senza contorni pubblici delle loro aree: Hawaii, British Columbia, Ontario, Québec; WV e NV (non trovati elenchi
-contee verificati; NV è comunque nel 7QP). Le contee del Connecticut sono le 9 «planning region» e restano in elenco
+perché senza contorni pubblici delle loro aree: Hawaii, British Columbia, Ontario, Québec; NV (è comunque nel 7QP). West Virginia è aggiunto nella v1.2
+(55 contee, sigle ufficiali dello sponsor). Le contee del Connecticut sono le 9 «planning region» e restano in elenco
 senza contorno.
+
+Vista da smartphone (v1.2): Impostazioni → Smartphone mostra un QR code; inquadrandolo la mappa si apre sul telefono o
+tablet in sola lettura (niente impostazioni, QSY, import o cancellazioni). Per funzionare il telefono deve essere collegato
+via Wi-Fi alla stessa rete del PC; il collegamento usa una chiave casuale contenuta nel QR code.
+
+Mappe mondiali (v1.2): nei CQ WW le zone CQ si prendono dallo scambio ricevuto (oppure dalla zona calcolata da N1MM+);
+nell'IARU la zona ITU, mentre le stazioni HQ (ARI, DARC ...) non sono sulla mappa; nella mappa DXCC l'entità è quella
+calcolata da N1MM+ (`countryprefix`). Per gli spot e per i QSO senza scambio entità e zona si ricavano dal prefisso
+(file CTY). I paesi DXCC/WAE del CQ WW sono nella mappa "CQ WW · DXCC" (le entità solo WAE IT9, IG9, GM/s, JW/b, TA1,
+4U1V valgono come la loro entità DXCC); le zone sono nella mappa "CQ WW". Le entità piccole sono cerchi.
+Moltiplicatori rari: nella mappa DXCC sono le 25 entità più ricercate dall'Europa centrale (classifica GDXF 2025); negli altri
+contest sono quelli dell'elenco del regolamento/sponsor oppure sono calcolati dalla call history (meno nominativi noti = più raro).
+
+Call history automatica: il programma scarica il file più recente dall'archivio di N1MM+ quando apri il contest. A dicembre 2026
+l'archivio non ha file per Ukrainian DX, Ukrainian DX DIGI, YU DX, Russian WW RTTY, EA PSK63, Portugal Day, CQ WW CW/SSB e per i
+QSO Party USA: per questi carica un file tuo oppure generalo dal tuo log (Impostazioni → Call History); senza call history i rari
+vengono dall'elenco del profilo, dove c'è.
 
 Le suddivisioni di Russian DX e Ukrainian DX seguono le liste dei rispettivi sponsor (rdxc.org e regolamento
 URDXC): le mappe visualizzano i codici dei regolamenti e non esprimono posizioni sui confini.
@@ -254,7 +286,7 @@ una versione successiva. UBA DX non ha moltiplicatori geografici (sezioni UBA e 
 ## Licenza
 
 Rilasciato con licenza **MIT** – vedi [LICENSE](LICENSE). Mappe: react-italy-map (MIT, ISTAT) e
-Natural Earth (pubblico dominio) – vedi [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Natural Earth (pubblico dominio) e, per la mappa 9A DX, OpenStreetMap (ODbL) – vedi [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 N1MM Logger+ è un marchio dei rispettivi autori; questo progetto non è affiliato a N1MM+, all'ARI
 né agli organizzatori dei contest.

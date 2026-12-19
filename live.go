@@ -83,6 +83,9 @@ func roleFor(p *Profile) (role string, auto bool) {
 		}
 		return "dx", true
 	}
+	if p.World != "" { // mappe mondiali: nessuna differenza tra stazione locale e DX
+		return "dx", true
+	}
 	if mc != "" && p.inCountry(mc) {
 		return "local", true
 	}

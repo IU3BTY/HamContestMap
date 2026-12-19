@@ -1,0 +1,67 @@
+# --- Programma compilato e pacchetti ---
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.zip
+*.7z
+*.rar
+/dist/
+/build/
+/bin/
+/Contest4080Map
+/c4080
+
+# --- File creati dal programma accanto all'exe (dati personali) ---
+/Contest4080Map_qso.json
+/Contest4080Map_settings.json
+/Contest4080Map_callhistory.txt
+/bty_province_qso.json
+/HamContestMap_*.json
+/HamContestMap_cos_debug.html
+*.log
+
+# --- Log e database di contest (non vanno nel repository) ---
+*.s3db
+*.s3db-wal
+*.s3db-shm
+*.adi
+*.adif
+*.cbr
+
+# --- Go ---
+*.test
+*.out
+/vendor/
+go.work
+go.work.sum
+
+# --- Node (se un giorno servisse) ---
+node_modules/
+npm-debug.log*
+
+# --- Credenziali e segreti ---
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets*.json
+qrz*.txt
+risultati_qrz*.csv
+
+# --- Editor e IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- File di sistema ---
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/

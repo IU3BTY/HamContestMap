@@ -1,4 +1,4 @@
-Ham Contest Map v1.1 by IU3BTY
+Ham Contest Map v1.2.0 by IU3BTY
 (English guide: README_EN.txt)
 
 AVVIO RAPIDO (5 passi)
@@ -32,6 +32,8 @@ INDICE
   - Classifica online (contestonlinescore.com)
   - Spot province mancanti / QSY con un clic
   - Dati salvati, opzioni, firewall
+  - Novita' della v1.2
+  - Novita' della v1.1.1
   - Novita' della v1.1
   - Licenza
 
@@ -354,6 +356,59 @@ Al primo avvio Windows puo chiedere il permesso al firewall: consenti
 almeno le reti private. SmartScreen: "Ulteriori informazioni" ->
 "Esegui comunque" (programma non firmato).
 
+NOVITA' DELLA v1.2
+  - Nuovi contest: NAQP CW e SSB, ARRL 10 m (stati USA, province VE e
+    stati messicani XE, per modo), ARRL Sweepstakes CW e SSB e ARRL 160 m
+    (mappa delle sezioni ARRL/RAC), NA Sprint CW/SSB/RTTY, Russian 160 m,
+    EA PSK63, SP DX RTTY, West Virginia QSO Party (55 contee).
+  - Mappe mondiali:
+      CQ WW CW e SSB: 40 zone CQ, prese dallo scambio (o dalla zona
+        calcolata da N1MM+), per banda;
+      IARU HF Championship: 90 zone ITU, per banda (le stazioni HQ come
+        ARI o DARC non sono sulla mappa);
+      mappa DXCC (340 entita'): "CQ WW CW/SSB · DXCC" per i paesi del
+        CQ WW, oppure "DXCC" per qualsiasi contest (da scegliere a mano).
+        L'entita' e' quella calcolata da N1MM+; le entita' piccole sono
+        cerchi; le entita' solo WAE (IT9, IG9, GM/s, JW/b, TA1, 4U1V)
+        valgono come la loro entita' DXCC.
+    Sopra le zone sono disegnati i contorni dei continenti.
+  - Spot e QSO senza scambio sulle mappe mondiali: entita' e zona sono
+    ricavate dal prefisso del nominativo (file CTY incluso).
+  - Elenco dei moltiplicatori mancanti in ordine numerico (zona 1, 2 ... 10).
+  - Mappa DXCC: le 25 entita' piu' ricercate dall'Europa centrale
+    (classifica GDXF 2025) sono segnate come rare.
+  - Call history automatica: per Ukrainian DX, Ukrainian DX DIGI, YU DX,
+    Russian WW RTTY, EA PSK63, Portugal Day, CQ WW CW/SSB e i QSO Party
+    l'archivio di N1MM+ oggi non ha file: carica un file tuo oppure
+    generalo dal tuo log (Impostazioni -> Call History).
+  - Mappa sullo smartphone o sul tablet: Impostazioni -> Smartphone ->
+    "Attiva la vista da smartphone" e inquadra il QR code con la
+    fotocamera. Per funzionare, il telefono deve essere collegato via
+    Wi-Fi alla stessa rete del PC (alla prima attivazione consenti le
+    reti private nel firewall di Windows). Il telefono vede mappa,
+    moltiplicatori e spot in sola lettura: non puo' cambiare nulla.
+    "Nuova chiave" scollega i telefoni gia' collegati.
+  - Contest non aggiunti (mancano dati pubblici o non hanno moltiplicatori
+    geografici): QSO Party di Hawaii, British Columbia, Ontario, Quebec;
+    Stew Perry (punteggio a distanza, senza moltiplicatori); RDA, IOTA,
+    ALL JA/ACAG (troppe suddivisioni o dati non liberi).
+
+NOVITA' DELLA v1.1.1
+  - Nuovo contest: 9A DX Contest (Croatian DX), terzo weekend di dicembre.
+    Mappa delle 34 zone targa croate (BJ, BM, CK ... ZG, ZU), ricostruita
+    unendo i comuni secondo l'elenco ufficiale delle aree di
+    registrazione (Narodne novine 130/2017). Riconosciuto da solo quando
+    in N1MM+ apri il contest 9ADX.
+  - Moltiplicatori per banda e per modo: la stessa zona va ripresa in CW
+    e in SSB su ogni banda (il consigliere Qsy ti dice dove manca).
+  - Stazione 9A: le zone targa non sono moltiplicatori tra stazioni 9A
+    (contano zone ITU e paesi DXCC/WAE, non mostrati sulla mappa).
+  - Call history scaricata da sola dall'archivio di N1MM+ (9ADX); le zone
+    rare sono calcolate in automatico dalla call history.
+  - Sigle con lettere croate accettate: SI/ŠI, VZ/VŽ, ZU/ŽU, KZ/KŽ, PZ/PŽ.
+  - Regola multi-operatore: almeno 10 minuti su una banda.
+  - I confini delle zone targa sono indicativi (dati OpenStreetMap).
+
 NOVITA' DELLA v1.1
   - Grafica nuova (tema scuro blu notte predefinito, oppure chiaro):
     barra in alto con contest, stazione e categoria rilevati, rotella ⚙
@@ -367,7 +422,8 @@ NOVITA' DELLA v1.1
     Helvetia, S.M. El Rey de Espana CW e SSB, Coupe du REF CW e SSB,
     Russian DX, Ukrainian DX, ARRL DX CW e SSB, CQ 160 CW e SSB,
     JIDX CW e SSB, LZ DX, Portugal Day, RAC Canada Day / Winter, YU DX,
-    UBA DX CW e SSB, OK/OM DX CW e SSB, UK/EI DX CW e SSB, WAG e
+    UBA DX CW e SSB, OK/OM DX CW e SSB, UK/EI DX CW e SSB, WAG,
+    9A DX (Croatian DX, dalla v1.1.1) e
     42 QSO Party USA (contee).
     RTTY: EA RTTY, Mexico RTTY, ARRL RTTY Roundup, NAQP RTTY, CQ WW RTTY,
     Russian WW RTTY, Ukrainian DX DIGI (oltre a ARI 40/80 e ARI DX).
@@ -394,3 +450,4 @@ LICENZA
   Contest 40-80 Map e' software libero con licenza MIT.
   Copyright (c) 2026 Valerio Spagnolo, IU3BTY.
   Contorni delle province: react-italy-map (MIT, Angelo Cipullo), dati ISTAT.
+  Mappa 9A DX: (c) OpenStreetMap contributors, licenza ODbL (via geoBoundaries).

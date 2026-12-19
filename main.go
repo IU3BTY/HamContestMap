@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-const appName = "Ham Contest Map v1.1 by IU3BTY"
+const appName = "Ham Contest Map v1.2.0 by IU3BTY"
 const appFile = "HamContestMap"
 
 // impronta dell'interfaccia incorporata: cambia a ogni nuova versione
@@ -197,22 +197,24 @@ func bandFromFreq10Hz(s string) int { // N1MM rxfreq in decine di Hz
 // ---------- N1MM UDP ----------
 
 type n1mmContact struct {
-	XMLName     xml.Name
-	ID          string `xml:"ID"`
-	Call        string `xml:"call"`
-	Band        string `xml:"band"`
-	RxFreq      string `xml:"rxfreq"`
-	Mode        string `xml:"mode"`
-	Rcv         string `xml:"rcv"`
-	Exchange1   string `xml:"exchange1"`
-	Section     string `xml:"section"`
-	Qth         string `xml:"qth"`
-	Misc        string `xml:"misctext"`
-	Comment     string `xml:"comment"`
-	Timestamp   string `xml:"timestamp"`
-	ContestNr   string `xml:"contestnr"`
-	ContestName string `xml:"contestname"`
-	MyCall      string `xml:"mycall"`
+	XMLName       xml.Name
+	ID            string `xml:"ID"`
+	Call          string `xml:"call"`
+	Band          string `xml:"band"`
+	RxFreq        string `xml:"rxfreq"`
+	Mode          string `xml:"mode"`
+	Rcv           string `xml:"rcv"`
+	Exchange1     string `xml:"exchange1"`
+	Section       string `xml:"section"`
+	Qth           string `xml:"qth"`
+	Misc          string `xml:"misctext"`
+	Comment       string `xml:"comment"`
+	Timestamp     string `xml:"timestamp"`
+	ContestNr     string `xml:"contestnr"`
+	ContestName   string `xml:"contestname"`
+	MyCall        string `xml:"mycall"`
+	Zone          string `xml:"zone"`          // v1.2: zona CQ/ITU calcolata da N1MM+ (contest mondiali)
+	CountryPrefix string `xml:"countryprefix"` // v1.2: entita' DXCC calcolata da N1MM+
 }
 
 func handleUDP(b []byte) {
@@ -266,7 +268,20 @@ func handleUDP(b []byte) {
 			st.del(id)
 			return
 		}
-		code := p.codeFor(c.Call, c.Exchange1, c.Section, c.Rcv, c.Qth, c.Misc)
+		cands := []string{c.Exchange1, c.Section, c.Rcv, c.Qth, c.Misc}
+		if p.World != "" { // contest mondiali: prima la zona ricevuta (scambio), poi quella calcolata da N1MM+
+			cands = append([]string{c.Exchange1, c.Zone}, c.Rcv, c.Misc)
+			if strings.IndexFunc(c.Exchange1, func(r rune) bool { return r >= 'A' && r <= 'Z' || r >= 'a' && r <= 'z' }) >= 0 {
+				cands = []string{c.Exchange1} // IARU: stazione HQ (ARI, DARC...): non e' una zona
+			}
+			if p.World == "dxcc" { // mappa DXCC: l'entita' calcolata da N1MM+
+				cands = []string{c.CountryPrefix}
+			}
+		}
+		code := p.codeFor(c.Call, cands...)
+		if code == "" && p.World != "" && !(p.World == "itu" && c.Exchange1 != "" && strings.Trim(strings.ToUpper(c.Exchange1), "0123456789") != "") {
+			code = p.worldCodeFromCall(c.Call) // tabella CTY
+		}
 		if code == "" {
 			log.Printf("QSO %s (%s) senza %s riconosciuta (exch1=%q sect=%q rcv=%q)", c.Call, p.Title, p.UnitOne, c.Exchange1, c.Section, c.Rcv)
 			st.del(id)
@@ -322,6 +337,16 @@ func importADIF(data string, p *Profile) (int, int) {
 			continue
 		}
 		code := p.codeFor(call, f["SRX_STRING"], f["APP_N1MM_EXCHANGE1"], f["SRX"], f["STATE"], f["ARRL_SECT"], f["CNTY"])
+		if p.World == "cq" {
+			code = p.codeFor(call, f["SRX_STRING"], f["APP_N1MM_EXCHANGE1"], f["CQZ"])
+		} else if p.World == "itu" {
+			code = p.codeFor(call, f["SRX_STRING"], f["APP_N1MM_EXCHANGE1"], f["ITUZ"])
+		} else if p.World == "dxcc" {
+			code = ""
+		}
+		if code == "" && p.World != "" {
+			code = p.worldCodeFromCall(call)
+		}
 		if code == "" {
 			skipped++
 			continue
@@ -522,6 +547,7 @@ func main() {
 	registerLiveHandlers(mux)
 	registerCHAutoHandlers(mux)
 	registerCOSHandlers(mux)
+	registerPhoneHandlers(mux, dir)
 	mux.HandleFunc("/api/clear", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			http.Error(w, "POST", 405)
@@ -571,6 +597,7 @@ func main() {
 	}
 	// solo la copia che resta aperta ascolta N1MM+ e lavora sulla call history
 	go callHistLoop()
+	phoneStart() // vista smartphone, se attivata
 	go chAutoLoop()
 	go categoryLoop()
 	go udpLoop(*udpPort)

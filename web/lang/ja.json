@@ -404,7 +404,22 @@
     "Ricorda": "忘れずに",
     "di aggiungerlo/attivarlo anche in N1MM+": "N1MM+ にも追加/有効化してください",
     "Download OK": "ダウンロード OK",
-    "Download KO (aggiungi manualmente)": "ダウンロード失敗 (手動で追加してください)"
+    "Download KO (aggiungi manualmente)": "ダウンロード失敗 (手動で追加してください)",
+    "Smartphone": "スマートフォン",
+    "Mappa sullo smartphone o sul tablet": "スマートフォン・タブレットで地図を表示",
+    "Attiva la vista da smartphone": "スマートフォン表示を有効にする",
+    "sola lettura: dal telefono vedi mappa, moltiplicatori e spot, ma non puoi cambiare nulla": "閲覧専用：電話で地図・マルチ・スポットを見られますが、変更はできません",
+    "Inquadra il QR code con la fotocamera del telefono": "電話のカメラでQRコードを読み取ってください",
+    "Indirizzo del PC nella rete locale": "ローカルネットワーク上のPCのアドレス",
+    "I telefoni già collegati dovranno inquadrare il nuovo QR code": "接続済みの電話は新しいQRコードを読み取る必要があります",
+    "Nuova chiave": "新しいキー",
+    "«Nuova chiave» scollega i telefoni già collegati. Disattivando la vista nessun telefono può più collegarsi.": "「新しいキー」で接続済みの電話は切断されます。表示を無効にすると、どの電話も接続できません。",
+    "Non riesco ad aprire la porta di rete: {0}": "ネットワークポートを開けません：{0}",
+    "Nessuna rete locale trovata: collega il PC al Wi-Fi o alla rete di casa.": "ローカルネットワークが見つかりません：PCをWi-Fiまたは家庭内ネットワークに接続してください。",
+    "Attiva sulla porta {0}.": "ポート {0} で有効。",
+    "Creare una nuova chiave? I telefoni già collegati dovranno inquadrare di nuovo il QR code.": "新しいキーを作成しますか？接続済みの電話はQRコードを再度読み取る必要があります。",
+    "Per funzionare, il telefono deve essere collegato via Wi-Fi alla stessa rete del PC.": "動作させるには、電話をPCと同じネットワークにWi-Fiで接続する必要があります。",
+    "Alla prima attivazione Windows può chiedere il permesso del firewall: consenti le reti private.": "初回はWindowsがファイアウォールの許可を求めることがあります：プライベートネットワークを許可してください。"
   },
   "html": {
     "wizHow": "<b>N1MM+ で:</b> Config → Configure Ports, Mode Control, Winkey, etc → <b>Broadcast Data</b> タブ → <b>Contacts</b>、<b>Radio</b>、<b>Spots</b>、<b>Score</b> にチェックを入れ、それぞれにアドレス <b class=\"udpaddr\">127.0.0.1:12060</b> を入力 → <b>OK</b>。",
@@ -447,6 +462,16 @@
     "states": "州",
     "states/provinces": "州/州",
     "voivodeship": "県 (ヴォイヴォデシップ)",
-    "voivodeships": "県 (ヴォイヴォデシップ)"
+    "voivodeships": "県 (ヴォイヴォデシップ)",
+    "plate areas": "ナンバー地域",
+    "plate area": "ナンバー地域",
+    "CQ zones": "CQゾーン",
+    "CQ zone": "CQゾーン",
+    "ITU zones": "ITUゾーン",
+    "ITU zone": "ITUゾーン",
+    "ARRL/RAC sections": "ARRL/RACセクション",
+    "section": "セクション",
+    "DXCC countries": "DXCCエンティティ",
+    "DXCC country": "DXCCエンティティ"
   }
 }

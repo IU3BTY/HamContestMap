@@ -18,6 +18,8 @@
 /Contest4080Map_settings.json
 /Contest4080Map_callhistory.txt
 /bty_province_qso.json
+/HamContestMap_*.json
+/HamContestMap_cos_debug.html
 *.log
 
 # --- Log e database di contest (non vanno nel repository) ---

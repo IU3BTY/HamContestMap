@@ -1,4 +1,4 @@
-Ham Contest Map v1.1 by IU3BTY
+Ham Contest Map v1.2.0 by IU3BTY
 Real-time map of the geographic multipliers of HF contests, linked to N1MM Logger+.
 (Italian guide: LEGGIMI.txt)
 
@@ -19,6 +19,41 @@ N1MM+ SETTINGS (once; the Guided setup checks them for you)
   - address: 127.0.0.1:12060 (if another address is there, add this one
     separated by a space)
   - then in N1MM+ Config tick "Enable Call History Lookup".
+
+NEW IN v1.2
+  - New contests: NAQP CW and SSB, ARRL 10 m (US states, VE provinces and
+    Mexican XE states, per mode), ARRL Sweepstakes CW and SSB and ARRL 160 m
+    (ARRL/RAC section map), NA Sprint CW/SSB/RTTY, Russian 160 m, EA PSK63,
+    SP DX RTTY, West Virginia QSO Party (55 counties).
+  - World maps: CQ WW CW and SSB (40 CQ zones, per band), IARU HF
+    Championship (90 ITU zones, per band; HQ stations are not on the map),
+    and a DXCC map (340 entities): "CQ WW CW/SSB · DXCC" for CQ WW
+    countries, or "DXCC" for any contest (choose it by hand). The entity
+    is the one computed by N1MM+; small entities are circles; WAE-only
+    entities count as their DXCC entity. Continent outlines on top.
+  - Spots and QSOs without exchange on world maps: entity and zone come
+    from the call sign prefix (CTY file included).
+  - Missing multipliers listed in numeric order (zone 1, 2 ... 10).
+  - DXCC map: the 25 most wanted entities from Central Europe (GDXF 2025
+    ranking) are marked as rare.
+  - Automatic call history: for Ukrainian DX, Ukrainian DX DIGI, YU DX,
+    Russian WW RTTY, EA PSK63, Portugal Day, CQ WW CW/SSB and the QSO
+    Parties the N1MM+ archive has no file today: load your own or build
+    it from your log (Settings -> Call History).
+  - Map on your smartphone or tablet: Settings -> Smartphone -> "Enable
+    the smartphone view" and scan the QR code with the camera. For it to
+    work, the phone must be connected via Wi-Fi to the same network as the
+    PC (the first time, allow private networks in the Windows firewall).
+    Read-only: the phone shows map, multipliers and spots and cannot
+    change anything. "New key" disconnects the phones already connected.
+
+NEW IN v1.1.1
+  - New contest: 9A DX Contest (Croatian DX), third weekend of December.
+    Map of the 34 Croatian licence-plate areas, rebuilt from the official
+    list of registration areas (Narodne novine 130/2017). Multipliers per
+    band and mode; detected automatically from the N1MM+ contest 9ADX;
+    call history downloaded automatically; rare areas computed from it.
+    Area borders are approximate (OpenStreetMap data, ODbL).
 
 MOUSE TIPS
   - Right click anywhere: choose which boxes to show (none = map only).

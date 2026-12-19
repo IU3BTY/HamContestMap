@@ -2,12 +2,36 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Ham Contest Map v1.1 by IU3BTY</title>
+<script>
+// v1.2: vista da smartphone (porta di rete locale, sola lettura): niente scritture verso il programma
+if (window.HCM_REMOTE) {
+  const of = window.fetch.bind(window);
+  window.fetch = (u, o) => {
+    const url = String(u), m = ((o && o.method) || "GET").toUpperCase();
+    if (url.startsWith("/api/settings")) return Promise.resolve(new Response(m === "GET" ? "{}" : "ok"));
+    if (url.startsWith("/api/state")) return of("/api/state");
+    if (m !== "GET" && m !== "HEAD") return Promise.resolve(new Response("{}", { status: 403 }));
+    return of(u, o);
+  };
+  try { navigator.sendBeacon = () => true; } catch (e) {}
+  try { localStorage.setItem("hcmwizard", "done"); localStorage.removeItem("hcmwizopen"); } catch (e) {}
+  document.documentElement.classList.add("remote");
+}
+</script>
+<title>Ham Contest Map v1.2.0 by IU3BTY</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <style>
   :root { --worked: #FFD400; --bg: #f4f4f4; --panel: #fff; --text: #111; --muted: #555; --muted2: #777; --border: #ccc; --btn: #f6f6f6; --btnh: #e8e8e8; --btnb: #888; --danger: #b33; --sea1: #e4f1fa; --sea2: #b6d5ea; --fore: #e3e3e3; --forestroke: #9a9a9a; color-scheme: light; }
   body.dark { --bg: #121417; --panel: #1b1e23; --text: #e8e8e8; --muted: #a9afb6; --muted2: #8a9096; --border: #3a3f46; --btn: #2a2e35; --btnh: #353a42; --btnb: #555c66; --danger: #ff7b7b; --sea1: #0e2436; --sea2: #06121c; --fore: #3a3f46; --forestroke: #6b727b; color-scheme: dark; }
   * { box-sizing: border-box; }
+  html.remote #btnGear, html.remote #btnQuit, html.remote #btnDock, html.remote #layout, html.remote .ctrow,
+  html.remote .mbox[data-box="cmd"], html.remote .mbox[data-box="contest"], html.remote .mbox[data-box="sugg"], html.remote #wiz, html.remote #envbar { display: none !important; }
+  .phwifi { margin: 4px 0 10px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--accent, #f5c518); font-weight: 700; font-size: 14px; }
+  #phBox { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-top: 10px; }
+  #phQR { background: #fff; padding: 10px; border-radius: 8px; line-height: 0; }
+  #phQR img { width: 220px; height: 220px; image-rendering: pixelated; }
+  #phInfo { display: flex; flex-direction: column; gap: 8px; min-width: 200px; flex: 1; }
+  #phUrl { font-family: var(--mono, monospace); font-size: 13px; word-break: break-all; color: var(--muted); }
   html, body { height: 100%; }
   body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; transition: background .2s, color .2s; }
   #mapwrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px; min-width: 0; min-height: 0; position: relative; }
@@ -243,6 +267,9 @@
   .qsypop .qm { margin-top: 12px; font-size: 15px; font-weight: bold; }
   .qsypop .qb { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
   .qsypop .qb span { background: #ff1a1a; color: #fff; font-weight: bold; font-size: 20px; padding: 4px 12px; border-radius: 8px; }
+  /* v1.2: contorni dei continenti sulle mappe mondiali */
+  path.coast { fill: none; stroke: rgba(20,30,50,.6); stroke-width: 1.1px; vector-effect: non-scaling-stroke; pointer-events: none; }
+  body.dark path.coast { stroke: rgba(235,240,250,.55); }
 </style>
 <style id="skin">
   /* ===== Grafica v1.1 "navy" (come il video di presentazione). Caratteri inclusi nel programma ===== */
@@ -872,7 +899,7 @@
 </head>
 <body>
 <header id="topbar">
-  <div class="brand"><span class="logo">Ham Contest Map</span><span class="ver">v1.1</span><span class="by">by IU3BTY</span></div>
+  <div class="brand"><span class="logo">Ham Contest Map</span><span class="ver">v1.2.0</span><span class="by">by IU3BTY</span></div>
   <span class="chip c" id="chipContest" title="Contest in uso">—</span>
   <span class="chip" id="chipRole" title="Tipo della tua stazione">—</span>
   <span class="chip" id="chipCat" title="Categoria letta da N1MM+">—</span>
@@ -1020,7 +1047,7 @@
       <button class="sclose" id="gearClose" title="Chiudi (Esc)">✕</button>
     </div>
     <div class="scols"><nav class="stabs" id="stabs">
-      <button data-t="gen" class="on">Generale</button><button data-t="n1mm">N1MM+</button><button data-t="adv">Aiutante Moltiplicatori</button><button data-t="ch">Call History</button><button data-t="imp">Importa QSO</button><button data-t="info">Info</button>
+      <button data-t="gen" class="on">Generale</button><button data-t="n1mm">N1MM+</button><button data-t="adv">Aiutante Moltiplicatori</button><button data-t="ch">Call History</button><button data-t="imp">Importa QSO</button><button data-t="phone">Smartphone</button><button data-t="info">Info</button>
     </nav><div class="sbody">
     <div class="ssec" data-tab="n1mm">
       <div class="slabel">Collegamento UDP con N1MM+</div>
@@ -1121,6 +1148,23 @@
           <button data-preset="map" title="Nasconde i riquadri: solo la mappa (si torna indietro dal menu della vista in alto)">🗺 Solo mappa</button>
         </div>
       </div>
+    </div>
+    <div class="ssec" data-tab="phone" id="secPhone">
+      <div class="slabel">Mappa sullo smartphone o sul tablet</div>
+      <div class="phwifi"><span aria-hidden="true">📶</span> Per funzionare, il telefono deve essere collegato via Wi-Fi alla stessa rete del PC.</div>
+      <label class="sopt"><input type="checkbox" id="phOn"><span><b>Attiva la vista da smartphone</b><small>sola lettura: dal telefono vedi mappa, moltiplicatori e spot, ma non puoi cambiare nulla</small></span></label>
+      <div id="phBox" style="display:none">
+        <div id="phQR"></div>
+        <div id="phInfo">
+          <b>Inquadra il QR code con la fotocamera del telefono</b>
+          <select id="phIp" style="font-size:14px;padding:6px;background:var(--btn);color:var(--text);border:1px solid var(--btnb);border-radius:6px;max-width:100%" title="Indirizzo del PC nella rete locale"></select>
+          <div id="phUrl"></div>
+          <div class="wportrow"><button id="phNew" title="I telefoni già collegati dovranno inquadrare il nuovo QR code">Nuova chiave</button></div>
+        </div>
+      </div>
+      <div class="shint" id="phMsg"></div>
+      <div class="shint">Alla prima attivazione Windows può chiedere il permesso del firewall: consenti le reti private.</div>
+      <div class="shint">«Nuova chiave» scollega i telefoni già collegati. Disattivando la vista nessun telefono può più collegarsi.</div>
     </div>
     <div class="ssec" data-tab="info" id="secVer">
       <div class="slabel">Versione</div>
@@ -1398,7 +1442,7 @@ const EN = {
   "pop-up dopo ogni QSO a log con le bande/modi in cui quel moltiplicatore ti manca ancora. Si accende e spegne con l'interruttore «Qsy» nel riquadro Aiutante Moltiplicatori": "pop-up after each logged QSO with the bands/modes where that multiplier is still missing. Turned on and off with the «Qsy» switch in the Mults Advisor box",
   "Rare: tempo dell'avviso": "Rare: alert time",
   "per quanti minuti dopo lo spot resta l'avviso del moltiplicatore raro con il lampeggio sulla mappa. Si accende e spegne con l'interruttore «Rare» nel riquadro Aiutante Moltiplicatori": "how many minutes after the spot the rare multiplier alert and map blinking stay on. Turned on and off with the «Rare» switch in the Mults Advisor box",
-  "Importa QSO": "Import QSOs", "Importa QSO da file esterni": "Import QSOs from external files",
+  "Importa QSO": "Import QSOs", "Smartphone": "Smartphone", "Mappa sullo smartphone o sul tablet": "Map on your smartphone or tablet", "Attiva la vista da smartphone": "Enable the smartphone view", "sola lettura: dal telefono vedi mappa, moltiplicatori e spot, ma non puoi cambiare nulla": "read-only: the phone shows map, multipliers and spots, but cannot change anything", "Inquadra il QR code con la fotocamera del telefono": "Scan the QR code with the phone camera", "Indirizzo del PC nella rete locale": "Address of the PC on the local network", "I telefoni già collegati dovranno inquadrare il nuovo QR code": "Phones already connected will have to scan the new QR code", "Nuova chiave": "New key", "Per funzionare, il telefono deve essere collegato via Wi-Fi alla stessa rete del PC.": "For it to work, the phone must be connected via Wi-Fi to the same network as the PC.", "Alla prima attivazione Windows può chiedere il permesso del firewall: consenti le reti private.": "The first time, Windows may ask for firewall permission: allow private networks.", "«Nuova chiave» scollega i telefoni già collegati. Disattivando la vista nessun telefono può più collegarsi.": "«New key» disconnects the phones already connected. With the view turned off, no phone can connect.", "Non riesco ad aprire la porta di rete: {0}": "Cannot open the network port: {0}", "Nessuna rete locale trovata: collega il PC al Wi-Fi o alla rete di casa.": "No local network found: connect the PC to the Wi-Fi or home network.", "Attiva sulla porta {0}.": "Active on port {0}.", "Creare una nuova chiave? I telefoni già collegati dovranno inquadrare di nuovo il QR code.": "Create a new key? Phones already connected will have to scan the QR code again.", "Importa QSO da file esterni": "Import QSOs from external files",
   "Per aggiungere alla mappa QSO registrati con un altro programma o in un altro log: file ADIF (.adi, .adif) o Cabrillo (.cbr, .log).": "To add to the map QSOs logged with another program or in another log: ADIF (.adi, .adif) or Cabrillo (.cbr, .log) files.",
   "Per riprendere i QSO del log di N1MM+ usa invece «Riprendi Log» nel riquadro Comandi.": "To resume the QSOs of the N1MM+ log use «Resume Log» in the Commands box instead.",
   "Categoria da N1MM+ (Block category mode)": "Category from N1MM+ (Block category mode)",
@@ -1505,6 +1549,7 @@ async function loadLangs() {
   } catch (e) { LANG = "en"; }
 }
 const NS = "http://www.w3.org/2000/svg";
+let PENDQSY = null;   // QSO arrivati prima del cambio automatico di contest
 let PROV = null, QSOS = [], VER = null, LAST = 0, ONLINE = false, SPOTS = [], SPOTNOW = 0;
 function showTimer() {
   if (!ONLINE) return;
@@ -1569,7 +1614,7 @@ async function init() {
   initLayout();
   initResize();
   initDrag();
-  initGear();
+  initGear(); initPhone();
   initCategory();
   initSugg();
   initSplitter();
@@ -1696,10 +1741,12 @@ async function switchProfile(id, first) {
   updateUnitTexts();
   syncRoleUI(); // 40/80: stesse regole per tutti, niente tendina
   const setup = document.getElementById("secSetup"); if (setup) setup.style.display = PROF.setup ? "" : "none";
-  document.querySelectorAll(".qsypop, #toasts .toast").forEach(e => e.remove());
+  document.querySelectorAll(".qsypop, #toasts .toast").forEach(e => { if (e.dataset.pid !== PROF.id) e.remove(); });
   SPOTS = [];
   loadRarity();
   if (!first) { render(); pollSpots(); restoreBoxes(); }
+  // primo QSO di un contest appena aperto: il pop-up QSY arriva dopo il cambio di contest
+  if (PENDQSY && PENDQSY.some(q => q.pid === PROF.id)) { const f = PENDQSY; PENDQSY = null; suggestAfterQSO(f); flashNewMult(f); }
 }
 function updateUnitTexts() {
   const u = U(), one = U1();
@@ -1707,7 +1754,7 @@ function updateUnitTexts() {
   document.querySelectorAll(".u-spot").forEach(e => e.textContent = LANG === "en" ? "Missing " + titleCase(one) + " Spots" : titleCase(T("Spot {0} mancanti", u)));
   document.querySelectorAll(".u-rare").forEach(e => e.textContent = T("{0} rare", cap(u)));
   document.querySelectorAll(".u-chsub").forEach(e => e.textContent = T("nuovo file nominativi + {0}", one));
-  document.title = "Ham Contest Map v1.1 · " + PROF.title;
+  document.title = "Ham Contest Map v1.2.0 · " + PROF.title;
   renderDetect();
 }
 async function loadMap(id) {
@@ -1749,7 +1796,13 @@ async function loadMap(id) {
     t.setAttribute("class", "lbl"); t.textContent = code;
     gL.appendChild(t); labels[code] = t;
   }
-  svg.appendChild(gP); svg.appendChild(gL);
+  svg.appendChild(gP);
+  if (PROV.overlay) { // v1.2: contorni dei continenti sopra le zone (mappe mondiali)
+    const gO = document.createElementNS(NS, "g"); gO.setAttribute("transform", "scale(0.25)");
+    for (const s of Object.values(PROV.overlay)) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", s.d); p.setAttribute("class", "coast"); gO.appendChild(p); }
+    svg.appendChild(gO);
+  }
+  svg.appendChild(gL);
   applyVB();
 }
 // filtri modo/banda costruiti dal profilo
@@ -1777,9 +1830,11 @@ async function loadRarity() {
 // UBA: i moltiplicatori sono le sezioni; la mappa colora la provincia di ciascuna sezione
 function shapesOf(code) { if (!PROF || !PROF.groups) return [code]; const g = PROF.groups[code]; return g ? g.split(" ") : []; }
 function multCodes() { return PROF.groups ? Object.keys(PROF.extras || {}) : Object.keys(paths); }
-function rarityTotal() { return Object.values(RARITY.counts || {}).reduce((a, b) => a + b, 0); }
+// conteggi validi solo per la mappa del contest attuale (evita rarità di un altro contest dopo un cambio)
+function rarityCounts() { return RARITY && PROF && (!RARITY.map || RARITY.map === PROF.map) ? (RARITY.counts || {}) : {}; }
+function rarityTotal() { return Object.values(rarityCounts()).reduce((a, b) => a + b, 0); }
 function rarityScore(code) {
-  const c = RARITY.counts || {};
+  const c = rarityCounts();
   if (rarityTotal() < 30 || !(paths[code] || (PROF.groups && (PROF.extras || {})[code]))) return null;
   const mx = Math.max(1, ...multCodes().map(k => c[k] || 0));
   return Math.round(100 * (1 - Math.log(1 + (c[code] || 0)) / Math.log(1 + mx)));
@@ -1811,7 +1866,7 @@ let DRAGEND = 0;
 let vb = { ...VB0 };
 function applyVB() {
   svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-  svg.style.setProperty("--lblsz", (7.2 * Math.pow(vb.w / VB0.w, 0.6)).toFixed(2) + "px");
+  svg.style.setProperty("--lblsz", (7.2 * ((typeof PROV !== "undefined" && PROV && PROV.labelScale) || 1) * Math.pow(vb.w / VB0.w, 0.6)).toFixed(2) + "px");
 }
 function svgPoint(cx, cy) {
   const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
@@ -2057,6 +2112,7 @@ function initGear() {
     m.querySelectorAll(".ssec[data-tab]").forEach(s => s.classList.toggle("tabhide", s.dataset.tab !== t));
     const sb = m.querySelector(".sbody"); if (sb) sb.scrollTop = 0;
     if (t === "imp") updImpDest();
+    if (t === "phone") phoneShow();
   };
   m.querySelectorAll("#stabs button").forEach(b => b.onclick = () => showTab(b.dataset.t));
   const g5 = document.getElementById("goHelp5");
@@ -2187,8 +2243,17 @@ function loadSG() {
   provSet = new Set([...Object.keys(paths), ...Object.keys(PROF.extras || {})]);
   if (rareAutoOn()) {
     RARE = autoRareSet();
-    if (!RARE.size) RARE = new Set(String(PROF.rare || "").toUpperCase().split(/[^A-Z0-9]+/).filter(x => provSet.has(x)));
-  } else RARE = new Set(String(rareListText()).toUpperCase().split(/[^A-Z0-9]+/).filter(x => provSet.has(x)));
+    if (!RARE.size) RARE = rareParse(PROF.rare);
+  } else RARE = rareParse(rareListText());
+}
+// elenco di sigle rare -> codici della mappa (anche codici DXCC con "/" e minuscole, es. 3Y/b)
+function rareParse(txt) {
+  const up = {}; for (const k of provSet) up[k.toUpperCase()] = k;
+  const out = new Set();
+  for (const t of String(txt || "").toUpperCase().split(/[\s,;]+/)) {
+    if (up[t]) out.add(up[t]); else for (const x of t.split(/[^A-Z0-9]+/)) if (up[x]) out.add(up[x]);
+  }
+  return out;
 }
 function saveSG() { try { localStorage.setItem("c4080sugg", JSON.stringify(SG)); } catch (e) {} }
 function renderSugg(missingSpots) {
@@ -2247,6 +2312,7 @@ function showQSYPop(q, miss) {
   document.querySelectorAll(".qsypop").forEach(e => e.remove());
   const d = document.createElement("div");
   d.className = "qsypop" + (miss.length ? "" : " ok");
+  d.dataset.pid = PROF.id;
   const name = (PROV.names && PROV.names[q.prov]) || (PROF.extras && PROF.extras[q.prov]) || "";
   const lock = miss.length ? qsyLock(miss.find(x => x.b && x.b !== q.band) ? miss.find(x => x.b && x.b !== q.band).b : 0) : 0;
   const tag = x => x.b ? `${x.b}m${x.m ? " " + x.m : ""}` : (x.m || T("una volta"));
@@ -2694,6 +2760,43 @@ function saveWinGeom() {
   } catch (e) {}
 }
 function snapSettings() { const o = {}; for (const k of SETKEYS) { try { const v = localStorage.getItem(k); if (v != null) o[k] = v; } catch (e) {} } return JSON.stringify(o); }
+// ---------- vista da smartphone (QR code) ----------
+let PHONE = null;
+function loadQRLib() {
+  if (window.qrcode) return Promise.resolve();
+  return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "/qrcode.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+}
+async function phoneRender() {
+  const p = PHONE || {}, box = document.getElementById("phBox"), msg = document.getElementById("phMsg"), sel = document.getElementById("phIp");
+  document.getElementById("phOn").checked = !!p.enabled;
+  const urls = p.urls || [];
+  box.style.display = p.enabled && urls.length ? "" : "none";
+  msg.textContent = !p.enabled ? "" : p.error ? T("Non riesco ad aprire la porta di rete: {0}", p.error)
+    : !urls.length ? T("Nessuna rete locale trovata: collega il PC al Wi-Fi o alla rete di casa.") : T("Attiva sulla porta {0}.", p.port);
+  if (!p.enabled || !urls.length) return;
+  const prev = sel.value;
+  sel.innerHTML = urls.map(u => `<option value="${esc(u)}">${esc(u.replace(/^http:\/\//, "").replace(/\/\?k=.*$/, ""))}</option>`).join("");
+  if (urls.includes(prev)) sel.value = prev;
+  sel.style.display = urls.length > 1 ? "" : "none";
+  const url = sel.value || urls[0];
+  document.getElementById("phUrl").textContent = url.replace(/\?k=.*$/, "");
+  try {
+    await loadQRLib();
+    const q = qrcode(0, "M"); q.addData(url); q.make();
+    document.getElementById("phQR").innerHTML = q.createImgTag(6, 2, "QR code");
+  } catch (e) { document.getElementById("phQR").textContent = "QR?"; }
+}
+async function phoneCall(qs) {
+  try { PHONE = await (await fetch("/api/phone" + (qs ? "?" + qs : ""), qs ? { method: "POST" } : undefined)).json(); } catch (e) {}
+  phoneRender();
+}
+function phoneShow() { phoneCall(""); }
+function initPhone() {
+  document.getElementById("phOn").onchange = e => phoneCall("on=" + (e.target.checked ? 1 : 0));
+  document.getElementById("phIp").onchange = phoneRender;
+  document.getElementById("phNew").onclick = () => { if (confirm(T("Creare una nuova chiave? I telefoni già collegati dovranno inquadrare di nuovo il QR code."))) phoneCall("newkey=1"); };
+}
+
 async function loadSettings() {
   try {
     const s = await (await fetch("/api/settings")).json();
@@ -2846,7 +2949,7 @@ function render() {
   const byProv = {};
   for (const q of qs) (byProv[q.prov] ||= []).push(q);
   let n = 0; let missing = [];
-  const codes = Object.keys(paths).sort();
+  const codes = Object.keys(paths).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));   // v1.2: zone 1, 2, ... 10
   const wShape = new Set(); for (const k in byProv) for (const sh of shapesOf(k)) wShape.add(sh);
   for (const code of codes) {
     const w = PROF.groups ? wShape.has(code) : !!byProv[code];
@@ -2900,7 +3003,7 @@ function showTip(e, code) {
     const secs = Object.keys(PROF.groups).filter(k => shapesOf(k).includes(code)).sort();
     h += "<br><small>" + secs.map(k => (wk.has(k) ? "✓" : "·") + k).join(" ") + "</small>";
   }
-  const sc = PROF.groups ? null : rarityScore(code), cnt = (RARITY.counts || {})[code] || 0;
+  const sc = PROF.groups ? null : rarityScore(code), cnt = rarityCounts()[code] || 0;
   if (sc !== null) h += `<br><small>${T("Rarità {0}/100 · {1} nominativi noti", sc, cnt)}${RARE.has(code) ? " · " + T("RARA") : ""}</small>`;
   else if (RARE.has(code)) h += `<br><small>${T("RARA")}</small>`;
   h += qs.length ? "<br>" + qs.slice(0, 15).map(q => `${esc(q.call)} ${q.band}m ${q.mode}`).join("<br>") + (qs.length > 15 ? `<br>… +${qs.length - 15}` : "") : "<br>" + T("non collegata");
@@ -2929,7 +3032,10 @@ async function poll() {
       if (old.size || QSOS.length) fresh = QSOS.filter(q => !old.has(q.id));
       render();
     }
-    if (newQSO) { suggestAfterQSO(fresh); flashNewMult(fresh); }
+    if (newQSO) {
+      if (fresh.length && PROF && !fresh.some(q => q.pid === PROF.id)) PENDQSY = fresh;   // QSO di un altro contest: aspetta il cambio
+      else { suggestAfterQSO(fresh); flashNewMult(fresh); }
+    }
     ONLINE = true; showTimer();
   } catch (e) {
     ONLINE = false; document.getElementById("status").textContent = T("Programma chiuso: riavvia HamContestMap.exe");
@@ -3634,7 +3740,7 @@ function setSkin(s) {
     let head = $("clhead");
     if (!head) {
       head = document.createElement("div"); head.id = "clhead"; head.className = "head";
-      head.innerHTML = '<div class="hrow"><h1>Ham Contest Map <small>v1.1 by IU3BTY</small></h1></div><div class="hbtn"></div>';
+      head.innerHTML = '<div class="hrow"><h1>Ham Contest Map <small>v1.2.0 by IU3BTY</small></h1></div><div class="hbtn"></div>';
     }
     const panel = $("panel");
     panel.insertBefore(head, panel.firstChild);

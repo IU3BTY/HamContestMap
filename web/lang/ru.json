@@ -404,7 +404,22 @@
     "Ricorda": "Не забудьте",
     "di aggiungerlo/attivarlo anche in N1MM+": "добавить/включить это и в N1MM+",
     "Download OK": "Загрузка OK",
-    "Download KO (aggiungi manualmente)": "Загрузка не удалась (добавьте вручную)"
+    "Download KO (aggiungi manualmente)": "Загрузка не удалась (добавьте вручную)",
+    "Smartphone": "Смартфон",
+    "Mappa sullo smartphone o sul tablet": "Карта на смартфоне или планшете",
+    "Attiva la vista da smartphone": "Включить просмотр со смартфона",
+    "sola lettura: dal telefono vedi mappa, moltiplicatori e spot, ma non puoi cambiare nulla": "только чтение: на телефоне видны карта, множители и споты, но ничего нельзя изменить",
+    "Inquadra il QR code con la fotocamera del telefono": "Отсканируйте QR-код камерой телефона",
+    "Indirizzo del PC nella rete locale": "Адрес ПК в локальной сети",
+    "I telefoni già collegati dovranno inquadrare il nuovo QR code": "Уже подключённым телефонам нужно будет отсканировать новый QR-код",
+    "Nuova chiave": "Новый ключ",
+    "«Nuova chiave» scollega i telefoni già collegati. Disattivando la vista nessun telefono può più collegarsi.": "«Новый ключ» отключает уже подключённые телефоны. Когда просмотр выключен, ни один телефон не может подключиться.",
+    "Non riesco ad aprire la porta di rete: {0}": "Не удаётся открыть сетевой порт: {0}",
+    "Nessuna rete locale trovata: collega il PC al Wi-Fi o alla rete di casa.": "Локальная сеть не найдена: подключите ПК к Wi-Fi или домашней сети.",
+    "Attiva sulla porta {0}.": "Включено на порту {0}.",
+    "Creare una nuova chiave? I telefoni già collegati dovranno inquadrare di nuovo il QR code.": "Создать новый ключ? Уже подключённым телефонам нужно будет снова отсканировать QR-код.",
+    "Per funzionare, il telefono deve essere collegato via Wi-Fi alla stessa rete del PC.": "Для работы телефон должен быть подключён по Wi-Fi к той же сети, что и ПК.",
+    "Alla prima attivazione Windows può chiedere il permesso del firewall: consenti le reti private.": "При первом включении Windows может запросить разрешение брандмауэра: разрешите частные сети."
   },
   "html": {
     "wizHow": "<b>В N1MM+:</b> Config → Configure Ports, Mode Control, Winkey, etc → вкладка <b>Broadcast Data</b> → отметьте <b>Contacts</b>, <b>Radio</b>, <b>Spots</b> и <b>Score</b> и для каждого введите адрес <b class=\"udpaddr\">127.0.0.1:12060</b> → <b>OK</b>.",
@@ -447,6 +462,16 @@
     "states": "штаты",
     "states/provinces": "штаты/провинции",
     "voivodeship": "воеводство",
-    "voivodeships": "воеводства"
+    "voivodeships": "воеводства",
+    "plate areas": "номерные зоны",
+    "plate area": "номерная зона",
+    "CQ zones": "зоны CQ",
+    "CQ zone": "зона CQ",
+    "ITU zones": "зоны ITU",
+    "ITU zone": "зона ITU",
+    "ARRL/RAC sections": "секции ARRL/RAC",
+    "section": "секция",
+    "DXCC countries": "страны DXCC",
+    "DXCC country": "страна DXCC"
   }
 }

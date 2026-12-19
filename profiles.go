@@ -24,32 +24,34 @@ type CHSource struct {
 }
 
 type Profile struct {
-	ID            string            `json:"id"`
-	Title         string            `json:"title"`
-	Full          string            `json:"full"`
-	N1MM          []string          `json:"n1mm"`
-	Map           string            `json:"map"`
-	Unit          string            `json:"unit"`
-	UnitOne       string            `json:"unitOne"`
-	Prefixes      []string          `json:"prefixes"`
-	Exclude       []string          `json:"exclude"`
-	Bands         []int             `json:"bands"`
-	Modes         []string          `json:"modes"`
-	Count         map[string]string `json:"count"`
-	LocalNote     string            `json:"localNote,omitempty"`
-	Aliases       map[string]string `json:"aliases,omitempty"`
-	Rare          string            `json:"rare,omitempty"`
-	Extras        map[string]string `json:"extras,omitempty"`
-	ExtraPrefixes []string          `json:"extraPrefixes,omitempty"`
-	PadNumeric    int               `json:"padNumeric,omitempty"`
-	BandChange    *BandChange       `json:"bandChange,omitempty"`
-	CallHistory   *CHSource         `json:"callHistory,omitempty"`
-	CHMatch       []string          `json:"chMatch,omitempty"` // nomi dei file nell'archivio N1MM+ (regex sullo slug)
-	Rules         string            `json:"rules,omitempty"`
-	Setup         bool              `json:"setup,omitempty"`
-	Groups        map[string]string `json:"groups,omitempty"`   // UBA: sezione -> provincia (la mappa colora la provincia)
-	DOK           bool              `json:"dok,omitempty"`      // WAG: il moltiplicatore e' la prima lettera del DOK
-	QSOParty      bool              `json:"qsoParty,omitempty"` // QSO Party USA: vale lo scambio (contea), non il prefisso
+	ID            string                       `json:"id"`
+	Title         string                       `json:"title"`
+	Full          string                       `json:"full"`
+	N1MM          []string                     `json:"n1mm"`
+	Map           string                       `json:"map"`
+	Unit          string                       `json:"unit"`
+	UnitOne       string                       `json:"unitOne"`
+	Prefixes      []string                     `json:"prefixes"`
+	Exclude       []string                     `json:"exclude"`
+	Bands         []int                        `json:"bands"`
+	Modes         []string                     `json:"modes"`
+	Count         map[string]string            `json:"count"`
+	LocalNote     string                       `json:"localNote,omitempty"`
+	Aliases       map[string]string            `json:"aliases,omitempty"`
+	CallAliases   map[string]map[string]string `json:"callAliases,omitempty"` // v1.2: alias validi solo per certi prefissi (es. XE: BC = Baja California)
+	Rare          string                       `json:"rare,omitempty"`
+	Extras        map[string]string            `json:"extras,omitempty"`
+	ExtraPrefixes []string                     `json:"extraPrefixes,omitempty"`
+	PadNumeric    int                          `json:"padNumeric,omitempty"`
+	BandChange    *BandChange                  `json:"bandChange,omitempty"`
+	CallHistory   *CHSource                    `json:"callHistory,omitempty"`
+	CHMatch       []string                     `json:"chMatch,omitempty"` // nomi dei file nell'archivio N1MM+ (regex sullo slug)
+	Rules         string                       `json:"rules,omitempty"`
+	Setup         bool                         `json:"setup,omitempty"`
+	Groups        map[string]string            `json:"groups,omitempty"`   // UBA: sezione -> provincia (la mappa colora la provincia)
+	DOK           bool                         `json:"dok,omitempty"`      // WAG: il moltiplicatore e' la prima lettera del DOK
+	QSOParty      bool                         `json:"qsoParty,omitempty"` // QSO Party USA: vale lo scambio (contea), non il prefisso
+	World         string                       `json:"world,omitempty"`    // v1.2: "cq" / "itu" = zone, "dxcc" = entita' DXCC (mappe mondiali), vale ogni nominativo
 
 	codes map[string]bool // suddivisioni della mappa + extra
 }
@@ -94,6 +96,14 @@ func loadProfiles() {
 		if len(p.Groups) == 0 { // con i gruppi i moltiplicatori sono solo le sezioni (extra)
 			for k := range mapCodes[p.Map] {
 				p.codes[k] = true
+				if u := strings.ToUpper(k); u != k { // DXCC: "3Y/b" arriva come "3Y/B"
+					if p.Aliases == nil {
+						p.Aliases = map[string]string{}
+					}
+					if _, ok := p.Aliases[u]; !ok {
+						p.Aliases[u] = k
+					}
+				}
 			}
 		}
 		for k := range p.Extras {
@@ -165,7 +175,7 @@ func effectiveCall(call string) string {
 	}
 	base := parts[0]
 	for _, p := range parts {
-		if len(p) > len(base) {
+		if len(p) >= len(base) { // a parita' vale l'ultimo: CE0Y/K1ZZ -> CE0Y
 			base = p
 		}
 	}
@@ -192,7 +202,7 @@ func (p *Profile) inCountry(call string) bool {
 	if c == "" {
 		return false
 	}
-	if p.QSOParty { // lo stato non si ricava dal nominativo: decide la contea nello scambio
+	if p.QSOParty || p.World != "" { // QSO Party: decide la contea; mappe mondiali: vale ogni nominativo
 		return true
 	}
 	for _, x := range p.Exclude {
@@ -226,6 +236,11 @@ func (p *Profile) norm(c string) string {
 	c = strings.ToUpper(strings.TrimSpace(c))
 	if a, ok := p.Aliases[c]; ok {
 		c = a
+	}
+	if p.World != "" && c != "" && strings.Trim(c, "0123456789") == "" { // zone: "05" = "5"
+		if t := strings.TrimLeft(c, "0"); t != "" {
+			c = t
+		}
 	}
 	if p.PadNumeric > 0 && c != "" && len(c) < p.PadNumeric && strings.Trim(c, "0123456789") == "" {
 		c = strings.Repeat("0", p.PadNumeric-len(c)) + c
@@ -271,6 +286,39 @@ func (p *Profile) findCode(cands ...string) string {
 func (p *Profile) codeFor(call string, cands ...string) string {
 	if x := p.prefixExtra(call); x != "" {
 		return x
+	}
+	if len(p.CallAliases) > 0 { // alias che dipendono dal prefisso del nominativo
+		c := effectiveCall(call)
+		for pfx, m := range p.CallAliases {
+			hit := false
+			for _, x := range strings.Fields(pfx) {
+				if strings.HasPrefix(c, x) {
+					hit = true
+					break
+				}
+			}
+			if !hit {
+				continue
+			}
+			out := make([]string, len(cands))
+			for i, v := range cands {
+				u := strings.ToUpper(strings.TrimSpace(v))
+				if a, ok := m[u]; ok {
+					u = a
+				} else {
+					toks := strings.Fields(u)
+					for j, t := range toks {
+						if a, ok := m[t]; ok {
+							toks[j] = a
+						}
+					}
+					u = strings.Join(toks, " ")
+				}
+				out[i] = u
+			}
+			cands = out
+			break
+		}
 	}
 	return p.findCode(cands...)
 }

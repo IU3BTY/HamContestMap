@@ -48,10 +48,14 @@ The guided setup checks all of this for you. One-click QSY uses the N1MM+ comman
 ARI 40/80, ARI International DX, SP DX, YO DX HF, HA DX, PACC, Helvetia, S.M. El Rey de España CW/SSB,
 Coupe du REF CW/SSB, Russian DX, Ukrainian DX, ARRL International DX CW/SSB, CQ WW 160 m CW/SSB,
 JIDX CW/SSB, LZ DX, Portugal Day, RAC Canada Day/Winter, YU DX, UBA DX CW/SSB, OK/OM DX CW/SSB,
-UK/EI DX CW/SSB, Worked All Germany, 42 US QSO Parties (counties), and the RTTY contests EA RTTY,
+UK/EI DX CW/SSB, Worked All Germany, 9A DX (Croatian DX), 43 US QSO Parties (counties), and the RTTY contests EA RTTY,
 México RTTY, ARRL RTTY Roundup, NAQP RTTY, CQ WW RTTY, Russian WW RTTY, Ukrainian DX DIGI.
+New in v1.2: NAQP CW/SSB, ARRL 10 m, ARRL Sweepstakes CW/SSB, ARRL 160 m, NA Sprint CW/SSB/RTTY, Russian 160 m,
+EA PSK63, SP DX RTTY, West Virginia QSO Party and the world maps: CQ WW CW/SSB (40 CQ zones), IARU HF (90 ITU zones)
+and a DXCC map (340 entities) for CQ WW countries or any contest.
+Also new: a **smartphone view** (Settings → Smartphone, QR code): the map on your phone or tablet, read-only; the phone must be on the same Wi-Fi network as the PC.
 The full table (N1MM+ contest name, map, what counts for DX and local stations) is in the
-[Italian README](README.it.md#contest-supportati-v11). Contest profiles live in [`web/profiles.json`](web/profiles.json).
+[Italian README](README.it.md#contest-supportati-v12). Contest profiles live in [`web/profiles.json`](web/profiles.json).
 
 ## Features
 
@@ -128,6 +132,6 @@ missing texts are shown in English). Pull requests and issues are welcome.
 
 ## Licence
 
-**MIT** – see [LICENSE](LICENSE). Maps: react-italy-map (MIT, ISTAT) and Natural Earth (public domain) –
+**MIT** – see [LICENSE](LICENSE). Maps: react-italy-map (MIT, ISTAT), Natural Earth (public domain) and, for the 9A DX map, OpenStreetMap contributors (ODbL) –
 see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Online scores are read from the public pages of
 contestonlinescore.com and belong to their authors.

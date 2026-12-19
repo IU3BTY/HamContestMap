@@ -404,7 +404,22 @@
     "Ricorda": "Recuerda",
     "di aggiungerlo/attivarlo anche in N1MM+": "añadirlo/activarlo también en N1MM+",
     "Download OK": "Descarga OK",
-    "Download KO (aggiungi manualmente)": "Descarga fallida (añádelo a mano)"
+    "Download KO (aggiungi manualmente)": "Descarga fallida (añádelo a mano)",
+    "Smartphone": "Smartphone",
+    "Mappa sullo smartphone o sul tablet": "Mapa en el smartphone o la tableta",
+    "Attiva la vista da smartphone": "Activar la vista para smartphone",
+    "sola lettura: dal telefono vedi mappa, moltiplicatori e spot, ma non puoi cambiare nulla": "solo lectura: el teléfono muestra mapa, multiplicadores y spots, pero no puede cambiar nada",
+    "Inquadra il QR code con la fotocamera del telefono": "Escanea el código QR con la cámara del teléfono",
+    "Indirizzo del PC nella rete locale": "Dirección del PC en la red local",
+    "I telefoni già collegati dovranno inquadrare il nuovo QR code": "Los teléfonos ya conectados tendrán que escanear el nuevo código QR",
+    "Nuova chiave": "Nueva clave",
+    "«Nuova chiave» scollega i telefoni già collegati. Disattivando la vista nessun telefono può più collegarsi.": "«Nueva clave» desconecta los teléfonos ya conectados. Con la vista desactivada ningún teléfono puede conectarse.",
+    "Non riesco ad aprire la porta di rete: {0}": "No puedo abrir el puerto de red: {0}",
+    "Nessuna rete locale trovata: collega il PC al Wi-Fi o alla rete di casa.": "No se encontró ninguna red local: conecta el PC al Wi-Fi o a la red de casa.",
+    "Attiva sulla porta {0}.": "Activa en el puerto {0}.",
+    "Creare una nuova chiave? I telefoni già collegati dovranno inquadrare di nuovo il QR code.": "¿Crear una nueva clave? Los teléfonos ya conectados tendrán que escanear de nuevo el código QR.",
+    "Per funzionare, il telefono deve essere collegato via Wi-Fi alla stessa rete del PC.": "Para que funcione, el teléfono debe estar conectado por Wi-Fi a la misma red que el PC.",
+    "Alla prima attivazione Windows può chiedere il permesso del firewall: consenti le reti private.": "La primera vez Windows puede pedir permiso del firewall: permite las redes privadas."
   },
   "html": {
     "wizHow": "<b>En N1MM+:</b> Config → Configure Ports, Mode Control, Winkey, etc → pestaña <b>Broadcast Data</b> → marca <b>Contacts</b>, <b>Radio</b>, <b>Spots</b> y <b>Score</b> y en cada uno escribe la dirección <b class=\"udpaddr\">127.0.0.1:12060</b> → <b>OK</b>.",
@@ -447,6 +462,16 @@
     "states": "estados",
     "states/provinces": "estados/provincias",
     "voivodeship": "voivodato",
-    "voivodeships": "voivodatos"
+    "voivodeships": "voivodatos",
+    "plate areas": "zonas de matrícula",
+    "plate area": "zona de matrícula",
+    "CQ zones": "zonas CQ",
+    "CQ zone": "zona CQ",
+    "ITU zones": "zonas ITU",
+    "ITU zone": "zona ITU",
+    "ARRL/RAC sections": "secciones ARRL/RAC",
+    "section": "sección",
+    "DXCC countries": "países DXCC",
+    "DXCC country": "país DXCC"
   }
 }

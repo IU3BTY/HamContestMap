@@ -1,0 +1,8363 @@
+{
+ "_info": "Profili dei contest di Ham Contest Map. count: band = una volta per banda (modo indifferente), bandmode = per banda e per modo, contest = una volta sola, none = la mappa non da' moltiplicatori. dx = stazione fuori dal paese, local = stazione nel paese.",
+ "profiles": [
+  {
+   "id": "ari4080",
+   "title": "ARI 40/80",
+   "full": "Contest ARI 40/80",
+   "n1mm": [
+    "ARI-80-40",
+    "ARI-40-80",
+    "ARI4080",
+    "UDC_ARI-80-40"
+   ],
+   "map": "it",
+   "unit": "province",
+   "unitOne": "provincia",
+   "prefixes": [
+    "I"
+   ],
+   "exclude": [],
+   "bands": [
+    40,
+    80
+   ],
+   "modes": [
+    "CW",
+    "RTTY",
+    "SSB"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "bandmode"
+   },
+   "aliases": {
+    "CI": "SU"
+   },
+   "rare": "EN VS OG OT FM NU OR SI IS RI",
+   "rules": "https://www.ari.it/contest-hf/contest-4080.html",
+   "setup": true,
+   "fullEn": "ARI 40/80 Contest",
+   "unitEn": "provinces",
+   "unitOneEn": "province",
+   "rareSource": "Call history N1MM+ ARI 40/80 (nominativi per provincia), confermata da IU3BTY"
+  },
+  {
+   "id": "aridx",
+   "title": "ARI DX",
+   "full": "ARI International DX Contest",
+   "n1mm": [
+    "ARIDX",
+    "ARI-DX"
+   ],
+   "map": "it",
+   "unit": "province",
+   "unitOne": "provincia",
+   "prefixes": [
+    "I"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "RTTY",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Stazione italiana: moltiplicatori = DXCC (esclusi I e IS0); i QSO tra stazioni italiane non sono ammessi.",
+   "aliases": {
+    "CI": "SU"
+   },
+   "rare": "AO EN FM IS LO NU OG OR OT RI RO VB VS VV",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/aridx_2026-001-txt/",
+    "name": "ARIDX_2026-001.txt"
+   },
+   "rules": "https://www.ari.it/contest-hf/ari-international.html",
+   "fullEn": "ARI International DX Contest",
+   "unitEn": "provinces",
+   "unitOneEn": "province",
+   "localNoteEn": "Italian station: multipliers are DXCC entities (except I and IS0); QSOs between Italian stations are not allowed.",
+   "chMatch": [
+    "^aridx"
+   ],
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "spdx",
+   "title": "SP DX",
+   "full": "SP DX Contest",
+   "n1mm": [
+    "SPDX"
+   ],
+   "map": "pl",
+   "unit": "voivodati",
+   "unitOne": "voivodato",
+   "prefixes": [
+    "SP",
+    "SQ",
+    "SO",
+    "SN",
+    "SR",
+    "3Z",
+    "HF"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Stazione polacca: moltiplicatori = DXCC (escluso SP); i QSO SP-SP non contano.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/spdxcwssb_26_kp-txt/",
+    "name": "SPDXcwssb_26_KP.txt"
+   },
+   "rules": "https://spdxcontest.pzk.org.pl/",
+   "fullEn": "SP DX Contest",
+   "unitEn": "voivodeships",
+   "unitOneEn": "voivodeship",
+   "localNoteEn": "Polish station: multipliers are DXCC entities (except SP); SP-SP QSOs do not count.",
+   "chMatch": [
+    "^spdx"
+   ],
+   "rare": "U O B",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "yodx",
+   "title": "YO DX HF",
+   "full": "YO DX HF Contest",
+   "n1mm": [
+    "YOHFDX",
+    "YODX",
+    "YO-DX-HF"
+   ],
+   "map": "ro",
+   "unit": "judete",
+   "unitOne": "judet",
+   "prefixes": [
+    "YO",
+    "YP",
+    "YQ",
+    "YR"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Stazione romena: moltiplicatori = DXCC; i judete non contano.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/yohfdx_2026_kp-txt/",
+    "name": "YOHFDX_2026_KP.txt"
+   },
+   "rules": "https://www.yodx.ro/",
+   "fullEn": "YO DX HF Contest",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "localNoteEn": "Romanian station: multipliers are DXCC entities; counties do not count.",
+   "chMatch": [
+    "^yohfdx",
+    "^yodx"
+   ],
+   "rare": "IL CL VN SJ OT MH TR SM",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "hadx",
+   "title": "HA DX",
+   "full": "Hungarian DX Contest",
+   "n1mm": [
+    "HADX",
+    "HA-DX"
+   ],
+   "map": "hu",
+   "unit": "megye",
+   "unitOne": "megye",
+   "prefixes": [
+    "HA",
+    "HG"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Multi-single: dopo un cambio banda bisogna restare 10 minuti dal primo QSO; prima i QSO valgono 0 e non sono moltiplicatori."
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/hadx-txt-2/",
+    "name": "HADX.txt"
+   },
+   "rules": "https://ha-dx.com/en/contest-rules",
+   "fullEn": "Hungarian DX Contest",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "chMatch": [
+    "^hadx"
+   ],
+   "rare": "TO NG VA SA",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "pacc",
+   "title": "PACC",
+   "full": "PACC Contest",
+   "n1mm": [
+    "PACC"
+   ],
+   "map": "nl",
+   "unit": "province",
+   "unitOne": "provincia",
+   "prefixes": [
+    "PA",
+    "PB",
+    "PC",
+    "PD",
+    "PE",
+    "PF",
+    "PG",
+    "PH",
+    "PI"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "none"
+   },
+   "localNote": "Stazione olandese: moltiplicatori = DXCC e aree di chiamata, per banda e modo.",
+   "aliases": {
+    "ZE": "ZL",
+    "GE": "GD",
+    "LI": "LB"
+   },
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI",
+    "role": "local",
+    "note": "Sezioni multi-op olandesi (MOST, MO2T): al massimo un cambio banda ogni 10 minuti per trasmettitore."
+   },
+   "rules": "https://veron.nl/vereniging/commissies-en-werkgroepen/traffic-bureau/hf-contesten/pacc-contest",
+   "fullEn": "PACC Contest",
+   "unitEn": "provinces",
+   "unitOneEn": "province",
+   "localNoteEn": "Dutch station: multipliers are DXCC entities and call areas, per band and mode.",
+   "chMatch": [
+    "^pacc"
+   ],
+   "rare": "ZL FL DR",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "helvetia",
+   "title": "Helvetia",
+   "full": "Helvetia Contest",
+   "n1mm": [
+    "HELVETIA"
+   ],
+   "map": "ch",
+   "unit": "cantoni",
+   "unitOne": "cantone",
+   "prefixes": [
+    "HB",
+    "HE"
+   ],
+   "exclude": [
+    "HB0",
+    "HE0"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/helvetia-004-txt-2/",
+    "name": "Helvetia-004.txt"
+   },
+   "rules": "https://www.uska.ch/",
+   "fullEn": "Helvetia Contest",
+   "unitEn": "cantons",
+   "unitOneEn": "canton",
+   "chMatch": [
+    "^helvetia"
+   ],
+   "rare": "AI UR OW GL JU NW AR",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "kingeacw",
+   "title": "S.M. El Rey CW",
+   "full": "S.M. El Rey de España CW",
+   "n1mm": [
+    "KINGEACW",
+    "EA-MAJESTAD-CW"
+   ],
+   "map": "es",
+   "unit": "province",
+   "unitOne": "provincia",
+   "prefixes": [
+    "EA",
+    "EB",
+    "EC",
+    "ED",
+    "EE",
+    "EF",
+    "EG",
+    "EH",
+    "AM",
+    "AN",
+    "AO"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "aliases": {
+    "OR": "OU",
+    "PM": "IB",
+    "BAL": "IB"
+   },
+   "extras": {
+    "SMR": "Stazione speciale di S.M. il Re (EF0F)"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "KINGEACW.txt"
+   },
+   "rules": "https://concursos.ure.es/en/",
+   "fullEn": "His Majesty the King of Spain CW",
+   "unitEn": "provinces",
+   "unitOneEn": "province",
+   "chMatch": [
+    "^kingeacw",
+    "^ea-?majestad-?cw",
+    "^kingea"
+   ],
+   "rare": "SMR SO SG ZA P AV ML",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "kingeassb",
+   "title": "S.M. El Rey SSB",
+   "full": "S.M. El Rey de España SSB",
+   "n1mm": [
+    "KINGEASSB",
+    "EA-MAJESTAD-SSB"
+   ],
+   "map": "es",
+   "unit": "province",
+   "unitOne": "provincia",
+   "prefixes": [
+    "EA",
+    "EB",
+    "EC",
+    "ED",
+    "EE",
+    "EF",
+    "EG",
+    "EH",
+    "AM",
+    "AN",
+    "AO"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "aliases": {
+    "OR": "OU",
+    "PM": "IB",
+    "BAL": "IB"
+   },
+   "extras": {
+    "SMR": "Stazione speciale di S.M. il Re (EF0F)"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "KINGEASSB.txt"
+   },
+   "rules": "https://concursos.ure.es/en/",
+   "fullEn": "His Majesty the King of Spain SSB",
+   "unitEn": "provinces",
+   "unitOneEn": "province",
+   "chMatch": [
+    "^kingeassb",
+    "^ea-?majestad-?ssb",
+    "^kingeacw",
+    "^kingea"
+   ],
+   "rare": "SMR SO SG ZA P AV ML",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "refcw",
+   "title": "REF CW",
+   "full": "Coupe du REF CW",
+   "n1mm": [
+    "REFCW",
+    "REF-CW"
+   ],
+   "map": "fr",
+   "unit": "dipartimenti",
+   "unitOne": "dipartimento",
+   "prefixes": [
+    "F",
+    "TM",
+    "TK"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "padNumeric": 2,
+   "extras": {
+    "00": "F6REF (sede REF, passa 00)",
+    "FG": "Guadalupa",
+    "FH": "Mayotte",
+    "FJ": "St. Barthélemy",
+    "FK": "Nuova Caledonia",
+    "FM": "Martinica",
+    "FO": "Polinesia Francese",
+    "FP": "St. Pierre e Miquelon",
+    "FR": "Riunione",
+    "FT": "Terre australi",
+    "FW": "Wallis e Futuna",
+    "FY": "Guyana Francese"
+   },
+   "extraPrefixes": [
+    "FG",
+    "FH",
+    "FJ",
+    "FK",
+    "FM",
+    "FO",
+    "FP",
+    "FR",
+    "FT",
+    "FW",
+    "FY"
+   ],
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "REFCW.txt"
+   },
+   "rules": "https://concours.r-e-f.org/",
+   "fullEn": "Coupe du REF CW",
+   "unitEn": "departments",
+   "unitOneEn": "department",
+   "chMatch": [
+    "^ref-?cw",
+    "^refdx"
+   ],
+   "rare": "00 FW FH FP FT FJ 48 15 2B 53 23 70 52",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "refssb",
+   "title": "REF SSB",
+   "full": "Coupe du REF SSB",
+   "n1mm": [
+    "REFSSB",
+    "REF-SSB"
+   ],
+   "map": "fr",
+   "unit": "dipartimenti",
+   "unitOne": "dipartimento",
+   "prefixes": [
+    "F",
+    "TM",
+    "TK"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "padNumeric": 2,
+   "extras": {
+    "00": "F6REF (sede REF, passa 00)",
+    "FG": "Guadalupa",
+    "FH": "Mayotte",
+    "FJ": "St. Barthélemy",
+    "FK": "Nuova Caledonia",
+    "FM": "Martinica",
+    "FO": "Polinesia Francese",
+    "FP": "St. Pierre e Miquelon",
+    "FR": "Riunione",
+    "FT": "Terre australi",
+    "FW": "Wallis e Futuna",
+    "FY": "Guyana Francese"
+   },
+   "extraPrefixes": [
+    "FG",
+    "FH",
+    "FJ",
+    "FK",
+    "FM",
+    "FO",
+    "FP",
+    "FR",
+    "FT",
+    "FW",
+    "FY"
+   ],
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "REFSSB.txt"
+   },
+   "rules": "https://concours.r-e-f.org/",
+   "fullEn": "Coupe du REF SSB",
+   "unitEn": "departments",
+   "unitOneEn": "department",
+   "chMatch": [
+    "^ref-?ssb",
+    "^ref-?cw",
+    "^refdx"
+   ],
+   "rare": "00 FW FH FP FT FJ 48 15 2B 53 23 70 52",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "rdxc",
+   "title": "Russian DX",
+   "full": "Russian DX Contest",
+   "fullEn": "Russian DX Contest",
+   "n1mm": [
+    "RUSSIANDX",
+    "RDXC",
+    "RUSDX",
+    "RUSSIAN-DX"
+   ],
+   "map": "ru",
+   "unit": "oblast",
+   "unitOne": "oblast",
+   "unitEn": "oblasts",
+   "unitOneEn": "oblast",
+   "prefixes": [
+    "R",
+    "UA",
+    "UB",
+    "UC",
+    "UD",
+    "UE",
+    "UF",
+    "UG",
+    "UH",
+    "UI"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "extras": {
+    "FJ": "Terra di Francesco Giuseppe (RI1FJ)",
+    "AN": "Stazioni russe in Antartide (RI1AN)"
+   },
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Multi-single: cambio banda solo dopo 10 minuti dal primo QSO sulla banda; il secondo segnale solo per nuovi moltiplicatori."
+   },
+   "rules": "https://rdxc.srr.ru/",
+   "chMatch": [
+    "^russiandx",
+    "^rdxc",
+    "^russian-?dx"
+   ],
+   "rare": "FJ AN HE DO LU ZP TU IN CK NO GA MG KM CN DA BU EA SE",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "uadx",
+   "title": "Ukrainian DX",
+   "full": "Ukrainian DX Contest",
+   "fullEn": "Ukrainian DX Contest",
+   "n1mm": [
+    "UKRAINDX",
+    "URDX",
+    "UR-DX",
+    "UKRAINIAN-DX"
+   ],
+   "map": "ua",
+   "unit": "oblast",
+   "unitOne": "oblast",
+   "unitEn": "oblasts",
+   "unitOneEn": "oblast",
+   "prefixes": [
+    "UR",
+    "US",
+    "UT",
+    "UU",
+    "UV",
+    "UW",
+    "UX",
+    "UY",
+    "UZ",
+    "EM",
+    "EN",
+    "EO"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Stazione ucraina: moltiplicatori = paesi DXCC e WAE; gli oblast non contano.",
+   "localNoteEn": "Ukrainian station: multipliers are DXCC and WAE countries; oblasts do not count.",
+   "rules": "https://www.qsl.net/ut1ia/rules.html",
+   "chMatch": [
+    "^ukrain",
+    "^urdx"
+   ]
+  },
+  {
+   "id": "arrldxcw",
+   "title": "ARRL DX CW",
+   "full": "ARRL International DX CW",
+   "fullEn": "ARRL International DX CW",
+   "n1mm": [
+    "ARRLDXCW",
+    "ARRL-DX-CW"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX",
+    "CY9",
+    "CY0"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "VO2": "LB",
+    "LAB": "LB",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC"
+   },
+   "extras": {
+    "LB": "Labrador (VO2)"
+   },
+   "localNote": "Stazione W/VE: moltiplicatori = entità DXCC (esclusi USA e Canada).",
+   "localNoteEn": "W/VE station: multipliers are DXCC entities (except USA and Canada).",
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Regola dei 10 minuti per Multi-Single"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "ARRLDXCW.txt"
+   },
+   "chMatch": [
+    "^arrl-?dx-?cw",
+    "^arrl-?dx"
+   ],
+   "rules": "https://www.arrl.org/arrl-dx",
+   "rare": "NL LB NU NT DC PE YT WY ND VT DE SD",
+   "rareSource": "Call history N1MM+ ARRL DX 2026 (NL e LB assenti, NU 1, NT 3, DC 5)"
+  },
+  {
+   "id": "arrldxssb",
+   "title": "ARRL DX SSB",
+   "full": "ARRL International DX SSB",
+   "fullEn": "ARRL International DX SSB",
+   "n1mm": [
+    "ARRLDXSSB",
+    "ARRL-DX-SSB"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX",
+    "CY9",
+    "CY0"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "VO2": "LB",
+    "LAB": "LB",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC"
+   },
+   "extras": {
+    "LB": "Labrador (VO2)"
+   },
+   "localNote": "Stazione W/VE: moltiplicatori = entità DXCC (esclusi USA e Canada).",
+   "localNoteEn": "W/VE station: multipliers are DXCC entities (except USA and Canada).",
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Regola dei 10 minuti per Multi-Single"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "ARRLDXSSB.txt"
+   },
+   "chMatch": [
+    "^arrl-?dx-?ssb",
+    "^arrl-?dx"
+   ],
+   "rules": "https://www.arrl.org/arrl-dx",
+   "rare": "NL LB NU NT DC PE YT WY ND VT DE SD",
+   "rareSource": "Call history N1MM+ ARRL DX 2026 (NL e LB assenti, NU 1, NT 3, DC 5)"
+  },
+  {
+   "id": "cq160cw",
+   "title": "CQ 160 CW",
+   "full": "CQ WW 160 m CW",
+   "fullEn": "CQ WW 160 m CW",
+   "n1mm": [
+    "CQ160CW",
+    "CQ-160-CW"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    160
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "VO2": "LB",
+    "LAB": "LB",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC"
+   },
+   "extras": {
+    "LB": "Labrador (VO2)"
+   },
+   "localNote": "Stazione W/VE: valgono stati, province VE e paesi DXCC/WAE.",
+   "localNoteEn": "W/VE station: states, VE provinces and DXCC/WAE countries all count.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "CQ160CW.txt"
+   },
+   "chMatch": [
+    "^cq-?160-?cw",
+    "^cq-?160"
+   ],
+   "rules": "https://cq160.com/rules/",
+   "rare": "LB NU NT PE YT NL DC NB NS MB SK ND",
+   "rareSource": "Call history N1MM+ CQ 160 2026 (LB assente, NU 1, NT 3, PE 4)"
+  },
+  {
+   "id": "cq160ssb",
+   "title": "CQ 160 SSB",
+   "full": "CQ WW 160 m SSB",
+   "fullEn": "CQ WW 160 m SSB",
+   "n1mm": [
+    "CQ160SSB",
+    "CQ-160-SSB"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    160
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "VO2": "LB",
+    "LAB": "LB",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC"
+   },
+   "extras": {
+    "LB": "Labrador (VO2)"
+   },
+   "localNote": "Stazione W/VE: valgono stati, province VE e paesi DXCC/WAE.",
+   "localNoteEn": "W/VE station: states, VE provinces and DXCC/WAE countries all count.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "CQ160SSB.txt"
+   },
+   "chMatch": [
+    "^cq-?160-?ssb",
+    "^cq-?160"
+   ],
+   "rules": "https://cq160.com/rules/",
+   "rare": "LB NU NT PE YT NL DC NB NS MB SK ND",
+   "rareSource": "Call history N1MM+ CQ 160 2026 (LB assente, NU 1, NT 3, PE 4)"
+  },
+  {
+   "id": "jidxcw",
+   "title": "JIDX CW",
+   "full": "Japan International DX CW",
+   "fullEn": "Japan International DX CW",
+   "n1mm": [
+    "JIDXCW",
+    "JIDX-CW"
+   ],
+   "map": "jp",
+   "unit": "prefetture",
+   "unitOne": "prefettura",
+   "unitEn": "prefectures",
+   "unitOneEn": "prefecture",
+   "prefixes": [
+    "JA",
+    "JB",
+    "JC",
+    "JD",
+    "JE",
+    "JF",
+    "JG",
+    "JH",
+    "JI",
+    "JJ",
+    "JK",
+    "JL",
+    "JM",
+    "JN",
+    "JO",
+    "JP",
+    "JQ",
+    "JR",
+    "JS",
+    "7J",
+    "7K",
+    "7L",
+    "7M",
+    "7N",
+    "8J",
+    "8K",
+    "8L",
+    "8M",
+    "8N"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "padNumeric": 2,
+   "extras": {
+    "48": "Ogasawara (JD1)",
+    "49": "Okino-Torishima",
+    "50": "Minami-Torishima (JD1)"
+   },
+   "localNote": "Stazione JA: moltiplicatori = entità DXCC e zone CQ; i QSO JA-JA non contano.",
+   "localNoteEn": "JA station: multipliers are DXCC entities and CQ zones; JA-JA QSOs do not count.",
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Regola dei 10 minuti per la stazione RUN (M1)"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "JIDXCW.txt"
+   },
+   "chMatch": [
+    "^jidx-?cw",
+    "^jidx"
+   ],
+   "rules": "https://jidx.org/jidxrule-e.html",
+   "rare": "49 50 48 41 34 37 32",
+   "rareSource": "Call history N1MM+ JIDX (49 assente, 50: 5, 48: 10, poi Saga, Tottori, Tokushima, Shimane)"
+  },
+  {
+   "id": "jidxssb",
+   "title": "JIDX SSB",
+   "full": "Japan International DX SSB",
+   "fullEn": "Japan International DX SSB",
+   "n1mm": [
+    "JIDXSSB",
+    "JIDX-SSB"
+   ],
+   "map": "jp",
+   "unit": "prefetture",
+   "unitOne": "prefettura",
+   "unitEn": "prefectures",
+   "unitOneEn": "prefecture",
+   "prefixes": [
+    "JA",
+    "JB",
+    "JC",
+    "JD",
+    "JE",
+    "JF",
+    "JG",
+    "JH",
+    "JI",
+    "JJ",
+    "JK",
+    "JL",
+    "JM",
+    "JN",
+    "JO",
+    "JP",
+    "JQ",
+    "JR",
+    "JS",
+    "7J",
+    "7K",
+    "7L",
+    "7M",
+    "7N",
+    "8J",
+    "8K",
+    "8L",
+    "8M",
+    "8N"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "padNumeric": 2,
+   "extras": {
+    "48": "Ogasawara (JD1)",
+    "49": "Okino-Torishima",
+    "50": "Minami-Torishima (JD1)"
+   },
+   "localNote": "Stazione JA: moltiplicatori = entità DXCC e zone CQ; i QSO JA-JA non contano.",
+   "localNoteEn": "JA station: multipliers are DXCC entities and CQ zones; JA-JA QSOs do not count.",
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Regola dei 10 minuti per la stazione RUN (M1)"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "JIDXSSB.txt"
+   },
+   "chMatch": [
+    "^jidx-?ssb",
+    "^jidx"
+   ],
+   "rules": "https://jidx.org/jidxrule-e.html",
+   "rare": "49 50 48 41 34 37 32",
+   "rareSource": "Call history N1MM+ JIDX (49 assente, 50: 5, 48: 10, poi Saga, Tottori, Tokushima, Shimane)"
+  },
+  {
+   "id": "lzdx",
+   "title": "LZ DX",
+   "full": "LZ DX Contest",
+   "fullEn": "LZ DX Contest",
+   "n1mm": [
+    "LZDX",
+    "LZ-DX"
+   ],
+   "map": "bg",
+   "unit": "distretti",
+   "unitOne": "distretto",
+   "unitEn": "districts",
+   "unitOneEn": "district",
+   "prefixes": [
+    "LZ"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "aliases": {
+    "SOF": "SF",
+    "SFO": "SO"
+   },
+   "localNote": "Stazione LZ: moltiplicatori = zone ITU ed entità DXCC.",
+   "localNoteEn": "LZ station: multipliers are ITU zones and DXCC entities.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "LZDX.txt"
+   },
+   "chMatch": [
+    "^lz-?dx"
+   ],
+   "rules": "https://lzdx.bfra.bg/",
+   "rare": "YA KA BL TA VD SM PL",
+   "rareSource": "Call history N1MM+ LZ DX 2026 (Yambol e Kardzhali 4, Blagoevgrad 6)"
+  },
+  {
+   "id": "portugal",
+   "title": "Portugal Day",
+   "full": "Portugal Day Contest",
+   "fullEn": "Portugal Day Contest",
+   "n1mm": [
+    "PORTUGAL",
+    "PORTUGALDAY"
+   ],
+   "map": "pt",
+   "unit": "distretti/comuni",
+   "unitOne": "distretto/comune",
+   "unitEn": "districts/counties",
+   "unitOneEn": "district/county",
+   "prefixes": [
+    "CT",
+    "CS",
+    "CR",
+    "CQ",
+    "CU"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "extras": {
+    "AH": "Açores – Angra do Heroísmo",
+    "CA": "Açores – Calheta (S. Jorge)",
+    "SCG": "Açores – Sta. Cruz da Graciosa",
+    "VL": "Açores – Velas",
+    "PV": "Açores – Vila Praia da Vitória",
+    "CV": "Açores – Corvo",
+    "HT": "Açores – Horta",
+    "LJF": "Açores – Lajes das Flores",
+    "LJP": "Açores – Lajes do Pico",
+    "MD": "Açores – Madalena",
+    "SCF": "Açores – Sta. Cruz das Flores",
+    "SRP": "Açores – São Roque do Pico",
+    "LG": "Açores – Lagoa",
+    "ND": "Açores – Nordeste",
+    "PD": "Açores – Ponta Delgada",
+    "PO": "Açores – Povoação",
+    "RG": "Açores – Ribeira Grande",
+    "FC": "Açores – Vila Franca do Campo",
+    "VP": "Açores – Vila do Porto",
+    "CAL": "Madeira – Calheta (Madeira)",
+    "CMB": "Madeira – Câmara de Lobos",
+    "FU": "Madeira – Funchal",
+    "MC": "Madeira – Machico",
+    "PS": "Madeira – Ponta do Sol",
+    "PM": "Madeira – Porto Moniz",
+    "PTS": "Madeira – Porto Santo",
+    "RB": "Madeira – Ribeira Brava",
+    "SCM": "Madeira – Santa Cruz",
+    "STM": "Madeira – Santana",
+    "SV": "Madeira – São Vicente"
+   },
+   "localNote": "Stazione CT: valgono distretti, comuni CU/CT3 ed entità DXCC.",
+   "localNoteEn": "CT station: districts, CU/CT3 counties and DXCC entities all count.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "PORTUGAL.txt"
+   },
+   "chMatch": [
+    "^portugal"
+   ],
+   "rules": "https://portugaldaycontest.rep.pt/",
+   "rare": "CV LJF SCF SCG PTS",
+   "rareSource": "Comuni insulari minori (Corvo, Flores, Graciosa, Porto Santo)"
+  },
+  {
+   "id": "rac",
+   "title": "RAC",
+   "full": "RAC Canada Day / Canada Winter",
+   "fullEn": "RAC Canada Day / Canada Winter",
+   "n1mm": [
+    "RAC",
+    "CANADA-DAY",
+    "CANADA-WINTER"
+   ],
+   "map": "ca",
+   "unit": "province/territori",
+   "unitOne": "provincia/territorio",
+   "unitEn": "provinces/territories",
+   "unitOneEn": "province/territory",
+   "prefixes": [
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "bandmode"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC",
+    "VO2": "NL",
+    "LB": "NL",
+    "LAB": "NL"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "RAC.txt"
+   },
+   "chMatch": [
+    "^rac",
+    "^canada-?(day|winter)"
+   ],
+   "rules": "https://www.rac.ca/contesting/",
+   "rare": "NU NT YT PE NL",
+   "rareSource": "Call history N1MM+ RAC 2026 (NU 2, NT 5, YT 7, PE 9, NL 22)"
+  },
+  {
+   "id": "yudx",
+   "title": "YU DX",
+   "full": "YU DX Contest",
+   "fullEn": "YU DX Contest",
+   "n1mm": [
+    "YUDX",
+    "YU-DX"
+   ],
+   "map": "yu",
+   "unit": "distretti",
+   "unitOne": "distretto",
+   "unitEn": "districts",
+   "unitOneEn": "district",
+   "prefixes": [
+    "YU",
+    "YT"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Stazione YU/YT: moltiplicatori = paesi DXCC.",
+   "localNoteEn": "YU/YT station: multipliers are DXCC countries.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "YUDX.txt"
+   },
+   "chMatch": [
+    "^yu-?dx"
+   ],
+   "rules": "https://yudx.yu1srs.org.rs/rules",
+   "rare": "",
+   "rareSource": ""
+  },
+  {
+   "id": "ubacw",
+   "title": "UBA DX CW",
+   "full": "UBA DX Contest CW",
+   "fullEn": "UBA DX Contest CW",
+   "n1mm": [
+    "UBACW",
+    "UBA-DX-CW"
+   ],
+   "map": "be",
+   "unit": "sezioni UBA",
+   "unitOne": "sezione UBA",
+   "unitEn": "UBA sections",
+   "unitOneEn": "UBA section",
+   "prefixes": [
+    "ON",
+    "OO",
+    "OP",
+    "OQ",
+    "OR",
+    "OS",
+    "OT"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "groups": {
+    "ACC": "AN",
+    "BRC": "AN",
+    "HOB": "AN",
+    "HRT": "AN",
+    "LIR": "AN",
+    "MCL": "AN",
+    "MTT": "AN",
+    "NOK": "AN",
+    "OSA": "AN",
+    "RCN": "AN",
+    "VHF": "AN",
+    "AAA": "AN",
+    "ARC": "BW BR",
+    "BDX": "BW BR",
+    "BSE": "BW BR",
+    "BTS": "BW BR",
+    "BXE": "BW BR",
+    "WTO": "BW BR",
+    "LSN": "HT",
+    "CLR": "HT",
+    "CPN": "HT",
+    "LLV": "HT",
+    "MNS": "HT",
+    "RAM": "HT",
+    "TOR": "HT",
+    "LGE": "LG",
+    "RAT": "LG",
+    "RBO": "LG",
+    "MLB": "LB",
+    "NLB": "LB",
+    "NOL": "LB",
+    "RST": "LB",
+    "TRC": "LB",
+    "ZLB": "LB",
+    "LUS": "LU",
+    "RAF": "LU",
+    "RCA": "LU",
+    "GBX": "NM",
+    "NMR": "NM",
+    "PHI": "NM",
+    "RAC": "NM",
+    "DNZ": "OV",
+    "DRC": "OV",
+    "EKO": "OV",
+    "ERA": "OV",
+    "GBN": "OV",
+    "GNT": "OV",
+    "GTM": "OV",
+    "NNV": "OV",
+    "ODE": "OV",
+    "GPS": "OV",
+    "REM": "OV",
+    "RSX": "OV",
+    "SNW": "OV",
+    "TLS": "OV",
+    "WLD": "OV",
+    "WRA": "OV",
+    "ZLZ": "OV",
+    "ZTM": "OV",
+    "BLW": "VB BR",
+    "DST": "VB BR",
+    "HCC": "VB BR",
+    "NOB": "VB BR",
+    "LVN": "VB BR",
+    "NBT": "VB BR",
+    "OBR": "VB BR",
+    "ORA": "VB BR",
+    "TWS": "VB BR",
+    "ARA": "WV",
+    "IPR": "WV",
+    "KSD": "WV",
+    "KTK": "WV",
+    "MWV": "WV",
+    "ONZ": "WV",
+    "OSB": "WV",
+    "OST": "WV",
+    "TRA": "WV",
+    "WRC": "WV"
+   },
+   "extras": {
+    "ACC": "Sezione UBA – Antwerpen",
+    "BRC": "Sezione UBA – Antwerpen",
+    "HOB": "Sezione UBA – Antwerpen",
+    "HRT": "Sezione UBA – Antwerpen",
+    "LIR": "Sezione UBA – Antwerpen",
+    "MCL": "Sezione UBA – Antwerpen",
+    "MTT": "Sezione UBA – Antwerpen",
+    "NOK": "Sezione UBA – Antwerpen",
+    "OSA": "Sezione UBA – Antwerpen",
+    "RCN": "Sezione UBA – Antwerpen",
+    "VHF": "Sezione UBA – Antwerpen",
+    "AAA": "Sezione UBA – Antwerpen",
+    "ARC": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BDX": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BSE": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BTS": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BXE": "Sezione UBA – Brabant wallon / Bruxelles",
+    "WTO": "Sezione UBA – Brabant wallon / Bruxelles",
+    "LSN": "Sezione UBA – Hainaut",
+    "CLR": "Sezione UBA – Hainaut",
+    "CPN": "Sezione UBA – Hainaut",
+    "LLV": "Sezione UBA – Hainaut",
+    "MNS": "Sezione UBA – Hainaut",
+    "RAM": "Sezione UBA – Hainaut",
+    "TOR": "Sezione UBA – Hainaut",
+    "LGE": "Sezione UBA – Liège",
+    "RAT": "Sezione UBA – Liège",
+    "RBO": "Sezione UBA – Liège",
+    "MLB": "Sezione UBA – Limburg",
+    "NLB": "Sezione UBA – Limburg",
+    "NOL": "Sezione UBA – Limburg",
+    "RST": "Sezione UBA – Limburg",
+    "TRC": "Sezione UBA – Limburg",
+    "ZLB": "Sezione UBA – Limburg",
+    "LUS": "Sezione UBA – Luxembourg",
+    "RAF": "Sezione UBA – Luxembourg",
+    "RCA": "Sezione UBA – Luxembourg",
+    "GBX": "Sezione UBA – Namur",
+    "NMR": "Sezione UBA – Namur",
+    "PHI": "Sezione UBA – Namur",
+    "RAC": "Sezione UBA – Namur",
+    "DNZ": "Sezione UBA – Oost-Vlaanderen",
+    "DRC": "Sezione UBA – Oost-Vlaanderen",
+    "EKO": "Sezione UBA – Oost-Vlaanderen",
+    "ERA": "Sezione UBA – Oost-Vlaanderen",
+    "GBN": "Sezione UBA – Oost-Vlaanderen",
+    "GNT": "Sezione UBA – Oost-Vlaanderen",
+    "GTM": "Sezione UBA – Oost-Vlaanderen",
+    "NNV": "Sezione UBA – Oost-Vlaanderen",
+    "ODE": "Sezione UBA – Oost-Vlaanderen",
+    "GPS": "Sezione UBA – Oost-Vlaanderen",
+    "REM": "Sezione UBA – Oost-Vlaanderen",
+    "RSX": "Sezione UBA – Oost-Vlaanderen",
+    "SNW": "Sezione UBA – Oost-Vlaanderen",
+    "TLS": "Sezione UBA – Oost-Vlaanderen",
+    "WLD": "Sezione UBA – Oost-Vlaanderen",
+    "WRA": "Sezione UBA – Oost-Vlaanderen",
+    "ZLZ": "Sezione UBA – Oost-Vlaanderen",
+    "ZTM": "Sezione UBA – Oost-Vlaanderen",
+    "BLW": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "DST": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "HCC": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "NOB": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "LVN": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "NBT": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "OBR": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "ORA": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "TWS": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "ARA": "Sezione UBA – West-Vlaanderen",
+    "IPR": "Sezione UBA – West-Vlaanderen",
+    "KSD": "Sezione UBA – West-Vlaanderen",
+    "KTK": "Sezione UBA – West-Vlaanderen",
+    "MWV": "Sezione UBA – West-Vlaanderen",
+    "ONZ": "Sezione UBA – West-Vlaanderen",
+    "OSB": "Sezione UBA – West-Vlaanderen",
+    "OST": "Sezione UBA – West-Vlaanderen",
+    "TRA": "Sezione UBA – West-Vlaanderen",
+    "WRC": "Sezione UBA – West-Vlaanderen",
+    "ALT": "Sezione UBA (provincia non indicata dalla UBA)",
+    "ATH": "Sezione UBA (provincia non indicata dalla UBA)",
+    "ATO": "Sezione UBA (provincia non indicata dalla UBA)",
+    "CDZ": "Sezione UBA (provincia non indicata dalla UBA)",
+    "CRD": "Sezione UBA (provincia non indicata dalla UBA)",
+    "GDV": "Sezione UBA (provincia non indicata dalla UBA)",
+    "HAC": "Sezione UBA (provincia non indicata dalla UBA)",
+    "UBA": "Stazioni della sede UBA (ON4UBA, ON4DIG, ON4YLC)"
+   },
+   "localNote": "Stazione belga: moltiplicatori = paesi DXCC.",
+   "localNoteEn": "Belgian station: multipliers are DXCC countries.",
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Regola dei 10 minuti per la categoria multi-operatore"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "UBACW.txt"
+   },
+   "chMatch": [
+    "^uba-?cw"
+   ],
+   "rules": "https://uba.be/en/hf/contest-rules/uba-dx-contest",
+   "rare": "",
+   "rareSource": "Rarità automatica dalla call history N1MM+ UBA CW (molte sezioni con 1 solo nominativo)"
+  },
+  {
+   "id": "ubassb",
+   "title": "UBA DX SSB",
+   "full": "UBA DX Contest SSB",
+   "fullEn": "UBA DX Contest SSB",
+   "n1mm": [
+    "UBASSB",
+    "UBA-DX-SSB"
+   ],
+   "map": "be",
+   "unit": "sezioni UBA",
+   "unitOne": "sezione UBA",
+   "unitEn": "UBA sections",
+   "unitOneEn": "UBA section",
+   "prefixes": [
+    "ON",
+    "OO",
+    "OP",
+    "OQ",
+    "OR",
+    "OS",
+    "OT"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "groups": {
+    "ACC": "AN",
+    "BRC": "AN",
+    "HOB": "AN",
+    "HRT": "AN",
+    "LIR": "AN",
+    "MCL": "AN",
+    "MTT": "AN",
+    "NOK": "AN",
+    "OSA": "AN",
+    "RCN": "AN",
+    "VHF": "AN",
+    "AAA": "AN",
+    "ARC": "BW BR",
+    "BDX": "BW BR",
+    "BSE": "BW BR",
+    "BTS": "BW BR",
+    "BXE": "BW BR",
+    "WTO": "BW BR",
+    "LSN": "HT",
+    "CLR": "HT",
+    "CPN": "HT",
+    "LLV": "HT",
+    "MNS": "HT",
+    "RAM": "HT",
+    "TOR": "HT",
+    "LGE": "LG",
+    "RAT": "LG",
+    "RBO": "LG",
+    "MLB": "LB",
+    "NLB": "LB",
+    "NOL": "LB",
+    "RST": "LB",
+    "TRC": "LB",
+    "ZLB": "LB",
+    "LUS": "LU",
+    "RAF": "LU",
+    "RCA": "LU",
+    "GBX": "NM",
+    "NMR": "NM",
+    "PHI": "NM",
+    "RAC": "NM",
+    "DNZ": "OV",
+    "DRC": "OV",
+    "EKO": "OV",
+    "ERA": "OV",
+    "GBN": "OV",
+    "GNT": "OV",
+    "GTM": "OV",
+    "NNV": "OV",
+    "ODE": "OV",
+    "GPS": "OV",
+    "REM": "OV",
+    "RSX": "OV",
+    "SNW": "OV",
+    "TLS": "OV",
+    "WLD": "OV",
+    "WRA": "OV",
+    "ZLZ": "OV",
+    "ZTM": "OV",
+    "BLW": "VB BR",
+    "DST": "VB BR",
+    "HCC": "VB BR",
+    "NOB": "VB BR",
+    "LVN": "VB BR",
+    "NBT": "VB BR",
+    "OBR": "VB BR",
+    "ORA": "VB BR",
+    "TWS": "VB BR",
+    "ARA": "WV",
+    "IPR": "WV",
+    "KSD": "WV",
+    "KTK": "WV",
+    "MWV": "WV",
+    "ONZ": "WV",
+    "OSB": "WV",
+    "OST": "WV",
+    "TRA": "WV",
+    "WRC": "WV"
+   },
+   "extras": {
+    "ACC": "Sezione UBA – Antwerpen",
+    "BRC": "Sezione UBA – Antwerpen",
+    "HOB": "Sezione UBA – Antwerpen",
+    "HRT": "Sezione UBA – Antwerpen",
+    "LIR": "Sezione UBA – Antwerpen",
+    "MCL": "Sezione UBA – Antwerpen",
+    "MTT": "Sezione UBA – Antwerpen",
+    "NOK": "Sezione UBA – Antwerpen",
+    "OSA": "Sezione UBA – Antwerpen",
+    "RCN": "Sezione UBA – Antwerpen",
+    "VHF": "Sezione UBA – Antwerpen",
+    "AAA": "Sezione UBA – Antwerpen",
+    "ARC": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BDX": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BSE": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BTS": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BXE": "Sezione UBA – Brabant wallon / Bruxelles",
+    "WTO": "Sezione UBA – Brabant wallon / Bruxelles",
+    "LSN": "Sezione UBA – Hainaut",
+    "CLR": "Sezione UBA – Hainaut",
+    "CPN": "Sezione UBA – Hainaut",
+    "LLV": "Sezione UBA – Hainaut",
+    "MNS": "Sezione UBA – Hainaut",
+    "RAM": "Sezione UBA – Hainaut",
+    "TOR": "Sezione UBA – Hainaut",
+    "LGE": "Sezione UBA – Liège",
+    "RAT": "Sezione UBA – Liège",
+    "RBO": "Sezione UBA – Liège",
+    "MLB": "Sezione UBA – Limburg",
+    "NLB": "Sezione UBA – Limburg",
+    "NOL": "Sezione UBA – Limburg",
+    "RST": "Sezione UBA – Limburg",
+    "TRC": "Sezione UBA – Limburg",
+    "ZLB": "Sezione UBA – Limburg",
+    "LUS": "Sezione UBA – Luxembourg",
+    "RAF": "Sezione UBA – Luxembourg",
+    "RCA": "Sezione UBA – Luxembourg",
+    "GBX": "Sezione UBA – Namur",
+    "NMR": "Sezione UBA – Namur",
+    "PHI": "Sezione UBA – Namur",
+    "RAC": "Sezione UBA – Namur",
+    "DNZ": "Sezione UBA – Oost-Vlaanderen",
+    "DRC": "Sezione UBA – Oost-Vlaanderen",
+    "EKO": "Sezione UBA – Oost-Vlaanderen",
+    "ERA": "Sezione UBA – Oost-Vlaanderen",
+    "GBN": "Sezione UBA – Oost-Vlaanderen",
+    "GNT": "Sezione UBA – Oost-Vlaanderen",
+    "GTM": "Sezione UBA – Oost-Vlaanderen",
+    "NNV": "Sezione UBA – Oost-Vlaanderen",
+    "ODE": "Sezione UBA – Oost-Vlaanderen",
+    "GPS": "Sezione UBA – Oost-Vlaanderen",
+    "REM": "Sezione UBA – Oost-Vlaanderen",
+    "RSX": "Sezione UBA – Oost-Vlaanderen",
+    "SNW": "Sezione UBA – Oost-Vlaanderen",
+    "TLS": "Sezione UBA – Oost-Vlaanderen",
+    "WLD": "Sezione UBA – Oost-Vlaanderen",
+    "WRA": "Sezione UBA – Oost-Vlaanderen",
+    "ZLZ": "Sezione UBA – Oost-Vlaanderen",
+    "ZTM": "Sezione UBA – Oost-Vlaanderen",
+    "BLW": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "DST": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "HCC": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "NOB": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "LVN": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "NBT": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "OBR": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "ORA": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "TWS": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "ARA": "Sezione UBA – West-Vlaanderen",
+    "IPR": "Sezione UBA – West-Vlaanderen",
+    "KSD": "Sezione UBA – West-Vlaanderen",
+    "KTK": "Sezione UBA – West-Vlaanderen",
+    "MWV": "Sezione UBA – West-Vlaanderen",
+    "ONZ": "Sezione UBA – West-Vlaanderen",
+    "OSB": "Sezione UBA – West-Vlaanderen",
+    "OST": "Sezione UBA – West-Vlaanderen",
+    "TRA": "Sezione UBA – West-Vlaanderen",
+    "WRC": "Sezione UBA – West-Vlaanderen",
+    "ALT": "Sezione UBA (provincia non indicata dalla UBA)",
+    "ATH": "Sezione UBA (provincia non indicata dalla UBA)",
+    "ATO": "Sezione UBA (provincia non indicata dalla UBA)",
+    "CDZ": "Sezione UBA (provincia non indicata dalla UBA)",
+    "CRD": "Sezione UBA (provincia non indicata dalla UBA)",
+    "GDV": "Sezione UBA (provincia non indicata dalla UBA)",
+    "HAC": "Sezione UBA (provincia non indicata dalla UBA)",
+    "UBA": "Stazioni della sede UBA (ON4UBA, ON4DIG, ON4YLC)"
+   },
+   "localNote": "Stazione belga: moltiplicatori = paesi DXCC.",
+   "localNoteEn": "Belgian station: multipliers are DXCC countries.",
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Regola dei 10 minuti per la categoria multi-operatore"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "UBASSB.txt"
+   },
+   "chMatch": [
+    "^uba-?ssb",
+    "^ubacw"
+   ],
+   "rules": "https://uba.be/en/hf/contest-rules/uba-dx-contest",
+   "rare": "",
+   "rareSource": "Rarità automatica dalla call history N1MM+ UBA CW (molte sezioni con 1 solo nominativo)"
+  },
+  {
+   "id": "wag",
+   "title": "WAG",
+   "full": "Worked All Germany",
+   "fullEn": "Worked All Germany",
+   "n1mm": [
+    "WAG"
+   ],
+   "map": "de",
+   "unit": "distretti DARC",
+   "unitOne": "distretto DARC",
+   "unitEn": "DARC districts",
+   "unitOneEn": "DARC district",
+   "prefixes": [
+    "DA",
+    "DB",
+    "DC",
+    "DD",
+    "DE",
+    "DF",
+    "DG",
+    "DH",
+    "DI",
+    "DJ",
+    "DK",
+    "DL",
+    "DM",
+    "DN",
+    "DO",
+    "DQ",
+    "DR"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "none"
+   },
+   "dok": true,
+   "extras": {
+    "Z": "VFDB (DOK Zxx)"
+   },
+   "localNote": "Stazione DL: moltiplicatori = paesi DXCC/WAE.",
+   "localNoteEn": "DL station: multipliers are DXCC/WAE countries.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "WAG.txt"
+   },
+   "chMatch": [
+    "^wag"
+   ],
+   "rules": "https://www.darc.de/der-club/referate/conteste/wag-contest/en/rules/",
+   "rare": "Q M W Z L",
+   "rareSource": "Call history N1MM+ WAG (Q 65, M 84, W 89, Z 90, L 94 DOK)"
+  },
+  {
+   "id": "okomdxcw",
+   "title": "OK/OM DX CW",
+   "full": "OK/OM DX Contest CW",
+   "fullEn": "OK/OM DX Contest CW",
+   "n1mm": [
+    "OKOMDX",
+    "OK-OM-DX"
+   ],
+   "map": "okom",
+   "unit": "okresy",
+   "unitOne": "okres",
+   "unitEn": "districts",
+   "unitOneEn": "district",
+   "prefixes": [
+    "OK",
+    "OL",
+    "OM"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "groups": {
+    "APA": "PHA",
+    "APB": "PHA",
+    "APC": "PHA",
+    "APD": "PHA",
+    "APE": "PHA",
+    "APF": "PHA",
+    "APG": "PHA",
+    "APH": "PHA",
+    "API": "PHA",
+    "APJ": "PHA",
+    "BBN": "STC",
+    "BBE": "STC",
+    "BKD": "STC",
+    "BKO": "STC",
+    "BKH": "STC",
+    "BME": "STC",
+    "BMB": "STC",
+    "BNY": "STC",
+    "BPZ": "STC",
+    "BPV": "STC",
+    "BPB": "STC",
+    "BRA": "STC",
+    "CBU": "JHC",
+    "CCK": "JHC",
+    "CJH": "JHC",
+    "CPI": "JHC",
+    "CPR": "JHC",
+    "CST": "JHC",
+    "CTA": "JHC",
+    "CPE": "VYS",
+    "FHB": "VYS",
+    "GJI": "VYS",
+    "GTR": "VYS",
+    "GZS": "VYS",
+    "DDO": "PLK",
+    "DKL": "PLK",
+    "DPM": "PLK",
+    "DPJ": "PLK",
+    "DPS": "PLK",
+    "DRO": "PLK",
+    "DTA": "PLK",
+    "DCH": "KVK",
+    "DKV": "KVK",
+    "DSO": "KVK",
+    "ECH": "ULK",
+    "EDE": "ULK",
+    "ELO": "ULK",
+    "ELT": "ULK",
+    "EMO": "ULK",
+    "ETE": "ULK",
+    "EUL": "ULK",
+    "ECL": "LBK",
+    "EJA": "LBK",
+    "ELI": "LBK",
+    "FSE": "LBK",
+    "FHK": "HKK",
+    "FJI": "HKK",
+    "FNA": "HKK",
+    "FRK": "HKK",
+    "FTR": "HKK",
+    "FCR": "PAK",
+    "FPA": "PAK",
+    "FSV": "PAK",
+    "FUO": "PAK",
+    "GBL": "JHM",
+    "GBM": "JHM",
+    "GBR": "JHM",
+    "GBV": "JHM",
+    "GHO": "JHM",
+    "GVY": "JHM",
+    "GZN": "JHM",
+    "GKR": "ZLK",
+    "GUH": "ZLK",
+    "GZL": "ZLK",
+    "HVS": "ZLK",
+    "GPR": "OLK",
+    "HJE": "OLK",
+    "HOL": "OLK",
+    "HPR": "OLK",
+    "HSU": "OLK",
+    "HBR": "MSK",
+    "HFM": "MSK",
+    "HKA": "MSK",
+    "HNJ": "MSK",
+    "HOP": "MSK",
+    "HOS": "MSK",
+    "BAA": "BAK",
+    "BAB": "BAK",
+    "BAC": "BAK",
+    "BAD": "BAK",
+    "BAE": "BAK",
+    "MAL": "BAK",
+    "PEZ": "BAK",
+    "SEA": "BAK",
+    "DST": "TTK",
+    "GAL": "TTK",
+    "HLO": "TTK",
+    "PIE": "TTK",
+    "SEN": "TTK",
+    "SKA": "TTK",
+    "TRN": "TTK",
+    "BAN": "TNK",
+    "ILA": "TNK",
+    "MYJ": "TNK",
+    "NMV": "TNK",
+    "PAR": "TNK",
+    "PBY": "TNK",
+    "PRI": "TNK",
+    "PUC": "TNK",
+    "TNC": "TNK",
+    "KOM": "NRK",
+    "LEV": "NRK",
+    "NIT": "NRK",
+    "NZA": "NRK",
+    "SAL": "NRK",
+    "TOP": "NRK",
+    "ZMO": "NRK",
+    "BYT": "ZAK",
+    "CAD": "ZAK",
+    "DKU": "ZAK",
+    "KNM": "ZAK",
+    "LMI": "ZAK",
+    "MAR": "ZAK",
+    "NAM": "ZAK",
+    "RUZ": "ZAK",
+    "TTE": "ZAK",
+    "TVR": "ZAK",
+    "ZIL": "ZAK",
+    "BBY": "BBK",
+    "BRE": "BBK",
+    "BST": "BBK",
+    "DET": "BBK",
+    "KRU": "BBK",
+    "LUC": "BBK",
+    "POL": "BBK",
+    "REV": "BBK",
+    "RSO": "BBK",
+    "VKR": "BBK",
+    "ZAR": "BBK",
+    "ZIH": "BBK",
+    "ZVO": "BBK",
+    "BAR": "POK",
+    "HUM": "POK",
+    "KEZ": "POK",
+    "LVC": "POK",
+    "POP": "POK",
+    "PRE": "POK",
+    "SAB": "POK",
+    "SNI": "POK",
+    "SLU": "POK",
+    "STR": "POK",
+    "SVI": "POK",
+    "VRT": "POK",
+    "GEL": "KEK",
+    "KEA": "KEK",
+    "KEB": "KEK",
+    "KEC": "KEK",
+    "KED": "KEK",
+    "KEO": "KEK",
+    "MIC": "KEK",
+    "ROZ": "KEK",
+    "SNV": "KEK",
+    "SOB": "KEK",
+    "TRE": "KEK"
+   },
+   "extras": {
+    "APA": "Praha 1 (OK)",
+    "APB": "Praha 2 (OK)",
+    "APC": "Praha 3 (OK)",
+    "APD": "Praha 4 (OK)",
+    "APE": "Praha 5 (OK)",
+    "APF": "Praha 6 (OK)",
+    "APG": "Praha 7 (OK)",
+    "APH": "Praha 8 (OK)",
+    "API": "Praha 9 (OK)",
+    "APJ": "Praha 10 (OK)",
+    "BBN": "Benešov (OK)",
+    "BBE": "Beroun (OK)",
+    "BKD": "Kladno (OK)",
+    "BKO": "Kolín (OK)",
+    "BKH": "Kutná Hora (OK)",
+    "BME": "Mělník (OK)",
+    "BMB": "Mladá Boleslav (OK)",
+    "BNY": "Nymburk (OK)",
+    "BPZ": "Praha-západ (OK)",
+    "BPV": "Praha-východ (OK)",
+    "BPB": "Příbram (OK)",
+    "BRA": "Rakovník (OK)",
+    "CBU": "České Budějovice (OK)",
+    "CCK": "Český Krumlov (OK)",
+    "CJH": "Jindřichův Hradec (OK)",
+    "CPI": "Písek (OK)",
+    "CPR": "Prachatice (OK)",
+    "CST": "Strakonice (OK)",
+    "CTA": "Tábor (OK)",
+    "CPE": "Pelhřimov (OK)",
+    "FHB": "Havlíčkův Brod (OK)",
+    "GJI": "Jihlava (OK)",
+    "GTR": "Třebíč (OK)",
+    "GZS": "Žďár nad Sázavou (OK)",
+    "DDO": "Domažlice (OK)",
+    "DKL": "Klatovy (OK)",
+    "DPM": "Plzeň-město (OK)",
+    "DPJ": "Plzeň-jih (OK)",
+    "DPS": "Plzeň-sever (OK)",
+    "DRO": "Rokycany (OK)",
+    "DTA": "Tachov (OK)",
+    "DCH": "Cheb (OK)",
+    "DKV": "Karlovy Vary (OK)",
+    "DSO": "Sokolov (OK)",
+    "ECH": "Chomutov (OK)",
+    "EDE": "Děčín (OK)",
+    "ELO": "Louny (OK)",
+    "ELT": "Litoměřice (OK)",
+    "EMO": "Most (OK)",
+    "ETE": "Teplice (OK)",
+    "EUL": "Ústí nad Labem (OK)",
+    "ECL": "Česká Lípa (OK)",
+    "EJA": "Jablonec nad Nisou (OK)",
+    "ELI": "Liberec (OK)",
+    "FSE": "Semily (OK)",
+    "FHK": "Hradec Králové (OK)",
+    "FJI": "Jičín (OK)",
+    "FNA": "Náchod (OK)",
+    "FRK": "Rychnov nad Kněžnou (OK)",
+    "FTR": "Trutnov (OK)",
+    "FCR": "Chrudim (OK)",
+    "FPA": "Pardubice (OK)",
+    "FSV": "Svitavy (OK)",
+    "FUO": "Ústí nad Orlicí (OK)",
+    "GBL": "Blansko (OK)",
+    "GBM": "Brno-město (OK)",
+    "GBR": "Břeclav (OK)",
+    "GBV": "Brno-venkov (OK)",
+    "GHO": "Hodonín (OK)",
+    "GVY": "Vyškov (OK)",
+    "GZN": "Znojmo (OK)",
+    "GKR": "Kroměříž (OK)",
+    "GUH": "Uherské Hradiště (OK)",
+    "GZL": "Zlín (OK)",
+    "HVS": "Vsetín (OK)",
+    "GPR": "Prostějov (OK)",
+    "HJE": "Jeseník (OK)",
+    "HOL": "Olomouc (OK)",
+    "HPR": "Přerov (OK)",
+    "HSU": "Šumperk (OK)",
+    "HBR": "Bruntál (OK)",
+    "HFM": "Frýdek-Místek (OK)",
+    "HKA": "Karviná (OK)",
+    "HNJ": "Nový Jičín (OK)",
+    "HOP": "Opava (OK)",
+    "HOS": "Ostrava (OK)",
+    "BAA": "Bratislava I (OM)",
+    "BAB": "Bratislava II (OM)",
+    "BAC": "Bratislava III (OM)",
+    "BAD": "Bratislava IV (OM)",
+    "BAE": "Bratislava V (OM)",
+    "MAL": "Malacky (OM)",
+    "PEZ": "Pezinok (OM)",
+    "SEA": "Senec (OM)",
+    "DST": "Dunajská Streda (OM)",
+    "GAL": "Galanta (OM)",
+    "HLO": "Hlohovec (OM)",
+    "PIE": "Piešťany (OM)",
+    "SEN": "Senica (OM)",
+    "SKA": "Skalica (OM)",
+    "TRN": "Trnava (OM)",
+    "BAN": "Bánovce nad Bebravou (OM)",
+    "ILA": "Ilava (OM)",
+    "MYJ": "Myjava (OM)",
+    "NMV": "Nové Mesto nad Váhom (OM)",
+    "PAR": "Partizánske (OM)",
+    "PBY": "Považská Bystrica (OM)",
+    "PRI": "Prievidza (OM)",
+    "PUC": "Púchov (OM)",
+    "TNC": "Trenčín (OM)",
+    "KOM": "Komárno (OM)",
+    "LEV": "Levice (OM)",
+    "NIT": "Nitra (OM)",
+    "NZA": "Nové Zámky (OM)",
+    "SAL": "Šaľa (OM)",
+    "TOP": "Topoľčany (OM)",
+    "ZMO": "Zlaté Moravce (OM)",
+    "BYT": "Bytča (OM)",
+    "CAD": "Čadca (OM)",
+    "DKU": "Dolný Kubín (OM)",
+    "KNM": "Kysucké Nové Mesto (OM)",
+    "LMI": "Liptovský Mikuláš (OM)",
+    "MAR": "Martin (OM)",
+    "NAM": "Námestovo (OM)",
+    "RUZ": "Ružomberok (OM)",
+    "TTE": "Turčianske Teplice (OM)",
+    "TVR": "Tvrdošín (OM)",
+    "ZIL": "Žilina (OM)",
+    "BBY": "Banská Bystrica (OM)",
+    "BRE": "Brezno (OM)",
+    "BST": "Banská Štiavnica (OM)",
+    "DET": "Detva (OM)",
+    "KRU": "Krupina (OM)",
+    "LUC": "Lučenec (OM)",
+    "POL": "Poltár (OM)",
+    "REV": "Revúca (OM)",
+    "RSO": "Rimavská Sobota (OM)",
+    "VKR": "Veľký Krtíš (OM)",
+    "ZAR": "Žarnovica (OM)",
+    "ZIH": "Žiar nad Hronom (OM)",
+    "ZVO": "Zvolen (OM)",
+    "BAR": "Bardejov (OM)",
+    "HUM": "Humenné (OM)",
+    "KEZ": "Kežmarok (OM)",
+    "LVC": "Levoča (OM)",
+    "POP": "Poprad (OM)",
+    "PRE": "Prešov (OM)",
+    "SAB": "Sabinov (OM)",
+    "SNI": "Snina (OM)",
+    "SLU": "Stará Ľubovňa (OM)",
+    "STR": "Stropkov (OM)",
+    "SVI": "Svidník (OM)",
+    "VRT": "Vranov nad Topľou (OM)",
+    "GEL": "Gelnica (OM)",
+    "KEA": "Košice I (OM)",
+    "KEB": "Košice II (OM)",
+    "KEC": "Košice III (OM)",
+    "KED": "Košice IV (OM)",
+    "KEO": "Košice-okolie (OM)",
+    "MIC": "Michalovce (OM)",
+    "ROZ": "Rožňava (OM)",
+    "SNV": "Spišská Nová Ves (OM)",
+    "SOB": "Sobrance (OM)",
+    "TRE": "Trebišov (OM)"
+   },
+   "localNote": "Stazione OK/OM: moltiplicatori = prefissi WPX / paesi DXCC.",
+   "localNoteEn": "OK/OM station: multipliers are WPX prefixes / DXCC countries.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "OKOMDX.txt"
+   },
+   "chMatch": [
+    "^okomdx"
+   ],
+   "rules": "http://okomdx.crk.cz/",
+   "rare": "SVI LEV SOB POL BST HJE DET TTE NAM TRE APA",
+   "rareSource": "Call history N1MM+ OKOMDX (SVI 2, LEV 2, SOB/POL/BST 3, HJE/DET/TTE 4)"
+  },
+  {
+   "id": "okomdxssb",
+   "title": "OK/OM DX SSB",
+   "full": "OK/OM DX Contest SSB",
+   "fullEn": "OK/OM DX Contest SSB",
+   "n1mm": [
+    "UDC_OKOMDXSSB",
+    "OKOMDXSSB"
+   ],
+   "map": "okom",
+   "unit": "okresy",
+   "unitOne": "okres",
+   "unitEn": "districts",
+   "unitOneEn": "district",
+   "prefixes": [
+    "OK",
+    "OL",
+    "OM"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "groups": {
+    "APA": "PHA",
+    "APB": "PHA",
+    "APC": "PHA",
+    "APD": "PHA",
+    "APE": "PHA",
+    "APF": "PHA",
+    "APG": "PHA",
+    "APH": "PHA",
+    "API": "PHA",
+    "APJ": "PHA",
+    "BBN": "STC",
+    "BBE": "STC",
+    "BKD": "STC",
+    "BKO": "STC",
+    "BKH": "STC",
+    "BME": "STC",
+    "BMB": "STC",
+    "BNY": "STC",
+    "BPZ": "STC",
+    "BPV": "STC",
+    "BPB": "STC",
+    "BRA": "STC",
+    "CBU": "JHC",
+    "CCK": "JHC",
+    "CJH": "JHC",
+    "CPI": "JHC",
+    "CPR": "JHC",
+    "CST": "JHC",
+    "CTA": "JHC",
+    "CPE": "VYS",
+    "FHB": "VYS",
+    "GJI": "VYS",
+    "GTR": "VYS",
+    "GZS": "VYS",
+    "DDO": "PLK",
+    "DKL": "PLK",
+    "DPM": "PLK",
+    "DPJ": "PLK",
+    "DPS": "PLK",
+    "DRO": "PLK",
+    "DTA": "PLK",
+    "DCH": "KVK",
+    "DKV": "KVK",
+    "DSO": "KVK",
+    "ECH": "ULK",
+    "EDE": "ULK",
+    "ELO": "ULK",
+    "ELT": "ULK",
+    "EMO": "ULK",
+    "ETE": "ULK",
+    "EUL": "ULK",
+    "ECL": "LBK",
+    "EJA": "LBK",
+    "ELI": "LBK",
+    "FSE": "LBK",
+    "FHK": "HKK",
+    "FJI": "HKK",
+    "FNA": "HKK",
+    "FRK": "HKK",
+    "FTR": "HKK",
+    "FCR": "PAK",
+    "FPA": "PAK",
+    "FSV": "PAK",
+    "FUO": "PAK",
+    "GBL": "JHM",
+    "GBM": "JHM",
+    "GBR": "JHM",
+    "GBV": "JHM",
+    "GHO": "JHM",
+    "GVY": "JHM",
+    "GZN": "JHM",
+    "GKR": "ZLK",
+    "GUH": "ZLK",
+    "GZL": "ZLK",
+    "HVS": "ZLK",
+    "GPR": "OLK",
+    "HJE": "OLK",
+    "HOL": "OLK",
+    "HPR": "OLK",
+    "HSU": "OLK",
+    "HBR": "MSK",
+    "HFM": "MSK",
+    "HKA": "MSK",
+    "HNJ": "MSK",
+    "HOP": "MSK",
+    "HOS": "MSK",
+    "BAA": "BAK",
+    "BAB": "BAK",
+    "BAC": "BAK",
+    "BAD": "BAK",
+    "BAE": "BAK",
+    "MAL": "BAK",
+    "PEZ": "BAK",
+    "SEA": "BAK",
+    "DST": "TTK",
+    "GAL": "TTK",
+    "HLO": "TTK",
+    "PIE": "TTK",
+    "SEN": "TTK",
+    "SKA": "TTK",
+    "TRN": "TTK",
+    "BAN": "TNK",
+    "ILA": "TNK",
+    "MYJ": "TNK",
+    "NMV": "TNK",
+    "PAR": "TNK",
+    "PBY": "TNK",
+    "PRI": "TNK",
+    "PUC": "TNK",
+    "TNC": "TNK",
+    "KOM": "NRK",
+    "LEV": "NRK",
+    "NIT": "NRK",
+    "NZA": "NRK",
+    "SAL": "NRK",
+    "TOP": "NRK",
+    "ZMO": "NRK",
+    "BYT": "ZAK",
+    "CAD": "ZAK",
+    "DKU": "ZAK",
+    "KNM": "ZAK",
+    "LMI": "ZAK",
+    "MAR": "ZAK",
+    "NAM": "ZAK",
+    "RUZ": "ZAK",
+    "TTE": "ZAK",
+    "TVR": "ZAK",
+    "ZIL": "ZAK",
+    "BBY": "BBK",
+    "BRE": "BBK",
+    "BST": "BBK",
+    "DET": "BBK",
+    "KRU": "BBK",
+    "LUC": "BBK",
+    "POL": "BBK",
+    "REV": "BBK",
+    "RSO": "BBK",
+    "VKR": "BBK",
+    "ZAR": "BBK",
+    "ZIH": "BBK",
+    "ZVO": "BBK",
+    "BAR": "POK",
+    "HUM": "POK",
+    "KEZ": "POK",
+    "LVC": "POK",
+    "POP": "POK",
+    "PRE": "POK",
+    "SAB": "POK",
+    "SNI": "POK",
+    "SLU": "POK",
+    "STR": "POK",
+    "SVI": "POK",
+    "VRT": "POK",
+    "GEL": "KEK",
+    "KEA": "KEK",
+    "KEB": "KEK",
+    "KEC": "KEK",
+    "KED": "KEK",
+    "KEO": "KEK",
+    "MIC": "KEK",
+    "ROZ": "KEK",
+    "SNV": "KEK",
+    "SOB": "KEK",
+    "TRE": "KEK"
+   },
+   "extras": {
+    "APA": "Praha 1 (OK)",
+    "APB": "Praha 2 (OK)",
+    "APC": "Praha 3 (OK)",
+    "APD": "Praha 4 (OK)",
+    "APE": "Praha 5 (OK)",
+    "APF": "Praha 6 (OK)",
+    "APG": "Praha 7 (OK)",
+    "APH": "Praha 8 (OK)",
+    "API": "Praha 9 (OK)",
+    "APJ": "Praha 10 (OK)",
+    "BBN": "Benešov (OK)",
+    "BBE": "Beroun (OK)",
+    "BKD": "Kladno (OK)",
+    "BKO": "Kolín (OK)",
+    "BKH": "Kutná Hora (OK)",
+    "BME": "Mělník (OK)",
+    "BMB": "Mladá Boleslav (OK)",
+    "BNY": "Nymburk (OK)",
+    "BPZ": "Praha-západ (OK)",
+    "BPV": "Praha-východ (OK)",
+    "BPB": "Příbram (OK)",
+    "BRA": "Rakovník (OK)",
+    "CBU": "České Budějovice (OK)",
+    "CCK": "Český Krumlov (OK)",
+    "CJH": "Jindřichův Hradec (OK)",
+    "CPI": "Písek (OK)",
+    "CPR": "Prachatice (OK)",
+    "CST": "Strakonice (OK)",
+    "CTA": "Tábor (OK)",
+    "CPE": "Pelhřimov (OK)",
+    "FHB": "Havlíčkův Brod (OK)",
+    "GJI": "Jihlava (OK)",
+    "GTR": "Třebíč (OK)",
+    "GZS": "Žďár nad Sázavou (OK)",
+    "DDO": "Domažlice (OK)",
+    "DKL": "Klatovy (OK)",
+    "DPM": "Plzeň-město (OK)",
+    "DPJ": "Plzeň-jih (OK)",
+    "DPS": "Plzeň-sever (OK)",
+    "DRO": "Rokycany (OK)",
+    "DTA": "Tachov (OK)",
+    "DCH": "Cheb (OK)",
+    "DKV": "Karlovy Vary (OK)",
+    "DSO": "Sokolov (OK)",
+    "ECH": "Chomutov (OK)",
+    "EDE": "Děčín (OK)",
+    "ELO": "Louny (OK)",
+    "ELT": "Litoměřice (OK)",
+    "EMO": "Most (OK)",
+    "ETE": "Teplice (OK)",
+    "EUL": "Ústí nad Labem (OK)",
+    "ECL": "Česká Lípa (OK)",
+    "EJA": "Jablonec nad Nisou (OK)",
+    "ELI": "Liberec (OK)",
+    "FSE": "Semily (OK)",
+    "FHK": "Hradec Králové (OK)",
+    "FJI": "Jičín (OK)",
+    "FNA": "Náchod (OK)",
+    "FRK": "Rychnov nad Kněžnou (OK)",
+    "FTR": "Trutnov (OK)",
+    "FCR": "Chrudim (OK)",
+    "FPA": "Pardubice (OK)",
+    "FSV": "Svitavy (OK)",
+    "FUO": "Ústí nad Orlicí (OK)",
+    "GBL": "Blansko (OK)",
+    "GBM": "Brno-město (OK)",
+    "GBR": "Břeclav (OK)",
+    "GBV": "Brno-venkov (OK)",
+    "GHO": "Hodonín (OK)",
+    "GVY": "Vyškov (OK)",
+    "GZN": "Znojmo (OK)",
+    "GKR": "Kroměříž (OK)",
+    "GUH": "Uherské Hradiště (OK)",
+    "GZL": "Zlín (OK)",
+    "HVS": "Vsetín (OK)",
+    "GPR": "Prostějov (OK)",
+    "HJE": "Jeseník (OK)",
+    "HOL": "Olomouc (OK)",
+    "HPR": "Přerov (OK)",
+    "HSU": "Šumperk (OK)",
+    "HBR": "Bruntál (OK)",
+    "HFM": "Frýdek-Místek (OK)",
+    "HKA": "Karviná (OK)",
+    "HNJ": "Nový Jičín (OK)",
+    "HOP": "Opava (OK)",
+    "HOS": "Ostrava (OK)",
+    "BAA": "Bratislava I (OM)",
+    "BAB": "Bratislava II (OM)",
+    "BAC": "Bratislava III (OM)",
+    "BAD": "Bratislava IV (OM)",
+    "BAE": "Bratislava V (OM)",
+    "MAL": "Malacky (OM)",
+    "PEZ": "Pezinok (OM)",
+    "SEA": "Senec (OM)",
+    "DST": "Dunajská Streda (OM)",
+    "GAL": "Galanta (OM)",
+    "HLO": "Hlohovec (OM)",
+    "PIE": "Piešťany (OM)",
+    "SEN": "Senica (OM)",
+    "SKA": "Skalica (OM)",
+    "TRN": "Trnava (OM)",
+    "BAN": "Bánovce nad Bebravou (OM)",
+    "ILA": "Ilava (OM)",
+    "MYJ": "Myjava (OM)",
+    "NMV": "Nové Mesto nad Váhom (OM)",
+    "PAR": "Partizánske (OM)",
+    "PBY": "Považská Bystrica (OM)",
+    "PRI": "Prievidza (OM)",
+    "PUC": "Púchov (OM)",
+    "TNC": "Trenčín (OM)",
+    "KOM": "Komárno (OM)",
+    "LEV": "Levice (OM)",
+    "NIT": "Nitra (OM)",
+    "NZA": "Nové Zámky (OM)",
+    "SAL": "Šaľa (OM)",
+    "TOP": "Topoľčany (OM)",
+    "ZMO": "Zlaté Moravce (OM)",
+    "BYT": "Bytča (OM)",
+    "CAD": "Čadca (OM)",
+    "DKU": "Dolný Kubín (OM)",
+    "KNM": "Kysucké Nové Mesto (OM)",
+    "LMI": "Liptovský Mikuláš (OM)",
+    "MAR": "Martin (OM)",
+    "NAM": "Námestovo (OM)",
+    "RUZ": "Ružomberok (OM)",
+    "TTE": "Turčianske Teplice (OM)",
+    "TVR": "Tvrdošín (OM)",
+    "ZIL": "Žilina (OM)",
+    "BBY": "Banská Bystrica (OM)",
+    "BRE": "Brezno (OM)",
+    "BST": "Banská Štiavnica (OM)",
+    "DET": "Detva (OM)",
+    "KRU": "Krupina (OM)",
+    "LUC": "Lučenec (OM)",
+    "POL": "Poltár (OM)",
+    "REV": "Revúca (OM)",
+    "RSO": "Rimavská Sobota (OM)",
+    "VKR": "Veľký Krtíš (OM)",
+    "ZAR": "Žarnovica (OM)",
+    "ZIH": "Žiar nad Hronom (OM)",
+    "ZVO": "Zvolen (OM)",
+    "BAR": "Bardejov (OM)",
+    "HUM": "Humenné (OM)",
+    "KEZ": "Kežmarok (OM)",
+    "LVC": "Levoča (OM)",
+    "POP": "Poprad (OM)",
+    "PRE": "Prešov (OM)",
+    "SAB": "Sabinov (OM)",
+    "SNI": "Snina (OM)",
+    "SLU": "Stará Ľubovňa (OM)",
+    "STR": "Stropkov (OM)",
+    "SVI": "Svidník (OM)",
+    "VRT": "Vranov nad Topľou (OM)",
+    "GEL": "Gelnica (OM)",
+    "KEA": "Košice I (OM)",
+    "KEB": "Košice II (OM)",
+    "KEC": "Košice III (OM)",
+    "KED": "Košice IV (OM)",
+    "KEO": "Košice-okolie (OM)",
+    "MIC": "Michalovce (OM)",
+    "ROZ": "Rožňava (OM)",
+    "SNV": "Spišská Nová Ves (OM)",
+    "SOB": "Sobrance (OM)",
+    "TRE": "Trebišov (OM)"
+   },
+   "localNote": "Stazione OK/OM: moltiplicatori = prefissi WPX / paesi DXCC.",
+   "localNoteEn": "OK/OM station: multipliers are WPX prefixes / DXCC countries.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "OKOMDX.txt"
+   },
+   "chMatch": [
+    "^okomdx"
+   ],
+   "rules": "http://okomdx.crk.cz/",
+   "rare": "SVI LEV SOB POL BST HJE DET TTE NAM TRE APA",
+   "rareSource": "Call history N1MM+ OKOMDX (SVI 2, LEV 2, SOB/POL/BST 3, HJE/DET/TTE 4)"
+  },
+  {
+   "id": "eartty",
+   "title": "EA RTTY",
+   "full": "EA RTTY Contest",
+   "n1mm": [
+    "EARTTY",
+    "EA-RTTY"
+   ],
+   "map": "es",
+   "unit": "province",
+   "unitOne": "provincia",
+   "prefixes": [
+    "EA",
+    "EB",
+    "EC",
+    "ED",
+    "EE",
+    "EF",
+    "EG",
+    "EH",
+    "AM",
+    "AN",
+    "AO"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "aliases": {
+    "OR": "OU",
+    "PM": "IB",
+    "BAL": "IB"
+   },
+   "extras": {
+    "HQ": "EA4URE (sede URE, passa HQ)"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "EARTTY.txt"
+   },
+   "rules": "https://concursos.ure.es/en/eartty",
+   "fullEn": "EA RTTY Contest",
+   "unitEn": "provinces",
+   "unitOneEn": "province",
+   "chMatch": [
+    "^ea-?rtty"
+   ],
+   "rare": "HQ",
+   "rareSource": "EA4URE vale come moltiplicatore per tutti"
+  },
+  {
+   "id": "xertty",
+   "title": "XE RTTY",
+   "full": "México RTTY International Contest",
+   "fullEn": "México RTTY International Contest",
+   "n1mm": [
+    "XERTTY",
+    "XE-RTTY",
+    "MEXICO-RTTY"
+   ],
+   "map": "mx",
+   "unit": "stati",
+   "unitOne": "stato",
+   "unitEn": "states",
+   "unitOneEn": "state",
+   "prefixes": [
+    "XE",
+    "XF",
+    "4A",
+    "4B",
+    "4C",
+    "6D",
+    "6E",
+    "6F",
+    "6G",
+    "6H",
+    "6I",
+    "6J"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "aliases": {
+    "CDMX": "DF",
+    "CMX": "DF",
+    "DFE": "DF",
+    "MEX": "EMX",
+    "BCN": "BC",
+    "BAC": "BC",
+    "CHI": "CHS",
+    "CHIS": "CHS",
+    "CHIH": "CHH",
+    "COAH": "COA",
+    "QR": "QTR",
+    "QROO": "QTR",
+    "QUI": "QTR",
+    "ROO": "QTR",
+    "MICH": "MIC",
+    "NLE": "NL",
+    "TAMS": "TMS",
+    "TAM": "TMS",
+    "TLAX": "TLX",
+    "GUA": "GTO",
+    "HID": "HGO",
+    "DUR": "DGO",
+    "AGU": "AGS",
+    "QUE": "QRO"
+   },
+   "localNote": "Stazione XE: valgono anche stati e paesi DXCC (per banda).",
+   "localNoteEn": "XE station: states and DXCC countries count too (per band).",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "XERTTY.txt"
+   },
+   "chMatch": [
+    "^xe-?rtty",
+    "^mexico"
+   ],
+   "rules": "https://rtty.fmre.mx/",
+   "rare": "",
+   "rareSource": ""
+  },
+  {
+   "id": "arrlrtty",
+   "title": "ARRL RTTY RU",
+   "full": "ARRL RTTY Roundup",
+   "fullEn": "ARRL RTTY Roundup",
+   "n1mm": [
+    "ARRLRTTY",
+    "ARRL-RTTY",
+    "ARRL-RTTY-RU"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "VO2": "LB",
+    "LAB": "LB",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC"
+   },
+   "extras": {
+    "LB": "Labrador (VO2)"
+   },
+   "localNote": "Tutti contano stati, province e DXCC una sola volta nel contest.",
+   "localNoteEn": "Everybody counts states, provinces and DXCC once per contest.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "ARRLRTTY.txt"
+   },
+   "chMatch": [
+    "^arrl-?rtty"
+   ],
+   "rules": "https://www.arrl.org/rtty-roundup",
+   "rare": "NU YT NT LB PE ND WY SD VT DE",
+   "rareSource": "Come ARRL DX (da verificare con la call history RTTY)"
+  },
+  {
+   "id": "naqprtty",
+   "title": "NAQP RTTY",
+   "full": "North American QSO Party RTTY",
+   "fullEn": "North American QSO Party RTTY",
+   "n1mm": [
+    "NAQPRTTY",
+    "NAQP-RTTY"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC",
+    "LB": "NL",
+    "VO2": "NL",
+    "LAB": "NL"
+   },
+   "extras": {
+    "AK": "Alaska (KL7)",
+    "HI": "Hawaii (KH6)"
+   },
+   "localNote": "Stazione nordamericana: valgono anche i paesi NA (per banda).",
+   "localNoteEn": "North American station: NA countries count too (per band).",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "NAQPRTTY.txt"
+   },
+   "chMatch": [
+    "^naqp-?rtty",
+    "^naqp"
+   ],
+   "rules": "https://ncjweb.com/naqp/",
+   "rare": "NU YT NT PE HI AK ND WY SD VT DE",
+   "rareSource": "Esperienza contest (da verificare con la call history)"
+  },
+  {
+   "id": "cqwwrtty",
+   "title": "CQ WW RTTY",
+   "full": "CQ WW RTTY DX",
+   "fullEn": "CQ WW RTTY DX",
+   "n1mm": [
+    "CQWWRTTY",
+    "CQ-WW-RTTY"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC",
+    "LB": "NL",
+    "VO2": "NL",
+    "LAB": "NL"
+   },
+   "localNote": "Valgono anche zone CQ e paesi DXCC (per banda); KH6 e KL7 sono solo paesi.",
+   "localNoteEn": "CQ zones and DXCC countries count too (per band); KH6 and KL7 are countries only.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "CQWWRTTY.txt"
+   },
+   "chMatch": [
+    "^cqww-?rtty"
+   ],
+   "rules": "https://cqwwrtty.com/",
+   "rare": "NU YT NT PE ND WY SD VT DE",
+   "rareSource": "Esperienza contest (da verificare con la call history)"
+  },
+  {
+   "id": "rusrtty",
+   "title": "Russian WW RTTY",
+   "full": "Russian WW RTTY Contest",
+   "fullEn": "Russian WW RTTY Contest",
+   "n1mm": [
+    "RUSDXRTTY",
+    "RUS-WW-RTTY",
+    "RUSWWRTTY",
+    "RUSSIAN-RTTY"
+   ],
+   "map": "ru",
+   "unit": "oblast",
+   "unitOne": "oblast",
+   "unitEn": "oblasts",
+   "unitOneEn": "oblast",
+   "prefixes": [
+    "R",
+    "UA",
+    "UB",
+    "UC",
+    "UD",
+    "UE",
+    "UF",
+    "UG",
+    "UH",
+    "UI"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "extras": {
+    "FJ": "Terra di Francesco Giuseppe (RI1FJ)",
+    "AN": "Stazioni russe in Antartide (RI1AN)"
+   },
+   "rules": "https://www.qsl.net/contest_ari/reg_russian_rtty.html",
+   "chMatch": [
+    "^rus.*rtty",
+    "^russian-?ww-?rtty"
+   ],
+   "rare": "FJ AN HE DO LU ZP TU IN CK NO GA MG KM CN DA BU EA SE",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "RUSRTTY.txt"
+   },
+   "localNote": "Stazione russa: valgono anche oblast e paesi DXCC (per banda).",
+   "localNoteEn": "Russian station: oblasts and DXCC countries count too (per band)."
+  },
+  {
+   "id": "ukrdigi",
+   "title": "Ukrainian DX DIGI",
+   "full": "Ukrainian DX DIGI Contest",
+   "fullEn": "Ukrainian DX DIGI Contest",
+   "n1mm": [
+    "UKRAINDIGI",
+    "UR-DX-DIGI",
+    "UKRAINIAN-DX-DIGI"
+   ],
+   "map": "ua",
+   "unit": "oblast",
+   "unitOne": "oblast",
+   "unitEn": "oblasts",
+   "unitOneEn": "oblast",
+   "prefixes": [
+    "UR",
+    "US",
+    "UT",
+    "UU",
+    "UV",
+    "UW",
+    "UX",
+    "UY",
+    "UZ",
+    "EM",
+    "EN",
+    "EO"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY",
+    "PSK"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "bandmode"
+   },
+   "localNote": "Stazione UR: valgono anche oblast e paesi DXCC (per banda e modo).",
+   "localNoteEn": "UR station: oblasts and DXCC countries count too (per band and mode).",
+   "rules": "https://www.qsl.net/contest_ari/reg_ukr_digi.html",
+   "chMatch": [
+    "^ukrain.*digi",
+    "^urdx-?digi"
+   ],
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "UKRAINDIGI.txt"
+   }
+  },
+  {
+   "id": "ukeidxcw",
+   "title": "UK/EI DX CW",
+   "full": "UK/EI DX Contest CW",
+   "fullEn": "UK/EI DX Contest CW",
+   "n1mm": [
+    "UKEIDXCW",
+    "UKEI-DX-CW",
+    "UKEICC-DX-CW"
+   ],
+   "map": "ukei",
+   "unit": "distretti UK/EI",
+   "unitOne": "distretto UK/EI",
+   "unitEn": "UK/EI districts",
+   "unitOneEn": "UK/EI district",
+   "prefixes": [
+    "G",
+    "M",
+    "2",
+    "EI",
+    "EJ"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "groups": {
+    "DH": "NEA",
+    "DL": "NEA",
+    "NE": "NEA",
+    "SR": "NEA",
+    "TS": "NEA",
+    "BB": "NWE",
+    "BL": "NWE",
+    "CA": "NWE",
+    "CH": "NWE",
+    "CW": "NWE",
+    "FY": "NWE",
+    "LA": "NWE",
+    "LP": "NWE",
+    "MR": "NWE",
+    "OL": "NWE",
+    "PR": "NWE",
+    "SK": "NWE",
+    "WA": "NWE",
+    "WN": "NWE",
+    "BD": "YOR",
+    "DN": "YOR",
+    "HD": "YOR",
+    "HG": "YOR",
+    "HU": "YOR",
+    "HX": "YOR",
+    "LS": "YOR",
+    "SD": "YOR",
+    "WF": "YOR",
+    "YO": "YOR",
+    "DE": "EMI",
+    "LE": "EMI",
+    "LN": "EMI",
+    "NG": "EMI",
+    "NN": "EMI",
+    "BM": "WMI",
+    "CV": "WMI",
+    "DY": "WMI",
+    "HR": "WMI",
+    "ST": "WMI",
+    "TF": "WMI",
+    "WR": "WMI",
+    "WS": "WMI",
+    "WV": "WMI",
+    "SY": "WMI",
+    "AL": "EAS",
+    "CB": "EAS",
+    "CM": "EAS",
+    "CO": "EAS",
+    "IP": "EAS",
+    "NK": "EAS",
+    "PE": "EAS",
+    "SG": "EAS",
+    "SS": "EAS",
+    "LU": "EAS",
+    "HP": "EAS",
+    "WD": "EAS",
+    "EC": "LON",
+    "EL": "LON",
+    "NL": "LON",
+    "NW": "LON",
+    "SE": "LON",
+    "SW": "LON",
+    "WC": "LON",
+    "WL": "LON",
+    "BR": "LON",
+    "CR": "LON",
+    "HA": "LON",
+    "IG": "LON",
+    "KT": "LON",
+    "RM": "LON",
+    "SM": "LON",
+    "TW": "LON",
+    "UB": "LON",
+    "EN": "LON",
+    "BN": "SEA",
+    "CT": "SEA",
+    "DA": "SEA",
+    "GU": "SEA",
+    "ME": "SEA",
+    "MK": "SEA",
+    "OX": "SEA",
+    "PO": "SEA",
+    "RG": "SEA",
+    "RH": "SEA",
+    "SL": "SEA",
+    "SO": "SEA",
+    "TN": "SEA",
+    "BA": "SWE",
+    "BH": "SWE",
+    "BS": "SWE",
+    "DT": "SWE",
+    "EX": "SWE",
+    "GL": "SWE",
+    "PL": "SWE",
+    "SN": "SWE",
+    "SP": "SWE",
+    "TA": "SWE",
+    "TQ": "SWE",
+    "TR": "SWE",
+    "CF": "WAL",
+    "LD": "WAL",
+    "LL": "WAL",
+    "NP": "WAL",
+    "SA": "WAL",
+    "AB": "SCO",
+    "DD": "SCO",
+    "DG": "SCO",
+    "EH": "SCO",
+    "FK": "SCO",
+    "GS": "SCO",
+    "HS": "SCO",
+    "IV": "SCO",
+    "KA": "SCO",
+    "KW": "SCO",
+    "KY": "SCO",
+    "ML": "SCO",
+    "PA": "SCO",
+    "PH": "SCO",
+    "TD": "SCO",
+    "ZE": "SCO",
+    "AN": "NIR",
+    "AR": "NIR",
+    "DR": "NIR",
+    "DW": "NIR",
+    "FE": "NIR",
+    "TY": "NIR",
+    "IM": "IM",
+    "JE": "JE",
+    "GY": "GY",
+    "CE": "CE",
+    "CK": "CK",
+    "CL": "CL",
+    "CN": "CN",
+    "DO": "DO",
+    "DU": "DU",
+    "GA": "GA",
+    "KD": "KD",
+    "KE": "KE",
+    "KI": "KI",
+    "LF": "LF",
+    "LH": "LH",
+    "LI": "LI",
+    "LO": "LO",
+    "LT": "LT",
+    "MA": "MA",
+    "MO": "MO",
+    "MT": "MT",
+    "OF": "OF",
+    "RO": "RO",
+    "SI": "SI",
+    "TI": "TI",
+    "WI": "WI",
+    "WM": "WM",
+    "WT": "WT",
+    "WX": "WX"
+   },
+   "extras": {
+    "AB": "Aberdeen",
+    "AL": "St. Albans",
+    "AN": "Antrim",
+    "AR": "Armagh",
+    "BA": "Bath",
+    "BB": "Blackburn",
+    "BD": "Bradford",
+    "BH": "Bournemouth",
+    "BL": "Bolton",
+    "BM": "Birmingham",
+    "BN": "Brighton",
+    "BR": "Bromley",
+    "BS": "Bristol",
+    "CA": "Carlisle",
+    "CB": "Cambridge",
+    "CE": "Clare",
+    "CF": "Cardiff",
+    "CH": "Chester",
+    "CK": "Cork",
+    "CL": "Carlow",
+    "CM": "Chelmsford",
+    "CN": "Cavan",
+    "CO": "Colchester",
+    "CR": "Croydon",
+    "CT": "Canterbury",
+    "CV": "Coventry",
+    "CW": "Crewe",
+    "DA": "Dartford",
+    "DD": "Dundee",
+    "DE": "Derby",
+    "DG": "Dumfries",
+    "DH": "Durham",
+    "DL": "Darlington",
+    "DN": "Doncaster",
+    "DO": "Donegal",
+    "DR": "Derry/Londonderry",
+    "DT": "Dorchester",
+    "DU": "Dublin",
+    "DW": "Down",
+    "DY": "Dudley",
+    "EC": "London EC1-4",
+    "EH": "Edinburgh",
+    "EL": "London E1-18",
+    "EN": "Enfield",
+    "EX": "Exeter",
+    "FE": "Fermanagh",
+    "FK": "Falkirk",
+    "FY": "Blackpool",
+    "GA": "Galway",
+    "GL": "Gloucester",
+    "GS": "Glasgow",
+    "GU": "Guildford",
+    "GY": "Guernsey",
+    "HA": "Harrow",
+    "HD": "Huddersfield",
+    "HG": "Harrogate",
+    "HP": "Hemel Hempstead",
+    "HR": "Hereford",
+    "HS": "Outer Hebrides",
+    "HU": "Hull",
+    "HX": "Halifax",
+    "IG": "Ilford",
+    "IM": "Isle of Man",
+    "IP": "Ipswich",
+    "IV": "Inverness",
+    "JE": "Jersey",
+    "KA": "Kilmarnock",
+    "KD": "Kildare",
+    "KE": "Kerry",
+    "KI": "Kilkenny",
+    "KT": "Kingston on Thames",
+    "KW": "Orkney Islands",
+    "KY": "Kirkcaldy",
+    "LA": "Lancaster",
+    "LD": "Llandrindod Wells",
+    "LE": "Leicester",
+    "LF": "Longford",
+    "LH": "Louth",
+    "LI": "Limerick",
+    "LL": "Llandudno",
+    "LN": "Lincoln",
+    "LO": "Laois",
+    "LP": "Liverpool",
+    "LS": "Leeds",
+    "LT": "Leitrim",
+    "LU": "Luton",
+    "MA": "Mayo",
+    "ME": "Medway",
+    "MK": "Milton Keynes",
+    "ML": "Motherwell",
+    "MO": "Monaghan",
+    "MR": "Manchester",
+    "MT": "Meath",
+    "NE": "Newcastle upon Tyne",
+    "NG": "Nottingham",
+    "NL": "London N1-22",
+    "NN": "Northampton",
+    "NP": "Newport",
+    "NK": "Norwich",
+    "NW": "London NW1-11",
+    "OF": "Offaly",
+    "OL": "Oldham",
+    "OX": "Oxford",
+    "PA": "Paisley",
+    "PE": "Peterborough",
+    "PH": "Perth",
+    "PL": "Plymouth",
+    "PO": "Portsmouth",
+    "PR": "Preston",
+    "RG": "Reading",
+    "RH": "Redhill",
+    "RM": "Romford",
+    "RO": "Roscommon",
+    "SA": "Swansea",
+    "SD": "Sheffield",
+    "SE": "London SE1-28",
+    "SG": "Stevenage",
+    "SI": "Sligo",
+    "SK": "Stockport",
+    "SL": "Slough",
+    "SM": "Sutton",
+    "SN": "Swindon",
+    "SO": "Southampton",
+    "SP": "Salisbury",
+    "SR": "Sunderland",
+    "SS": "Southend on Sea",
+    "ST": "Stoke on Trent",
+    "SW": "London SW1-20",
+    "SY": "Shrewsbury",
+    "TA": "Taunton",
+    "TD": "Tweed",
+    "TF": "Telford",
+    "TI": "Tipperary",
+    "TN": "Tonbridge",
+    "TQ": "Torquay",
+    "TR": "Truro",
+    "TS": "Teeside",
+    "TW": "Twickenham",
+    "TY": "Tyrone",
+    "UB": "Uxbridge",
+    "WA": "Warrington",
+    "WC": "London WC1-2",
+    "WD": "Watford",
+    "WF": "Wakefield",
+    "WI": "Wicklow",
+    "WL": "London W1-14",
+    "WM": "Westmeath",
+    "WN": "Wigan",
+    "WR": "Worcester",
+    "WS": "Walsall",
+    "WT": "Waterford",
+    "WV": "Wolverhampton",
+    "WX": "Wexford",
+    "YO": "York",
+    "ZE": "Shetland Islands"
+   },
+   "localNote": "Stazione UK/EI: valgono anche i distretti (per banda); i QSO UK/EI contano solo per i distretti.",
+   "localNoteEn": "UK/EI station: districts count too (per band); UK/EI QSOs count for districts only.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "UKEIDXCW.txt"
+   },
+   "chMatch": [
+    "^ukei-?dx-?cw",
+    "^ukei-?dx"
+   ],
+   "rules": "https://www.ukeicc.com/",
+   "rare": "AN CN DR EC FE HX IG LF TY WC WM CE SI CL MO OF TI KE WT LI SM WL DW",
+   "rareSource": "Call history N1MM+ UKEIDX SSB: 11 distretti assenti, 12 con un solo nominativo"
+  },
+  {
+   "id": "ukeidxssb",
+   "title": "UK/EI DX SSB",
+   "full": "UK/EI DX Contest SSB",
+   "fullEn": "UK/EI DX Contest SSB",
+   "n1mm": [
+    "UKEIDXSSB",
+    "UKEI-DX-SSB",
+    "UKEICC-DX-SSB"
+   ],
+   "map": "ukei",
+   "unit": "distretti UK/EI",
+   "unitOne": "distretto UK/EI",
+   "unitEn": "UK/EI districts",
+   "unitOneEn": "UK/EI district",
+   "prefixes": [
+    "G",
+    "M",
+    "2",
+    "EI",
+    "EJ"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "groups": {
+    "DH": "NEA",
+    "DL": "NEA",
+    "NE": "NEA",
+    "SR": "NEA",
+    "TS": "NEA",
+    "BB": "NWE",
+    "BL": "NWE",
+    "CA": "NWE",
+    "CH": "NWE",
+    "CW": "NWE",
+    "FY": "NWE",
+    "LA": "NWE",
+    "LP": "NWE",
+    "MR": "NWE",
+    "OL": "NWE",
+    "PR": "NWE",
+    "SK": "NWE",
+    "WA": "NWE",
+    "WN": "NWE",
+    "BD": "YOR",
+    "DN": "YOR",
+    "HD": "YOR",
+    "HG": "YOR",
+    "HU": "YOR",
+    "HX": "YOR",
+    "LS": "YOR",
+    "SD": "YOR",
+    "WF": "YOR",
+    "YO": "YOR",
+    "DE": "EMI",
+    "LE": "EMI",
+    "LN": "EMI",
+    "NG": "EMI",
+    "NN": "EMI",
+    "BM": "WMI",
+    "CV": "WMI",
+    "DY": "WMI",
+    "HR": "WMI",
+    "ST": "WMI",
+    "TF": "WMI",
+    "WR": "WMI",
+    "WS": "WMI",
+    "WV": "WMI",
+    "SY": "WMI",
+    "AL": "EAS",
+    "CB": "EAS",
+    "CM": "EAS",
+    "CO": "EAS",
+    "IP": "EAS",
+    "NK": "EAS",
+    "PE": "EAS",
+    "SG": "EAS",
+    "SS": "EAS",
+    "LU": "EAS",
+    "HP": "EAS",
+    "WD": "EAS",
+    "EC": "LON",
+    "EL": "LON",
+    "NL": "LON",
+    "NW": "LON",
+    "SE": "LON",
+    "SW": "LON",
+    "WC": "LON",
+    "WL": "LON",
+    "BR": "LON",
+    "CR": "LON",
+    "HA": "LON",
+    "IG": "LON",
+    "KT": "LON",
+    "RM": "LON",
+    "SM": "LON",
+    "TW": "LON",
+    "UB": "LON",
+    "EN": "LON",
+    "BN": "SEA",
+    "CT": "SEA",
+    "DA": "SEA",
+    "GU": "SEA",
+    "ME": "SEA",
+    "MK": "SEA",
+    "OX": "SEA",
+    "PO": "SEA",
+    "RG": "SEA",
+    "RH": "SEA",
+    "SL": "SEA",
+    "SO": "SEA",
+    "TN": "SEA",
+    "BA": "SWE",
+    "BH": "SWE",
+    "BS": "SWE",
+    "DT": "SWE",
+    "EX": "SWE",
+    "GL": "SWE",
+    "PL": "SWE",
+    "SN": "SWE",
+    "SP": "SWE",
+    "TA": "SWE",
+    "TQ": "SWE",
+    "TR": "SWE",
+    "CF": "WAL",
+    "LD": "WAL",
+    "LL": "WAL",
+    "NP": "WAL",
+    "SA": "WAL",
+    "AB": "SCO",
+    "DD": "SCO",
+    "DG": "SCO",
+    "EH": "SCO",
+    "FK": "SCO",
+    "GS": "SCO",
+    "HS": "SCO",
+    "IV": "SCO",
+    "KA": "SCO",
+    "KW": "SCO",
+    "KY": "SCO",
+    "ML": "SCO",
+    "PA": "SCO",
+    "PH": "SCO",
+    "TD": "SCO",
+    "ZE": "SCO",
+    "AN": "NIR",
+    "AR": "NIR",
+    "DR": "NIR",
+    "DW": "NIR",
+    "FE": "NIR",
+    "TY": "NIR",
+    "IM": "IM",
+    "JE": "JE",
+    "GY": "GY",
+    "CE": "CE",
+    "CK": "CK",
+    "CL": "CL",
+    "CN": "CN",
+    "DO": "DO",
+    "DU": "DU",
+    "GA": "GA",
+    "KD": "KD",
+    "KE": "KE",
+    "KI": "KI",
+    "LF": "LF",
+    "LH": "LH",
+    "LI": "LI",
+    "LO": "LO",
+    "LT": "LT",
+    "MA": "MA",
+    "MO": "MO",
+    "MT": "MT",
+    "OF": "OF",
+    "RO": "RO",
+    "SI": "SI",
+    "TI": "TI",
+    "WI": "WI",
+    "WM": "WM",
+    "WT": "WT",
+    "WX": "WX"
+   },
+   "extras": {
+    "AB": "Aberdeen",
+    "AL": "St. Albans",
+    "AN": "Antrim",
+    "AR": "Armagh",
+    "BA": "Bath",
+    "BB": "Blackburn",
+    "BD": "Bradford",
+    "BH": "Bournemouth",
+    "BL": "Bolton",
+    "BM": "Birmingham",
+    "BN": "Brighton",
+    "BR": "Bromley",
+    "BS": "Bristol",
+    "CA": "Carlisle",
+    "CB": "Cambridge",
+    "CE": "Clare",
+    "CF": "Cardiff",
+    "CH": "Chester",
+    "CK": "Cork",
+    "CL": "Carlow",
+    "CM": "Chelmsford",
+    "CN": "Cavan",
+    "CO": "Colchester",
+    "CR": "Croydon",
+    "CT": "Canterbury",
+    "CV": "Coventry",
+    "CW": "Crewe",
+    "DA": "Dartford",
+    "DD": "Dundee",
+    "DE": "Derby",
+    "DG": "Dumfries",
+    "DH": "Durham",
+    "DL": "Darlington",
+    "DN": "Doncaster",
+    "DO": "Donegal",
+    "DR": "Derry/Londonderry",
+    "DT": "Dorchester",
+    "DU": "Dublin",
+    "DW": "Down",
+    "DY": "Dudley",
+    "EC": "London EC1-4",
+    "EH": "Edinburgh",
+    "EL": "London E1-18",
+    "EN": "Enfield",
+    "EX": "Exeter",
+    "FE": "Fermanagh",
+    "FK": "Falkirk",
+    "FY": "Blackpool",
+    "GA": "Galway",
+    "GL": "Gloucester",
+    "GS": "Glasgow",
+    "GU": "Guildford",
+    "GY": "Guernsey",
+    "HA": "Harrow",
+    "HD": "Huddersfield",
+    "HG": "Harrogate",
+    "HP": "Hemel Hempstead",
+    "HR": "Hereford",
+    "HS": "Outer Hebrides",
+    "HU": "Hull",
+    "HX": "Halifax",
+    "IG": "Ilford",
+    "IM": "Isle of Man",
+    "IP": "Ipswich",
+    "IV": "Inverness",
+    "JE": "Jersey",
+    "KA": "Kilmarnock",
+    "KD": "Kildare",
+    "KE": "Kerry",
+    "KI": "Kilkenny",
+    "KT": "Kingston on Thames",
+    "KW": "Orkney Islands",
+    "KY": "Kirkcaldy",
+    "LA": "Lancaster",
+    "LD": "Llandrindod Wells",
+    "LE": "Leicester",
+    "LF": "Longford",
+    "LH": "Louth",
+    "LI": "Limerick",
+    "LL": "Llandudno",
+    "LN": "Lincoln",
+    "LO": "Laois",
+    "LP": "Liverpool",
+    "LS": "Leeds",
+    "LT": "Leitrim",
+    "LU": "Luton",
+    "MA": "Mayo",
+    "ME": "Medway",
+    "MK": "Milton Keynes",
+    "ML": "Motherwell",
+    "MO": "Monaghan",
+    "MR": "Manchester",
+    "MT": "Meath",
+    "NE": "Newcastle upon Tyne",
+    "NG": "Nottingham",
+    "NL": "London N1-22",
+    "NN": "Northampton",
+    "NP": "Newport",
+    "NK": "Norwich",
+    "NW": "London NW1-11",
+    "OF": "Offaly",
+    "OL": "Oldham",
+    "OX": "Oxford",
+    "PA": "Paisley",
+    "PE": "Peterborough",
+    "PH": "Perth",
+    "PL": "Plymouth",
+    "PO": "Portsmouth",
+    "PR": "Preston",
+    "RG": "Reading",
+    "RH": "Redhill",
+    "RM": "Romford",
+    "RO": "Roscommon",
+    "SA": "Swansea",
+    "SD": "Sheffield",
+    "SE": "London SE1-28",
+    "SG": "Stevenage",
+    "SI": "Sligo",
+    "SK": "Stockport",
+    "SL": "Slough",
+    "SM": "Sutton",
+    "SN": "Swindon",
+    "SO": "Southampton",
+    "SP": "Salisbury",
+    "SR": "Sunderland",
+    "SS": "Southend on Sea",
+    "ST": "Stoke on Trent",
+    "SW": "London SW1-20",
+    "SY": "Shrewsbury",
+    "TA": "Taunton",
+    "TD": "Tweed",
+    "TF": "Telford",
+    "TI": "Tipperary",
+    "TN": "Tonbridge",
+    "TQ": "Torquay",
+    "TR": "Truro",
+    "TS": "Teeside",
+    "TW": "Twickenham",
+    "TY": "Tyrone",
+    "UB": "Uxbridge",
+    "WA": "Warrington",
+    "WC": "London WC1-2",
+    "WD": "Watford",
+    "WF": "Wakefield",
+    "WI": "Wicklow",
+    "WL": "London W1-14",
+    "WM": "Westmeath",
+    "WN": "Wigan",
+    "WR": "Worcester",
+    "WS": "Walsall",
+    "WT": "Waterford",
+    "WV": "Wolverhampton",
+    "WX": "Wexford",
+    "YO": "York",
+    "ZE": "Shetland Islands"
+   },
+   "localNote": "Stazione UK/EI: valgono anche i distretti (per banda); i QSO UK/EI contano solo per i distretti.",
+   "localNoteEn": "UK/EI station: districts count too (per band); UK/EI QSOs count for districts only.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "UKEIDXSSB.txt"
+   },
+   "chMatch": [
+    "^ukei-?dx-?ssb",
+    "^ukei-?dx"
+   ],
+   "rules": "https://www.ukeicc.com/",
+   "rare": "AN CN DR EC FE HX IG LF TY WC WM CE SI CL MO OF TI KE WT LI SM WL DW",
+   "rareSource": "Call history N1MM+ UKEIDX SSB: 11 distretti assenti, 12 con un solo nominativo"
+  },
+  {
+   "id": "hrdx",
+   "title": "9A DX",
+   "full": "9A DX Contest (Croatian DX)",
+   "fullEn": "9A DX Contest (Croatian DX)",
+   "n1mm": [
+    "9ADX",
+    "9A-DX",
+    "9ADXC",
+    "CROATIANDX",
+    "CROATIAN-DX"
+   ],
+   "map": "hr",
+   "unit": "zone targa",
+   "unitOne": "zona targa",
+   "unitEn": "plate areas",
+   "unitOneEn": "plate area",
+   "prefixes": [
+    "9A"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "none"
+   },
+   "aliases": {
+    "ŠI": "SI",
+    "VŽ": "VZ",
+    "ŽU": "ZU",
+    "KŽ": "KZ",
+    "PŽ": "PZ",
+    "ČK": "CK",
+    "ĐA": "DJ",
+    "DJA": "DJ"
+   },
+   "localNote": "Stazione 9A: moltiplicatori = zone ITU e paesi DXCC/WAE (le targhe 9A non contano tra stazioni 9A).",
+   "localNoteEn": "9A station: multipliers are ITU zones and DXCC/WAE countries (9A plate areas do not count between 9A stations).",
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Multi-single: almeno 10 minuti su una banda; la stazione moltiplicatore può cambiare banda solo per lavorare un nuovo moltiplicatore."
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/9adx_2025-txt/",
+    "name": "9ADX_2025.txt"
+   },
+   "chMatch": [
+    "^9a-?dx"
+   ],
+   "rules": "https://9adx-contest.com/rules.php"
+  },
+  {
+   "id": "naqpcw",
+   "title": "NAQP CW",
+   "full": "North American QSO Party CW",
+   "fullEn": "North American QSO Party CW",
+   "n1mm": [
+    "NAQPCW",
+    "NAQP-CW"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC",
+    "LB": "NL",
+    "VO2": "NL",
+    "LAB": "NL"
+   },
+   "extras": {
+    "AK": "Alaska (KL7)",
+    "HI": "Hawaii (KH6)"
+   },
+   "localNote": "Stazione nordamericana: valgono anche i paesi NA (per banda).",
+   "localNoteEn": "North American station: NA countries count too (per band).",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "NAQPCW.txt"
+   },
+   "chMatch": [
+    "^naqp-?cw"
+   ],
+   "rules": "https://ncjweb.com/naqp/",
+   "rare": "NU YT NT PE HI AK ND WY SD VT DE",
+   "rareSource": "Esperienza contest (da verificare con la call history)"
+  },
+  {
+   "id": "naqpssb",
+   "title": "NAQP SSB",
+   "full": "North American QSO Party SSB",
+   "fullEn": "North American QSO Party SSB",
+   "n1mm": [
+    "NAQPSSB",
+    "NAQP-SSB"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC",
+    "LB": "NL",
+    "VO2": "NL",
+    "LAB": "NL"
+   },
+   "extras": {
+    "AK": "Alaska (KL7)",
+    "HI": "Hawaii (KH6)"
+   },
+   "localNote": "Stazione nordamericana: valgono anche i paesi NA (per banda).",
+   "localNoteEn": "North American station: NA countries count too (per band).",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "NAQPSSB.txt"
+   },
+   "chMatch": [
+    "^naqp-?ssb"
+   ],
+   "rules": "https://ncjweb.com/naqp/",
+   "rare": "NU YT NT PE HI AK ND WY SD VT DE",
+   "rareSource": "Esperienza contest (da verificare con la call history)"
+  },
+  {
+   "id": "arrl10",
+   "title": "ARRL 10 m",
+   "full": "ARRL 10-Meter Contest",
+   "fullEn": "ARRL 10-Meter Contest",
+   "n1mm": [
+    "ARRL10",
+    "ARRL-10",
+    "ARRL10M"
+   ],
+   "map": "nax",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KH6",
+    "AH6",
+    "NH6",
+    "WH6",
+    "KH7",
+    "AH7",
+    "NH7",
+    "WH7",
+    "XE",
+    "XF",
+    "4A",
+    "4B",
+    "4C",
+    "6D",
+    "6E",
+    "6F",
+    "6G",
+    "6H",
+    "6I",
+    "6J"
+   ],
+   "exclude": [
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "mode",
+    "local": "mode"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC",
+    "VO2": "LB",
+    "LAB": "LB",
+    "CHS": "CHI",
+    "DF": "CMX",
+    "QTR": "QUI",
+    "QR": "QUI",
+    "TMS": "TAM",
+    "CDMX": "CMX",
+    "BCN": "BAC",
+    "QROO": "QUI",
+    "TAMS": "TAM"
+   },
+   "extras": {
+    "AK": "Alaska (KL7)",
+    "HI": "Hawaii (KH6)",
+    "LB": "Labrador (VO2)"
+   },
+   "localNote": "Stazioni W/VE/XE: contano anche i paesi DXCC (una volta in CW e una in SSB).",
+   "localNoteEn": "W/VE/XE stations: DXCC entities count too (once on CW and once on phone).",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "ARRL10M.txt"
+   },
+   "chMatch": [
+    "^arrl-?10m"
+   ],
+   "rules": "https://www.arrl.org/10-meter",
+   "callAliases": {
+    "XE XF 4A 4B 4C 6D 6E 6F 6G 6H 6I 6J": {
+     "BC": "BAC",
+     "NL": "NLE",
+     "CH": "CHH",
+     "MX": "EMX",
+     "MEX": "EMX",
+     "CHIS": "CHI"
+    }
+   }
+  },
+  {
+   "id": "sscw",
+   "title": "Sweepstakes CW",
+   "full": "ARRL November Sweepstakes CW",
+   "fullEn": "ARRL November Sweepstakes CW",
+   "n1mm": [
+    "SSCW",
+    "ARRLSSCW",
+    "ARRL-SS-CW",
+    "SWEEPSTAKES-CW"
+   ],
+   "map": "sec",
+   "unit": "sezioni ARRL/RAC",
+   "unitOne": "sezione",
+   "unitEn": "ARRL/RAC sections",
+   "unitOneEn": "section",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KP",
+    "NP",
+    "WP"
+   ],
+   "exclude": [
+    "KG4",
+    "KC4",
+    "KC6"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "aliases": {
+    "NF": "NL",
+    "VO1": "NL",
+    "VO2": "NL",
+    "LB": "NL",
+    "PEI": "PE",
+    "YT": "TER",
+    "NT": "TER",
+    "NU": "TER",
+    "NWT": "TER",
+    "VE8": "TER",
+    "VY1": "TER",
+    "VY0": "TER",
+    "GTA": "GH",
+    "MD": "MDC",
+    "DC": "MDC",
+    "HI": "PAC",
+    "KH6": "PAC",
+    "KP4": "PR",
+    "KP2": "VI",
+    "PQ": "QC",
+    "NFLA": "NFL"
+   },
+   "groups": {
+    "CO": "CO",
+    "IA": "IA",
+    "KS": "KS",
+    "MN": "MN",
+    "MO": "MO",
+    "ND": "ND",
+    "NE": "NE",
+    "SD": "SD",
+    "CT": "CT",
+    "EMA": "EMA",
+    "ME": "ME",
+    "NH": "NH",
+    "RI": "RI",
+    "VT": "VT",
+    "WMA": "WMA",
+    "ENY": "ENY",
+    "NLI": "NLI",
+    "NNJ": "NNJ",
+    "NNY": "NNY",
+    "SNJ": "SNJ",
+    "WNY": "WNY",
+    "DE": "DE",
+    "EPA": "EPA",
+    "MDC": "MDC",
+    "WPA": "WPA",
+    "AL": "AL",
+    "GA": "GA",
+    "KY": "KY",
+    "NC": "NC",
+    "NFL": "NFL",
+    "PR": "",
+    "SC": "SC",
+    "SFL": "SFL",
+    "TN": "TN",
+    "VA": "VA",
+    "VI": "",
+    "WCF": "WCF",
+    "AR": "AR",
+    "LA": "LA",
+    "MS": "MS",
+    "NM": "NM",
+    "NTX": "NTX",
+    "OK": "OK",
+    "STX": "STX",
+    "WTX": "WTX",
+    "EB": "EB",
+    "LAX": "LAX",
+    "ORG": "ORG",
+    "PAC": "",
+    "SB": "SB",
+    "SCV": "SCV",
+    "SDG": "SDG",
+    "SF": "SF",
+    "SJV": "SJV",
+    "SV": "SV",
+    "AK": "",
+    "AZ": "AZ",
+    "EWA": "EWA",
+    "ID": "ID",
+    "MT": "MT",
+    "NV": "NV",
+    "OR": "OR",
+    "UT": "UT",
+    "WWA": "WWA",
+    "WY": "WY",
+    "MI": "MI",
+    "OH": "OH",
+    "WV": "WV",
+    "IL": "IL",
+    "IN": "IN",
+    "WI": "WI",
+    "AB": "AB",
+    "BC": "BC",
+    "GH": "ON",
+    "MB": "MB",
+    "NB": "NB",
+    "NL": "NL",
+    "NS": "NS",
+    "ONE": "ON",
+    "ONN": "ON",
+    "ONS": "ON",
+    "PE": "PE",
+    "QC": "QC",
+    "SK": "SK",
+    "TER": "TER"
+   },
+   "extras": {
+    "CO": "Colorado",
+    "IA": "Iowa",
+    "KS": "Kansas",
+    "MN": "Minnesota",
+    "MO": "Missouri",
+    "ND": "North Dakota",
+    "NE": "Nebraska",
+    "SD": "South Dakota",
+    "CT": "Connecticut",
+    "EMA": "Eastern Massachusetts",
+    "ME": "Maine",
+    "NH": "New Hampshire",
+    "RI": "Rhode Island",
+    "VT": "Vermont",
+    "WMA": "Western Massachusetts",
+    "ENY": "Eastern New York",
+    "NLI": "NYC-Long Island",
+    "NNJ": "Northern New Jersey",
+    "NNY": "Northern New York",
+    "SNJ": "Southern New Jersey",
+    "WNY": "Western New York",
+    "DE": "Delaware",
+    "EPA": "Eastern Pennsylvania",
+    "MDC": "Maryland-DC",
+    "WPA": "Western Pennsylvania",
+    "AL": "Alabama",
+    "GA": "Georgia",
+    "KY": "Kentucky",
+    "NC": "North Carolina",
+    "NFL": "Northern Florida",
+    "PR": "Puerto Rico (KP3/KP4)",
+    "SC": "South Carolina",
+    "SFL": "Southern Florida",
+    "TN": "Tennessee",
+    "VA": "Virginia",
+    "VI": "US Virgin Islands (KP2)",
+    "WCF": "West Central Florida",
+    "AR": "Arkansas",
+    "LA": "Louisiana",
+    "MS": "Mississippi",
+    "NM": "New Mexico",
+    "NTX": "North Texas",
+    "OK": "Oklahoma",
+    "STX": "South Texas",
+    "WTX": "West Texas",
+    "EB": "East Bay",
+    "LAX": "Los Angeles",
+    "ORG": "Orange",
+    "PAC": "Pacific (KH6 e Pacifico)",
+    "SB": "Santa Barbara",
+    "SCV": "Santa Clara Valley",
+    "SDG": "San Diego",
+    "SF": "San Francisco",
+    "SJV": "San Joaquin Valley",
+    "SV": "Sacramento Valley",
+    "AK": "Alaska (KL7)",
+    "AZ": "Arizona",
+    "EWA": "Eastern Washington",
+    "ID": "Idaho",
+    "MT": "Montana",
+    "NV": "Nevada",
+    "OR": "Oregon",
+    "UT": "Utah",
+    "WWA": "Western Washington",
+    "WY": "Wyoming",
+    "MI": "Michigan",
+    "OH": "Ohio",
+    "WV": "West Virginia",
+    "IL": "Illinois",
+    "IN": "Indiana",
+    "WI": "Wisconsin",
+    "AB": "Alberta",
+    "BC": "British Columbia",
+    "GH": "Ontario Golden Horseshoe",
+    "MB": "Manitoba",
+    "NB": "New Brunswick",
+    "NL": "Newfoundland and Labrador",
+    "NS": "Nova Scotia",
+    "ONE": "Ontario East",
+    "ONN": "Ontario North",
+    "ONS": "Ontario South",
+    "PE": "Prince Edward Island",
+    "QC": "Quebec",
+    "SK": "Saskatchewan",
+    "TER": "Territories (VY1, VE8, VY0)"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "SSCW.txt"
+   },
+   "chMatch": [
+    "^sscw"
+   ],
+   "rules": "https://www.arrl.org/sweepstakes"
+  },
+  {
+   "id": "ssssb",
+   "title": "Sweepstakes SSB",
+   "full": "ARRL November Sweepstakes SSB",
+   "fullEn": "ARRL November Sweepstakes SSB",
+   "n1mm": [
+    "SSSSB",
+    "ARRLSSSSB",
+    "ARRL-SS-SSB",
+    "ARRLSSPH",
+    "SWEEPSTAKES-SSB"
+   ],
+   "map": "sec",
+   "unit": "sezioni ARRL/RAC",
+   "unitOne": "sezione",
+   "unitEn": "ARRL/RAC sections",
+   "unitOneEn": "section",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KP",
+    "NP",
+    "WP"
+   ],
+   "exclude": [
+    "KG4",
+    "KC4",
+    "KC6"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "aliases": {
+    "NF": "NL",
+    "VO1": "NL",
+    "VO2": "NL",
+    "LB": "NL",
+    "PEI": "PE",
+    "YT": "TER",
+    "NT": "TER",
+    "NU": "TER",
+    "NWT": "TER",
+    "VE8": "TER",
+    "VY1": "TER",
+    "VY0": "TER",
+    "GTA": "GH",
+    "MD": "MDC",
+    "DC": "MDC",
+    "HI": "PAC",
+    "KH6": "PAC",
+    "KP4": "PR",
+    "KP2": "VI",
+    "PQ": "QC",
+    "NFLA": "NFL"
+   },
+   "groups": {
+    "CO": "CO",
+    "IA": "IA",
+    "KS": "KS",
+    "MN": "MN",
+    "MO": "MO",
+    "ND": "ND",
+    "NE": "NE",
+    "SD": "SD",
+    "CT": "CT",
+    "EMA": "EMA",
+    "ME": "ME",
+    "NH": "NH",
+    "RI": "RI",
+    "VT": "VT",
+    "WMA": "WMA",
+    "ENY": "ENY",
+    "NLI": "NLI",
+    "NNJ": "NNJ",
+    "NNY": "NNY",
+    "SNJ": "SNJ",
+    "WNY": "WNY",
+    "DE": "DE",
+    "EPA": "EPA",
+    "MDC": "MDC",
+    "WPA": "WPA",
+    "AL": "AL",
+    "GA": "GA",
+    "KY": "KY",
+    "NC": "NC",
+    "NFL": "NFL",
+    "PR": "",
+    "SC": "SC",
+    "SFL": "SFL",
+    "TN": "TN",
+    "VA": "VA",
+    "VI": "",
+    "WCF": "WCF",
+    "AR": "AR",
+    "LA": "LA",
+    "MS": "MS",
+    "NM": "NM",
+    "NTX": "NTX",
+    "OK": "OK",
+    "STX": "STX",
+    "WTX": "WTX",
+    "EB": "EB",
+    "LAX": "LAX",
+    "ORG": "ORG",
+    "PAC": "",
+    "SB": "SB",
+    "SCV": "SCV",
+    "SDG": "SDG",
+    "SF": "SF",
+    "SJV": "SJV",
+    "SV": "SV",
+    "AK": "",
+    "AZ": "AZ",
+    "EWA": "EWA",
+    "ID": "ID",
+    "MT": "MT",
+    "NV": "NV",
+    "OR": "OR",
+    "UT": "UT",
+    "WWA": "WWA",
+    "WY": "WY",
+    "MI": "MI",
+    "OH": "OH",
+    "WV": "WV",
+    "IL": "IL",
+    "IN": "IN",
+    "WI": "WI",
+    "AB": "AB",
+    "BC": "BC",
+    "GH": "ON",
+    "MB": "MB",
+    "NB": "NB",
+    "NL": "NL",
+    "NS": "NS",
+    "ONE": "ON",
+    "ONN": "ON",
+    "ONS": "ON",
+    "PE": "PE",
+    "QC": "QC",
+    "SK": "SK",
+    "TER": "TER"
+   },
+   "extras": {
+    "CO": "Colorado",
+    "IA": "Iowa",
+    "KS": "Kansas",
+    "MN": "Minnesota",
+    "MO": "Missouri",
+    "ND": "North Dakota",
+    "NE": "Nebraska",
+    "SD": "South Dakota",
+    "CT": "Connecticut",
+    "EMA": "Eastern Massachusetts",
+    "ME": "Maine",
+    "NH": "New Hampshire",
+    "RI": "Rhode Island",
+    "VT": "Vermont",
+    "WMA": "Western Massachusetts",
+    "ENY": "Eastern New York",
+    "NLI": "NYC-Long Island",
+    "NNJ": "Northern New Jersey",
+    "NNY": "Northern New York",
+    "SNJ": "Southern New Jersey",
+    "WNY": "Western New York",
+    "DE": "Delaware",
+    "EPA": "Eastern Pennsylvania",
+    "MDC": "Maryland-DC",
+    "WPA": "Western Pennsylvania",
+    "AL": "Alabama",
+    "GA": "Georgia",
+    "KY": "Kentucky",
+    "NC": "North Carolina",
+    "NFL": "Northern Florida",
+    "PR": "Puerto Rico (KP3/KP4)",
+    "SC": "South Carolina",
+    "SFL": "Southern Florida",
+    "TN": "Tennessee",
+    "VA": "Virginia",
+    "VI": "US Virgin Islands (KP2)",
+    "WCF": "West Central Florida",
+    "AR": "Arkansas",
+    "LA": "Louisiana",
+    "MS": "Mississippi",
+    "NM": "New Mexico",
+    "NTX": "North Texas",
+    "OK": "Oklahoma",
+    "STX": "South Texas",
+    "WTX": "West Texas",
+    "EB": "East Bay",
+    "LAX": "Los Angeles",
+    "ORG": "Orange",
+    "PAC": "Pacific (KH6 e Pacifico)",
+    "SB": "Santa Barbara",
+    "SCV": "Santa Clara Valley",
+    "SDG": "San Diego",
+    "SF": "San Francisco",
+    "SJV": "San Joaquin Valley",
+    "SV": "Sacramento Valley",
+    "AK": "Alaska (KL7)",
+    "AZ": "Arizona",
+    "EWA": "Eastern Washington",
+    "ID": "Idaho",
+    "MT": "Montana",
+    "NV": "Nevada",
+    "OR": "Oregon",
+    "UT": "Utah",
+    "WWA": "Western Washington",
+    "WY": "Wyoming",
+    "MI": "Michigan",
+    "OH": "Ohio",
+    "WV": "West Virginia",
+    "IL": "Illinois",
+    "IN": "Indiana",
+    "WI": "Wisconsin",
+    "AB": "Alberta",
+    "BC": "British Columbia",
+    "GH": "Ontario Golden Horseshoe",
+    "MB": "Manitoba",
+    "NB": "New Brunswick",
+    "NL": "Newfoundland and Labrador",
+    "NS": "Nova Scotia",
+    "ONE": "Ontario East",
+    "ONN": "Ontario North",
+    "ONS": "Ontario South",
+    "PE": "Prince Edward Island",
+    "QC": "Quebec",
+    "SK": "Saskatchewan",
+    "TER": "Territories (VY1, VE8, VY0)"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "SSSSB.txt"
+   },
+   "chMatch": [
+    "^ssssb"
+   ],
+   "rules": "https://www.arrl.org/sweepstakes"
+  },
+  {
+   "id": "arrl160",
+   "title": "ARRL 160 m",
+   "full": "ARRL 160-Meter Contest",
+   "fullEn": "ARRL 160-Meter Contest",
+   "n1mm": [
+    "ARRL160",
+    "ARRL-160",
+    "ARRL160M"
+   ],
+   "map": "sec",
+   "unit": "sezioni ARRL/RAC",
+   "unitOne": "sezione",
+   "unitEn": "ARRL/RAC sections",
+   "unitOneEn": "section",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KP",
+    "NP",
+    "WP"
+   ],
+   "exclude": [
+    "KG4",
+    "KC4",
+    "KC6"
+   ],
+   "bands": [
+    160
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "aliases": {
+    "NF": "NL",
+    "VO1": "NL",
+    "VO2": "NL",
+    "LB": "NL",
+    "PEI": "PE",
+    "YT": "TER",
+    "NT": "TER",
+    "NU": "TER",
+    "NWT": "TER",
+    "VE8": "TER",
+    "VY1": "TER",
+    "VY0": "TER",
+    "GTA": "GH",
+    "MD": "MDC",
+    "DC": "MDC",
+    "HI": "PAC",
+    "KH6": "PAC",
+    "KP4": "PR",
+    "KP2": "VI",
+    "PQ": "QC",
+    "NFLA": "NFL"
+   },
+   "groups": {
+    "CO": "CO",
+    "IA": "IA",
+    "KS": "KS",
+    "MN": "MN",
+    "MO": "MO",
+    "ND": "ND",
+    "NE": "NE",
+    "SD": "SD",
+    "CT": "CT",
+    "EMA": "EMA",
+    "ME": "ME",
+    "NH": "NH",
+    "RI": "RI",
+    "VT": "VT",
+    "WMA": "WMA",
+    "ENY": "ENY",
+    "NLI": "NLI",
+    "NNJ": "NNJ",
+    "NNY": "NNY",
+    "SNJ": "SNJ",
+    "WNY": "WNY",
+    "DE": "DE",
+    "EPA": "EPA",
+    "MDC": "MDC",
+    "WPA": "WPA",
+    "AL": "AL",
+    "GA": "GA",
+    "KY": "KY",
+    "NC": "NC",
+    "NFL": "NFL",
+    "PR": "",
+    "SC": "SC",
+    "SFL": "SFL",
+    "TN": "TN",
+    "VA": "VA",
+    "VI": "",
+    "WCF": "WCF",
+    "AR": "AR",
+    "LA": "LA",
+    "MS": "MS",
+    "NM": "NM",
+    "NTX": "NTX",
+    "OK": "OK",
+    "STX": "STX",
+    "WTX": "WTX",
+    "EB": "EB",
+    "LAX": "LAX",
+    "ORG": "ORG",
+    "PAC": "",
+    "SB": "SB",
+    "SCV": "SCV",
+    "SDG": "SDG",
+    "SF": "SF",
+    "SJV": "SJV",
+    "SV": "SV",
+    "AK": "",
+    "AZ": "AZ",
+    "EWA": "EWA",
+    "ID": "ID",
+    "MT": "MT",
+    "NV": "NV",
+    "OR": "OR",
+    "UT": "UT",
+    "WWA": "WWA",
+    "WY": "WY",
+    "MI": "MI",
+    "OH": "OH",
+    "WV": "WV",
+    "IL": "IL",
+    "IN": "IN",
+    "WI": "WI",
+    "AB": "AB",
+    "BC": "BC",
+    "GH": "ON",
+    "MB": "MB",
+    "NB": "NB",
+    "NL": "NL",
+    "NS": "NS",
+    "ONE": "ON",
+    "ONN": "ON",
+    "ONS": "ON",
+    "PE": "PE",
+    "QC": "QC",
+    "SK": "SK",
+    "TER": "TER"
+   },
+   "extras": {
+    "CO": "Colorado",
+    "IA": "Iowa",
+    "KS": "Kansas",
+    "MN": "Minnesota",
+    "MO": "Missouri",
+    "ND": "North Dakota",
+    "NE": "Nebraska",
+    "SD": "South Dakota",
+    "CT": "Connecticut",
+    "EMA": "Eastern Massachusetts",
+    "ME": "Maine",
+    "NH": "New Hampshire",
+    "RI": "Rhode Island",
+    "VT": "Vermont",
+    "WMA": "Western Massachusetts",
+    "ENY": "Eastern New York",
+    "NLI": "NYC-Long Island",
+    "NNJ": "Northern New Jersey",
+    "NNY": "Northern New York",
+    "SNJ": "Southern New Jersey",
+    "WNY": "Western New York",
+    "DE": "Delaware",
+    "EPA": "Eastern Pennsylvania",
+    "MDC": "Maryland-DC",
+    "WPA": "Western Pennsylvania",
+    "AL": "Alabama",
+    "GA": "Georgia",
+    "KY": "Kentucky",
+    "NC": "North Carolina",
+    "NFL": "Northern Florida",
+    "PR": "Puerto Rico (KP3/KP4)",
+    "SC": "South Carolina",
+    "SFL": "Southern Florida",
+    "TN": "Tennessee",
+    "VA": "Virginia",
+    "VI": "US Virgin Islands (KP2)",
+    "WCF": "West Central Florida",
+    "AR": "Arkansas",
+    "LA": "Louisiana",
+    "MS": "Mississippi",
+    "NM": "New Mexico",
+    "NTX": "North Texas",
+    "OK": "Oklahoma",
+    "STX": "South Texas",
+    "WTX": "West Texas",
+    "EB": "East Bay",
+    "LAX": "Los Angeles",
+    "ORG": "Orange",
+    "PAC": "Pacific (KH6 e Pacifico)",
+    "SB": "Santa Barbara",
+    "SCV": "Santa Clara Valley",
+    "SDG": "San Diego",
+    "SF": "San Francisco",
+    "SJV": "San Joaquin Valley",
+    "SV": "Sacramento Valley",
+    "AK": "Alaska (KL7)",
+    "AZ": "Arizona",
+    "EWA": "Eastern Washington",
+    "ID": "Idaho",
+    "MT": "Montana",
+    "NV": "Nevada",
+    "OR": "Oregon",
+    "UT": "Utah",
+    "WWA": "Western Washington",
+    "WY": "Wyoming",
+    "MI": "Michigan",
+    "OH": "Ohio",
+    "WV": "West Virginia",
+    "IL": "Illinois",
+    "IN": "Indiana",
+    "WI": "Wisconsin",
+    "AB": "Alberta",
+    "BC": "British Columbia",
+    "GH": "Ontario Golden Horseshoe",
+    "MB": "Manitoba",
+    "NB": "New Brunswick",
+    "NL": "Newfoundland and Labrador",
+    "NS": "Nova Scotia",
+    "ONE": "Ontario East",
+    "ONN": "Ontario North",
+    "ONS": "Ontario South",
+    "PE": "Prince Edward Island",
+    "QC": "Quebec",
+    "SK": "Saskatchewan",
+    "TER": "Territories (VY1, VE8, VY0)"
+   },
+   "localNote": "Stazione W/VE: contano anche i paesi DXCC (una volta nel contest).",
+   "localNoteEn": "W/VE station: DXCC entities count too (once per contest).",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "ARRL160.txt"
+   },
+   "chMatch": [
+    "^arrl-?160"
+   ],
+   "rules": "https://www.arrl.org/160-meter"
+  },
+  {
+   "id": "nasprintcw",
+   "title": "NA Sprint CW",
+   "full": "North American Sprint CW",
+   "fullEn": "North American Sprint CW",
+   "n1mm": [
+    "SPRINTCW",
+    "NASPRINTCW",
+    "NA-SPRINT-CW"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    80,
+    40,
+    20
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC",
+    "LB": "NL",
+    "VO2": "NL",
+    "LAB": "NL"
+   },
+   "extras": {
+    "AK": "Alaska (KL7)",
+    "HI": "Hawaii (KH6)"
+   },
+   "localNote": "Stazione nordamericana: contano anche gli altri paesi del Nord America (una volta).",
+   "localNoteEn": "North American station: other North American countries count too (once).",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "SPRINTCW.txt"
+   },
+   "chMatch": [
+    "^sprintcw"
+   ],
+   "rules": "https://ncjweb.com/north-american-sprint/"
+  },
+  {
+   "id": "nasprintssb",
+   "title": "NA Sprint SSB",
+   "full": "North American Sprint SSB",
+   "fullEn": "North American Sprint SSB",
+   "n1mm": [
+    "SPRINTSSB",
+    "NASPRINTSSB",
+    "NA-SPRINT-SSB",
+    "SPRINTPH"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    80,
+    40,
+    20
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC",
+    "LB": "NL",
+    "VO2": "NL",
+    "LAB": "NL"
+   },
+   "extras": {
+    "AK": "Alaska (KL7)",
+    "HI": "Hawaii (KH6)"
+   },
+   "localNote": "Stazione nordamericana: contano anche gli altri paesi del Nord America (una volta).",
+   "localNoteEn": "North American station: other North American countries count too (once).",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "SPRINTSSB.txt"
+   },
+   "chMatch": [
+    "^sprintssb"
+   ],
+   "rules": "https://ncjweb.com/north-american-sprint/"
+  },
+  {
+   "id": "nasprintrtty",
+   "title": "NA Sprint RTTY",
+   "full": "North American Sprint RTTY",
+   "fullEn": "North American Sprint RTTY",
+   "n1mm": [
+    "SPRINTRTTY",
+    "NASPRINTRTTY",
+    "NA-SPRINT-RTTY"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    80,
+    40,
+    20
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "aliases": {
+    "VO1": "NL",
+    "NF": "NL",
+    "NFL": "NL",
+    "PEI": "PE",
+    "VY2": "PE",
+    "NWT": "NT",
+    "VE8": "NT",
+    "VY1": "YT",
+    "YUK": "YT",
+    "VY0": "NU",
+    "VE1": "NS",
+    "VE9": "NB",
+    "VE2": "QC",
+    "PQ": "QC",
+    "VE3": "ON",
+    "VE4": "MB",
+    "VE5": "SK",
+    "VE6": "AB",
+    "VE7": "BC",
+    "LB": "NL",
+    "VO2": "NL",
+    "LAB": "NL"
+   },
+   "extras": {
+    "AK": "Alaska (KL7)",
+    "HI": "Hawaii (KH6)"
+   },
+   "localNote": "Stazione nordamericana: contano anche gli altri paesi del Nord America (una volta).",
+   "localNoteEn": "North American station: other North American countries count too (once).",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "SPRINTRTTY.txt"
+   },
+   "chMatch": [
+    "^sprintrtty"
+   ],
+   "rules": "https://ncjweb.com/north-american-sprint/"
+  },
+  {
+   "id": "rus160",
+   "title": "Russian 160 m",
+   "full": "Russian 160 m Contest",
+   "fullEn": "Russian 160 m Contest",
+   "n1mm": [
+    "RUSSIAN160",
+    "RUS160",
+    "RUSSIAN-160",
+    "R160"
+   ],
+   "map": "ru",
+   "unit": "oblast",
+   "unitOne": "oblast",
+   "unitEn": "oblasts",
+   "unitOneEn": "oblast",
+   "prefixes": [
+    "R",
+    "UA",
+    "UB",
+    "UC",
+    "UD",
+    "UE",
+    "UF",
+    "UG",
+    "UH",
+    "UI"
+   ],
+   "exclude": [],
+   "bands": [
+    160
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "mode",
+    "local": "mode"
+   },
+   "extras": {
+    "FJ": "Terra di Francesco Giuseppe (RI1FJ)",
+    "AN": "Stazioni russe in Antartide (RI1AN)"
+   },
+   "rules": "https://srr.ru/",
+   "chMatch": [
+    "^russian-?160",
+    "^rus-?160"
+   ],
+   "rare": "FJ AN HE DO LU ZP TU IN CK NO GA MG KM CN DA BU EA SE",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "RUSSIAN160.txt"
+   },
+   "localNote": "Contano anche i paesi DXCC/WAE, separati per CW e SSB.",
+   "localNoteEn": "DXCC/WAE entities count too, separately on CW and SSB."
+  },
+  {
+   "id": "eapsk63",
+   "title": "EA PSK63",
+   "full": "EA PSK63 Contest",
+   "n1mm": [
+    "EAPSK63",
+    "EA-PSK",
+    "EA-PSK63",
+    "EAPSK"
+   ],
+   "map": "es",
+   "unit": "province",
+   "unitOne": "provincia",
+   "prefixes": [
+    "EA",
+    "EB",
+    "EC",
+    "ED",
+    "EE",
+    "EF",
+    "EG",
+    "EH",
+    "AM",
+    "AN",
+    "AO"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "PSK"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "aliases": {
+    "OR": "OU",
+    "PM": "IB",
+    "BAL": "IB"
+   },
+   "extras": {
+    "HQ": "EA4URE (sede URE, passa HQ)"
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "EAPSK63.txt"
+   },
+   "rules": "https://concursos.ure.es/en/eapsk63",
+   "fullEn": "EA PSK63 Contest",
+   "unitEn": "provinces",
+   "unitOneEn": "province",
+   "chMatch": [
+    "^ea-?psk"
+   ],
+   "rare": "HQ",
+   "rareSource": "EA4URE vale come moltiplicatore per tutti"
+  },
+  {
+   "id": "spdxrtty",
+   "title": "SP DX RTTY",
+   "full": "SP DX RTTY Contest",
+   "n1mm": [
+    "SPDXRTTY",
+    "SPDX-RTTY"
+   ],
+   "map": "pl",
+   "unit": "voivodati",
+   "unitOne": "voivodato",
+   "prefixes": [
+    "SP",
+    "SQ",
+    "SO",
+    "SN",
+    "SR",
+    "3Z",
+    "HF"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contano anche i paesi DXCC (per banda) e i continenti (una volta).",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "SPDXrtty.txt"
+   },
+   "rules": "https://www.qsl.net/contest_ari/reg_spdxrtty.html",
+   "fullEn": "SP DX RTTY Contest",
+   "unitEn": "voivodeships",
+   "unitOneEn": "voivodeship",
+   "localNoteEn": "DXCC entities (per band) and continents (once) count too.",
+   "chMatch": [
+    "^spdxrtty",
+    "^spdx-?rtty"
+   ],
+   "rare": "U O B",
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+  },
+  {
+   "id": "cqwwcw",
+   "title": "CQ WW CW",
+   "full": "CQ World Wide DX Contest CW",
+   "fullEn": "CQ World Wide DX Contest CW",
+   "n1mm": [
+    "CQWWCW",
+    "CQ-WW-CW"
+   ],
+   "map": "cqz",
+   "unit": "zone CQ",
+   "unitOne": "zona CQ",
+   "unitEn": "CQ zones",
+   "unitOneEn": "CQ zone",
+   "world": "cq",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Valgono anche i paesi DXCC/WAE (per banda): non sono sulla mappa, la mappa mostra le zone CQ.",
+   "localNoteEn": "DXCC/WAE countries count too (per band): they are not on the map, the map shows CQ zones.",
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Multi-single: restare almeno 10 minuti su una banda (massimo 8 cambi banda all'ora)."
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "CQWWCW.txt"
+   },
+   "chMatch": [
+    "^cqww-?cw"
+   ],
+   "rules": "https://cqww.com/rules/"
+  },
+  {
+   "id": "cqwwssb",
+   "title": "CQ WW SSB",
+   "full": "CQ World Wide DX Contest SSB",
+   "fullEn": "CQ World Wide DX Contest SSB",
+   "n1mm": [
+    "CQWWSSB",
+    "CQ-WW-SSB"
+   ],
+   "map": "cqz",
+   "unit": "zone CQ",
+   "unitOne": "zona CQ",
+   "unitEn": "CQ zones",
+   "unitOneEn": "CQ zone",
+   "world": "cq",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Valgono anche i paesi DXCC/WAE (per banda): non sono sulla mappa, la mappa mostra le zone CQ.",
+   "localNoteEn": "DXCC/WAE countries count too (per band): they are not on the map, the map shows CQ zones.",
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Multi-single: restare almeno 10 minuti su una banda (massimo 8 cambi banda all'ora)."
+   },
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "CQWWSSB.txt"
+   },
+   "chMatch": [
+    "^cqww-?ssb"
+   ],
+   "rules": "https://cqww.com/rules/"
+  },
+  {
+   "id": "cqwwrttyz",
+   "title": "CQ WW RTTY (zone)",
+   "full": "CQ World Wide RTTY DX Contest – zone CQ",
+   "fullEn": "CQ World Wide RTTY DX Contest – zone CQ",
+   "n1mm": [
+    "CQWWRTTY-ZONES"
+   ],
+   "map": "cqz",
+   "unit": "zone CQ",
+   "unitOne": "zona CQ",
+   "unitEn": "CQ zones",
+   "unitOneEn": "CQ zone",
+   "world": "cq",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Vista delle zone CQ. Per stati USA e province VE scegli «CQ WW RTTY». Valgono anche i paesi DXCC.",
+   "localNoteEn": "CQ zone view. For US states and VE provinces choose «CQ WW RTTY». DXCC countries count too.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "CQWWRTTY.txt"
+   },
+   "chMatch": [
+    "^cqwwrtty"
+   ],
+   "rules": "https://cqwwrtty.com/rules.htm"
+  },
+  {
+   "id": "iaru",
+   "title": "IARU HF",
+   "full": "IARU HF World Championship",
+   "fullEn": "IARU HF World Championship",
+   "n1mm": [
+    "IARU",
+    "IARU-HF",
+    "IARUHF"
+   ],
+   "map": "ituz",
+   "unit": "zone ITU",
+   "unitOne": "zona ITU",
+   "unitEn": "ITU zones",
+   "unitOneEn": "ITU zone",
+   "world": "itu",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Valgono anche le stazioni HQ delle associazioni IARU e gli ufficiali IARU (per banda): non sono sulla mappa.",
+   "localNoteEn": "IARU society HQ stations and IARU officials count too (per band): they are not on the map.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "IARU.txt"
+   },
+   "chMatch": [
+    "^iaru"
+   ],
+   "rules": "https://www.arrl.org/iaru-hf-championship"
+  },
+  {
+   "id": "cqwwcwc",
+   "title": "CQ WW CW · DXCC",
+   "full": "CQ World Wide DX Contest CW (paesi DXCC)",
+   "fullEn": "CQ World Wide DX Contest CW (countries)",
+   "n1mm": [],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Mappa dei paesi DXCC (per banda). Le entità solo WAE (IT9, GM/s, IG9, 4U1V, JW/b) contano come paese della loro entità DXCC; le zone CQ sono nella mappa \"CQ WW\".",
+   "localNoteEn": "DXCC country map (per band). WAE-only entities (IT9, GM/s, IG9, 4U1V, JW/b) are shown as their DXCC entity; CQ zones are on the \"CQ WW\" map.",
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Multi-single: restare almeno 10 minuti su una banda (massimo 8 cambi banda all'ora)."
+   },
+   "rules": "https://cqww.com/rules/",
+   "aliases": {
+    "IT9": "I",
+    "IG9": "I",
+    "GM/S": "GM",
+    "JW/B": "JW",
+    "TA1": "TA",
+    "4U1V": "OE"
+   },
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)"
+  },
+  {
+   "id": "cqwwssbc",
+   "title": "CQ WW SSB · DXCC",
+   "full": "CQ World Wide DX Contest SSB (paesi DXCC)",
+   "fullEn": "CQ World Wide DX Contest SSB (countries)",
+   "n1mm": [],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Mappa dei paesi DXCC (per banda). Le entità solo WAE (IT9, GM/s, IG9, 4U1V, JW/b) contano come paese della loro entità DXCC; le zone CQ sono nella mappa \"CQ WW\".",
+   "localNoteEn": "DXCC country map (per band). WAE-only entities (IT9, GM/s, IG9, 4U1V, JW/b) are shown as their DXCC entity; CQ zones are on the \"CQ WW\" map.",
+   "bandChange": {
+    "minutes": 10,
+    "who": "MULTI-ONE",
+    "role": "any",
+    "note": "Multi-single: restare almeno 10 minuti su una banda (massimo 8 cambi banda all'ora)."
+   },
+   "rules": "https://cqww.com/rules/",
+   "aliases": {
+    "IT9": "I",
+    "IG9": "I",
+    "GM/S": "GM",
+    "JW/B": "JW",
+    "TA1": "TA",
+    "4U1V": "OE"
+   },
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)"
+  },
+  {
+   "id": "dxcc",
+   "title": "DXCC",
+   "full": "Paesi DXCC (qualsiasi contest)",
+   "fullEn": "DXCC countries (any contest)",
+   "n1mm": [],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    30,
+    20,
+    17,
+    15,
+    12,
+    10,
+    6
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "DIGI"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Mappa generica dei paesi DXCC: si sceglie a mano e vale per qualunque contest o per il traffico DX.",
+   "localNoteEn": "Generic DXCC country map: pick it manually, it works with any contest or everyday DX.",
+   "rules": "https://www.arrl.org/dxcc",
+   "aliases": {
+    "IT9": "I",
+    "IG9": "I",
+    "GM/S": "GM",
+    "JW/B": "JW",
+    "TA1": "TA",
+    "4U1V": "OE"
+   },
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)"
+  },
+  {
+   "id": "qp_al",
+   "title": "Alabama QP",
+   "full": "Alabama QSO Party",
+   "fullEn": "Alabama QSO Party",
+   "n1mm": [
+    "QSOP_AL",
+    "AL-QSO-PARTY"
+   ],
+   "map": "qp_alqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "mode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_AL.txt"
+   },
+   "chMatch": [
+    "^qsop_al"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_ar",
+   "title": "Arkansas QP",
+   "full": "Arkansas QSO Party",
+   "fullEn": "Arkansas QSO Party",
+   "n1mm": [
+    "QSOP_AR",
+    "AR-QSO-PARTY"
+   ],
+   "map": "qp_arqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_AR.txt"
+   },
+   "chMatch": [
+    "^qsop_ar"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_az",
+   "title": "Arizona QP",
+   "full": "Arizona QSO Party",
+   "fullEn": "Arizona QSO Party",
+   "n1mm": [
+    "QSOP_AZ",
+    "AZ-QSO-PARTY"
+   ],
+   "map": "qp_azqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_AZ.txt"
+   },
+   "chMatch": [
+    "^qsop_az"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_co",
+   "title": "Colorado QP",
+   "full": "Colorado QSO Party",
+   "fullEn": "Colorado QSO Party",
+   "n1mm": [
+    "QSOP_CO",
+    "COQP"
+   ],
+   "map": "qp_coqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "mode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_CO.txt"
+   },
+   "chMatch": [
+    "^qsop_co"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_ca",
+   "title": "California QP",
+   "full": "California QSO Party",
+   "fullEn": "California QSO Party",
+   "n1mm": [
+    "QSOP_CA",
+    "CA-QSO-PARTY"
+   ],
+   "map": "qp_cqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_CA.txt"
+   },
+   "chMatch": [
+    "^qsop_ca"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_de",
+   "title": "Delaware QP",
+   "full": "Delaware QSO Party",
+   "fullEn": "Delaware QSO Party",
+   "n1mm": [
+    "QSOP_DE",
+    "DE-QSO-PARTY"
+   ],
+   "map": "qp_deqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_DE.txt"
+   },
+   "chMatch": [
+    "^qsop_de"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_fl",
+   "title": "Florida QP",
+   "full": "Florida QSO Party",
+   "fullEn": "Florida QSO Party",
+   "n1mm": [
+    "QSOP_FL",
+    "FCG-FQP"
+   ],
+   "map": "qp_fqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "mode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_FL.txt"
+   },
+   "chMatch": [
+    "^qsop_fl"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_ga",
+   "title": "Georgia QP",
+   "full": "Georgia QSO Party",
+   "fullEn": "Georgia QSO Party",
+   "n1mm": [
+    "QSOP_GA",
+    "GA-QSO-PARTY"
+   ],
+   "map": "qp_gaqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "mode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_GA.txt"
+   },
+   "chMatch": [
+    "^qsop_ga"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_ia",
+   "title": "Iowa QP",
+   "full": "Iowa QSO Party",
+   "fullEn": "Iowa QSO Party",
+   "n1mm": [
+    "QSOP_IA",
+    "IAQP"
+   ],
+   "map": "qp_iaqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_IA.txt"
+   },
+   "chMatch": [
+    "^qsop_ia"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_id",
+   "title": "Idaho QP",
+   "full": "Idaho QSO Party",
+   "fullEn": "Idaho QSO Party",
+   "n1mm": [
+    "QSOP_ID",
+    "ID-QSO-PARTY"
+   ],
+   "map": "qp_idqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "mode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_ID.txt"
+   },
+   "chMatch": [
+    "^qsop_id"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_il",
+   "title": "Illinois QP",
+   "full": "Illinois QSO Party",
+   "fullEn": "Illinois QSO Party",
+   "n1mm": [
+    "QSOP_IL",
+    "IL-QSO-PARTY"
+   ],
+   "map": "qp_ilqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_IL.txt"
+   },
+   "chMatch": [
+    "^qsop_il"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_in7qpe",
+   "title": "Combined: Indiana + 7th Call Area + New England + Delaware",
+   "full": "Combined: Indiana + 7th Call Area + New England + Delaware",
+   "fullEn": "Combined: Indiana + 7th Call Area + New England + Delaware",
+   "n1mm": [
+    "QSOP_IN7QPE",
+    "IN7QPNE"
+   ],
+   "map": "qp_in7qpne",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_IN7QPE.txt"
+   },
+   "chMatch": [
+    "^qsop_in7qpe"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true,
+   "extras": {
+    "CTCAP": "Capital Region (CT)",
+    "CTGBR": "Greater Bridgeport (CT)",
+    "CTLCR": "Lower CT River (CT)",
+    "CTNAU": "Naugatuck Valley (CT)",
+    "CTNOE": "Northeastern (CT)",
+    "CTNOW": "Northwest Hills (CT)",
+    "CTSOC": "South Central (CT)",
+    "CTSOE": "Southeastern (CT)",
+    "CTWES": "Western (CT)"
+   }
+  },
+  {
+   "id": "qp_in",
+   "title": "Indiana QP",
+   "full": "Indiana QSO Party",
+   "fullEn": "Indiana QSO Party",
+   "n1mm": [
+    "QSOP_IN",
+    "IN-QSO-PARTY"
+   ],
+   "map": "qp_inqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "mode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_IN.txt"
+   },
+   "chMatch": [
+    "^qsop_in"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_ks",
+   "title": "Kansas QP",
+   "full": "Kansas QSO Party",
+   "fullEn": "Kansas QSO Party",
+   "n1mm": [
+    "QSOP_KS",
+    "KS-QSO-PARTY"
+   ],
+   "map": "qp_ksqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_KS.txt"
+   },
+   "chMatch": [
+    "^qsop_ks"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_ky",
+   "title": "Kentucky QP",
+   "full": "Kentucky QSO Party",
+   "fullEn": "Kentucky QSO Party",
+   "n1mm": [
+    "QSOP_KY",
+    "KYQP"
+   ],
+   "map": "qp_kyqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_KY.txt"
+   },
+   "chMatch": [
+    "^qsop_ky"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_la",
+   "title": "Louisiana QP",
+   "full": "Louisiana QSO Party",
+   "fullEn": "Louisiana QSO Party",
+   "n1mm": [
+    "QSOP_LA",
+    "LA-QSO-PARTY"
+   ],
+   "map": "qp_laqp",
+   "unit": "parrocchie",
+   "unitOne": "parrocchia",
+   "unitEn": "parishes",
+   "unitOneEn": "parish",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_LA.txt"
+   },
+   "chMatch": [
+    "^qsop_la"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_md",
+   "title": "Maryland-DC QP",
+   "full": "Maryland-DC QSO Party",
+   "fullEn": "Maryland-DC QSO Party",
+   "n1mm": [
+    "QSOP_MD",
+    "MDC-QSO-PARTY"
+   ],
+   "map": "qp_mdc",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_MD.txt"
+   },
+   "chMatch": [
+    "^qsop_md"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_me",
+   "title": "Maine QP",
+   "full": "Maine QSO Party",
+   "fullEn": "Maine QSO Party",
+   "n1mm": [
+    "QSOP_ME",
+    "ME-QSO-PARTY"
+   ],
+   "map": "qp_meqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_ME.txt"
+   },
+   "chMatch": [
+    "^qsop_me"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_mi",
+   "title": "Michigan QP",
+   "full": "Michigan QSO Party",
+   "fullEn": "Michigan QSO Party",
+   "n1mm": [
+    "QSOP_MI",
+    "MI-QSO-PARTY"
+   ],
+   "map": "qp_miqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "mode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_MI.txt"
+   },
+   "chMatch": [
+    "^qsop_mi"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_mn",
+   "title": "Minnesota QP",
+   "full": "Minnesota QSO Party",
+   "fullEn": "Minnesota QSO Party",
+   "n1mm": [
+    "QSOP_MN",
+    "MN-QSO-PARTY"
+   ],
+   "map": "qp_mnqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_MN.txt"
+   },
+   "chMatch": [
+    "^qsop_mn"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_mo",
+   "title": "Missouri QP",
+   "full": "Missouri QSO Party",
+   "fullEn": "Missouri QSO Party",
+   "n1mm": [
+    "QSOP_MO",
+    "MO-QSO-PARTY"
+   ],
+   "map": "qp_moqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_MO.txt"
+   },
+   "chMatch": [
+    "^qsop_mo"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_ms",
+   "title": "Mississippi QP",
+   "full": "Mississippi QSO Party",
+   "fullEn": "Mississippi QSO Party",
+   "n1mm": [
+    "QSOP_MS",
+    "MS-QSO-PARTY"
+   ],
+   "map": "qp_msqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_MS.txt"
+   },
+   "chMatch": [
+    "^qsop_ms"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_nc",
+   "title": "North Carolina QP",
+   "full": "North Carolina QSO Party",
+   "fullEn": "North Carolina QSO Party",
+   "n1mm": [
+    "QSOP_NC",
+    "NC-QSO-PARTY"
+   ],
+   "map": "qp_ncqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_NC.txt"
+   },
+   "chMatch": [
+    "^qsop_nc"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_nd",
+   "title": "North Dakota QP",
+   "full": "North Dakota QSO Party",
+   "fullEn": "North Dakota QSO Party",
+   "n1mm": [
+    "QSOP_ND",
+    "ND-QSO-PARTY"
+   ],
+   "map": "qp_ndqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_ND.txt"
+   },
+   "chMatch": [
+    "^qsop_nd"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_ne",
+   "title": "Nebraska QP",
+   "full": "Nebraska QSO Party",
+   "fullEn": "Nebraska QSO Party",
+   "n1mm": [
+    "QSOP_NE",
+    "NE-QSO-PARTY"
+   ],
+   "map": "qp_neqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_NE.txt"
+   },
+   "chMatch": [
+    "^qsop_ne"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_newe",
+   "title": "New England QP",
+   "full": "New England QSO Party",
+   "fullEn": "New England QSO Party",
+   "n1mm": [
+    "QSOP_NEWE",
+    "NEQP"
+   ],
+   "map": "qp_newenglandqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_NEWE.txt"
+   },
+   "chMatch": [
+    "^qsop_newe"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true,
+   "extras": {
+    "CTCAP": "Capital Region (CT)",
+    "CTGBR": "Greater Bridgeport (CT)",
+    "CTLCR": "Lower CT River (CT)",
+    "CTNAU": "Naugatuck Valley (CT)",
+    "CTNOE": "Northeastern (CT)",
+    "CTNOW": "Northwest Hills (CT)",
+    "CTSOC": "South Central (CT)",
+    "CTSOE": "Southeastern (CT)",
+    "CTWES": "Western (CT)"
+   }
+  },
+  {
+   "id": "qp_nh",
+   "title": "New Hampshire QP",
+   "full": "New Hampshire QSO Party",
+   "fullEn": "New Hampshire QSO Party",
+   "n1mm": [
+    "QSOP_NH",
+    "NH-QSO-PARTY"
+   ],
+   "map": "qp_nhqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_NH.txt"
+   },
+   "chMatch": [
+    "^qsop_nh"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_nj",
+   "title": "New Jersey QP",
+   "full": "New Jersey QSO Party",
+   "fullEn": "New Jersey QSO Party",
+   "n1mm": [
+    "QSOP_NJ",
+    "NJQP"
+   ],
+   "map": "qp_njqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_NJ.txt"
+   },
+   "chMatch": [
+    "^qsop_nj"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_nm",
+   "title": "New Mexico QP",
+   "full": "New Mexico QSO Party",
+   "fullEn": "New Mexico QSO Party",
+   "n1mm": [
+    "QSOP_NM",
+    "NM-QSO-PARTY"
+   ],
+   "map": "qp_nmqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_NM.txt"
+   },
+   "chMatch": [
+    "^qsop_nm"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_ny",
+   "title": "New York QP",
+   "full": "New York QSO Party",
+   "fullEn": "New York QSO Party",
+   "n1mm": [
+    "QSOP_NY",
+    "NY-QSO-PARTY"
+   ],
+   "map": "qp_nyqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_NY.txt"
+   },
+   "chMatch": [
+    "^qsop_ny"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_oh",
+   "title": "Ohio QP",
+   "full": "Ohio QSO Party",
+   "fullEn": "Ohio QSO Party",
+   "n1mm": [
+    "QSOP_OH",
+    "MRRC-OHQP"
+   ],
+   "map": "qp_ohqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "mode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_OH.txt"
+   },
+   "chMatch": [
+    "^qsop_oh"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_ok",
+   "title": "Oklahoma QP",
+   "full": "Oklahoma QSO Party",
+   "fullEn": "Oklahoma QSO Party",
+   "n1mm": [
+    "QSOP_OK",
+    "OK-QSO-PARTY"
+   ],
+   "map": "qp_okqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_OK.txt"
+   },
+   "chMatch": [
+    "^qsop_ok"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_pa",
+   "title": "Pennsylvania QP",
+   "full": "Pennsylvania QSO Party",
+   "fullEn": "Pennsylvania QSO Party",
+   "n1mm": [
+    "QSOP_PA",
+    "PA-QSO-PARTY"
+   ],
+   "map": "qp_paqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_PA.txt"
+   },
+   "chMatch": [
+    "^qsop_pa"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_sc",
+   "title": "South Carolina QP",
+   "full": "South Carolina QSO Party",
+   "fullEn": "South Carolina QSO Party",
+   "n1mm": [
+    "QSOP_SC",
+    "SC-QSO-PARTY"
+   ],
+   "map": "qp_scqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_SC.txt"
+   },
+   "chMatch": [
+    "^qsop_sc"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_sd",
+   "title": "South Dakota QP",
+   "full": "South Dakota QSO Party",
+   "fullEn": "South Dakota QSO Party",
+   "n1mm": [
+    "QSOP_SD",
+    "SDQSOP"
+   ],
+   "map": "qp_sdqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_SD.txt"
+   },
+   "chMatch": [
+    "^qsop_sd"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_7qp",
+   "title": "7th Call Area QP",
+   "full": "7th Call Area QSO Party",
+   "fullEn": "7th Call Area QSO Party",
+   "n1mm": [
+    "QSOP_7QP",
+    "7QP"
+   ],
+   "map": "qp_sevenqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_7QP.txt"
+   },
+   "chMatch": [
+    "^qsop_7qp"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_tn",
+   "title": "Tennessee QP",
+   "full": "Tennessee QSO Party",
+   "fullEn": "Tennessee QSO Party",
+   "n1mm": [
+    "QSOP_TN",
+    "TN-QSO-PARTY"
+   ],
+   "map": "qp_tnqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_TN.txt"
+   },
+   "chMatch": [
+    "^qsop_tn"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_tx",
+   "title": "Texas QP",
+   "full": "Texas QSO Party",
+   "fullEn": "Texas QSO Party",
+   "n1mm": [
+    "QSOP_TX",
+    "TX-QSO-PARTY"
+   ],
+   "map": "qp_tqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_TX.txt"
+   },
+   "chMatch": [
+    "^qsop_tx"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_va",
+   "title": "Virginia QP",
+   "full": "Virginia QSO Party",
+   "fullEn": "Virginia QSO Party",
+   "n1mm": [
+    "QSOP_VA",
+    "VA-QSO-PARTY"
+   ],
+   "map": "qp_vaqp",
+   "unit": "contee/città",
+   "unitOne": "contea/città",
+   "unitEn": "counties/cities",
+   "unitOneEn": "county/city",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_VA.txt"
+   },
+   "chMatch": [
+    "^qsop_va"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_vt",
+   "title": "Vermont QP",
+   "full": "Vermont QSO Party",
+   "fullEn": "Vermont QSO Party",
+   "n1mm": [
+    "QSOP_VT",
+    "VT-QSO-PARTY"
+   ],
+   "map": "qp_vtqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "mode",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_VT.txt"
+   },
+   "chMatch": [
+    "^qsop_vt"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_wa",
+   "title": "Washington Salmon Run",
+   "full": "Washington Salmon Run",
+   "fullEn": "Washington Salmon Run",
+   "n1mm": [
+    "QSOP_WA",
+    "WA-SALMON-RUN"
+   ],
+   "map": "qp_warun",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_WA.txt"
+   },
+   "chMatch": [
+    "^qsop_wa"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_wi",
+   "title": "Wisconsin QP",
+   "full": "Wisconsin QSO Party",
+   "fullEn": "Wisconsin QSO Party",
+   "n1mm": [
+    "QSOP_WI",
+    "WI-QSO-PARTY"
+   ],
+   "map": "qp_wiqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB",
+    "CW",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_WI.txt"
+   },
+   "chMatch": [
+    "^qsop_wi"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  },
+  {
+   "id": "qp_wv",
+   "title": "West Virginia QP",
+   "full": "West Virginia QSO Party",
+   "fullEn": "West Virginia QSO Party",
+   "n1mm": [
+    "QSOP_WV",
+    "WV-QSO-PARTY"
+   ],
+   "map": "qp_wvqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "none"
+   },
+   "localNote": "Stazione nello stato del party: i moltiplicatori sono stati/province/DXCC; la mappa resta come promemoria.",
+   "localNoteEn": "Station inside the party state: multipliers are states/provinces/DXCC; the map stays as a reminder.",
+   "callHistory": {
+    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
+    "name": "QSOP_WV.txt"
+   },
+   "chMatch": [
+    "^qsop_wv"
+   ],
+   "rules": "https://www.qsl.net/wvqp/",
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true
+  }
+ ]
+}

@@ -88,3 +88,85 @@ licenza è nei file `web/fonts/OFL-*.txt`.
 
 Fonte dei file: repository Google Fonts, https://github.com/google/fonts (cartelle `ofl/audiowide`,
 `ofl/sharetechmono`, `ofl/inter`).
+
+## Zone targa croate per il 9A DX Contest (`web/maps/hr.json`, dalla v1.1.1)
+
+Le 34 zone sono state ricostruite unendo i confini dei comuni croati secondo l'elenco ufficiale delle aree di
+registrazione dei veicoli (Pravilnik o registraciji i označavanju vozila, *Narodne novine* 130/2017, Prilog 1).
+Gunja e Vrbanja, non presenti nell'elenco, sono assegnati a ŽU; i comuni mancanti nei dati sono assegnati alla zona
+vicina della stessa contea; Zrinski Topolovac (BJ), con confini vecchi nei dati OSM, è corretto a mano. I confini sono indicativi.
+
+Dati dei confini: **© OpenStreetMap contributors**, disponibili con licenza
+**Open Database License (ODbL) 1.0** — https://www.openstreetmap.org/copyright —
+scaricati tramite **geoBoundaries** (Runfola et al., https://www.geoboundaries.org, dataset HRV ADM0/ADM1/ADM2 e
+paesi confinanti). Il file `web/maps/hr.json` è un database derivato ed è distribuito con la stessa licenza ODbL 1.0;
+lo strumento che lo genera è `tools/build_hr.py`.
+
+## Mappe della v1.2 (`web/maps/nax.json`, `sec.json`, `cqz.json`, `ituz.json`, `dxcc.json`, `qp_wvqp.json`)
+
+- Confini di stati, province, contee e paesi: **Natural Earth** (admin 0, 1, 2; scala 1:10m e 1:50m),
+  pubblico dominio — https://www.naturalearthdata.com. Strumenti: `tools/build_v12.py`, `tools/build_dxcc.py`,
+  `tools/build_qp_extra.py`.
+- Sezioni ARRL/RAC (`sec.json`): contee assegnate alle sezioni secondo le pagine ARRL «Section Boundaries»
+  (https://www.arrl.org/section-boundaries); MDC = Maryland + DC, TER = Yukon + Territori del Nord-Ovest + Nunavut.
+- Zone CQ e ITU (`cqz.json`, `ituz.json`): dai file GeoJSON di **HB9HIL** (https://github.com/HB9HIL/hamradio-zones-geojson,
+  licenza **MIT**, Copyright (c) 2024 HB9HIL, testo completo qui sotto), semplificati e proiettati; contorni dei continenti da Natural Earth.
+- Entità DXCC e tabella dei prefissi (`dxcc.json`, `web/cty.json`): dati dei **country files CTY di AD1C**
+  (https://www.country-files.com, uso libero per i programmi radioamatoriali), versione inclusa in pyhamtools
+  (https://github.com/dh1tw/pyhamtools, file `test/fixtures/cty.plist`). Il file non è l'ultima versione: i nominativi
+  speciali più recenti possono non essere riconosciuti (in quel caso vale l'entità mandata da N1MM+).
+- Contee del West Virginia QSO Party: sigle ufficiali dello sponsor (https://www.qsl.net/wvqp/).
+- Le mappe mondiali visualizzano zone e codici dei regolamenti dei contest e non esprimono posizioni sui confini.
+
+### Licenza MIT delle zone CQ/ITU (HB9HIL)
+
+```
+MIT License
+
+Copyright (c) 2024 HB9HIL
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Generatore di QR code (`web/qrcode.js`, dalla v1.2)
+
+**QR Code Generator for JavaScript** 1.4.4 di Kazuhiko Arase (https://github.com/kazuhikoarase/qrcode-generator),
+file originale non modificato, licenza **MIT**. «QR Code» è un marchio registrato di DENSO WAVE INCORPORATED.
+
+```
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```

@@ -1,0 +1,206 @@
+package main
+
+// Stato "dal vivo" ricevuto da N1MM+: contest in uso, nominativo, ruolo (DX o locale),
+// banda della radio e cambi di banda (per le regole QSY dei regolamenti).
+
+import (
+	"encoding/json"
+	"net/http"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+type liveState struct {
+	mu          sync.Mutex
+	ContestName string  `json:"contestName"` // nome del contest in N1MM+
+	MyCall      string  `json:"myCall"`
+	RadioBand   int     `json:"radioBand"` // banda della radio (RadioInfo)
+	RadioFreq   float64 `json:"radioFreq"` // kHz
+	QSOBand     int     `json:"qsoBand"`   // banda dell'ultimo QSO a log
+	BandSince   int64   `json:"bandSince"` // ms: primo QSO sulla banda attuale
+	PrevBand    int     `json:"prevBand"`
+}
+
+var live = &liveState{}
+
+// sceglie il profilo attivo: manuale dalle impostazioni, altrimenti dal contest di N1MM+
+var selMu sync.Mutex
+var selProfile = "auto" // "auto" o id del profilo
+var selRole = "auto"    // auto | dx | local
+var lastAuto = defaultProfile
+
+func activeProfile() *Profile {
+	selMu.Lock()
+	sel := selProfile
+	selMu.Unlock()
+	if sel != "auto" {
+		return getProfile(sel)
+	}
+	live.mu.Lock()
+	cn := live.ContestName
+	live.mu.Unlock()
+	if p := profileForContest(cn); p != nil {
+		selMu.Lock()
+		lastAuto = p.ID
+		selMu.Unlock()
+		return p
+	}
+	catMu.Lock()
+	cc := curCat.Contest
+	catMu.Unlock()
+	if p := profileForContest(cc); p != nil {
+		return p
+	}
+	selMu.Lock()
+	defer selMu.Unlock()
+	return getProfile(lastAuto)
+}
+
+// ruolo della stazione per il profilo: "dx" o "local"
+func roleFor(p *Profile) (role string, auto bool) {
+	selMu.Lock()
+	r := selRole
+	selMu.Unlock()
+	if r == "dx" || r == "local" {
+		return r, false
+	}
+	live.mu.Lock()
+	mc := live.MyCall
+	live.mu.Unlock()
+	if mc == "" {
+		catMu.Lock()
+		mc = curCat.MyCall
+		catMu.Unlock()
+	}
+	if p.QSOParty { // stazione nello stato del party se lo scambio inviato e' una sua contea
+		catMu.Lock()
+		se := curCat.SentExchange
+		catMu.Unlock()
+		if se != "" && p.findCode(se) != "" {
+			return "local", true
+		}
+		return "dx", true
+	}
+	if p.World != "" { // mappe mondiali: nessuna differenza tra stazione locale e DX
+		return "dx", true
+	}
+	if mc != "" && p.inCountry(mc) {
+		return "local", true
+	}
+	if mc == "" {
+		catMu.Lock()
+		se := curCat.SentExchange
+		catMu.Unlock()
+		if se != "" && p.findCode(se) != "" {
+			return "local", true
+		}
+	}
+	return "dx", true
+}
+
+func liveContest(name, mycall string) {
+	name, mycall = strings.TrimSpace(name), strings.ToUpper(strings.TrimSpace(mycall))
+	live.mu.Lock()
+	if name != "" {
+		live.ContestName = name
+	}
+	if mycall != "" {
+		live.MyCall = mycall
+	}
+	live.mu.Unlock()
+}
+
+// QSO a log dalla stazione: tiene traccia dei cambi di banda
+func liveQSOBand(band int) {
+	if band == 0 {
+		return
+	}
+	live.mu.Lock()
+	if band != live.QSOBand {
+		live.PrevBand = live.QSOBand
+		live.QSOBand = band
+		live.BandSince = time.Now().UnixMilli()
+	}
+	live.mu.Unlock()
+}
+
+type n1mmRadio struct {
+	Freq       string `xml:"Freq"`
+	TXFreq     string `xml:"TXFreq"`
+	RadioNr    string `xml:"RadioNr"`
+	ActiveNr   string `xml:"ActiveRadioNr"`
+	IsTransmit string `xml:"IsTransmitting"`
+}
+
+func liveRadio(r n1mmRadio) {
+	if r.ActiveNr != "" && r.RadioNr != "" && r.ActiveNr != r.RadioNr {
+		return
+	}
+	n, err := strconv.ParseFloat(strings.TrimSpace(r.Freq), 64)
+	if err != nil || n <= 0 {
+		return
+	}
+	khz := n / 100 // N1MM+: decine di Hz
+	live.mu.Lock()
+	live.RadioFreq = khz
+	live.RadioBand = bandFromKHz(khz)
+	live.mu.Unlock()
+}
+
+func registerLiveHandlers(mux *http.ServeMux) {
+	mux.HandleFunc("/api/state", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodPost {
+			q := r.URL.Query()
+			selMu.Lock()
+			if v := q.Get("profile"); v != "" && (v == "auto" || profByID[v] != nil) {
+				selProfile = v
+			}
+			if v := q.Get("role"); v == "auto" || v == "dx" || v == "local" {
+				selRole = v
+			}
+			selMu.Unlock()
+		}
+		p := activeProfile()
+		role, auto := roleFor(p)
+		live.mu.Lock()
+		l := struct {
+			ContestName, MyCall string
+			RadioBand, QSOBand  int
+			RadioFreq           float64
+			BandSince           int64
+		}{live.ContestName, live.MyCall, live.RadioBand, live.QSOBand, live.RadioFreq, live.BandSince}
+		live.mu.Unlock()
+		selMu.Lock()
+		sp, sr := selProfile, selRole
+		selMu.Unlock()
+		known := profileForContest(l.ContestName) != nil
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Cache-Control", "no-store")
+		json.NewEncoder(w).Encode(map[string]any{
+			"profile": p.ID, "selProfile": sp, "selRole": sr, "role": role, "roleAuto": auto,
+			"contestName": l.ContestName, "contestKnown": known, "myCall": l.MyCall,
+			"radioBand": l.RadioBand, "radioFreq": l.RadioFreq, "qsoBand": l.QSOBand,
+			"bandSince": l.BandSince, "now": time.Now().UnixMilli(),
+		})
+	})
+	mux.HandleFunc("/profiles.json", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.Write(profilesJSON)
+	})
+	mux.HandleFunc("/maps/", func(w http.ResponseWriter, r *http.Request) {
+		id := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/maps/"), ".json")
+		if strings.ContainsAny(id, "./\\") {
+			http.NotFound(w, r)
+			return
+		}
+		b, err := webFS.ReadFile("web/maps/" + id + ".json")
+		if err != nil {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.Write(b)
+	})
+}

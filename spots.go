@@ -395,6 +395,9 @@ func handleSpot(b []byte) {
 		return
 	}
 	code := p.prefixExtra(call)
+	if code == "" && p.World != "" { // mappe mondiali: entita'/zona dal prefisso (CTY)
+		code = p.worldCodeFromCall(call)
+	}
 	if code == "" {
 		code = ch.lookup(p, call)
 	}
