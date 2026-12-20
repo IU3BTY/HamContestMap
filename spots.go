@@ -288,6 +288,40 @@ func mergeIntoCallHistory(mapID string, add map[string]string) (int, error) {
 	return ch.loadFile(mapID), nil
 }
 
+// v1.2.2: nominativo collegato che la call history non conosceva -> aggiunto con la zona ricevuta
+// (si spegne in Impostazioni -> Call history; impostazione "hcmchadd" salvata dall'interfaccia)
+func chAddEnabled() bool {
+	b, err := os.ReadFile(filepath.Join(appDir, appFile+"_settings.json"))
+	if err != nil {
+		return true
+	}
+	var s map[string]any
+	if json.Unmarshal(b, &s) != nil {
+		return true
+	}
+	v, _ := s["hcmchadd"].(string)
+	return v != "0"
+}
+
+var chAddMu sync.Mutex
+
+func learnCallHistory(p *Profile, call, code string) bool {
+	if p == nil || p.World != "" || code == "" || call == "" || !chAddEnabled() {
+		return false
+	}
+	chAddMu.Lock()
+	defer chAddMu.Unlock()
+	if ch.lookup(p, call) != "" {
+		return false
+	}
+	if _, err := mergeIntoCallHistory(p.Map, map[string]string{strings.ToUpper(call): code}); err != nil {
+		log.Printf("Call history %s: non riesco ad aggiungere %s: %v", p.Map, call, err)
+		return false
+	}
+	log.Printf("Call history %s: aggiunto %s -> %s", p.Map, call, code)
+	return true
+}
+
 // genera la call history dai log N1MM+ degli anni passati (tutti i contest del database)
 func generateCallHistory(dbPath string, p *Profile) (int, int, error) {
 	db, err := openSQLite(dbPath)
@@ -338,7 +372,13 @@ type Spot struct {
 	Prov string  `json:"prov"`
 	Ctry string  `json:"ctry,omitempty"` // v1.2.1: paese DXCC
 	Zone string  `json:"zone,omitempty"` // v1.2.1: zona CQ
-	T    int64   `json:"t"`              // ms
+	Unk  bool    `json:"unk,omitempty"`  // v1.2.2: stazione del paese non in call history (zona da verificare)
+	Cont string  `json:"cont,omitempty"` // v1.2.2: continente (dal prefisso, file CTY)
+	Lat  float64 `json:"lat,omitempty"`  // v1.2.2: posizione dell'entita' DXCC (per la direzione)
+	Lon  float64 `json:"lon,omitempty"`
+	By   string  `json:"by,omitempty"` // v1.2.2: spotter
+	At   string  `json:"at,omitempty"` // v1.2.2: ora dello spot (UTC) come la manda N1MM+
+	T    int64   `json:"t"`            // ms
 }
 
 var spotMu sync.Mutex
@@ -347,10 +387,12 @@ var spots = map[string]Spot{}
 const spotTTL = 240 * time.Minute // massimo; il timeout scelto nella pagina filtra quelli piu' vecchi
 
 type n1mmSpot struct {
-	DxCall string `xml:"dxcall"`
-	Freq   string `xml:"frequency"`
-	Mode   string `xml:"mode"`
-	Action string `xml:"action"`
+	DxCall  string `xml:"dxcall"`
+	Freq    string `xml:"frequency"`
+	Mode    string `xml:"mode"`
+	Action  string `xml:"action"`
+	Spotter string `xml:"spottercall"` // v1.2.2: chi ha messo lo spot
+	Time    string `xml:"timestamp"`   // v1.2.2: ora dello spot (UTC, "2026-12-20 13:00:00")
 }
 
 // modo dalla frequenza se lo spot non lo indica (kHz, band plan IARU Regione 1)
@@ -407,7 +449,8 @@ func handleSpot(b []byte) {
 	if code == "" && local {
 		code = ch.lookup(p, call)
 	}
-	if code == "" && ctry == "" {
+	unk := code == "" && local && p.World == "" // v1.2.2: "Da verificare" negli spot mancanti
+	if code == "" && ctry == "" && !unk {
 		log.Printf("Spot %s %.1f: %s sconosciuta (non in call history %s)", call, f, p.UnitOne, p.Map)
 		return
 	}
@@ -417,8 +460,9 @@ func handleSpot(b []byte) {
 			mode = m
 		}
 	}
+	cont, lat, lon, _ := ctyPos(call)
 	spotMu.Lock()
-	spots[key] = Spot{Pid: p.ID, Call: call, Freq: f, Band: band, Mode: mode, Prov: code, Ctry: ctry, Zone: p.zoneOf(call, ""), T: time.Now().UnixMilli()}
+	spots[key] = Spot{By: strings.ToUpper(strings.TrimSpace(s.Spotter)), At: strings.TrimSpace(s.Time), Cont: cont, Lat: lat, Lon: lon, Pid: p.ID, Call: call, Freq: f, Band: band, Mode: mode, Prov: code, Ctry: ctry, Zone: p.zoneOf(call, ""), Unk: unk, T: time.Now().UnixMilli()}
 	spotMu.Unlock()
 	log.Printf("Spot [%s] %s %.1f %s -> %s", p.ID, call, f, mode, code)
 }
@@ -483,8 +527,20 @@ func registerSpotHandlers(mux *http.ServeMux) {
 		}
 		spotMu.Unlock()
 		nf, nd := ch.count(p.Map)
+		// v1.2.2: la tua posizione (entita' del tuo nominativo) per la direzione degli spot
+		my := ""
+		live.mu.Lock()
+		my = live.MyCall
+		live.mu.Unlock()
+		if my == "" {
+			my = r.URL.Query().Get("my")
+		}
+		home := map[string]any{}
+		if _, la, lo, ok := ctyPos(my); ok {
+			home = map[string]any{"call": strings.ToUpper(my), "lat": la, "lon": lo}
+		}
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]any{"spots": list, "now": now.UnixMilli(), "chFile": nf, "chDB": nd})
+		json.NewEncoder(w).Encode(map[string]any{"spots": list, "now": now.UnixMilli(), "chFile": nf, "chDB": nd, "home": home})
 	})
 	// conteggi per codice dalla call history: rarita'
 	mux.HandleFunc("/api/rarity", func(w http.ResponseWriter, r *http.Request) {

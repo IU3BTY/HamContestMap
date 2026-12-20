@@ -22,7 +22,7 @@ import (
 )
 
 // versione e repository GitHub: la compilazione automatica di GitHub li imposta con -ldflags
-var appVersion = "1.2.1"
+var appVersion = "1.2.2"
 var githubRepo = "iu3bty/HamContestMap" // repository GitHub per l'avviso di nuova versione (vuoto = spento)
 
 // ---------- ascolto UDP riavviabile ----------

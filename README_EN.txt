@@ -1,4 +1,4 @@
-Ham Contest Map v1.2.1 by IU3BTY
+Ham Contest Map v1.2.2 by IU3BTY
 Real-time map of the geographic multipliers of HF contests, linked to N1MM Logger+.
 (Italian guide: LEGGIMI.txt)
 
@@ -19,6 +19,35 @@ N1MM+ SETTINGS (once; the Guided setup checks them for you)
   - address: 127.0.0.1:12060 (if another address is there, add this one
     separated by a space)
   - then in N1MM+ Config tick "Enable Call History Lookup".
+
+NEW IN v1.2.2
+- "To check" in the missing spots box: below the spots with a known area,
+  spots of stations of the host country that are not in the call history
+  (unknown area, maybe a new multiplier) are listed in grey with "?".
+  Click to QSY. Only when something is still missing and you have not
+  worked that station on that band/mode; at most 10, newest first. Switch
+  "To check" in the box title.
+- Learning call history: when you work a station of the host country that
+  was not in the call history, the call is added with the area received
+  in the exchange (small notice), so its next spot lands on the right
+  area. File HamContestMap_callhistory_<map>.txt next to the exe. Turn it
+  off in Settings -> Call history. A wrong exchange in the log puts the
+  wrong area in the file: fix it there.
+- Last QSOs: column headers; drag a column border to change its width
+  (double click: automatic again). Always shows the latest QSOs of the
+  contest whatever tab or filter is chosen, and instead of "NEW" tells
+  which multiplier the QSO was the first of, following the rules and your
+  role: NEW AREA, NEW DXCC, NEW ITU + DXCC ...
+- Missing spots in aligned columns; in a wide box they sit side by side
+  with a vertical line between them, otherwise one scrolling column.
+- Hovering a spot shows who spotted it (Spotter) and the spot time (UTC).
+- Spot filters (alone or together): "Select Continents" (WW = all, or any
+  combination of EU AS AF NA SA OC) and "Select Azimuth" (0°...350°,
+  50° sectors centred on the value, e.g. 50° = 25°-75°), worked out from
+  the call prefix (CTY file) and your position: your QTH locator (asked
+  in the setup wizard, step 1, or Settings -> Mults Advisor; it is saved) or the country of your call (N1MM+ or the
+  logged QSOs). Shown only in the DXCC countries and zones tabs and in world
+  contests, not for subdivisions.
 
 NEW IN v1.2.1
 - Subdivisions + DXCC countries: in contests where both the host

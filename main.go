@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-const appName = "Ham Contest Map v1.2.1 by IU3BTY"
+const appName = "Ham Contest Map v1.2.2 by IU3BTY"
 const appFile = "HamContestMap"
 
 // impronta dell'interfaccia incorporata: cambia a ogni nuova versione
@@ -77,6 +77,7 @@ type QSO struct {
 	Time   string `json:"time"`
 	Src    string `json:"src"`
 	MyCall string `json:"my,omitempty"`
+	ChNew  bool   `json:"chnew,omitempty"` // v1.2.2: nominativo appena aggiunto alla call history locale
 }
 
 type store struct {
@@ -299,7 +300,8 @@ func handleUDP(b []byte) {
 			st.del(id)
 			return
 		}
-		st.put(QSO{ID: id, Pid: p.ID, Call: strings.ToUpper(c.Call), Band: band, Mode: normMode(c.Mode), Prov: code, Ctry: ctry, Zone: p.zoneOf(c.Call, c.Zone), Time: c.Timestamp, Src: "N1MM", MyCall: strings.ToUpper(c.MyCall)})
+		chNew := local && code != "" && learnCallHistory(p, c.Call, code)
+		st.put(QSO{ID: id, Pid: p.ID, Call: strings.ToUpper(c.Call), Band: band, Mode: normMode(c.Mode), Prov: code, Ctry: ctry, Zone: p.zoneOf(c.Call, c.Zone), Time: c.Timestamp, Src: "N1MM", MyCall: strings.ToUpper(c.MyCall), ChNew: chNew})
 		st.mu.Lock()
 		st.lastUDP = time.Now().UnixMilli()
 		st.mu.Unlock()
@@ -384,7 +386,8 @@ func importADIF(data string, p *Profile) (int, int) {
 		} else {
 			lastImportDup++
 		}
-		st.qsos[id] = QSO{ID: id, Pid: p.ID, Call: call, Band: band, Mode: mode, Prov: code, Ctry: ctry, Zone: p.zoneOf(call, f["CQZ"]), Time: adifTime(f["QSO_DATE"], f["TIME_ON"]), Src: "ADIF"}
+		st.qsos[id] = QSO{ID: id, Pid: p.ID, Call: call, Band: band, Mode: mode, Prov: code, Ctry: ctry, Zone: p.zoneOf(call, f["CQZ"]), Time: adifTime(f["QSO_DATE"], f["TIME_ON"]), Src: "ADIF",
+			MyCall: strings.ToUpper(strings.TrimSpace(firstNonEmpty(f["STATION_CALLSIGN"], f["OPERATOR"])))}
 	}
 	st.saveLocked()
 	return added, skipped
@@ -654,4 +657,13 @@ func migrateV10(dir string) {
 			}
 		}
 	}
+}
+
+func firstNonEmpty(v ...string) string {
+	for _, x := range v {
+		if strings.TrimSpace(x) != "" {
+			return x
+		}
+	}
+	return ""
 }

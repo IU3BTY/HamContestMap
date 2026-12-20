@@ -11,10 +11,25 @@ import (
 )
 
 type ctyEntity struct {
-	Name string `json:"name"`
-	CQ   int    `json:"cq"`
-	ITU  int    `json:"itu"`
-	Cont string `json:"cont"`
+	Name string  `json:"name"`
+	CQ   int     `json:"cq"`
+	ITU  int     `json:"itu"`
+	Cont string  `json:"cont"`
+	Lat  float64 `json:"lat"`
+	Lon  float64 `json:"lon"` // est positivo
+}
+
+// v1.2.2: continente e posizione (centro dell'entita' DXCC) dal nominativo: filtri Continente e Direzione degli spot
+func ctyPos(call string) (cont string, lat, lon float64, ok bool) {
+	ent, _, _ := ctyLookup(call)
+	if ent == "" {
+		return "", 0, 0, false
+	}
+	e, found := cty.ents[ent]
+	if !found {
+		return "", 0, 0, false
+	}
+	return e.Cont, e.Lat, e.Lon, true
 }
 
 var cty struct {

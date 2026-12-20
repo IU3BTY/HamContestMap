@@ -81,6 +81,8 @@ perché senza contorni pubblici delle loro aree: Hawaii, British Columbia, Ontar
 (55 contee, sigle ufficiali dello sponsor). Le contee del Connecticut sono le 9 «planning region» e restano in elenco
 senza contorno.
 
+Novità v1.2.2: negli spot mancanti la parte **"Da verificare"** (stazioni del paese non presenti nella call history, quindi con zona sconosciuta) e la **call history che impara** (i nominativi collegati per la prima volta vengono aggiunti con la zona ricevuta).
+
 Suddivisioni + paesi DXCC (v1.2.1): nei contest in cui contano sia le suddivisioni sia i paesi DXCC, sopra la mappa ci sono due
 schede, "Suddivisioni" e "Paesi DXCC", ciascuna con il numero di moltiplicatori collegati. La vista Paesi DXCC è la mappa
 mondiale delle 340 entità con i pulsanti continente WW · EU · AS · AF · NA · SA · OC (zoom, conteggio ed elenco dei mancanti

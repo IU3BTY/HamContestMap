@@ -54,6 +54,7 @@ New in v1.2: NAQP CW/SSB, ARRL 10 m, ARRL Sweepstakes CW/SSB, ARRL 160 m, NA Spr
 EA PSK63, SP DX RTTY, West Virginia QSO Party and the world maps: CQ WW CW/SSB (40 CQ zones), IARU HF (90 ITU zones)
 and a DXCC map (340 entities) for CQ WW countries or any contest.
 Also new: a **smartphone view** (Settings → Smartphone, QR code): the map on your phone or tablet, read-only; the phone must be on the same Wi-Fi network as the PC.
+New in v1.2.2: **"To check" spots** (stations of the host country not in the call history, so with an unknown area, listed under the missing spots) and a **learning call history** (calls worked for the first time are added with the area received).
 New in v1.2.1: **subdivisions + DXCC countries**. In contests where both count (9A DX, ARI DX, Russian DX, Ukrainian DX, YO DX,
 YU DX, UK/EI DX, EA RTTY, CQ 160 m, ARRL 10 m, ARRL RTTY Roundup, CQ WW RTTY, Russian WW RTTY, Ukrainian DX DIGI, UBA DX)
 two tabs above the map switch between the subdivisions and a DXCC world map, with continent zoom buttons WW · EU · AS · AF · NA · SA · OC.

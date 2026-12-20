@@ -1,4 +1,4 @@
-Ham Contest Map v1.2.1 by IU3BTY
+Ham Contest Map v1.2.2 by IU3BTY
 (English guide: README_EN.txt)
 
 AVVIO RAPIDO (5 passi)
@@ -32,6 +32,7 @@ INDICE
   - Classifica online (contestonlinescore.com)
   - Spot province mancanti / QSY con un clic
   - Dati salvati, opzioni, firewall
+  - Novita' della v1.2.2
   - Novita' della v1.2.1
   - Novita' della v1.2
   - Novita' della v1.1.1
@@ -356,6 +357,58 @@ Opzioni (da collegamento o riga di comando):
 Al primo avvio Windows puo chiedere il permesso al firewall: consenti
 almeno le reti private. SmartScreen: "Ulteriori informazioni" ->
 "Esegui comunque" (programma non firmato).
+
+NOVITA' DELLA v1.2.2
+  - "Da verificare" negli spot mancanti: sotto gli spot con la zona nota
+    compaiono (in grigio, con "?") gli spot delle stazioni del paese che
+    non sono nella call history, quindi con zona sconosciuta: possono
+    essere un moltiplicatore nuovo. Clic: QSY come per gli altri spot.
+    Compaiono solo se ti manca ancora qualcosa e non hai gia' collegato
+    quella stazione in quella banda/modo; al massimo 10, i piu' recenti.
+    Si accende e spegne con l'interruttore "Da verificare" nel titolo del
+    riquadro.
+  - Call history che impara: quando colleghi una stazione del paese che
+    non era nella call history, il nominativo viene aggiunto con la zona
+    ricevuta nello scambio (avviso in basso a destra), cosi' lo spot
+    successivo finisce gia' sulla zona giusta. File:
+    HamContestMap_callhistory_<mappa>.txt accanto all'exe. Si spegne in
+    Impostazioni -> Call history -> "Aggiungi i nominativi collegati che
+    non conosceva". Attenzione: se lo scambio a log e' sbagliato, nella
+    call history finisce la zona sbagliata (correggi il QSO in N1MM+:
+    il nominativo non viene riscritto, va corretto nel file).
+  - Ultimi QSO: intestazione delle colonne (Ora, Nominativo, Banda,
+    Modo, Molt., Nuovo); la larghezza di ogni colonna si cambia
+    trascinandone il bordo col mouse (doppio clic sul bordo: torna
+    automatica). Mostra sempre gli ultimi QSO del contest, qualunque
+    scheda (Suddivisioni, Zone, Paesi DXCC) o filtro sia scelto.
+    Al posto di "NUOVO" indica di quale moltiplicatore e' il primo QSO,
+    secondo il regolamento (per banda, modo, banda+modo o contest) e per
+    il tuo ruolo: es. NEW AREA, NEW DXCC, NEW ITU + DXCC, NEW AREA + ITU
+    + DXCC (AREA / PROV / CNTY / RDA / SEC ... secondo il contest).
+  - Spot mancanti in colonne allineate (sigla, nominativo, frequenza,
+    modo, minuti); se il riquadro e' largo gli spot si affiancano in piu'
+    colonne separate da una riga verticale, altrimenti restano in una
+    colonna sola che scorre in verticale.
+  - Passando il mouse su uno spot: chi l'ha messo (Spotter) e l'ora
+    dello spot in UTC, poi il QSY con un clic.
+  - Filtri degli spot mancanti, come nella Classifica online, usabili
+    insieme o da soli: "Seleziona continenti" (WW = tutti, oppure EU, AS,
+    AF, NA, SA, OC anche in combinazione) e "Seleziona azimut" (0°,
+    50°, 100° ... 350°: settori di 50° centrati sul valore, es. 50° =
+    da 25° a 75°). Continente e direzione si ricavano dal prefisso del
+    nominativo (file CTY, centro del paese DXCC); la direzione e' calcolata
+    dalla tua stazione: dal tuo locatore (es. JN65BU), che si scrive
+    nella configurazione guidata (passo 1) o in Impostazioni -> Aiutante
+    Moltiplicatori -> "La tua posizione" e resta salvato anche dopo lo
+    spegnimento del PC; altrimenti dal centro del paese del tuo nominativo (da
+    N1MM+ o dall'ultimo QSO a log, anche importato da ADIF). Senza
+    posizione il filtro azimut non viene applicato e compare un avviso.
+    Passando il mouse su uno spot vedi anche il suo azimut. I filtri
+    compaiono solo nelle schede Paesi DXCC e Zone e nei contest mondiali:
+    nelle suddivisioni (province, zone targa, distretti...) non servono.
+    Valgono anche per la
+    parte "Da verificare" e per il lampeggio sulla mappa. A ogni avvio
+    i due filtri ripartono vuoti (nessun filtro).
 
 NOVITA' DELLA v1.2.1
   - Suddivisioni + paesi DXCC: nei contest in cui valgono sia le
