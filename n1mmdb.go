@@ -281,12 +281,21 @@ func mergeContest(path, nr string, p *Profile) (added, already, skipped int, err
 			return
 		}
 		call := strings.ToUpper(strings.TrimSpace(asString(pick(m, "call"))))
-		if call == "" || (!p.inCountry(call) && p.prefixExtra(call) == "") {
+		if call == "" {
 			skipped++
 			return
 		}
-		code := p.codeFor(call, asString(pick(m, "exchange1")), asString(pick(m, "sect", "section")), asString(pick(m, "rcv")), asString(pick(m, "qth")), asString(pick(m, "misctext")))
-		if code == "" {
+		ctry := p.ctryOf(call, asString(pick(m, "countryprefix")))
+		local := p.inCountry(call) || p.prefixExtra(call) != ""
+		if !local && ctry == "" {
+			skipped++
+			return
+		}
+		code := ""
+		if local {
+			code = p.codeFor(call, asString(pick(m, "exchange1")), asString(pick(m, "sect", "section")), asString(pick(m, "rcv")), asString(pick(m, "qth")), asString(pick(m, "misctext")))
+		}
+		if code == "" && ctry == "" {
 			skipped++
 			return
 		}
@@ -294,7 +303,7 @@ func mergeContest(path, nr string, p *Profile) (added, already, skipped int, err
 		if band == 0 {
 			band = bandFromFreq10Hz(asString(pick(m, "freq")))
 		}
-		q := QSO{Pid: p.ID, Call: call, Band: band, Mode: normMode(asString(pick(m, "mode"))), Prov: code, Time: asString(pick(m, "ts")), Src: "N1MM-DB"}
+		q := QSO{Pid: p.ID, Call: call, Band: band, Mode: normMode(asString(pick(m, "mode"))), Prov: code, Ctry: ctry, Zone: p.zoneOf(call, asString(pick(m, "zn", "zone"))), Time: asString(pick(m, "ts")), Src: "N1MM-DB"}
 		id := normID(asString(pick(m, "id")))
 		if id != "" && len(id) < 64 {
 			q.ID = "n1mm-" + id

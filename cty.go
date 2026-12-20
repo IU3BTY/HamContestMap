@@ -83,6 +83,11 @@ func (p *Profile) worldCodeFromCall(call string) string {
 	switch p.World {
 	case "dxcc":
 		c = ent
+	case "wae": // v1.2.1: aree di nominativo (W1..W0, VE1..VE0, JA0..JA9 ...) oppure entita'
+		if a := p.areaCode(call); a != "" {
+			return a
+		}
+		c = ent
 	case "cq":
 		if cq > 0 {
 			c = strconv.Itoa(cq)
@@ -96,4 +101,78 @@ func (p *Profile) worldCodeFromCall(call string) string {
 		return p.norm(c)
 	}
 	return ""
+}
+
+// v1.2.1: WAE -> entita' DXCC (N1MM+ nei contest WAE manda IT9, GM/S...)
+var waeToDxcc = map[string]string{"IT9": "I", "IG9": "I", "GM/S": "GM", "JW/B": "JW", "TA1": "TA", "4U1V": "OE"}
+
+// paese DXCC del QSO per i contest che contano anche i paesi: quello di N1MM+ (countryprefix) o dal prefisso
+func (p *Profile) ctryOf(call, countryPrefix string) string {
+	if p.Dxcc == nil {
+		return ""
+	}
+	ctyLoad()
+	if cp := strings.ToUpper(strings.TrimSpace(countryPrefix)); cp != "" {
+		if d, ok := waeToDxcc[cp]; ok {
+			cp = d
+		}
+		for k := range cty.ents {
+			if strings.ToUpper(k) == cp {
+				return k
+			}
+		}
+	}
+	ent, _, _ := ctyLookup(call)
+	return ent
+}
+
+// v1.2.1: zona CQ del QSO per i contest con la scheda delle zone: quella di N1MM+ o dal prefisso
+func (p *Profile) zoneOf(call, n1mmZone string) string {
+	if p.Zones == nil || p.Zones.Kind == "none" { // "none": altra vista degli stessi moltiplicatori (ARI Sezioni: province)
+		return ""
+	}
+	z := strings.TrimLeft(strings.TrimSpace(n1mmZone), "0")
+	if n, err := strconv.Atoi(z); err == nil && n >= 1 && n <= 40 && p.Zones.Kind != "itu" { // N1MM+ manda la zona CQ
+		return z
+	}
+	_, cq, itu := ctyLookup(call)
+	if p.Zones.Kind == "itu" {
+		cq = itu
+	}
+	if cq > 0 {
+		return strconv.Itoa(cq)
+	}
+	return ""
+}
+
+// v1.2.1: QSO salvati con le versioni precedenti
+var mergedPid = map[string]string{"cqwwcwc": "cqwwcw", "cqwwssbc": "cqwwssb", "cqwwrttyz": "cqwwrtty"}
+
+func migrateQSO(q QSO) QSO {
+	if n, ok := mergedPid[q.Pid]; ok {
+		_, cq, _ := ctyLookup(q.Call)
+		switch q.Pid {
+		case "cqwwcwc", "cqwwssbc": // mappa DXCC: il codice era il paese
+			q.Ctry = q.Prov
+			q.Prov = ""
+			if cq > 0 {
+				q.Prov = strconv.Itoa(cq)
+			}
+		case "cqwwrttyz": // mappa delle zone: il codice era la zona
+			q.Zone = q.Prov
+			q.Prov = ""
+		}
+		q.Pid = n
+	}
+	p := profByID[q.Pid]
+	if p == nil {
+		return q
+	}
+	if q.Ctry == "" && p.Dxcc != nil {
+		q.Ctry = p.ctryOf(q.Call, "")
+	}
+	if q.Zone == "" && p.Zones != nil {
+		q.Zone = p.zoneOf(q.Call, "")
+	}
+	return q
 }

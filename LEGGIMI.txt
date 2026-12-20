@@ -1,4 +1,4 @@
-Ham Contest Map v1.2.0 by IU3BTY
+Ham Contest Map v1.2.1 by IU3BTY
 (English guide: README_EN.txt)
 
 AVVIO RAPIDO (5 passi)
@@ -32,6 +32,7 @@ INDICE
   - Classifica online (contestonlinescore.com)
   - Spot province mancanti / QSY con un clic
   - Dati salvati, opzioni, firewall
+  - Novita' della v1.2.1
   - Novita' della v1.2
   - Novita' della v1.1.1
   - Novita' della v1.1
@@ -356,6 +357,111 @@ Al primo avvio Windows puo chiedere il permesso al firewall: consenti
 almeno le reti private. SmartScreen: "Ulteriori informazioni" ->
 "Esegui comunque" (programma non firmato).
 
+NOVITA' DELLA v1.2.1
+  - Suddivisioni + paesi DXCC: nei contest in cui valgono sia le
+    suddivisioni del paese organizzatore sia i paesi DXCC, sopra la mappa
+    ci sono due schede: "Suddivisioni" (province, contee, oblast...) e
+    "Paesi DXCC". Su ogni scheda c'e' il numero di moltiplicatori gia'
+    collegati (con i filtri banda/modo attivi). La scheda scelta resta
+    salvata.
+  - Vista Paesi DXCC: mappa mondiale con le 340 entita', colorate quando
+    collegate secondo la regola del contest (per banda, per banda e modo,
+    per modo o una volta). I paesi che per il regolamento non sono
+    moltiplicatori sono grigi e non contano (es. Italia e Sardegna
+    nell'ARI DX, Romania nello YO DX, USA e Canada nel CQ 160 m).
+  - CQ WW CW, CQ WW SSB e CQ WW RTTY sono ora una riga sola ciascuno
+    (prima c'erano anche "CQ WW CW/SSB · DXCC" e "CQ WW RTTY (zone)"):
+    nel CQ WW CW e SSB le schede sono "Zone CQ" e "Paesi DXCC"; nel
+    CQ WW RTTY sono tre: "Stati/province", "Zone CQ" e "Paesi DXCC".
+    I QSO gia' salvati nelle righe vecchie passano da soli in quelle nuove.
+  - Pulsanti continente WW · EU · AS · AF · NA · SA · OC: zoom sul
+    continente; il conteggio "Molt." e l'elenco dei mancanti mostrano solo
+    quel continente (WW = mondo intero).
+  - Aiutante Qsy: dopo un QSO con una stazione straniera, anche nella
+    vista Suddivisioni compare il pop-up "Paese DXCC" con le bande (o i
+    modi) che mancano per quel paese.
+  - Spot dei paesi DXCC mancanti nella vista Paesi DXCC; i 25 paesi piu'
+    ricercati (GDXF 2025) sono segnati come rari (elenco rari separato da
+    quello delle suddivisioni).
+  - Contest con le due schede: 9A DX, ARI DX, Russian DX, Ukrainian DX,
+    YO DX, YU DX, UK/EI DX CW e SSB, EA RTTY, CQ 160 m CW e SSB,
+    ARRL 10 m, ARRL RTTY Roundup, CQ WW RTTY, Russian WW RTTY,
+    Ukrainian DX DIGI, UBA DX CW e SSB (stazione DX: solo i paesi
+    dell'Unione Europea; stazione belga: tutti i paesi).
+  - Nuovi contest:
+      EU DX Contest (febbraio): 275 regioni dell'Unione Europea (AT01 ...
+        SE21, dallo scambio) + paesi DXCC, per banda, con le due schede.
+        Azzorre, Madeira e Canarie sono in riquadri vicino alla costa; le
+        regioni d'oltremare (FR14-FR20, NL13) sono nell'elenco Extra.
+      WAE DX CW e SSB (agosto, settembre): stazione europea = paesi non
+        europei e aree di nominativo W1-W0, VE1-VE0, VK1-VK8, ZL1-ZL4,
+        ZS1-ZS6, JA0-JA9, PY1-PY9, RA8/RA9/RA0 (dalla cifra del nominativo:
+        K1ABC/4 vale W4, VO1 vale VE1); stazione non europea = paesi
+        europei. I paesi che non contano per il tuo ruolo sono grigi.
+      WAE DX CW, WAE DX SSB e WAE RTTY sono tre contest separati: con
+        WAEDC aperto in N1MM+ il programma sceglie quello del modo in uso.
+      WAE DX RTTY (novembre): tutti contano tutti i paesi e le aree.
+        Il bonus per banda e i QTC non sono calcolati (la mappa mostra
+        solo i moltiplicatori). Le zone delle aree di nominativo sono
+        indicative: conta la cifra, non il luogo; RA8 e' nell'elenco Extra.
+      Contest delle Sezioni ARI (HF, giugno): 279 sezioni ARI (codici ASC
+        A01 ... X01, dallo scambio); ogni sezione conta una volta per banda
+        in CW, SSB e RTTY (RTTY solo 10-80 m). La mappa colora la provincia
+        della sezione: conta la sezione di appartenenza, non il QTH.
+        Due schede: "Sezioni" (un punto per sezione, sulla sua citta') e
+        "Province" (la provincia della sezione).
+        Per N1MM+ c'e' la cartella "N1MM+ configurazione ARI SEZIONI"
+        (UDC e SEC aggiornati, contest ARI_SEZIONI).
+      RDA Contest (agosto, CW e SSB, 160-10 m senza WARC): 2784 distretti
+        RDA (codici come TB02; "TB-02" va bene uguale), una volta nel
+        contest. La mappa mostra i confini dei distretti dentro le regioni.
+        Le citta' divise in piu' distretti (Novosibirsk, Samara, ...), Mosca,
+        San Pietroburgo, Sebastopoli e le regioni DO, LU, HE, ZP sono una
+        forma sola: si colora dal primo distretto collegato, piu' pieno
+        man mano che ne colleghi altri; passandoci sopra vedi quali
+        distretti hai fatto e quali mancano. Pochi distretti senza confine
+        (16) non sono sulla mappa ma contano e sono nell'elenco dei mancanti.
+        I confini vengono da OpenStreetMap, abbinati in automatico per
+        nome: qualche distretto puo' essere nel posto sbagliato.
+        Rari: i 166 distretti della lista "Most wanted RDA" di rdaward.ru
+        (TOP-100 per rating e TOP-100 per ultimo QSO), segnati con ★.
+        Call history inclusa: circa 19.000 nominativi russi con il loro
+        distretto (database RDA di rdaward.org), cosi' gli spot delle
+        stazioni russe finiscono sul distretto giusto. Viene salvata come
+        HamContestMap_callhistory_rda.txt e si puo' aggiornare.
+        Stazione russa: anche i paesi DXCC per banda (scheda
+        Paesi DXCC). Elenco distretti da rdaward.org; i distretti
+        cancellati non contano.
+      SAC, Scandinavian Activity Contest CW e SSB (settembre, ottobre):
+        stazione non scandinava = call-area scandinave per banda (SM0-SM8,
+        OH0-OH9, OJ0, LA, OZ, TF, OY, OX, JW, JX con la cifra; senza cifra,
+        es. LA/G3XYZ, vale area 0); stazione scandinava = paesi DXCC non
+        scandinavi (la scheda Paesi DXCC si apre da sola).
+        Svezia e Finlandia hanno le aree sulla mappa; per gli altri paesi
+        la cifra non indica una zona e si colora il paese intero.
+    Moltiplicatori rari (elenco indicativo, non c'e' una call history
+    pubblica): EU DX = regioni oltremare, isole e regioni piccole (IT17,
+    FR14-FR20, NL13, Ceuta, Melilla, Azzorre, Madeira, Aland, Gotland,
+    Selija ...); SAC = OJ0, OH0, SM1, SM8, JX, JW, OX, OY; WAE = le 25
+    entita' GDXF + 1A, R1FJ, JX, OJ0, SV/a, HV, T7, JW e VE0, VE8, VK8.
+    Per questi contest il programma ricava il moltiplicatore dal
+    nominativo (WAE, SAC) o dallo scambio (EU DX), senza call history.
+  - Schede secondo la stazione (Stazione DX / Stazione Locale): sopra
+    la mappa compaiono solo i moltiplicatori che contano per te. Se per
+    te c'e' un solo tipo, la mappa e' quella (es. stazione italiana
+    nell'ARI DX = Paesi DXCC; stazione DX nello SP DX = voivodati).
+    Nuove schede per le stazioni locali: SP DX, PACC, ARRL DX, WAG
+    (paesi DXCC); JIDX (zone CQ + paesi); LZ DX (zone ITU + paesi);
+    Portugal Day e XE RTTY (anche paesi). Per tutti: 9A DX (anche zone
+    ITU), King of Spain, HA DX, OK/OM DX, Russian WW RTTY, Ukrainian DX
+    DIGI, Russian 160 m, SP DX RTTY (anche paesi DXCC).
+  - Spot e rari solo nei modi del contest: anche con "ALL" selezionato
+    uno spot in CW non compare piu' in un contest solo SSB (e viceversa).
+  - Limiti: ARRL 10 m conta anche le regioni ITU, non mostrate; PACC
+    conta anche le aree di nominativo, non mostrate; l'EA RTTY usa la lista EADX-100 (la mappa mostra le entita'
+    DXCC, quasi uguali); nel Russian DX Russia europea e asiatica non
+    contano come paese (regolamento 2026), Kaliningrad si'.
+
 NOVITA' DELLA v1.2
   - Nuovi contest: NAQP CW e SSB, ARRL 10 m (stati USA, province VE e
     stati messicani XE, per modo), ARRL Sweepstakes CW e SSB e ARRL 160 m
@@ -387,7 +493,8 @@ NOVITA' DELLA v1.2
     Wi-Fi alla stessa rete del PC (alla prima attivazione consenti le
     reti private nel firewall di Windows). Il telefono vede mappa,
     moltiplicatori e spot in sola lettura: non puo' cambiare nulla.
-    "Nuova chiave" scollega i telefoni gia' collegati.
+    Chiunque sia sulla stessa rete Wi-Fi puo' vedere la mappa finche' la
+    vista e' attiva: spegnila quando non serve.
   - Contest non aggiunti (mancano dati pubblici o non hanno moltiplicatori
     geografici): QSO Party di Hawaii, British Columbia, Ontario, Quebec;
     Stew Perry (punteggio a distanza, senza moltiplicatori); RDA, IOTA,

@@ -1,4 +1,4 @@
-Ham Contest Map v1.2.0 by IU3BTY
+Ham Contest Map v1.2.1 by IU3BTY
 Real-time map of the geographic multipliers of HF contests, linked to N1MM Logger+.
 (Italian guide: LEGGIMI.txt)
 
@@ -19,6 +19,99 @@ N1MM+ SETTINGS (once; the Guided setup checks them for you)
   - address: 127.0.0.1:12060 (if another address is there, add this one
     separated by a space)
   - then in N1MM+ Config tick "Enable Call History Lookup".
+
+NEW IN v1.2.1
+- Subdivisions + DXCC countries: in contests where both the host
+  country's subdivisions and DXCC countries are multipliers, two tabs
+  appear above the map: "Subdivisions" (provinces, counties, oblasts...)
+  and "DXCC countries", each with the number of mults already worked
+  (with the active band/mode filters). The chosen tab is remembered.
+- DXCC countries view: world map with 340 entities, coloured when worked
+  under the contest rule (per band, per band and mode, per mode or once).
+  Countries that are not multipliers under the rules are grey and not
+  counted (e.g. Italy and Sardinia in ARI DX, Romania in YO DX, USA and
+  Canada in CQ 160 m).
+- CQ WW CW, CQ WW SSB and CQ WW RTTY are now one entry each (the old
+  "CQ WW CW/SSB · DXCC" and "CQ WW RTTY (zones)" entries are merged):
+  CQ WW CW and SSB have the tabs "CQ zones" and "DXCC countries"; CQ WW
+  RTTY has three: "States/provinces", "CQ zones" and "DXCC countries".
+  QSOs saved under the old entries move to the new ones by themselves.
+- Continent buttons WW · EU · AS · AF · NA · SA · OC: zoom to the
+  continent; "Mults" and the missing list show only that continent.
+- Qsy advisor: after a QSO with a foreign station the "DXCC country"
+  pop-up shows the missing bands (or modes) even in the Subdivisions view.
+- Missing DXCC country spots; the 25 most wanted (GDXF 2025) are marked
+  as rare (rare list kept apart from the subdivisions one).
+- Contests with both tabs: 9A DX, ARI DX, Russian DX, Ukrainian DX,
+  YO DX, YU DX, UK/EI DX CW and SSB, EA RTTY, CQ 160 m CW and SSB,
+  ARRL 10 m, ARRL RTTY Roundup, CQ WW RTTY, Russian WW RTTY,
+  Ukrainian DX DIGI, UBA DX CW and SSB (DX station: only European Union
+  countries; Belgian station: all countries).
+- New contests:
+  EU DX Contest (February): 275 European Union regions (AT01 ... SE21,
+    from the exchange) + DXCC countries, per band, with both tabs.
+    Azores, Madeira and Canaries are insets near the coast; overseas
+    regions (FR14-FR20, NL13) are in the Extra list.
+  WAE DX CW and SSB: European station = non-European countries and the
+    call areas W1-W0, VE1-VE0, VK1-VK8, ZL1-ZL4, ZS1-ZS6, JA0-JA9, PY1-PY9,
+    RA8/RA9/RA0 (from the digit of the call: K1ABC/4 counts W4, VO1 counts
+    VE1); non-European station = European countries. Countries that do
+    not count for your role are grey.
+  WAE DX CW, WAE DX SSB and WAE RTTY are three separate contests: with
+    WAEDC open in N1MM+ the program picks the one of the mode in use.
+  WAE DX RTTY: everybody counts all countries and call areas.
+    Band bonus and QTCs are not calculated (the map shows multipliers
+    only). Call-area boundaries are indicative: the digit counts, not the
+    place; RA8 is in the Extra list.
+  ARI Sections Contest (HF, June): 279 ARI sections (ASC codes A01 ...
+    X01, from the exchange); each section counts once per band in CW, SSB
+    and RTTY (RTTY 10-80 m only). The map colours the section's province
+    (home section, not the QTH).
+    Two tabs: "Sections" (one dot per section, on its town) and
+    "Provinces" (the section's province).
+    N1MM+ files: folder "N1MM+ configurazione ARI SEZIONI" (UDC + SEC).
+  RDA Contest (August, CW and SSB, 160-10 m without WARC): 2784 RDA
+    districts (codes like TB02; "TB-02" works too), once per contest. The
+    map shows the district borders inside the regions. Cities split into
+    several districts (Novosibirsk, Samara, ...), Moscow, St. Petersburg,
+    Sevastopol and the DO, LU, HE, ZP regions are a single shape: coloured
+    from the first district worked, fuller as you work more; hover to see
+    worked and missing districts. A few districts without a border (16)
+    are not on the map but count and are in the missing list. Borders come
+    from OpenStreetMap, matched automatically by name: a few districts may
+    be misplaced. Rare: the 166 districts of the "Most wanted RDA" list
+    of rdaward.ru (TOP-100 by rating and by last QSO), marked with a star.
+    Built-in call history: about 19,000 Russian calls with their district
+    (RDA database of rdaward.org), so spots of Russian stations land on
+    the right district (file HamContestMap_callhistory_rda.txt).
+    Russian station: also DXCC
+    countries per band (DXCC countries tab). District list from
+    rdaward.org; deleted districts don't count.
+  SAC, Scandinavian Activity Contest CW and SSB: non-Scandinavian station
+    = Scandinavian call areas per band (SM0-SM8, OH0-OH9, OJ0, LA, OZ, TF,
+    OY, OX, JW, JX with the digit; no digit, e.g. LA/G3XYZ, counts as
+    area 0); Scandinavian station = non-Scandinavian DXCC countries (the
+    DXCC countries tab opens by itself). Sweden and Finland show their
+    areas on the map; for the other countries the digit is not a place
+    and the whole country is coloured.
+- Rare multipliers for these contests (indicative list, no public call
+  history): EU DX = overseas regions, islands and small regions; SAC =
+  OJ0, OH0, SM1, SM8, JX, JW, OX, OY; WAE = the 25 GDXF entities + 1A,
+  R1FJ, JX, OJ0, SV/a, HV, T7, JW and VE0, VE8, VK8.
+- Tabs follow your station (DX station / Local station): only the
+  multipliers that count for you are shown above the map; with one type
+  only, that is the map (e.g. Italian station in ARI DX = DXCC countries;
+  DX station in SP DX = voivodeships). New tabs for local stations:
+  SP DX, PACC, ARRL DX, WAG (DXCC countries); JIDX (CQ zones +
+  countries); LZ DX (ITU zones + countries); Portugal Day and XE RTTY.
+  For everybody: 9A DX (ITU zones too), King of Spain, HA DX, OK/OM DX,
+  Russian WW RTTY, Ukrainian DX DIGI, Russian 160 m, SP DX RTTY.
+- Spots and rares only in the contest's modes: even with "ALL" selected a
+  CW spot no longer shows up in an SSB-only contest (and vice versa).
+- Limits: ARRL 10 m also counts ITU regions, PACC also counts call
+  areas (not shown); EA RTTY uses the EADX-100 list (the map shows DXCC entities,
+  almost the same); in Russian DX European and Asiatic Russia do not
+  count as countries (2026 rules), Kaliningrad does.
 
 NEW IN v1.2
   - New contests: NAQP CW and SSB, ARRL 10 m (US states, VE provinces and

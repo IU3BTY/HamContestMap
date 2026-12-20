@@ -41,7 +41,7 @@ func activeProfile() *Profile {
 	live.mu.Lock()
 	cn := live.ContestName
 	live.mu.Unlock()
-	if p := profileForContest(cn); p != nil {
+	if p := waeByMode(profileForContest(cn)); p != nil {
 		selMu.Lock()
 		lastAuto = p.ID
 		selMu.Unlock()
@@ -50,7 +50,7 @@ func activeProfile() *Profile {
 	catMu.Lock()
 	cc := curCat.Contest
 	catMu.Unlock()
-	if p := profileForContest(cc); p != nil {
+	if p := waeByMode(profileForContest(cc)); p != nil {
 		return p
 	}
 	selMu.Lock()
@@ -79,6 +79,12 @@ func roleFor(p *Profile) (role string, auto bool) {
 		se := curCat.SentExchange
 		catMu.Unlock()
 		if se != "" && p.findCode(se) != "" {
+			return "local", true
+		}
+		return "dx", true
+	}
+	if p.LocalCont != "" || len(p.LocalEnts) > 0 { // v1.2.1: WAE (Europa), SAC (Scandinavia), EU DX (paesi UE)
+		if mc != "" && p.isLocalStation(mc) {
 			return "local", true
 		}
 		return "dx", true
@@ -132,6 +138,35 @@ type n1mmRadio struct {
 	RadioNr    string `xml:"RadioNr"`
 	ActiveNr   string `xml:"ActiveRadioNr"`
 	IsTransmit string `xml:"IsTransmitting"`
+	Mode       string `xml:"Mode"`
+}
+
+// v1.2.1: modo attuale (radio o ultimo QSO): WAE CW, SSB e RTTY hanno lo stesso nome in N1MM+ (WAEDC)
+var liveMode struct {
+	sync.Mutex
+	m string
+}
+
+func setLiveMode(m string) {
+	if m = normMode(m); m == "CW" || m == "SSB" || m == "RTTY" {
+		liveMode.Lock()
+		liveMode.m = m
+		liveMode.Unlock()
+	}
+}
+
+// profilo WAE del modo attuale
+func waeByMode(p *Profile) *Profile {
+	if p == nil || !strings.HasPrefix(p.ID, "wae") {
+		return p
+	}
+	liveMode.Lock()
+	m := liveMode.m
+	liveMode.Unlock()
+	if q := profByID[map[string]string{"CW": "waecw", "SSB": "waessb", "RTTY": "waertty"}[m]]; q != nil {
+		return q
+	}
+	return p
 }
 
 func liveRadio(r n1mmRadio) {
@@ -142,6 +177,7 @@ func liveRadio(r n1mmRadio) {
 	if err != nil || n <= 0 {
 		return
 	}
+	setLiveMode(r.Mode)
 	khz := n / 100 // N1MM+: decine di Hz
 	live.mu.Lock()
 	live.RadioFreq = khz

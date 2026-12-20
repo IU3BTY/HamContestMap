@@ -55,7 +55,7 @@ e la mappa segue il regolamento: cosa conta, per chi, per banda o anche per modo
 | México RTTY | XERTTY | 32 stati XE (sigle FMRE) | per banda | per banda |
 | ARRL RTTY Roundup | ARRLRTTY | 48 stati + DC + province VE + LB | una volta nel contest | una volta nel contest |
 | NAQP RTTY | NAQPRTTY | 50 stati + DC + province VE | per banda | per banda |
-| CQ WW RTTY | CQWWRTTY | 48 stati + province VE (QTH W/VE) | per banda | per banda |
+| CQ WW RTTY | CQWWRTTY | tre schede: 48 stati + province VE (QTH W/VE), 40 zone CQ, paesi DXCC | per banda | per banda |
 | Russian WW RTTY | RUSDXRTTY | oblast (lista SRR) | per banda | per banda |
 | Ukrainian DX DIGI | UKRAINDIGI | 27 oblast | banda e modo (RTTY/PSK) | banda e modo |
 | UK/EI DX CW / SSB | UKEIDXCW / UKEIDXSSB | 155 distretti UK/EI, colorati su regione GB, contea EI, NI, isole della Corona | per banda | per banda |
@@ -69,9 +69,7 @@ e la mappa segue il regolamento: cosa conta, per chi, per banda o anche per modo
 | Russian 160 m (v1.2) | RUSSIAN160 | oblast (lista SRR) | per modo (CW, SSB) | per modo |
 | EA PSK63 (v1.2) | EAPSK63 | 52 province ES + HQ | per banda | per banda |
 | SP DX RTTY (v1.2) | SPDXRTTY | 16 voivodati PL | per banda | per banda |
-| CQ WW CW / SSB (v1.2) | CQWWCW / CQWWSSB | 40 zone CQ (mondo) | per banda | per banda |
-| CQ WW RTTY · zone (v1.2) | CQWWRTTY-ZONES (scelta a mano) | 40 zone CQ | per banda | per banda |
-| CQ WW CW / SSB · DXCC (v1.2) | scelta a mano | 340 entità DXCC (mondo) | per banda | per banda |
+| CQ WW CW / SSB | CQWWCW / CQWWSSB | due schede: 40 zone CQ, paesi DXCC (340 entità) | per banda | per banda |
 | DXCC, qualsiasi contest (v1.2) | scelta a mano | 340 entità DXCC | per banda | per banda |
 | IARU HF Championship (v1.2) | IARU | 90 zone ITU (mondo) | per banda (non per modo) | per banda |
 | 43 QSO Party USA | QSOP_xx (es. QSOP_CA, QSOP_7QP, QSOP_NEWE, QSOP_WV) | contee dello stato (7QP e New England: più stati) | come da regolamento: una volta, per banda, per modo o banda e modo | — |
@@ -83,6 +81,46 @@ perché senza contorni pubblici delle loro aree: Hawaii, British Columbia, Ontar
 (55 contee, sigle ufficiali dello sponsor). Le contee del Connecticut sono le 9 «planning region» e restano in elenco
 senza contorno.
 
+Suddivisioni + paesi DXCC (v1.2.1): nei contest in cui contano sia le suddivisioni sia i paesi DXCC, sopra la mappa ci sono due
+schede, "Suddivisioni" e "Paesi DXCC", ciascuna con il numero di moltiplicatori collegati. La vista Paesi DXCC è la mappa
+mondiale delle 340 entità con i pulsanti continente WW · EU · AS · AF · NA · SA · OC (zoom, conteggio ed elenco dei mancanti
+del solo continente). I paesi che per il regolamento non sono moltiplicatori sono grigi. Dopo un QSO con una stazione straniera
+l'aiutante Qsy indica le bande (o i modi) che mancano per quel paese anche nella vista Suddivisioni.
+
+| Contest | Paesi DXCC (stazione DX / locale) | Paesi esclusi |
+|---|---|---|
+| 9A DX | per banda e modo (+ scheda zone ITU) | — |
+| ARI DX | per banda | I, IS |
+| Russian DX | per banda | UA, UA9 (regolamento 2026) |
+| Ukrainian DX | per banda | — (anche UR conta come paese) |
+| YO DX | per banda | YO |
+| YU DX | per banda | — |
+| UK/EI DX CW / SSB | per banda | EI, G, GD, GI, GJ, GM, GU, GW |
+| EA RTTY | per banda (lista EADX-100 ≈ DXCC) | — |
+| CQ 160 m CW / SSB | per banda | K, VE (contano come stati/province) |
+| ARRL 10 m | per modo | K, VE, XE, KH6, KL |
+| ARRL RTTY Roundup | una volta nel contest | K, VE |
+| CQ WW CW / SSB / RTTY | per banda (+ zone CQ, scheda a parte) | — |
+| Russian WW RTTY | per banda | — |
+| Ukrainian DX DIGI | per banda e modo | — |
+| UBA DX CW / SSB | per banda | stazione DX: solo paesi UE; stazione ON: tutti |
+| EU DX Contest (v1.2.1) | per banda | — (275 regioni UE nella scheda Suddivisioni) |
+| SAC CW / SSB (v1.2.1) | stazione scandinava: per banda; DX: — | paesi scandinavi |
+
+Nuovi contest v1.2.1:
+
+| Contest | Nome in N1MM+ | Mappa | Stazione DX | Stazione locale |
+|---|---|---|---|---|
+| EU DX Contest | EUDX | 275 regioni UE (AT01 … SE21) + paesi DXCC | per banda | per banda |
+| WAE DX CW, WAE DX SSB (due contest) | WAEDC (scelto dal modo) | paesi DXCC + aree di nominativo W, VE, VK, ZL, ZS, JA, PY, RA8/9/0 | solo paesi europei, per banda | solo fuori Europa (paesi e aree), per banda |
+| WAE DX RTTY | WAEDC (modo RTTY) | come sopra | tutti, per banda | tutti, per banda |
+| Contest delle Sezioni ARI (HF) | SEZIONI | 279 sezioni ARI (codici ASC), colorate sulla provincia | — | per banda e modo (CW, SSB, RTTY) |
+| RDA Contest | RDAC | 2784 distretti RDA con i loro confini (OpenStreetMap); città e regioni senza confini interni come forma unica | una volta nel contest | distretti una volta nel contest + paesi DXCC per banda |
+| SAC CW / SSB | SAC | call-area scandinave (SM0-SM8, OH0-OH9, OJ0, LA0-9, OZ0-9, TF, OY, OX, JW, JX) | per banda | paesi DXCC non scandinavi, per banda |
+
+Nel WAE il bonus per banda e i QTC non sono calcolati; le zone delle aree di nominativo sono indicative (conta la cifra del
+nominativo, non il luogo). Nel SAC Svezia e Finlandia hanno le aree sulla mappa, gli altri paesi si colorano interi.
+
 Vista da smartphone (v1.2): Impostazioni → Smartphone mostra un QR code; inquadrandolo la mappa si apre sul telefono o
 tablet in sola lettura (niente impostazioni, QSY, import o cancellazioni). Per funzionare il telefono deve essere collegato
 via Wi-Fi alla stessa rete del PC. Finché la vista è attiva chiunque sia sulla stessa rete può vedere la mappa: spegnila quando non serve.
@@ -90,8 +128,8 @@ via Wi-Fi alla stessa rete del PC. Finché la vista è attiva chiunque sia sulla
 Mappe mondiali (v1.2): nei CQ WW le zone CQ si prendono dallo scambio ricevuto (oppure dalla zona calcolata da N1MM+);
 nell'IARU la zona ITU, mentre le stazioni HQ (ARI, DARC ...) non sono sulla mappa; nella mappa DXCC l'entità è quella
 calcolata da N1MM+ (`countryprefix`). Per gli spot e per i QSO senza scambio entità e zona si ricavano dal prefisso
-(file CTY). I paesi DXCC/WAE del CQ WW sono nella mappa "CQ WW · DXCC" (le entità solo WAE IT9, IG9, GM/s, JW/b, TA1,
-4U1V valgono come la loro entità DXCC); le zone sono nella mappa "CQ WW". Le entità piccole sono cerchi.
+(file CTY). Nei CQ WW zone CQ e paesi DXCC/WAE sono due schede della stessa riga (le entità solo WAE IT9, IG9, GM/s, JW/b, TA1,
+4U1V valgono come la loro entità DXCC). Le entità piccole sono cerchi.
 Moltiplicatori rari: nella mappa DXCC sono le 25 entità più ricercate dall'Europa centrale (classifica GDXF 2025); negli altri
 contest sono quelli dell'elenco del regolamento/sponsor oppure sono calcolati dalla call history (meno nominativi noti = più raro).
 
@@ -280,8 +318,8 @@ tools/build_maps.py  generatore delle mappe (sviluppo)
 
 ## Prossimi contest
 
-California QSO Party (contee) e una vista per provincia del Contest delle Sezioni ARI sono previsti per
-una versione successiva. UBA DX non ha moltiplicatori geografici (sezioni UBA e prefissi).
+Valutati per le prossime versioni: WW Digi DX (campi locatore). Non previsti: CQ WPX e All Asian (prefissi, non
+geografici), ARRL Digital (locatori a 4 caratteri, troppi per una mappa leggibile).
 
 ## Licenza
 

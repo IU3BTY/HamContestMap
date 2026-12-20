@@ -54,6 +54,14 @@ New in v1.2: NAQP CW/SSB, ARRL 10 m, ARRL Sweepstakes CW/SSB, ARRL 160 m, NA Spr
 EA PSK63, SP DX RTTY, West Virginia QSO Party and the world maps: CQ WW CW/SSB (40 CQ zones), IARU HF (90 ITU zones)
 and a DXCC map (340 entities) for CQ WW countries or any contest.
 Also new: a **smartphone view** (Settings → Smartphone, QR code): the map on your phone or tablet, read-only; the phone must be on the same Wi-Fi network as the PC.
+New in v1.2.1: **subdivisions + DXCC countries**. In contests where both count (9A DX, ARI DX, Russian DX, Ukrainian DX, YO DX,
+YU DX, UK/EI DX, EA RTTY, CQ 160 m, ARRL 10 m, ARRL RTTY Roundup, CQ WW RTTY, Russian WW RTTY, Ukrainian DX DIGI, UBA DX)
+two tabs above the map switch between the subdivisions and a DXCC world map, with continent zoom buttons WW · EU · AS · AF · NA · SA · OC.
+Countries that are not multipliers under the rules are grey; the Qsy advisor also warns about missing bands for a DXCC country.
+CQ WW CW, SSB and RTTY are now one entry each with tabs (CQ zones, DXCC countries and, for RTTY, W/VE states/provinces).
+Also new in v1.2.1: **RDA Contest** (2784 Russian districts with their borders from OpenStreetMap, most wanted districts, built-in call history), **ARI Sections Contest** (279 ARI section codes, per band and mode), **EU DX Contest** (275 EU regions + DXCC countries), **WAE DX** CW/SSB/RTTY (countries and the call areas
+W, VE, VK, ZL, ZS, JA, PY, RA from the call sign) and **SAC** Scandinavian Activity Contest (Scandinavian call areas; DXCC
+countries for Scandinavian stations).
 The full table (N1MM+ contest name, map, what counts for DX and local stations) is in the
 [Italian README](README.it.md#contest-supportati-v12). Contest profiles live in [`web/profiles.json`](web/profiles.json).
 

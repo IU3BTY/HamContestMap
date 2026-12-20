@@ -23,6 +23,24 @@ type CHSource struct {
 	Name string `json:"name"`
 }
 
+// v1.2.1: paesi DXCC come secondo tipo di moltiplicatore (es. 9A DX: zone 9A + paesi DXCC)
+type DxccMults struct {
+	Count   map[string]string `json:"count"`   // dx / local: band, bandmode, mode, contest, none
+	Exclude []string          `json:"exclude"` // paesi che non contano (es. I e IS nell'ARI DX)
+	Only    []string          `json:"only"`    // se presente: contano solo questi (UBA DX: paesi UE)
+	Note    string            `json:"note"`
+	NoteEn  string            `json:"noteEn"`
+}
+
+// v1.2.1: zone CQ come altro tipo di moltiplicatore (CQ WW RTTY: stati/province + zone + paesi)
+type ZoneMults struct {
+	Map    string            `json:"map"`   // mappa delle zone (cqz, ituz)
+	Kind   string            `json:"kind"`  // "itu" = zone ITU (LZ DX), altrimenti zone CQ
+	Count  map[string]string `json:"count"` // dx / local
+	Note   string            `json:"note"`
+	NoteEn string            `json:"noteEn"`
+}
+
 type Profile struct {
 	ID            string                       `json:"id"`
 	Title         string                       `json:"title"`
@@ -48,10 +66,16 @@ type Profile struct {
 	CHMatch       []string                     `json:"chMatch,omitempty"` // nomi dei file nell'archivio N1MM+ (regex sullo slug)
 	Rules         string                       `json:"rules,omitempty"`
 	Setup         bool                         `json:"setup,omitempty"`
-	Groups        map[string]string            `json:"groups,omitempty"`   // UBA: sezione -> provincia (la mappa colora la provincia)
-	DOK           bool                         `json:"dok,omitempty"`      // WAG: il moltiplicatore e' la prima lettera del DOK
-	QSOParty      bool                         `json:"qsoParty,omitempty"` // QSO Party USA: vale lo scambio (contea), non il prefisso
-	World         string                       `json:"world,omitempty"`    // v1.2: "cq" / "itu" = zone, "dxcc" = entita' DXCC (mappe mondiali), vale ogni nominativo
+	Groups        map[string]string            `json:"groups,omitempty"`    // UBA: sezione -> provincia (la mappa colora la provincia)
+	DOK           bool                         `json:"dok,omitempty"`       // WAG: il moltiplicatore e' la prima lettera del DOK
+	QSOParty      bool                         `json:"qsoParty,omitempty"`  // QSO Party USA: vale lo scambio (contea), non il prefisso
+	World         string                       `json:"world,omitempty"`     // v1.2: "cq" / "itu" = zone, "dxcc" = entita' DXCC (mappe mondiali), vale ogni nominativo
+	Dxcc          *DxccMults                   `json:"dxcc"`                // v1.2.1: anche i paesi DXCC sono moltiplicatori (seconda mappa)
+	Zones         *ZoneMults                   `json:"zones,omitempty"`     // v1.2.1: anche le zone CQ (terza scheda)
+	NoDash        bool                         `json:"noDash,omitempty"`    // v1.2.1: "TB-02" = "TB02" (RDA)
+	CallAreas     map[string]string            `json:"callAreas,omitempty"` // v1.2.1: entita' DXCC -> sigla dell'area di nominativo (SAC: SM -> SM0..SM7; WAE: K -> W1..W0)
+	LocalEnts     []string                     `json:"localEnts,omitempty"` // v1.2.1: stazioni "locali" = queste entita' DXCC (EU DX: paesi UE; SAC: Scandinavia)
+	LocalCont     string                       `json:"localCont,omitempty"` // v1.2.1: stazioni "locali" = questo continente (WAE: EU)
 
 	codes map[string]bool // suddivisioni della mappa + extra
 }
@@ -116,7 +140,7 @@ func loadProfiles() {
 }
 
 // profili della prima v1.1 (CW e SSB insieme), ora separati per modo
-var legacyPid = map[string]string{"kingea": "kingeacw", "ref": "refcw"}
+var legacyPid = map[string]string{"kingea": "kingeacw", "ref": "refcw", "cqwwcwc": "cqwwcw", "cqwwssbc": "cqwwssb", "cqwwrttyz": "cqwwrtty"}
 
 func splitPid(pid, mode string) string {
 	if pid != "kingea" && pid != "ref" {
@@ -205,6 +229,15 @@ func (p *Profile) inCountry(call string) bool {
 	if p.QSOParty || p.World != "" { // QSO Party: decide la contea; mappe mondiali: vale ogni nominativo
 		return true
 	}
+	if len(p.LocalEnts) > 0 { // v1.2.1: paesi definiti per entita' DXCC
+		ent, _, _ := ctyLookup(c)
+		for _, x := range p.LocalEnts {
+			if x == ent {
+				return true
+			}
+		}
+		return false
+	}
 	for _, x := range p.Exclude {
 		if strings.HasPrefix(c, x) {
 			return false
@@ -234,6 +267,9 @@ var reDOK = regexp.MustCompile(`^[A-Z][0-9]{2}$`)
 
 func (p *Profile) norm(c string) string {
 	c = strings.ToUpper(strings.TrimSpace(c))
+	if p.NoDash {
+		c = strings.ReplaceAll(c, "-", "")
+	}
 	if a, ok := p.Aliases[c]; ok {
 		c = a
 	}
@@ -284,6 +320,12 @@ func (p *Profile) findCode(cands ...string) string {
 
 // codice del QSO: prefisso speciale oppure scambio
 func (p *Profile) codeFor(call string, cands ...string) string {
+	if p.World == "wae" { // v1.2.1: WAE: area di nominativo o entita', solo dal nominativo
+		return p.worldCodeFromCall(call)
+	}
+	if len(p.CallAreas) > 0 { // v1.2.1: SAC: area di nominativo scandinava
+		return p.areaCode(call)
+	}
 	if x := p.prefixExtra(call); x != "" {
 		return x
 	}
@@ -339,4 +381,53 @@ func profileIDs() []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// v1.2.1: stazione "locale" (che riceve le suddivisioni) per ruolo: continente o entita' DXCC
+func (p *Profile) isLocalStation(call string) bool {
+	if p.LocalCont != "" {
+		ent, _, _ := ctyLookup(call)
+		ctyLoad()
+		if e, ok := cty.ents[ent]; ok {
+			return e.Cont == p.LocalCont
+		}
+		return false
+	}
+	return p.inCountry(call)
+}
+
+// v1.2.1: area di nominativo: sigla dell'entita' + cifra del nominativo (K1ABC -> W1, 7K4XYZ -> JA4, VO1AA -> VE1).
+// Una cifra dopo la barra vale come area (K1ABC/4 -> W4); senza cifra (LA/G3XYZ) l'area e' 0.
+func (p *Profile) areaCode(call string) string {
+	ent, _, _ := ctyLookup(call)
+	pre, ok := p.CallAreas[ent]
+	if !ok {
+		return ""
+	}
+	c := strings.ToUpper(strings.TrimSpace(call))
+	d := ""
+	for _, x := range strings.Split(c, "/")[1:] {
+		if len(x) == 1 && x[0] >= '0' && x[0] <= '9' {
+			d = x
+		}
+	}
+	if d == "" {
+		e := effectiveCall(c)
+		letter := false
+		for _, r := range e {
+			if r >= 'A' && r <= 'Z' {
+				letter = true
+			} else if r >= '0' && r <= '9' && letter {
+				d = string(r)
+				break
+			}
+		}
+	}
+	if d == "" {
+		d = "0"
+	}
+	if code := pre + d; p.codes[code] {
+		return code
+	}
+	return ""
 }

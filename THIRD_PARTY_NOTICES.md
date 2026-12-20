@@ -170,3 +170,24 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
+
+## GeoNames (web/maps/itsez.json)
+
+Positions of the towns of the ARI sections come from GeoNames (https://www.geonames.org), via the
+geonamescache package, licensed under the Creative Commons Attribution 4.0 License
+(https://creativecommons.org/licenses/by/4.0/). Dots were moved a few pixels where they overlapped.
+
+## RDA district list (web/profiles.json, profile "rda")
+
+The list of RDA district codes and names comes from the official RDA list published at
+https://rdaward.org (rda_eng.txt). Deleted districts are left out.
+The built-in RDA call history (web/default_callhistory_rda.txt) comes from the RDA off-line database
+"Callsign to RDA number" (https://rdaward.org/rda.rar); the rare districts come from the "Most wanted RDA"
+page of https://rdaward.ru (RDA Award Program, R1CF, R3DFE).
+
+## OpenStreetMap (web/maps/rda.json)
+
+District borders of the RDA map are derived from OpenStreetMap data, © OpenStreetMap contributors,
+available under the Open Database License (ODbL) 1.0 (https://opendatacommons.org/licenses/odbl/),
+see https://www.openstreetmap.org/copyright. Extract used: https://github.com/timurkanaz/Russia_geojson_OSM
+(admin_level 6). The borders were simplified and matched to the RDA codes automatically (tools/build_rda.py).

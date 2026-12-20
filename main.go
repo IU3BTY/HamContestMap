@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-const appName = "Ham Contest Map v1.2.0 by IU3BTY"
+const appName = "Ham Contest Map v1.2.1 by IU3BTY"
 const appFile = "HamContestMap"
 
 // impronta dell'interfaccia incorporata: cambia a ogni nuova versione
@@ -69,9 +69,11 @@ type QSO struct {
 	ID     string `json:"id"`
 	Pid    string `json:"pid"` // profilo del contest (ari4080, aridx, spdx...)
 	Call   string `json:"call"`
-	Band   int    `json:"band"` // 160, 80, 40, 20, 15, 10, 0 = altra
-	Mode   string `json:"mode"` // CW, RTTY, SSB, OTHER
-	Prov   string `json:"prov"` // codice della suddivisione (provincia, voivodato, cantone...)
+	Band   int    `json:"band"`           // 160, 80, 40, 20, 15, 10, 0 = altra
+	Mode   string `json:"mode"`           // CW, RTTY, SSB, OTHER
+	Prov   string `json:"prov"`           // codice della suddivisione (provincia, voivodato, cantone...)
+	Ctry   string `json:"ctry,omitempty"` // v1.2.1: paese DXCC (solo nei contest che lo contano)
+	Zone   string `json:"zone,omitempty"` // v1.2.1: zona CQ (solo nei contest con le zone come scheda)
 	Time   string `json:"time"`
 	Src    string `json:"src"`
 	MyCall string `json:"my,omitempty"`
@@ -99,6 +101,7 @@ func (s *store) load() {
 				q.Pid = defaultProfile
 			}
 			q.Pid = splitPid(q.Pid, q.Mode) // v1.1.0: King of Spain e REF separati per modo
+			q = migrateQSO(q)               // v1.2.1: CQ WW uniti (zone + paesi), paese/zona mancanti
 			s.qsos[q.ID] = q
 		}
 	}
@@ -257,6 +260,10 @@ func handleUDP(b []byte) {
 		if p == nil {
 			p = activeProfile()
 		}
+		if strings.HasPrefix(p.ID, "wae") { // v1.2.1: WAE CW, SSB e RTTY sono contest separati (N1MM+: WAEDC)
+			setLiveMode(c.Mode)
+			p = waeByMode(p)
+		}
 		band := normBand(c.Band)
 		if band == 0 {
 			band = bandFromFreq10Hz(c.RxFreq)
@@ -264,11 +271,16 @@ func handleUDP(b []byte) {
 		if root == "contactinfo" {
 			liveQSOBand(band)
 		}
-		if !p.inCountry(c.Call) && p.prefixExtra(c.Call) == "" {
+		ctry := p.ctryOf(c.Call, c.CountryPrefix)
+		local := p.inCountry(c.Call) || p.prefixExtra(c.Call) != ""
+		if !local && ctry == "" {
 			st.del(id)
 			return
 		}
 		cands := []string{c.Exchange1, c.Section, c.Rcv, c.Qth, c.Misc}
+		if !local { // stazione di un altro paese: vale solo come paese DXCC
+			cands = nil
+		}
 		if p.World != "" { // contest mondiali: prima la zona ricevuta (scambio), poi quella calcolata da N1MM+
 			cands = append([]string{c.Exchange1, c.Zone}, c.Rcv, c.Misc)
 			if strings.IndexFunc(c.Exchange1, func(r rune) bool { return r >= 'A' && r <= 'Z' || r >= 'a' && r <= 'z' }) >= 0 {
@@ -282,16 +294,16 @@ func handleUDP(b []byte) {
 		if code == "" && p.World != "" && !(p.World == "itu" && c.Exchange1 != "" && strings.Trim(strings.ToUpper(c.Exchange1), "0123456789") != "") {
 			code = p.worldCodeFromCall(c.Call) // tabella CTY
 		}
-		if code == "" {
+		if code == "" && ctry == "" {
 			log.Printf("QSO %s (%s) senza %s riconosciuta (exch1=%q sect=%q rcv=%q)", c.Call, p.Title, p.UnitOne, c.Exchange1, c.Section, c.Rcv)
 			st.del(id)
 			return
 		}
-		st.put(QSO{ID: id, Pid: p.ID, Call: strings.ToUpper(c.Call), Band: band, Mode: normMode(c.Mode), Prov: code, Time: c.Timestamp, Src: "N1MM", MyCall: strings.ToUpper(c.MyCall)})
+		st.put(QSO{ID: id, Pid: p.ID, Call: strings.ToUpper(c.Call), Band: band, Mode: normMode(c.Mode), Prov: code, Ctry: ctry, Zone: p.zoneOf(c.Call, c.Zone), Time: c.Timestamp, Src: "N1MM", MyCall: strings.ToUpper(c.MyCall)})
 		st.mu.Lock()
 		st.lastUDP = time.Now().UnixMilli()
 		st.mu.Unlock()
-		log.Printf("QSO %s [%s] %s %dm %s -> %s", root, p.ID, c.Call, band, normMode(c.Mode), code)
+		log.Printf("QSO %s [%s] %s %dm %s -> %s%s", root, p.ID, c.Call, band, normMode(c.Mode), code, map[bool]string{true: " · DXCC " + ctry, false: ""}[ctry != ""])
 	}
 }
 
@@ -332,11 +344,16 @@ func importADIF(data string, p *Profile) (int, int) {
 		if call == "" {
 			continue
 		}
-		if !p.inCountry(call) && p.prefixExtra(call) == "" {
+		ctry := p.ctryOf(call, "")
+		local := p.inCountry(call) || p.prefixExtra(call) != ""
+		if !local && ctry == "" {
 			skipped++
 			continue
 		}
-		code := p.codeFor(call, f["SRX_STRING"], f["APP_N1MM_EXCHANGE1"], f["SRX"], f["STATE"], f["ARRL_SECT"], f["CNTY"])
+		code := ""
+		if local {
+			code = p.codeFor(call, f["SRX_STRING"], f["APP_N1MM_EXCHANGE1"], f["SRX"], f["STATE"], f["ARRL_SECT"], f["CNTY"])
+		}
 		if p.World == "cq" {
 			code = p.codeFor(call, f["SRX_STRING"], f["APP_N1MM_EXCHANGE1"], f["CQZ"])
 		} else if p.World == "itu" {
@@ -347,7 +364,7 @@ func importADIF(data string, p *Profile) (int, int) {
 		if code == "" && p.World != "" {
 			code = p.worldCodeFromCall(call)
 		}
-		if code == "" {
+		if code == "" && ctry == "" {
 			skipped++
 			continue
 		}
@@ -367,7 +384,7 @@ func importADIF(data string, p *Profile) (int, int) {
 		} else {
 			lastImportDup++
 		}
-		st.qsos[id] = QSO{ID: id, Pid: p.ID, Call: call, Band: band, Mode: mode, Prov: code, Time: adifTime(f["QSO_DATE"], f["TIME_ON"]), Src: "ADIF"}
+		st.qsos[id] = QSO{ID: id, Pid: p.ID, Call: call, Band: band, Mode: mode, Prov: code, Ctry: ctry, Zone: p.zoneOf(call, f["CQZ"]), Time: adifTime(f["QSO_DATE"], f["TIME_ON"]), Src: "ADIF"}
 	}
 	st.saveLocked()
 	return added, skipped

@@ -46,12 +46,17 @@ func importCabrillo(data string, p *Profile) (int, int) {
 			continue
 		}
 		call := t[ci]
-		if !p.inCountry(call) && p.prefixExtra(call) == "" {
+		ctry := p.ctryOf(call, "")
+		local := p.inCountry(call) || p.prefixExtra(call) != ""
+		if !local && ctry == "" {
 			skipped++
 			continue
 		}
-		code := p.codeFor(call, strings.Join(t[ci+1:], " "))
-		if code == "" {
+		code := ""
+		if local {
+			code = p.codeFor(call, strings.Join(t[ci+1:], " "))
+		}
+		if code == "" && ctry == "" {
 			skipped++
 			continue
 		}
@@ -73,7 +78,7 @@ func importCabrillo(data string, p *Profile) (int, int) {
 		} else {
 			lastImportDup++
 		}
-		st.qsos[id] = QSO{ID: id, Pid: p.ID, Call: call, Band: band, Mode: md, Prov: code, MyCall: mycall, Time: date + " " + tm[:min(2, len(tm))] + ":" + tm[min(2, len(tm)):], Src: "CBR"}
+		st.qsos[id] = QSO{ID: id, Pid: p.ID, Call: call, Band: band, Mode: md, Prov: code, Ctry: ctry, Zone: p.zoneOf(call, ""), MyCall: mycall, Time: date + " " + tm[:min(2, len(tm))] + ":" + tm[min(2, len(tm)):], Src: "CBR"}
 	}
 	st.saveLocked()
 	return added, skipped
