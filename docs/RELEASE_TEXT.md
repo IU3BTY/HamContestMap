@@ -1,8 +1,17 @@
-## Ham Contest Map v1.2.1 by IU3BTY
+## Ham Contest Map v1.2.2 by IU3BTY
 
 Live contest multiplier map for **N1MM Logger+** (Windows).
 
-### New in v1.2.1
+### New in v1.2.2
+- **"To check" spots**: in the missing spots box, spots of stations of the host country that are not in the call history (unknown area, maybe a new multiplier) are listed in grey with "?", below the spots with a known area. Click to QSY. Switch *To check* in the box title.
+- **Learning call history**: when you work a station of the host country that was not in the call history, the call is added with the area received in the exchange, so its next spot lands on the right area (Settings → Call history to turn it off).
+- **Last QSOs**: column headers with widths you can drag; always the latest QSOs of the contest whatever tab is shown; *NEW* now says which multiplier it was (NEW AREA, NEW DXCC, NEW ITU + DXCC…), following the contest rules and your role.
+- **Spot filters** (DXCC countries and zones tabs, world contests): *Select Continents* (WW or any mix of EU/AS/AF/NA/SA/OC) and *Select Azimuth* (50° sectors from your station), from the call prefix. Both start empty at every launch.
+- **Your QTH locator** (e.g. JN65BU) in the setup wizard (step 1, checked as you type) and in Settings → Mults Advisor: the spot azimuth starts from it; it is saved with the settings.
+- **Missing spots in aligned columns** (prefix, call, frequency, mode, minutes), side by side with a vertical line in a wide box; hovering a spot shows the **spotter**, the spot time (UTC), azimuth and continent.
+- − / + now change the text size of the spots and Last QSOs boxes in the grid layout too; the *To check* switch has the same size as *Qsy* and *Rare*.
+
+### Also in v1.2.1
 - **Subdivisions + DXCC countries**: in contests where both count (9A DX, ARI DX, Russian DX, Ukrainian DX, YO DX, YU DX, UK/EI DX, EA RTTY, CQ 160 m, ARRL 10 m, ARRL RTTY Roundup, CQ WW RTTY, Russian WW RTTY, Ukrainian DX DIGI, UBA DX) two tabs above the map switch between the subdivisions and a **DXCC world map**, each with the number of mults worked.
 - **Continent buttons** WW · EU · AS · AF · NA · SA · OC: zoom, count and missing list for that continent only.
 - Countries that are not multipliers under the contest rules are grey and not counted (e.g. I/IS in ARI DX, YO in YO DX, W/VE in CQ 160).
@@ -23,7 +32,7 @@ Live contest multiplier map for **N1MM Logger+** (Windows).
 - Croatian letters in the exchange are accepted (ŠI, VŽ, ŽU, KŽ, PŽ).
 
 ### Install in 3 steps
-1. Download **HamContestMap_v1.2.1.zip** below and **extract it** into a folder (e.g. `Documents\HamContestMap`). Do not start the program from inside the zip: QSOs and settings would be lost.
+1. Download **HamContestMap_v1.2.2.zip** below and **extract it** into a folder (e.g. `Documents\HamContestMap`). Do not start the program from inside the zip: QSOs and settings would be lost.
 2. Start **HamContestMap.exe**.
 3. Follow the **setup wizard**: language, N1MM+ check (with a one-click *Set up N1MM+ for me*, N1MM+ must be closed) and UDP test.
 
@@ -43,6 +52,15 @@ Languages: Italian, English; first drafts (corrections welcome) of Spanish, Port
 
 ---
 
+### Novità della v1.2.2
+- **Spot "Da verificare"**: nel riquadro degli spot mancanti, sotto gli spot con la zona nota, compaiono in grigio con "?" le stazioni del paese che non sono nella call history (zona sconosciuta, forse un moltiplicatore nuovo). Clic: QSY. Interruttore *Da verificare* nel titolo del riquadro.
+- **Call history che impara**: quando colleghi una stazione del paese che non era nella call history, il nominativo viene aggiunto con la zona ricevuta nello scambio, così il suo spot successivo finisce sulla zona giusta (si spegne in Impostazioni → Call history).
+- **Ultimi QSO**: intestazione con colonne ridimensionabili trascinando i bordi; sempre gli ultimi QSO del contest qualunque scheda sia aperta; al posto di *NUOVO* il tipo di moltiplicatore (NEW AREA, NEW DXCC, NEW ITU + DXCC…), secondo il regolamento e il tuo ruolo.
+- **Filtri degli spot** (schede Paesi DXCC e Zone, contest mondiali): *Seleziona continenti* (WW o EU/AS/AF/NA/SA/OC anche insieme) e *Seleziona azimut* (settori di 50° dalla tua stazione), ricavati dal prefisso del nominativo. A ogni avvio partono vuoti.
+- **Il tuo locatore** (es. JN65BU) nella configurazione guidata (passo 1, controllato mentre scrivi) e in Impostazioni → Aiutante Moltiplicatori: l'azimut degli spot parte da lì; resta salvato con le impostazioni.
+- **Spot mancanti in colonne allineate** (sigla, nominativo, frequenza, modo, minuti), affiancati con una riga verticale se il riquadro è largo; passando il mouse su uno spot: **spotter**, ora dello spot (UTC), azimut e continente.
+- − / + cambiano la dimensione del testo degli spot e degli Ultimi QSO anche con i riquadri a griglia; l'interruttore *Da verificare* ha la stessa misura di *Qsy* e *Rare*.
+
 ### Novità della v1.2.1
 - **Suddivisioni + paesi DXCC**: nei contest in cui contano entrambi, sopra la mappa ci sono le schede *Suddivisioni* / *Zone* / *Paesi DXCC*, con i pulsanti dei continenti WW · EU · AS · AF · NA · SA · OC (zoom, conteggio e mancanti del solo continente).
 - I paesi che per il regolamento non sono moltiplicatori sono grigi e non contano (es. I/IS nell'ARI DX, YO nello YO DX).
@@ -61,7 +79,7 @@ Languages: Italian, English; first drafts (corrections welcome) of Spanish, Port
 - **9A DX Contest (Croatian DX)**: mappa delle 34 zone targa croate, moltiplicatori per banda e modo, riconoscimento automatico del contest *9ADX* di N1MM+, call history scaricata da sola e zone rare calcolate da essa.
 
 ### Installazione in 3 passi
-1. Scarica **HamContestMap_v1.2.1.zip** qui sotto ed **estrailo** in una cartella (es. `Documenti\HamContestMap`). Non avviare il programma dall'interno dello zip: QSO e impostazioni andrebbero persi.
+1. Scarica **HamContestMap_v1.2.2.zip** qui sotto ed **estrailo** in una cartella (es. `Documenti\HamContestMap`). Non avviare il programma dall'interno dello zip: QSO e impostazioni andrebbero persi.
 2. Avvia **HamContestMap.exe**.
 3. Segui la **configurazione guidata**: lingua, controllo di N1MM+ (con *Configura N1MM+ per me*, a N1MM+ chiuso) e test UDP.
 
