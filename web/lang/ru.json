@@ -411,15 +411,22 @@
     "sola lettura: dal telefono vedi mappa, moltiplicatori e spot, ma non puoi cambiare nulla": "только чтение: на телефоне видны карта, множители и споты, но ничего нельзя изменить",
     "Inquadra il QR code con la fotocamera del telefono": "Отсканируйте QR-код камерой телефона",
     "Indirizzo del PC nella rete locale": "Адрес ПК в локальной сети",
-    "I telefoni già collegati dovranno inquadrare il nuovo QR code": "Уже подключённым телефонам нужно будет отсканировать новый QR-код",
-    "Nuova chiave": "Новый ключ",
-    "«Nuova chiave» scollega i telefoni già collegati. Disattivando la vista nessun telefono può più collegarsi.": "«Новый ключ» отключает уже подключённые телефоны. Когда просмотр выключен, ни один телефон не может подключиться.",
     "Non riesco ad aprire la porta di rete: {0}": "Не удаётся открыть сетевой порт: {0}",
     "Nessuna rete locale trovata: collega il PC al Wi-Fi o alla rete di casa.": "Локальная сеть не найдена: подключите ПК к Wi-Fi или домашней сети.",
     "Attiva sulla porta {0}.": "Включено на порту {0}.",
-    "Creare una nuova chiave? I telefoni già collegati dovranno inquadrare di nuovo il QR code.": "Создать новый ключ? Уже подключённым телефонам нужно будет снова отсканировать QR-код.",
     "Per funzionare, il telefono deve essere collegato via Wi-Fi alla stessa rete del PC.": "Для работы телефон должен быть подключён по Wi-Fi к той же сети, что и ПК.",
-    "Alla prima attivazione Windows può chiedere il permesso del firewall: consenti le reti private.": "При первом включении Windows может запросить разрешение брандмауэра: разрешите частные сети."
+    "Alla prima attivazione Windows può chiedere il permesso del firewall: consenti le reti private.": "При первом включении Windows может запросить разрешение брандмауэра: разрешите частные сети.",
+    "Disattivando la vista nessun telefono può più collegarsi.": "Когда просмотр выключен, ни один телефон не может подключиться.",
+    "Paesi DXCC": "Страны DXCC",
+    "Paese DXCC": "Страна DXCC",
+    "Zoom sul continente {0}": "Увеличить континент {0}",
+    "Mondo intero": "Весь мир",
+    "Zone CQ": "Зоны CQ",
+    "Zone ITU": "Зоны ITU",
+    "Sezioni": "Секции",
+    "Province": "Провинции",
+    "Distretti": "Районы",
+    "mancano": "не хватает"
   },
   "html": {
     "wizHow": "<b>В N1MM+:</b> Config → Configure Ports, Mode Control, Winkey, etc → вкладка <b>Broadcast Data</b> → отметьте <b>Contacts</b>, <b>Radio</b>, <b>Spots</b> и <b>Score</b> и для каждого введите адрес <b class=\"udpaddr\">127.0.0.1:12060</b> → <b>OK</b>.",
@@ -472,6 +479,12 @@
     "ARRL/RAC sections": "секции ARRL/RAC",
     "section": "секция",
     "DXCC countries": "страны DXCC",
-    "DXCC country": "страна DXCC"
+    "DXCC country": "страна DXCC",
+    "EU regions": "регионы ЕС",
+    "EU region": "регион ЕС",
+    "Scandinavian call areas": "скандинавские районы позывных",
+    "Scandinavian call area": "скандинавский район позывных",
+    "WAE countries and call areas": "страны и районы WAE",
+    "WAE country or call area": "страна или район WAE"
   }
 }

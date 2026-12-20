@@ -411,15 +411,22 @@
     "sola lettura: dal telefono vedi mappa, moltiplicatori e spot, ma non puoi cambiare nulla": "lecture seule : le téléphone affiche carte, multiplicateurs et spots, mais ne peut rien modifier",
     "Inquadra il QR code con la fotocamera del telefono": "Scannez le QR code avec l'appareil photo du téléphone",
     "Indirizzo del PC nella rete locale": "Adresse du PC sur le réseau local",
-    "I telefoni già collegati dovranno inquadrare il nuovo QR code": "Les téléphones déjà connectés devront scanner le nouveau QR code",
-    "Nuova chiave": "Nouvelle clé",
-    "«Nuova chiave» scollega i telefoni già collegati. Disattivando la vista nessun telefono può più collegarsi.": "«Nouvelle clé» déconnecte les téléphones déjà connectés. Vue désactivée, aucun téléphone ne peut se connecter.",
     "Non riesco ad aprire la porta di rete: {0}": "Impossible d'ouvrir le port réseau : {0}",
     "Nessuna rete locale trovata: collega il PC al Wi-Fi o alla rete di casa.": "Aucun réseau local trouvé : connectez le PC au Wi-Fi ou au réseau domestique.",
     "Attiva sulla porta {0}.": "Active sur le port {0}.",
-    "Creare una nuova chiave? I telefoni già collegati dovranno inquadrare di nuovo il QR code.": "Créer une nouvelle clé ? Les téléphones déjà connectés devront scanner à nouveau le QR code.",
     "Per funzionare, il telefono deve essere collegato via Wi-Fi alla stessa rete del PC.": "Pour que cela fonctionne, le téléphone doit être connecté en Wi-Fi au même réseau que le PC.",
-    "Alla prima attivazione Windows può chiedere il permesso del firewall: consenti le reti private.": "La première fois, Windows peut demander l'autorisation du pare-feu : autorisez les réseaux privés."
+    "Alla prima attivazione Windows può chiedere il permesso del firewall: consenti le reti private.": "La première fois, Windows peut demander l'autorisation du pare-feu : autorisez les réseaux privés.",
+    "Disattivando la vista nessun telefono può più collegarsi.": "Vue désactivée, aucun téléphone ne peut se connecter.",
+    "Paesi DXCC": "Pays DXCC",
+    "Paese DXCC": "Pays DXCC",
+    "Zoom sul continente {0}": "Zoom sur le continent {0}",
+    "Mondo intero": "Monde entier",
+    "Zone CQ": "Zones CQ",
+    "Zone ITU": "Zones UIT",
+    "Sezioni": "Sections",
+    "Province": "Provinces",
+    "Distretti": "Districts",
+    "mancano": "manquent"
   },
   "html": {
     "wizHow": "<b>Dans N1MM+ :</b> Config → Configure Ports, Mode Control, Winkey, etc → onglet <b>Broadcast Data</b> → cochez <b>Contacts</b>, <b>Radio</b>, <b>Spots</b> et <b>Score</b> et pour chacun saisissez l'adresse <b class=\"udpaddr\">127.0.0.1:12060</b> → <b>OK</b>.",
@@ -472,6 +479,12 @@
     "ARRL/RAC sections": "sections ARRL/RAC",
     "section": "section",
     "DXCC countries": "pays DXCC",
-    "DXCC country": "pays DXCC"
+    "DXCC country": "pays DXCC",
+    "EU regions": "régions UE",
+    "EU region": "région UE",
+    "Scandinavian call areas": "zones d'indicatif scandinaves",
+    "Scandinavian call area": "zone d'indicatif scandinave",
+    "WAE countries and call areas": "pays et zones WAE",
+    "WAE country or call area": "pays ou zone WAE"
   }
 }
