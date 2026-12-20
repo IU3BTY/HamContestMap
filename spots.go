@@ -230,18 +230,20 @@ func (c *callHist) loadDB() {
 	log.Printf("Call history dal database N1MM+ (%s): %d righe", filepath.Base(path), len(rows))
 }
 
-// alla prima apertura salva la call history italiana inclusa nel programma
+// alla prima apertura salva le call history incluse nel programma (italiana; v1.2.1: RDA)
 func ensureDefaultCallHistory() {
-	f := chFileFor("it")
-	if _, err := os.Stat(f); err == nil {
-		return
-	}
-	b, err := webFS.ReadFile("web/default_callhistory.txt")
-	if err != nil {
-		return
-	}
-	if writeFileAtomic(f, b) == nil {
-		log.Printf("Creata la call history di default: %s", filepath.Base(f))
+	for mapID, src := range map[string]string{"it": "web/default_callhistory.txt", "rda": "web/default_callhistory_rda.txt"} {
+		f := chFileFor(mapID)
+		if _, err := os.Stat(f); err == nil {
+			continue
+		}
+		b, err := webFS.ReadFile(src)
+		if err != nil {
+			continue
+		}
+		if writeFileAtomic(f, b) == nil {
+			log.Printf("Creata la call history di default: %s", filepath.Base(f))
+		}
 	}
 }
 
@@ -334,7 +336,9 @@ type Spot struct {
 	Band int     `json:"band"`
 	Mode string  `json:"mode"`
 	Prov string  `json:"prov"`
-	T    int64   `json:"t"` // ms
+	Ctry string  `json:"ctry,omitempty"` // v1.2.1: paese DXCC
+	Zone string  `json:"zone,omitempty"` // v1.2.1: zona CQ
+	T    int64   `json:"t"`              // ms
 }
 
 var spotMu sync.Mutex
@@ -391,17 +395,19 @@ func handleSpot(b []byte) {
 		return
 	}
 	p := activeProfile()
-	if band == 0 || !p.hasBand(band) || (!p.inCountry(call) && p.prefixExtra(call) == "") {
+	ctry := p.ctryOf(call, "")
+	local := p.inCountry(call) || p.prefixExtra(call) != ""
+	if band == 0 || !p.hasBand(band) || (!local && ctry == "") {
 		return
 	}
 	code := p.prefixExtra(call)
 	if code == "" && p.World != "" { // mappe mondiali: entita'/zona dal prefisso (CTY)
 		code = p.worldCodeFromCall(call)
 	}
-	if code == "" {
+	if code == "" && local {
 		code = ch.lookup(p, call)
 	}
-	if code == "" {
+	if code == "" && ctry == "" {
 		log.Printf("Spot %s %.1f: %s sconosciuta (non in call history %s)", call, f, p.UnitOne, p.Map)
 		return
 	}
@@ -412,7 +418,7 @@ func handleSpot(b []byte) {
 		}
 	}
 	spotMu.Lock()
-	spots[key] = Spot{Pid: p.ID, Call: call, Freq: f, Band: band, Mode: mode, Prov: code, T: time.Now().UnixMilli()}
+	spots[key] = Spot{Pid: p.ID, Call: call, Freq: f, Band: band, Mode: mode, Prov: code, Ctry: ctry, Zone: p.zoneOf(call, ""), T: time.Now().UnixMilli()}
 	spotMu.Unlock()
 	log.Printf("Spot [%s] %s %.1f %s -> %s", p.ID, call, f, mode, code)
 }
