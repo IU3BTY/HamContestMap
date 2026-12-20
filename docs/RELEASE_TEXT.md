@@ -1,8 +1,17 @@
-## Ham Contest Map v1.2.0 by IU3BTY
+## Ham Contest Map v1.2.1 by IU3BTY
 
 Live contest multiplier map for **N1MM Logger+** (Windows).
 
-### New in v1.2
+### New in v1.2.1
+- **Subdivisions + DXCC countries**: in contests where both count (9A DX, ARI DX, Russian DX, Ukrainian DX, YO DX, YU DX, UK/EI DX, EA RTTY, CQ 160 m, ARRL 10 m, ARRL RTTY Roundup, CQ WW RTTY, Russian WW RTTY, Ukrainian DX DIGI, UBA DX) two tabs above the map switch between the subdivisions and a **DXCC world map**, each with the number of mults worked.
+- **Continent buttons** WW · EU · AS · AF · NA · SA · OC: zoom, count and missing list for that continent only.
+- Countries that are not multipliers under the contest rules are grey and not counted (e.g. I/IS in ARI DX, YO in YO DX, W/VE in CQ 160).
+- **CQ WW CW, SSB and RTTY** are one entry each, with tabs *CQ zones* / *DXCC countries* (RTTY also *States/provinces*); QSOs of the old separate entries are moved automatically.
+- **Tabs follow your station** (DX / local): only the multipliers that count for you are shown; new local-station tabs for SP DX, PACC, ARRL DX, WAG, JIDX, LZ DX and more (DXCC countries, CQ/ITU zones).
+- **New contests**: **RDA Contest** (2784 Russian districts with their borders, missing districts in the tooltip, district borders from OpenStreetMap, most wanted districts and a built-in call history of ~19,000 Russian calls), **ARI Sections Contest (HF)** (279 ARI sections, per band and mode), **EU DX Contest** (275 EU regions + DXCC countries), **WAE DX** CW/SSB/RTTY (countries + call areas W, VE, VK, ZL, ZS, JA, PY, RA8/9/0 from the call sign; European and non-European stations count different multipliers) and **SAC** Scandinavian Activity Contest (Scandinavian call areas; DXCC countries for Scandinavian stations).
+- **Qsy advisor** for DXCC countries: after a QSO with a foreign station it shows the bands (or modes) still missing for that country; missing-country spots and the 25 most wanted entities (GDXF 2025) as rares.
+
+### Also in v1.2
 - **New contests**: NAQP CW/SSB, ARRL 10 m, ARRL Sweepstakes CW/SSB, ARRL 160 m (ARRL/RAC section map), NA Sprint CW/SSB/RTTY, Russian 160 m, EA PSK63, SP DX RTTY, West Virginia QSO Party.
 - **World maps**: CQ WW CW/SSB (40 CQ zones), IARU HF (90 ITU zones) and a DXCC map (340 entities) for CQ WW countries or any contest. Spots are placed from the call sign prefix (CTY file).
 - **Smartphone view**: Settings → Smartphone shows a QR code; scan it and the map opens on your phone or tablet, read-only. The phone must be connected via Wi-Fi to the same network as the PC.
@@ -12,7 +21,7 @@ Live contest multiplier map for **N1MM Logger+** (Windows).
 - Croatian letters in the exchange are accepted (ŠI, VŽ, ŽU, KŽ, PŽ).
 
 ### Install in 3 steps
-1. Download **HamContestMap_v1.2.0.zip** below and **extract it** into a folder (e.g. `Documents\HamContestMap`). Do not start the program from inside the zip: QSOs and settings would be lost.
+1. Download **HamContestMap_v1.2.1.zip** below and **extract it** into a folder (e.g. `Documents\HamContestMap`). Do not start the program from inside the zip: QSOs and settings would be lost.
 2. Start **HamContestMap.exe**.
 3. Follow the **setup wizard**: language, N1MM+ check (with a one-click *Set up N1MM+ for me*, N1MM+ must be closed) and UDP test.
 
@@ -32,6 +41,14 @@ Languages: Italian, English; first drafts (corrections welcome) of Spanish, Port
 
 ---
 
+### Novità della v1.2.1
+- **Suddivisioni + paesi DXCC**: nei contest in cui contano entrambi, sopra la mappa ci sono le schede *Suddivisioni* / *Zone* / *Paesi DXCC*, con i pulsanti dei continenti WW · EU · AS · AF · NA · SA · OC (zoom, conteggio e mancanti del solo continente).
+- I paesi che per il regolamento non sono moltiplicatori sono grigi e non contano (es. I/IS nell'ARI DX, YO nello YO DX).
+- **CQ WW CW, SSB e RTTY** in una voce ciascuno, con le schede *Zone CQ* / *Paesi DXCC* (RTTY anche *Stati/province*); i QSO delle vecchie voci separate vengono spostati da soli.
+- **Le schede seguono la tua stazione** (DX / locale): vedi solo i moltiplicatori che contano per te.
+- **Nuovi contest**: **RDA Contest** (2784 distretti russi con i loro confini, distretti mancanti nel riquadro, confini dei distretti da OpenStreetMap, distretti più ricercati e call history di circa 19.000 nominativi russi), **Contest delle Sezioni ARI (HF)** (279 sezioni, schede *Sezioni* e *Province*, file UDC/SEC per N1MM+), **EU DX Contest**, **WAE DX** CW/SSB/RTTY, **SAC** CW/SSB.
+- Corretto: gli spot in modi che il contest non prevede non vengono più segnalati (es. spot CW nell'ARRL DX SSB).
+
 ### Novità della v1.2
 - **Nuovi contest**: NAQP CW/SSB, ARRL 10 m, ARRL Sweepstakes CW/SSB, ARRL 160 m (mappa delle sezioni ARRL/RAC), NA Sprint CW/SSB/RTTY, Russian 160 m, EA PSK63, SP DX RTTY, West Virginia QSO Party.
 - **Mappe mondiali**: CQ WW CW/SSB (40 zone CQ), IARU HF (90 zone ITU) e mappa DXCC (340 entità) per i paesi del CQ WW o per qualsiasi contest. Gli spot sono posizionati dal prefisso del nominativo (file CTY).
@@ -41,7 +58,7 @@ Languages: Italian, English; first drafts (corrections welcome) of Spanish, Port
 - **9A DX Contest (Croatian DX)**: mappa delle 34 zone targa croate, moltiplicatori per banda e modo, riconoscimento automatico del contest *9ADX* di N1MM+, call history scaricata da sola e zone rare calcolate da essa.
 
 ### Installazione in 3 passi
-1. Scarica **HamContestMap_v1.2.0.zip** qui sotto ed **estrailo** in una cartella (es. `Documenti\HamContestMap`). Non avviare il programma dall'interno dello zip: QSO e impostazioni andrebbero persi.
+1. Scarica **HamContestMap_v1.2.1.zip** qui sotto ed **estrailo** in una cartella (es. `Documenti\HamContestMap`). Non avviare il programma dall'interno dello zip: QSO e impostazioni andrebbero persi.
 2. Avvia **HamContestMap.exe**.
 3. Segui la **configurazione guidata**: lingua, controllo di N1MM+ (con *Configura N1MM+ per me*, a N1MM+ chiuso) e test UDP.
 
