@@ -448,7 +448,8 @@
     "Azimut non applicato: manca la tua posizione. Scrivi il tuo locatore in Impostazioni ⚙ → Aiutante Moltiplicatori, oppure collega N1MM+": "Азимут не применён: нет вашей позиции. Введите локатор в Настройки ⚙ → Помощник множителей или подключите N1MM+",
     "Locatore (QTH locator)": "Локатор (QTH-локатор)",
     "serve per il calcolo dell'azimut degli spot (filtro Seleziona azimut)": "нужен для расчёта азимута спотов (фильтр Выбрать азимут)",
-    "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "Не забудьте ввести локатор (напр. JN65BU): он нужен для азимута спотов. Нажмите «Далее» ещё раз, чтобы продолжить без него."
+    "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "Не забудьте ввести локатор (напр. JN65BU): он нужен для азимута спотов. Нажмите «Далее» ещё раз, чтобы продолжить без него.",
+    "0° o 350°": "0° или 350°"
   },
   "html": {
     "wizHow": "<b>В N1MM+:</b> Config → Configure Ports, Mode Control, Winkey, etc → вкладка <b>Broadcast Data</b> → отметьте <b>Contacts</b>, <b>Radio</b>, <b>Spots</b> и <b>Score</b> и для каждого введите адрес <b class=\"udpaddr\">127.0.0.1:12060</b> → <b>OK</b>.",

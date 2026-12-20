@@ -448,7 +448,8 @@
     "Azimut non applicato: manca la tua posizione. Scrivi il tuo locatore in Impostazioni ⚙ → Aiutante Moltiplicatori, oppure collega N1MM+": "Azimute não aplicado: falta a sua posição. Escreva o seu locator em Definições ⚙ → Assistente de multiplicadores, ou ligue o N1MM+",
     "Locatore (QTH locator)": "Locator (QTH locator)",
     "serve per il calcolo dell'azimut degli spot (filtro Seleziona azimut)": "serve para calcular o azimute dos spots (filtro Escolher azimute)",
-    "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "Lembre-se de inserir o seu locator (ex. JN65BU): serve para o azimute dos spots. Prima Seguinte de novo para continuar sem ele."
+    "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "Lembre-se de inserir o seu locator (ex. JN65BU): serve para o azimute dos spots. Prima Seguinte de novo para continuar sem ele.",
+    "0° o 350°": "0° ou 350°"
   },
   "html": {
     "wizHow": "<b>No N1MM+:</b> Config → Configure Ports, Mode Control, Winkey, etc → separador <b>Broadcast Data</b> → marque <b>Contacts</b>, <b>Radio</b>, <b>Spots</b> e <b>Score</b> e em cada um escreva o endereço <b class=\"udpaddr\">127.0.0.1:12060</b> → <b>OK</b>.",

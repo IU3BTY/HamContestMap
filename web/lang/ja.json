@@ -448,7 +448,8 @@
     "Azimut non applicato: manca la tua posizione. Scrivi il tuo locatore in Impostazioni ⚙ → Aiutante Moltiplicatori, oppure collega N1MM+": "方位角未適用：自局の位置がありません。設定 ⚙ → マルチ・アシスタントでロケーターを入力するか N1MM+ を接続してください",
     "Locatore (QTH locator)": "ロケーター（QTHロケーター）",
     "serve per il calcolo dell'azimut degli spot (filtro Seleziona azimut)": "スポットの方位角の計算に使用（方位角を選択フィルター）",
-    "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "ロケーター（例 JN65BU）を入力してください：スポットの方位角に使います。入力せずに進むにはもう一度「次へ」を押してください。"
+    "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "ロケーター（例 JN65BU）を入力してください：スポットの方位角に使います。入力せずに進むにはもう一度「次へ」を押してください。",
+    "0° o 350°": "0° または 350°"
   },
   "html": {
     "wizHow": "<b>N1MM+ で:</b> Config → Configure Ports, Mode Control, Winkey, etc → <b>Broadcast Data</b> タブ → <b>Contacts</b>、<b>Radio</b>、<b>Spots</b>、<b>Score</b> にチェックを入れ、それぞれにアドレス <b class=\"udpaddr\">127.0.0.1:12060</b> を入力 → <b>OK</b>。",
