@@ -18,7 +18,7 @@ if (window.HCM_REMOTE) {
   document.documentElement.classList.add("remote");
 }
 </script>
-<title>Ham Contest Map v1.2.1 by IU3BTY</title>
+<title>Ham Contest Map v1.2.2 by IU3BTY</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <style>
   :root { --worked: #FFD400; --bg: #f4f4f4; --panel: #fff; --text: #111; --muted: #555; --muted2: #777; --border: #ccc; --btn: #f6f6f6; --btnh: #e8e8e8; --btnb: #888; --danger: #b33; --sea1: #e4f1fa; --sea2: #b6d5ea; --fore: #e3e3e3; --forestroke: #9a9a9a; color-scheme: light; }
@@ -66,9 +66,17 @@ if (window.HCM_REMOTE) {
   .lbl.blink { animation: blinkLbl 1s steps(1, end) infinite; }
   #spotlist { font-family: Consolas, monospace; line-height: 1.5; white-space: nowrap; overflow-x: auto; overflow-y: hidden;
      display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; column-gap: 1.8em; max-height: calc(15 * 1.5em + 4px); }
-  #spotlist .sp { display: block; }
+  #spotlist .sp { display: grid; grid-template-columns: var(--spw, auto); column-gap: .7em; align-items: baseline; width: max-content; }
+  #spotlist .sp .sf { text-align: left; }   /* frequenze allineate a sinistra: partono tutte dallo stesso punto */
+  #spotlist .sp .sa { color: var(--muted); text-align: right; }
+  #spotlist > .c2 { border-left: 1px solid var(--btnb, #555); padding-left: .9em; margin-left: -.9em; }
+  #spotlist.onecol { flex-wrap: nowrap; overflow-y: auto; }
+  .tsw2 > span { white-space: nowrap; }
+  #spotlist > .unkh.c2 { margin-left: -.9em; }
   .mbox.sized.flow { display: flex; flex-direction: column; }
   .mbox.sized.flow #spotlist { flex: 1 1 auto; min-height: 0; max-height: none; }
+  .mbox.sized.flow #last { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start; }   /* v1.2.2: testo a misura fissa (− / +), non riempie il riquadro */
+  #last > .empty { white-space: normal; }
   #spotlist .p { color: #ff3b3b; font-weight: bold; }
   #spotlist .sp { cursor: pointer; border-radius: 3px; padding: 0 2px; }
   #spotlist .sp:hover { background: var(--btnh); text-decoration: underline; }
@@ -169,6 +177,10 @@ if (window.HCM_REMOTE) {
   #extras:empty { display: none; }
   #extras .ok { color: var(--text); font-weight: bold; }
   #spotlist .lk { color: var(--muted); }
+  #spotlist .unkh { display: block; margin-top: .5em; padding-top: .3em; border-top: 1px dashed var(--border); font-family: var(--sans, inherit); font-size: .85em; color: var(--muted); white-space: normal; }
+  #spotlist .sp.unk { color: var(--muted); }
+  #spotlist .sp.unk .p { color: var(--muted); font-style: normal; text-decoration: underline dashed; }
+  .toast.info { border-left-color: #2ec27e; }
   .rare.locked { animation: none; border-color: var(--btnb); background: rgba(128,128,128,.12); }
   .rare.locked b { color: var(--muted); }
   .qsypop .ql { margin-top: 10px; font-size: 12.5px; color: #ff9f1a; }
@@ -589,6 +601,14 @@ if (window.HCM_REMOTE) {
   .wlangs { display: flex; flex-wrap: wrap; gap: 10px; }
   .wlangs button { font: inherit; font-size: 16px; font-weight: 700; padding: 12px 22px; border-radius: 10px; border: 1px solid var(--btnb); background: var(--btn); color: var(--text); cursor: pointer; }
   .wlangs button:hover { border-color: var(--blue); }
+  .wloc { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .wloc label { display: flex; flex-direction: column; font-size: 14px; }
+  .wloc label small { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .wloc input { font: inherit; font-size: 16px; font-weight: 700; width: 8em; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--btnb); background: var(--field, var(--bg)); color: var(--text); text-transform: uppercase; letter-spacing: .05em; }
+  .wloc input.bad { border-color: var(--danger, #e5484d); }
+  .wloc input.ok { border-color: var(--green, #1f9d5c); }
+  .wlocmsg { font-size: 13px; color: var(--muted); }
+  .wlocmsg.bad { color: var(--danger, #e5484d); font-weight: 700; }
   .wlangs button.on { background: var(--accent); border-color: var(--accent); color: #1a1300; }
   .wchk { list-style: none; margin: 0 0 14px; padding: 0; }
   .wchk li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px dashed var(--border); }
@@ -701,15 +721,16 @@ if (window.HCM_REMOTE) {
   body.cb:not(.norareout) .prov.rarec { stroke: #f0e442 !important; }
   body.cb #newmult { background: #e66100 !important; }
   body.cb .mbar > i { background: #2a7fd4; }
-  /* Aiutante Moltiplicatori: niente righe informative sotto; interruttori Qsy / Rare più piccoli, gialli se attivi */
+  /* Aiutante Moltiplicatori: niente righe informative sotto; interruttori Qsy / Rare (e Da verificare negli spot) più piccoli, gialli se attivi */
   #suggbox #advinfo, #suggbox #sugglist > .sgnone { display: none !important; }
   #suggbox #sugglist:not(:has(> :not(.sgnone))) { margin: 0 !important; }
-  #suggbox .advsw { gap: .7em !important; }
-  #suggbox .tsw2 { font-size: .85em !important; font-weight: 600 !important; gap: .3em !important; }
-  #suggbox .tsw2 i { width: 2.1em !important; height: 1.15em !important; }
-  #suggbox .tsw2 i::after { top: .14em !important; left: .14em !important; width: .87em !important; height: .87em !important; }
-  #suggbox .tsw2 input:checked + i { background: var(--accent, #f5c518) !important; }
-  #suggbox .tsw2 input:checked + i::after { left: 1.09em !important; }
+  #suggbox .advsw, .rbox[data-key="spots"] .advsw { gap: .7em !important; }
+  #suggbox .tsw2, .rbox[data-key="spots"] .tsw2 { font-size: .85em !important; font-weight: 600 !important; gap: .3em !important; }
+  #suggbox .tsw2 i, .rbox[data-key="spots"] .tsw2 i { width: 2.1em !important; height: 1.15em !important; }
+  #suggbox .tsw2 i::after, .rbox[data-key="spots"] .tsw2 i::after { top: .14em !important; left: .14em !important; width: .87em !important; height: .87em !important; }
+  #suggbox .tsw2 input:checked + i, .rbox[data-key="spots"] .tsw2 input:checked + i { background: var(--accent, #f5c518) !important; }
+  #suggbox .tsw2 input:checked + i::after, .rbox[data-key="spots"] .tsw2 input:checked + i::after { left: 1.09em !important; }
+  .rbox[data-key="spots"] > legend .advsw { margin: 0 .3em; vertical-align: middle; }
   /* riquadri nascosti dal menu del tasto destro */
   .mbox.boxhidden, #status.boxhidden { display: none !important; }
   body.allhidden #splitter, body.allhidden #panel > :not(#clhead) { display: none !important; }
@@ -733,6 +754,15 @@ if (window.HCM_REMOTE) {
   .coshead select { flex: 1 1 0; min-width: 0; font: inherit; font-size: .8em; padding: 2px 4px; border-radius: 6px; border: 1px solid var(--border2, var(--border)); background: var(--field, var(--bg)); color: var(--text); }
   #cosList { --fs: .85em; font-size: calc(.85em * var(--s, 1)); }   /* segue − / + */
   .coshead { --fs: 1em; }
+  /* v1.2.2: filtri degli spot (continenti e direzione) come la Classifica online */
+  .msel { position: relative; flex: 1 1 0; min-width: 0; }
+  .mselb { width: 100%; text-align: left; font: inherit; font-size: .8em; padding: 2px 18px 2px 4px; border-radius: 6px; border: 1px solid var(--border2, var(--border)); background: var(--field, var(--bg)); color: var(--text); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+  .mselb::after { content: "▾"; position: absolute; right: 5px; top: 50%; transform: translateY(-50%); }
+  .mselb.ph, .sphead select.ph { color: var(--muted); }
+  .mselp { position: absolute; z-index: 60; left: 0; top: calc(100% + 2px); min-width: 100%; background: var(--panel, var(--bg)); border: 1px solid var(--border2, var(--border)); border-radius: 6px; padding: 4px 0; box-shadow: 0 6px 18px rgba(0,0,0,.35); font-size: .85em; }
+  .mselp label { display: flex; align-items: center; gap: .5em; padding: 2px 10px; cursor: pointer; white-space: nowrap; }
+  .mselp label:hover { background: var(--btnh); }
+  .mselp label.ww { border-bottom: 1px solid var(--border); margin-bottom: 2px; padding-bottom: 4px; font-weight: 700; }
   #cosList table { width: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   #cosList th { font-size: .78em; font-weight: 700; color: var(--muted); text-align: right; padding: 0 0 3px .9em; white-space: nowrap; }
   #cosList th.c, #cosList td.c { text-align: left; }
@@ -744,6 +774,8 @@ if (window.HCM_REMOTE) {
   #last .q > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   #last .qn { text-align: left !important; }
   #last.colrs, #last.colrs * { user-select: none; cursor: col-resize !important; }
+  #last .qh > span { font-family: var(--ui, inherit); font-size: .78em; font-weight: 700; color: var(--muted); padding-bottom: 2px; border-bottom: 1px solid var(--border); text-align: left !important; letter-spacing: 0; }
+  #last .qh > span:not(:last-child) { box-shadow: inset -1px 0 0 var(--border); }
   #cosList table.fixed { table-layout: fixed; }
   #cosList th, #cosList td { text-align: left !important; }   /* come Ultimi QSO: ogni colonna parte dal suo bordo sinistro */
   #cosList tr.gap td { text-align: center !important; }
@@ -913,7 +945,7 @@ if (window.HCM_REMOTE) {
 </head>
 <body>
 <header id="topbar">
-  <div class="brand"><span class="logo">Ham Contest Map</span><span class="ver">v1.2.1</span><span class="by">by IU3BTY</span></div>
+  <div class="brand"><span class="logo">Ham Contest Map</span><span class="ver">v1.2.2</span><span class="by">by IU3BTY</span></div>
   <span class="chip c" id="chipContest" title="Contest in uso">—</span>
   <span class="chip" id="chipRole" title="Tipo della tua stazione">—</span>
   <span class="chip" id="chipCat" title="Categoria letta da N1MM+">—</span>
@@ -937,6 +969,8 @@ if (window.HCM_REMOTE) {
       <div class="wstep" data-s="1">
         <p>Scegli la lingua del programma.</p>
         <div class="wlangs" id="wizLangs"></div>
+        <div class="wloc"><label for="wizLoc"><b>Locatore (QTH locator)</b><small>serve per il calcolo dell'azimut degli spot (filtro Seleziona azimut)</small></label>
+          <input type="text" id="wizLoc" maxlength="8" placeholder="JN65BU" spellcheck="false" autocomplete="off"><span class="wlocmsg notr" id="wizLocMsg"></span></div>
       </div>
       <div class="wstep" data-s="2">
         <p>Ham Contest Map riceve i QSO da N1MM+ via UDP. Ecco cosa risulta su questo PC:</p>
@@ -1020,7 +1054,9 @@ if (window.HCM_REMOTE) {
     <div id="missing"></div>
   </fieldset>
   <fieldset class="rbox mbox flow" data-key="spots" data-box="spots">
-    <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span><span class="u-spot">Spot province mancanti</span> <span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
+    <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span><span class="u-spot">Spot province mancanti</span><span class="advsw"><label class="tsw2" id="unkRow" title="Da verificare: spot di stazioni del paese che non sono nella call history, quindi con zona sconosciuta: collegale per scoprire se sono un nuovo moltiplicatore"><input type="checkbox" id="unkOn"><i></i><span>Da verificare</span></label></span> <span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
+    <div class="coshead sphead"><div class="msel" id="spCont"><button type="button" class="mselb" id="spContB">Seleziona continenti</button><div class="mselp" id="spContP" hidden></div></div><select id="spBrg" title="Azimut (dalla tua stazione) degli spot da mostrare"><option value="">Seleziona azimut</option><option value="0">0°</option><option value="50">50°</option><option value="100">100°</option><option value="150">150°</option><option value="200">200°</option><option value="250">250°</option><option value="300">300°</option><option value="350">350°</option></select></div>
+    <div class="shint" id="spHomeW" style="margin:0 0 4px"></div>
     <div id="spotlist">—</div>
   </fieldset>
   <fieldset class="rbox mbox" data-key="cos" data-box="cos">
@@ -1034,7 +1070,7 @@ if (window.HCM_REMOTE) {
     <div id="advinfo"></div>
     <div id="sugglist"><span class="sgnone">Nessuna suddivisione rara in spot</span></div>
   </fieldset>
-  <fieldset class="rbox mbox" data-key="last" data-box="last">
+  <fieldset class="rbox mbox flow" data-key="last" data-box="last">
     <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span>Ultimi QSO <span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
     <div id="last"></div>
   </fieldset>
@@ -1234,7 +1270,15 @@ if (window.HCM_REMOTE) {
       <div class="shint" id="chMsg"></div>
       <label class="sopt" id="chAutoRow"><input type="checkbox" id="chAutoOn"><span><b>Scarica ed installa automaticamente Call History</b><small>quando apri un contest in N1MM+ (escluso ARI 40/80) cerca il file più recente nell'archivio Call History di N1MM+, lo scarica e lo importa; ricontrolla ogni 7 giorni</small></span></label>
       <div class="shint" id="chAutoSt"></div>
+      <label class="sopt" id="chAddRow"><input type="checkbox" id="chAddOn"><span><b>Aggiungi i nominativi collegati che non conosceva</b><small>quando colleghi una stazione del paese che non è nella call history, il nominativo viene aggiunto con la zona ricevuta nello scambio, così il prossimo spot sa già dove metterlo</small></span></label>
+      <div class="shint notr" id="chAddFile"></div>
       <div class="shint chrem"><b>Ricorda <a href="#" id="goHelp5">(5)</a> di aggiungerlo/attivarlo anche in N1MM+</b></div>
+    </div>
+    <div class="ssec" data-tab="adv">
+      <div class="slabel">La tua posizione (azimut degli spot)</div>
+      <div class="srow"><div class="sopt"><span><b>Locatore</b><small>il tuo QTH locator (es. JN65BU): l'azimut degli spot parte da qui. Se lo lasci vuoto si usa il centro del paese del tuo nominativo (da N1MM+ o dall'ultimo QSO a log)</small></span></div>
+        <div class="stime"><input type="text" id="myLoc" maxlength="8" placeholder="JN65BU" style="width:7em;text-transform:uppercase" spellcheck="false"></div></div>
+      <div class="shint notr" id="myLocMsg"></div>
     </div>
     <div class="ssec" data-tab="adv">
       <div class="slabel">Tempo degli avvisi</div>
@@ -1360,7 +1404,7 @@ const EN = {
   "⇆ Auto (contest di N1MM+)": "⇆ Auto (N1MM+ contest)", "N1MM+: nessun contest ricevuto": "N1MM+: no contest received",
   "Contest «{0}» non previsto: mostro {1}. Sceglilo qui sopra.": "Contest «{0}» not supported: showing {1}. Choose it above.",
   "Regola cambio banda: {0} min": "Band-change rule: {0} min", "banda attuale {0} m": "current band {0} m",
-  "{0} mancanti": "Missing {0}", "Paesi DXCC": "DXCC countries", "Zone CQ": "CQ zones", "Zone ITU": "ITU zones", "Sezioni": "Sections", "Province": "Provinces", "Distretti": "Districts", "mancano": "missing", "Paese DXCC": "DXCC country", "Zoom sul continente {0}": "Zoom to continent {0}", "Mondo intero": "Whole world", "Spot {0} mancanti": "Missing {0} spots", "{0} rare": "Rare {0}",
+  "{0} mancanti": "Missing {0}", "Paesi DXCC": "DXCC countries", "Zone CQ": "CQ zones", "Zone ITU": "ITU zones", "Sezioni": "Sections", "Province": "Provinces", "Distretti": "Districts", "mancano": "missing", "Ora": "Time", "Nominativo": "Call", "Nuovo": "New", "Locatore (QTH locator)": "Locator (QTH locator)", "serve per il calcolo dell'azimut degli spot (filtro Seleziona azimut)": "used to calculate the spot azimuth (Select Azimuth filter)", "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "Remember to enter your locator (e.g. JN65BU): it is used for the spot azimuth. Press Next again to continue without it.", "Azimut non applicato: manca la tua posizione. Scrivi il tuo locatore in Impostazioni ⚙ → Aiutante Moltiplicatori, oppure collega N1MM+": "Azimuth not applied: your position is missing. Enter your locator in Settings ⚙ → Mults Advisor, or connect N1MM+", "La tua posizione (azimut degli spot)": "Your position (spot azimuth)", "Locatore": "Locator", "il tuo QTH locator (es. JN65BU): l'azimut degli spot parte da qui. Se lo lasci vuoto si usa il centro del paese del tuo nominativo (da N1MM+ o dall'ultimo QSO a log)": "your QTH locator (e.g. JN65BU): the spot azimuth starts from here. If empty, the centre of your call's country is used (from N1MM+ or the last logged QSO)", "Locatore non valido (es. JN65 o JN65BU)": "Invalid locator (e.g. JN65 or JN65BU)", "Azimut": "Azimuth", "da": "from", "Seleziona continenti": "Select Continents", "Seleziona azimut": "Select Azimuth", "Azimut (dalla tua stazione) degli spot da mostrare": "Azimuth (from your station) of the spots to show", "Da verificare": "To check", "Da verificare: spot di stazioni del paese che non sono nella call history, quindi con zona sconosciuta: collegale per scoprire se sono un nuovo moltiplicatore": "To check: spots of stations of the country that are not in the call history, so their area is unknown: work them to find out if they are a new multiplier", "Da verificare · non in call history": "To check · not in call history", "Zona sconosciuta: collegalo per scoprire se è un nuovo moltiplicatore": "Unknown area: work it to find out if it is a new multiplier", "aggiunto alla call history locale": "added to the local call history", "Aggiungi i nominativi collegati che non conosceva": "Add worked calls it did not know", "quando colleghi una stazione del paese che non è nella call history, il nominativo viene aggiunto con la zona ricevuta nello scambio, così il prossimo spot sa già dove metterlo": "when you work a station of the country that is not in the call history, the call is added with the area received in the exchange, so the next spot already knows where it goes", "Paese DXCC": "DXCC country", "Zoom sul continente {0}": "Zoom to continent {0}", "Mondo intero": "Whole world", "Spot {0} mancanti": "Missing {0} spots", "{0} rare": "Rare {0}",
   "nuovo file nominativi + {0}": "new file of callsigns + {0}",
   "Clic: QSY su": "Click: QSY to", "regola cambio banda: mancano {0} min": "band-change rule: {0} min left",
   '⚠ Attenzione moltiplicatore raro <b>"{0}"</b> ({1}) in banda <b>{2}m</b> modo <b>{3}</b>': '⚠ Warning: rare multiplier <b>"{0}"</b> ({1}) on <b>{2}m</b> mode <b>{3}</b>',
@@ -1921,7 +1965,7 @@ function updateUnitTexts() {
   document.querySelectorAll(".u-spot").forEach(e => e.textContent = LANG === "en" ? "Missing " + titleCase(one) + " Spots" : titleCase(T("Spot {0} mancanti", u)));
   document.querySelectorAll(".u-rare").forEach(e => e.textContent = T("{0} rare", cap(u)));
   document.querySelectorAll(".u-chsub").forEach(e => e.textContent = T("nuovo file nominativi + {0}", one));
-  document.title = "Ham Contest Map v1.2.1 · " + PROF.title;
+  document.title = "Ham Contest Map v1.2.2 · " + PROF.title;
   renderDetect();
 }
 async function loadMap(id) {
@@ -2101,6 +2145,11 @@ function initBoxes() {
       const gi = fs.parentElement === document.getElementById("panel") && GL.items[fs.dataset.box];
       if (gi && gi.h > 0) {   // nella griglia con altezza scelta: cambia la misura del riquadro, sempre allineata
         const d = Number(b.dataset.d), f = d > 0 ? 1.12 : 1 / 1.12;
+        if (fs.classList.contains("flow")) {   // v1.2.2: riquadri a elenco (spot): cambia anche la dimensione del testo
+          s = Math.round(Math.min(2.2, Math.max(0.6, s + 0.15 * d)) * 100) / 100;
+          fs.style.setProperty("--s", s); saved[k] = s;
+          try { localStorage.setItem("c4080boxes", JSON.stringify(saved)); } catch (e) {}
+        }
         gi.w = Math.max(1, Math.min(GL.cols, gi.w + d)); gi.h = Math.max(4, Math.round(gi.h * f));
         GL.custom = true; GL.pri = fs.dataset.box; glLayout(); GL.pri = null; glSave(); return;
       }
@@ -2137,8 +2186,99 @@ function modeOk(m) {
   return !!(el && el.checked);
 }
 function bandOk(b) { return PROF.bands.includes(b) && document.getElementById("b_" + b).checked; }
-function activeSpots() { const to = spotTimeout(); return SPOTS.filter(s => SPOTNOW - s.t <= to && modeOk(s.mode) && bandOk(s.band)); }
+// v1.2.2: spot di stazioni del paese senza zona nota (non in call history): "Da verificare"
+function unkOn() { try { return localStorage.getItem("hcmunk") !== "0"; } catch (e) { return true; } }
+function unkSpots(byProv) {
+  if (!PROF || PROF.view !== "sub" || !unkOn()) return [];
+  const rule = (PROF.count || {})[STATE.role || "dx"] || "band";
+  if (rule === "none") return [];
+  const codes = PROF.groups ? Object.keys(PROF.extras || {}) : [...Object.keys(paths), ...Object.keys(PROF.extras || {})];
+  if (Object.keys(byProv).length >= codes.filter(k => !isNoMult(k)).length) return [];   // gia' tutti collegati
+  const to = spotTimeout(), mine = QSOS_RAW.filter(q => q.pid === BASEPROF.id);
+  const dup = s => mine.some(q => q.call === s.call && (rule === "contest" || ((rule === "mode" || q.band === s.band) && (rule === "band" || q.mode === s.mode))));
+  return SPOTS_RAW.filter(s => s.unk && s.pid === BASEPROF.id && SPOTNOW - s.t <= to && modeOk(s.mode) && bandOk(s.band) && spotPass(s) && !dup(s))
+    .sort((a, b) => b.t - a.t).slice(0, 10);
+}
+function activeSpots() { const to = spotTimeout(); return SPOTS.filter(s => SPOTNOW - s.t <= to && modeOk(s.mode) && bandOk(s.band) && spotPass(s)); }
+// v1.2.2: filtri degli spot per continente (anche piu' insieme; WW = tutti) e per direzione (settori di 50° centrati sul valore, dalla tua stazione)
+const SPCONTS = ["EU", "AS", "AF", "NA", "SA", "OC"];
+let SPHOME = null;
+// non salvati: a ogni avvio i filtri partono vuoti (Seleziona continenti / Seleziona azimut)
+const SPF = { c: [], b: "" };
+function spFilt() { return SPF; }
+// il tuo nominativo per l'azimut: da N1MM+ (stazione / categoria) oppure dall'ultimo QSO a log
+// QTH locator (Maidenhead, 4 o 6 caratteri) -> centro del quadrato
+function locToLL(l) {
+  l = String(l || "").trim().toUpperCase();
+  if (!/^[A-R]{2}[0-9]{2}([A-X]{2})?$/.test(l)) return null;
+  let lon = (l.charCodeAt(0) - 65) * 20 - 180 + (+l[2]) * 2, lat = (l.charCodeAt(1) - 65) * 10 - 90 + (+l[3]);
+  if (l.length === 6) { lon += (l.charCodeAt(4) - 65) / 12 + 1 / 24; lat += (l.charCodeAt(5) - 65) / 24 + 1 / 48; } else { lon += 1; lat += .5; }
+  return { lat, lon };
+}
+function myLoc() { try { return (localStorage.getItem("hcmloc") || "").trim().toUpperCase(); } catch (e) { return ""; } }
+function homeCall() {
+  const c = cosMyCall(); if (c) return c;
+  const q = QSOS_RAW.filter(x => x.my).sort((a, b) => (b.time || "").localeCompare(a.time || ""))[0];
+  return q ? q.my : "";
+}
+// i filtri hanno senso solo dove gli spot sono di tutto il mondo (paesi DXCC, zone, contest mondiali)
+function spFiltOn() { return !!(PROF && (PROF.view !== "sub" || PROF.world)); }
+function bearingTo(lat, lon) {
+  const r = Math.PI / 180, f1 = SPHOME.lat * r, f2 = lat * r, dl = (lon - SPHOME.lon) * r;
+  const y = Math.sin(dl) * Math.cos(f2), x = Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl);
+  return (Math.atan2(y, x) / r + 360) % 360;
+}
+function spotPass(s) {
+  if (!spFiltOn()) return true;
+  const f = spFilt();
+  if (f.c.length && f.c.length < 6 && !f.c.includes(s.cont)) return false;
+  if (f.b !== "") {
+    if (!SPHOME) return true;   // posizione sconosciuta: filtro azimut ignorato (avviso sotto i filtri)
+    if (!(s.lat || s.lon)) return false;
+    const d = Math.abs(((bearingTo(s.lat, s.lon) - +f.b) % 360 + 540) % 360 - 180);   // settore di 50° centrato sul valore (50° = da 25° a 75°)
+    if (d >= 25) return false;
+  }
+  return true;
+}
+function spfLabel() {
+  const B = document.getElementById("spContB"), S = document.getElementById("spBrg"); if (!B) return;
+  const H = B.closest(".sphead"); H.style.display = spFiltOn() ? "" : "none";
+  const W = document.getElementById("spHomeW"); if (W) W.textContent = spFiltOn() && SPF.b !== "" && !SPHOME ? T("Azimut non applicato: manca la tua posizione. Scrivi il tuo locatore in Impostazioni ⚙ → Aiutante Moltiplicatori, oppure collega N1MM+") : "";
+  const f = spFilt();
+  B.textContent = !f.c.length ? T("Seleziona continenti") : f.c.length === 6 ? "WW" : f.c.join(" + ");
+  B.classList.toggle("ph", !f.c.length);
+  S.value = f.b; S.classList.toggle("ph", f.b === "");
+  S.options[0].textContent = T("Seleziona azimut");
+  S.title = SPHOME ? T("Azimut (dalla tua stazione) degli spot da mostrare") + " · " + T("da") + " " + SPHOME.call : T("Azimut (dalla tua stazione) degli spot da mostrare");
+}
+function initSpotFilters() {
+  const B = document.getElementById("spContB"), P = document.getElementById("spContP"), S = document.getElementById("spBrg");
+  const paint = () => {
+    const f = spFilt();
+    spfLabel();
+    P.innerHTML = `<label class="ww"><input type="checkbox" data-c="WW"${f.c.length === 6 ? " checked" : ""}> WW</label>` + SPCONTS.map(c => `<label><input type="checkbox" data-c="${c}"${f.c.includes(c) ? " checked" : ""}> ${c}</label>`).join("");
+  };
+  const save = c => { SPF.c = c; paint(); render(); };
+  const place = () => {   // menu fuori dal riquadro (che taglia cio' che sborda): posizione fissa sotto il pulsante
+    const r = B.getBoundingClientRect(); P.style.position = "fixed"; P.style.left = r.left + "px"; P.style.minWidth = r.width + "px";
+    P.style.top = (r.bottom + 2 + P.offsetHeight > innerHeight ? Math.max(4, r.top - 2 - P.offsetHeight) : r.bottom + 2) + "px";
+  };
+  B.onclick = e => { e.stopPropagation(); P.hidden = !P.hidden; if (!P.hidden) place(); };
+  window.addEventListener("scroll", () => { if (!P.hidden) place(); }, true);
+  window.addEventListener("resize", () => { P.hidden = true; });
+  P.onclick = e => e.stopPropagation();
+  P.onchange = e => {
+    const c = e.target.dataset.c; let cur = spFilt().c;
+    if (c === "WW") cur = e.target.checked ? [...SPCONTS] : [];
+    else cur = e.target.checked ? [...new Set([...cur, c])] : cur.filter(x => x !== c);
+    save(SPCONTS.filter(x => cur.includes(x)));
+  };
+  document.addEventListener("click", () => { P.hidden = true; });
+  S.onchange = () => { SPF.b = S.value; paint(); render(); };
+  paint();
+}
 function renderSpots(byProv) {
+  spfLabel();
   const blink = new Set(), rareOn = new Set();
   const list = activeSpots().filter(s => !byProv[s.prov]).sort((a, b) => {
     const ra = RARE.has(a.prov) ? 1 : 0, rb = RARE.has(b.prov) ? 1 : 0;
@@ -2151,18 +2291,46 @@ function renderSpots(byProv) {
     paths[code].classList.toggle("blink", on); labels[code].classList.toggle("blink", on);
     paths[code].classList.toggle("rareblink", r); labels[code].classList.toggle("rareblink", r);
   }
+  // v1.2.2: ogni spot e' una riga a colonne (sigla, nominativo, frequenza, modo, eta'), allineate anche tra le colonne affiancate
   const el = document.getElementById("spotlist");
-  el.innerHTML = list.length ? list.map(s => {
-    const age = Math.max(0, Math.round((SPOTNOW - s.t) / 60000));
-    const lk = qsyLock(s.band);
-    return `<span class="sp" data-f="${s.freq}" data-c="${esc(s.call)}" title="${T("Clic: QSY su")} ${s.freq.toFixed(1)}${lk ? " · " + T("regola cambio banda: mancano {0} min", lk) : ""}"><span class="p">${s.prov}</span> ${esc(s.call).padEnd(10, " ").replace(/ /g, "&nbsp;")} ${s.freq.toFixed(1)} ${s.mode} ${age}'${lk ? ` <span class="lk">🔒${lk}'</span>` : ""}</span>`;
-  }).join("") : `<span class="empty">${T("Nessuno spot: arriveranno da N1MM+ (flag Spots)")}</span>`;
+  const unk = unkSpots(byProv);
+  const ur = document.getElementById("unkRow"); if (ur) ur.style.display = PROF.view === "sub" && !PROF.world ? "" : "none";
+  const all = [...list, ...unk], len = f => Math.max(1, ...all.map(f));
+  el.style.setProperty("--spw", [len(s => String(s.prov || "?").length), len(s => s.call.length), len(s => s.freq.toFixed(1).length), len(s => (s.mode || "").length), len(s => String(Math.round((SPOTNOW - s.t) / 60000)).length + 1)]
+    .map(n => n + "ch").join(" ") + " auto");
+  const row = (s, u) => {
+    const age = Math.max(0, Math.round((SPOTNOW - s.t) / 60000)), lk = qsyLock(s.band);
+    const hm = /\d{1,2}:\d{2}/.exec(s.at || "");   // ora dello spot (UTC) da N1MM+, altrimenti quando e' arrivato
+    const when = hm ? hm[0].padStart(5, "0") + "z" : new Date(s.t).toISOString().slice(11, 16) + "z";
+    const az = SPHOME && (s.lat || s.lon) ? " · " + T("Azimut") + " " + Math.round(bearingTo(s.lat, s.lon)) + "°" + (s.cont ? " · " + s.cont : "") : (s.cont ? " · " + s.cont : "");
+    const tt = (s.by ? T("Spotter") + ": " + s.by + " · " : "") + when + az + "\n"
+      + (u ? T("Zona sconosciuta: collegalo per scoprire se è un nuovo moltiplicatore") + " · " : "") + T("Clic: QSY su") + " " + s.freq.toFixed(1) + (lk ? " · " + T("regola cambio banda: mancano {0} min", lk) : "");
+    return `<span class="sp${u ? " unk" : ""}" data-f="${s.freq}" data-c="${esc(s.call)}" title="${esc(tt)}"><span class="p">${u ? "?" : esc(s.prov)}</span><span class="sc">${esc(s.call)}</span><span class="sf">${s.freq.toFixed(1)}</span><span class="sm">${esc(s.mode || "")}</span><span class="sa">${age}'</span><span class="lk">${lk ? "🔒" + lk + "'" : ""}</span></span>`;
+  };
+  el.innerHTML = (list.length ? list.map(s => row(s, false)).join("") : unk.length ? "" : `<span class="empty">${T("Nessuno spot: arriveranno da N1MM+ (flag Spots)")}</span>`)
+    + (unk.length ? `<span class="unkh">${T("Da verificare · non in call history")} <b>${unk.length}</b></span>` + unk.map(s => row(s, true)).join("") : "");
+  spotCols();
   renderSugg(list);
+}
+// separatore verticale tra le colonne di spot affiancate (l'elenco va a capo in piu' colonne)
+function spotCols() {
+  const el = document.getElementById("spotlist"); if (!el) return;
+  requestAnimationFrame(() => {
+    const items = [...el.children]; if (!items.length) return;
+    // colonne affiancate solo se ci stanno in larghezza; altrimenti una colonna sola con scorrimento verticale
+    const sp = items.find(e => e.classList.contains("sp")), gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const fit = sp ? Math.floor((el.clientWidth + gap) / (sp.offsetWidth + gap)) : 1;
+    el.classList.toggle("onecol", fit < 2);
+    const x0 = Math.min(...items.map(e => e.offsetLeft));
+    for (const e of items) e.classList.toggle("c2", e.offsetLeft > x0 + 2);
+  });
 }
 async function pollSpots() {
   try {
     if (!PROF) return;
-    const d = await (await fetch("/api/spots?pid=" + PROF.id)).json();
+    const d = await (await fetch("/api/spots?pid=" + PROF.id + "&my=" + encodeURIComponent(homeCall()))).json();
+    const ll = locToLL(myLoc());
+    SPHOME = ll ? { call: myLoc(), lat: ll.lat, lon: ll.lon } : d.home && d.home.lat !== undefined ? d.home : null;
     SPOTS_RAW = d.spots || []; SPOTS = viewSpots(SPOTS_RAW); SPOTNOW = d.now;
     render();
   } catch (e) {}
@@ -2363,6 +2531,7 @@ document.getElementById("setDirIn").onchange = loadSetup;
 async function showCH() {
   if (!PROF) return;
   document.getElementById("chTitle").textContent = FULL(PROF);
+  document.getElementById("chAddFile").textContent = "→ HamContestMap_callhistory_" + BASEPROF.map + ".txt";
   const chDl = document.getElementById("chDl"); if (chDl) chDl.href = "/api/callhistory/file?pid=" + PROF.id;
   let a = null;
   try { a = await (await fetch("/api/callhistory/auto?pid=" + PROF.id)).json(); } catch (e) {}
@@ -2396,6 +2565,40 @@ async function chAction(kind) {
   showCH(); loadRarity(); pollSpots();
 }
 document.getElementById("btnCHdl").onclick = () => chAction("download");
+initSpotFilters();
+// locatore per l'azimut degli spot: Impostazioni e configurazione guidata; salvato nel file delle impostazioni accanto al programma
+function locMsg(l) { const ll = locToLL(l); return !l ? "" : ll ? `${l}: ${ll.lat.toFixed(2)}°, ${ll.lon.toFixed(2)}°` : T("Locatore non valido (es. JN65 o JN65BU)"); }
+function setMyLoc(l) {
+  l = String(l || "").trim().toUpperCase();
+  if (l && !locToLL(l)) return false;
+  try { localStorage.setItem("hcmloc", l); SETSNAP = snapSettings(); fetch("/api/settings", { method: "POST", body: SETSNAP }).catch(() => {}); } catch (e) {}
+  pollSpots(); return true;
+}
+function syncLocInputs() {
+  const l = myLoc();
+  for (const [i, m] of [["myLoc", "myLocMsg"], ["wizLoc", "wizLocMsg"]]) {
+    const I = document.getElementById(i), M = document.getElementById(m); if (!I || document.activeElement === I) continue;
+    I.value = l; I.classList.toggle("ok", !!locToLL(l)); I.classList.remove("bad"); M.classList.remove("bad"); M.textContent = locMsg(l);
+  }
+}
+(() => {
+  for (const [i, m] of [["myLoc", "myLocMsg"], ["wizLoc", "wizLocMsg"]]) {
+    const I = document.getElementById(i), M = document.getElementById(m);
+    I.oninput = () => {
+      const l = I.value.trim().toUpperCase(), ok = !l || !!locToLL(l);
+      I.classList.toggle("bad", !ok); I.classList.toggle("ok", !!l && ok); M.classList.remove("bad");
+      M.textContent = locMsg(l); if (ok) setMyLoc(l);
+    };
+  }
+  syncLocInputs();
+})();
+// v1.2.2: "Da verificare" negli spot mancanti e aggiunta automatica alla call history
+(() => {
+  const u = document.getElementById("unkOn"), a = document.getElementById("chAddOn");
+  u.checked = unkOn(); u.onchange = () => { try { localStorage.setItem("hcmunk", u.checked ? "1" : "0"); } catch (e) {} render(); };
+  let on = true; try { on = localStorage.getItem("hcmchadd") !== "0"; } catch (e) {}
+  a.checked = on; a.onchange = () => { try { localStorage.setItem("hcmchadd", a.checked ? "1" : "0"); } catch (e) {} };
+})();
 document.getElementById("chAutoOn").onchange = async e => {
   try { await fetch("/api/callhistory/auto?on=" + (e.target.checked ? 1 : 0), { method: "POST" }); } catch (x) {}
   showCH();
@@ -2456,7 +2659,7 @@ function renderSugg(missingSpots) {
   renderAdvisorInfo();
   // i pop-up QSY si chiudono da soli se la suddivisione e' stata collegata o lo spot e' scaduto
   const live = new Set(missingSpots.map(s => `${s.call}|${s.band}|${s.mode}`));
-  document.querySelectorAll("#toasts .toast").forEach(t => { if (!live.has(t.dataset.k)) t.remove(); });
+  document.querySelectorAll("#toasts .toast:not(.info)").forEach(t => { if (!live.has(t.dataset.k)) t.remove(); });
   const el = document.getElementById("sugglist");
   if (!SG.rare) { el.innerHTML = `<span class="sgnone">${SG.qsy ? T("Avvisi rari spenti: attiva Rare qui sopra.") : T("Aiutante disattivo: attiva Qsy o Rare qui sopra.")}</span>`; return; }
   const rare = missingSpots.filter(s => RARE.has(s.prov) && rareFresh(s));
@@ -2960,7 +3163,7 @@ function initDrag() {
 }
 
 // ---------- impostazioni salvate anche nel programma ----------
-const SETKEYS = ["btyflags", "c4080theme", "c4080layout", "c4080boxes", "c4080spotTO", "c4080boxpos", "c4080boxsize", "c4080autocat", "c4080autobands", "c4080sugg", "c4080panelw", "c4080panelh", "hcmprofile", "hcmrole", "hcmlang", "hcmwin", "hcmboxorder", "hcmmapopt", "hcmskin", "hcmwizard", "hcmupdskip", "hcmcos", "hcmcossec", "hcmcosfold", "hcmgrid", "hcmcoscolw", "hcmlastcolw", "hcmpalette", "hcmsound", "hcmhidden"];
+const SETKEYS = ["btyflags", "c4080theme", "c4080layout", "c4080boxes", "c4080spotTO", "c4080boxpos", "c4080boxsize", "c4080autocat", "c4080autobands", "c4080sugg", "c4080panelw", "c4080panelh", "hcmprofile", "hcmrole", "hcmlang", "hcmwin", "hcmboxorder", "hcmmapopt", "hcmskin", "hcmwizard", "hcmupdskip", "hcmcos", "hcmcossec", "hcmcosfold", "hcmgrid", "hcmcoscolw", "hcmlastcolw", "hcmpalette", "hcmsound", "hcmhidden", "hcmunk", "hcmchadd", "hcmloc"];
 let SETSNAP = "";
 // dimensioni e posizione della finestra, riapplicate all'avvio dal programma
 function saveWinGeom() {
@@ -3016,6 +3219,7 @@ async function loadSettings() {
     const s = await (await fetch("/api/settings")).json();
     for (const k of SETKEYS) if (typeof s[k] === "string") localStorage.setItem(k, s[k]);
   } catch (e) {}
+  try { syncLocInputs(); } catch (e) {}
   SETSNAP = snapSettings();
   setInterval(() => { saveWinGeom(); const s = snapSettings(); if (s !== SETSNAP) { SETSNAP = s; fetch("/api/settings", { method: "POST", body: s }).catch(() => {}); } }, 1500);
   // alla chiusura della finestra: salva subito finestra, riquadri e pannello
@@ -3132,6 +3336,34 @@ function filtered() {
 
 // QSO che hanno portato un moltiplicatore nuovo (secondo il regolamento del tuo ruolo)
 function multKey(q, rule) { return rule === "bandmode" ? `${q.prov}|${q.band}|${q.mode}` : rule === "band" ? `${q.prov}|${q.band}` : rule === "mode" ? `${q.prov}|${q.mode}` : q.prov; }
+// v1.2.2: per ogni QSO, di quali moltiplicatori e' stato il primo (secondo il regolamento: banda / modo / banda+modo / contest),
+// su tutte le schede che contano per il tuo ruolo (suddivisioni, zone, paesi DXCC), indipendentemente dalla scheda mostrata
+function subTag(b) {
+  if (b.world === "cq") return "CQ"; if (b.world === "itu") return "ITU"; if (b.world === "dxcc" || b.world === "wae") return "DXCC";
+  const u = (b.unitEn || "").toLowerCase();
+  for (const [re, t] of [[/rda/, "RDA"], [/section/, "SEC"], [/provinc|prefect/, "PROV"], [/count/, "CNTY"], [/state/, "STATE"], [/oblast/, "OBL"], [/district/, "DIST"], [/voivod/, "VOIV"], [/depart/, "DEP"], [/canton/, "CANT"], [/parish/, "PAR"], [/region/, "REG"], [/call area/, "AREA"]]) if (re.test(u)) return t;
+  return "AREA";
+}
+function newMultTags() {
+  const out = new Map(), b = BASEPROF; if (!b) return out;
+  const role = STATE.role || "dx", mine = QSOS_RAW.filter(x => x.pid === b.id).sort((x, y) => (x.time || "").localeCompare(y.time || ""));
+  const views = [];
+  for (const v of viewsOf(b)) {
+    if (v === "sub") views.push({ key: "prov", rule: (b.count || {})[role] || "band", tag: subTag(b), no: subNoMult });
+    else if (v === "zone" && b.zones && !b.zones.groups && b.zones.kind !== "none") views.push({ key: b.zones.key || "zone", rule: (b.zones.count || { dx: "band", local: "band" })[role] || "band", tag: b.zones.kind === "itu" ? "ITU" : "CQ", no: () => false });
+    else if (v === "dxcc" && b.dxcc) views.push({ key: "ctry", rule: (b.dxcc.count || { dx: "band", local: "band" })[role] || "band", tag: "DXCC", no: ctryNoMult });
+  }
+  for (const V of views) {
+    if (V.rule === "none") continue;
+    const seen = new Set();
+    for (const q of mine) {
+      const c = q[V.key]; if (!c || V.no(c)) continue;
+      const k = multKey({ ...q, prov: c }, V.rule); if (seen.has(k)) continue;
+      seen.add(k); if (!out.has(q.id)) out.set(q.id, []); if (!out.get(q.id).includes(V.tag)) out.get(q.id).push(V.tag);
+    }
+  }
+  return out;
+}
 function newMultIds() {
   const rule = (PROF.count || {})[STATE.role || "dx"] || "band", seen = new Set(), out = new Set();
   if (rule === "none") return out;
@@ -3213,10 +3445,13 @@ function render() {
   document.getElementById("missing").innerHTML = ms.length ? ms.map(c => RARE.has(c) ? `<b title="${T("rara")}">${c}</b>` : c).join(" ") : T("Nessuna: tutte collegate!");
   renderSpots(byProv);
   fitAll();
-  const last = QSOS.filter(q => q.pid === PROF.id).reverse().sort((a, b) => (b.time || "").localeCompare(a.time || "")).slice(0, 6);
-  const nm = newMultIds();
-  document.getElementById("last").innerHTML = last.map(q =>
-    `<div class="q"><span class="qt">${esc((q.time || "").slice(11, 16) || "--:--")}</span><span class="qc">${esc(q.call)}</span><span class="qb">${q.band || "--"}m</span><span class="qm">${esc(q.mode || "")}</span><span class="qx">${esc(q.prov)}</span><span class="qn">${nm.has(q.id) ? T("NUOVO") : ""}</span></div>`).join("") || `<span class="empty">${T("Nessun QSO: arriveranno da N1MM+ (flag Contacts)")}</span>`;
+  // v1.2.2: tutti i QSO del contest, qualunque scheda o filtro sia scelto; NEW con il tipo di moltiplicatore
+  const last = QSOS_RAW.filter(q => q.pid === BASEPROF.id).reverse().sort((a, b) => (b.time || "").localeCompare(a.time || "")).slice(0, 6);
+  const nt = newMultTags();
+  document.getElementById("last").innerHTML = last.length ? `<div class="q qh"><span>${T("Ora")}</span><span>${T("Nominativo")}</span><span>${T("Banda")}</span><span>${T("Modo")}</span><span>${T("Molt.")}</span><span>${T("Nuovo")}</span></div>` + last.map(q => {
+    const tg = nt.get(q.id), nw = tg ? "NEW " + tg.join(" + ") : "";
+    return `<div class="q"><span class="qt">${esc((q.time || "").slice(11, 16) || "--:--")}</span><span class="qc">${esc(q.call)}</span><span class="qb">${q.band || "--"}m</span><span class="qm">${esc(q.mode || "")}</span><span class="qx">${esc(q.prov || q.ctry || q.zone || "")}</span><span class="qn" title="${esc(nw)}">${esc(nw)}</span></div>`;
+  }).join("") : `<span class="empty">${T("Nessun QSO: arriveranno da N1MM+ (flag Contacts)")}</span>`;
 }
 
 function showTip(e, code) {
@@ -3245,6 +3480,16 @@ function showTip(e, code) {
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
+// v1.2.2: avviso breve quando un nominativo nuovo entra nella call history locale
+function chNewToast(fresh) {
+  const box = document.getElementById("toasts"); if (!box || !PROF) return;
+  for (const q of fresh.filter(q => q.chnew && q.pid === BASEPROF.id).slice(0, 3)) {
+    const t = document.createElement("div"); t.className = "toast info"; t.dataset.pid = PROF.id;
+    t.innerHTML = `<div class="tt">${T("Call history")}</div><div class="tb">${esc(q.call)} → ${esc(q.prov)}</div><div style="font-size:12px">${T("aggiunto alla call history locale")}</div><button class="tx" title="${T("Chiudi")}">✕</button>`;
+    t.querySelector(".tx").onclick = () => t.remove();
+    box.appendChild(t); setTimeout(() => t.remove(), 8000);
+  }
+}
 async function poll() {
   try {
     const s = await (await fetch("/api/ver")).json();
@@ -3263,7 +3508,7 @@ async function poll() {
     }
     if (newQSO) {
       if (fresh.length && PROF && !fresh.some(q => q.pid === PROF.id)) PENDQSY = fresh;   // QSO di un altro contest: aspetta il cambio
-      else { suggestAfterQSO(fresh); flashNewMult(viewList(fresh)); }
+      else { suggestAfterQSO(fresh); flashNewMult(viewList(fresh)); chNewToast(fresh); }
     }
     ONLINE = true; showTimer();
   } catch (e) {
@@ -3441,7 +3686,7 @@ function wizGo(s) {
   document.getElementById("wizBack").disabled = s === 1;
   document.getElementById("wizNext").textContent = s < 3 ? T("Avanti") : T("Fine");
   clearInterval(WIZ.timer); WIZ.timer = null;
-  if (s === 1) wizLangs();
+  if (s === 1) { wizLangs(); syncLocInputs(); }
   if (s === 2) wizCheck();
   if (s === 3) wizTest();
 }
@@ -3557,7 +3802,15 @@ function initAssist() {
   checkEnv();
   document.getElementById("wizFix").onclick = e => autoConfig(document.getElementById("wizFixMsg"), () => setTimeout(wizCheck, 300), e.currentTarget);
   document.getElementById("diagFix").onclick = e => autoConfig(document.getElementById("diagFixMsg"), () => setTimeout(refreshDiagUI, 300), e.currentTarget);
-  document.getElementById("wizNext").onclick = () => WIZ.s < 3 ? wizGo(WIZ.s + 1) : wizClose();
+  document.getElementById("wizNext").onclick = () => {
+    if (WIZ.s === 1) {   // passo 1: ricorda il locatore (serve all'azimut degli spot)
+      const I = document.getElementById("wizLoc"), M = document.getElementById("wizLocMsg"), l = I.value.trim().toUpperCase();
+      if (l && !locToLL(l)) { I.classList.add("bad"); M.classList.add("bad"); M.textContent = T("Locatore non valido (es. JN65 o JN65BU)"); I.focus(); return; }
+      if (!l && !WIZ.locAsked) { WIZ.locAsked = true; I.classList.add("bad"); M.classList.add("bad"); M.textContent = T("Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza."); I.focus(); return; }
+      setMyLoc(l);
+    }
+    WIZ.s < 3 ? wizGo(WIZ.s + 1) : wizClose();
+  };
   document.getElementById("wizBack").onclick = () => WIZ.s > 1 && wizGo(WIZ.s - 1);
   document.getElementById("wizSkip").onclick = wizClose;
   document.getElementById("wizRecheck").onclick = wizCheck;
@@ -3969,7 +4222,7 @@ function setSkin(s) {
     let head = $("clhead");
     if (!head) {
       head = document.createElement("div"); head.id = "clhead"; head.className = "head";
-      head.innerHTML = '<div class="hrow"><h1>Ham Contest Map <small>v1.2.1 by IU3BTY</small></h1></div><div class="hbtn"></div>';
+      head.innerHTML = '<div class="hrow"><h1>Ham Contest Map <small>v1.2.2 by IU3BTY</small></h1></div><div class="hbtn"></div>';
     }
     const panel = $("panel");
     panel.insertBefore(head, panel.firstChild);
