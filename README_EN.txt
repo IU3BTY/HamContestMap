@@ -42,8 +42,9 @@ NEW IN v1.2.2
   with a vertical line between them, otherwise one scrolling column.
 - Hovering a spot shows who spotted it (Spotter) and the spot time (UTC).
 - Spot filters (alone or together): "Select Continents" (WW = all, or any
-  combination of EU AS AF NA SA OC) and "Select Azimuth" (0°...350°,
-  50° sectors centred on the value, e.g. 50° = 25°-75°), worked out from
+  combination of EU AS AF NA SA OC) and "Select Azimuth" (50°...300°,
+  50° sectors centred on the value, e.g. 50° = 25°-75°; "0° or 350°" =
+  325°-25°), worked out from
   the call prefix (CTY file) and your position: your QTH locator (asked
   in the setup wizard, step 1, or Settings -> Mults Advisor; it is saved) or the country of your call (N1MM+ or the
   logged QSOs). Shown only in the DXCC countries and zones tabs and in world

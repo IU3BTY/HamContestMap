@@ -393,9 +393,9 @@ NOVITA' DELLA v1.2.2
     dello spot in UTC, poi il QSY con un clic.
   - Filtri degli spot mancanti, come nella Classifica online, usabili
     insieme o da soli: "Seleziona continenti" (WW = tutti, oppure EU, AS,
-    AF, NA, SA, OC anche in combinazione) e "Seleziona azimut" (0°,
-    50°, 100° ... 350°: settori di 50° centrati sul valore, es. 50° =
-    da 25° a 75°). Continente e direzione si ricavano dal prefisso del
+    AF, NA, SA, OC anche in combinazione) e "Seleziona azimut" (50°,
+    100° ... 300°: settori di 50° centrati sul valore, es. 50° = da 25° a
+    75°; "0° o 350°" = da 325° a 25°, il nord). Continente e direzione si ricavano dal prefisso del
     nominativo (file CTY, centro del paese DXCC); la direzione e' calcolata
     dalla tua stazione: dal tuo locatore (es. JN65BU), che si scrive
     nella configurazione guidata (passo 1) o in Impostazioni -> Aiutante
