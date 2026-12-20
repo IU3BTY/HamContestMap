@@ -150,6 +150,7 @@
     "Ora": "Time",
     "Nominativo": "Call",
     "Nuovo": "New",
+    "0° o 350°": "0° or 350°",
     "Locatore (QTH locator)": "Locator (QTH locator)",
     "serve per il calcolo dell'azimut degli spot (filtro Seleziona azimut)": "used to calculate the spot azimuth (Select Azimuth filter)",
     "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "Remember to enter your locator (e.g. JN65BU): it is used for the spot azimuth. Press Next again to continue without it.",
