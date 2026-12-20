@@ -38,7 +38,9 @@ jobs:
           cp LICENSE dist/HamContestMap/LICENSE.txt
           cp THIRD_PARTY_NOTICES.md dist/HamContestMap/
           cp -r "N1MM+ configurazione ARI 40-80" dist/HamContestMap/
-          cp -r lang dist/HamContestMap/
+          cp -r "N1MM+ configurazione ARI SEZIONI" dist/HamContestMap/
+          mkdir -p dist/HamContestMap/lang
+          cp lang/template.json lang/LEGGIMI_traduzioni.txt dist/HamContestMap/lang/
           cd dist
           zip -r "HamContestMap_${TAG}.zip" HamContestMap
           sha256sum HamContestMap/HamContestMap.exe "HamContestMap_${TAG}.zip" > SHA256SUMS.txt
