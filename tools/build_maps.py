@@ -383,12 +383,14 @@ def lcc(lon0, lat1, lat2, lat0, wrap=True):
     return pr
 
 
-def build_custom(a1, a0, map_id, mapping, names_fix, proj, neigh, tol, min_area, out_dir, moscow=False):
-    feats = []
-    for f in a1:
-        iso = f["properties"]["iso_3166_2"]
-        if iso in mapping:
-            feats.append((mapping[iso], f["properties"]["name"], f["geometry"]))
+def build_custom(a1, a0, map_id, mapping, names_fix, proj, neigh, tol, min_area, out_dir, moscow=False, feats=None, extra=None):
+    """feats (v1.2.1): elenco gia' pronto di (codice, nome, geometria); extra: campi aggiunti al JSON (es. cont)."""
+    if feats is None:
+        feats = []
+        for f in a1:
+            iso = f["properties"]["iso_3166_2"]
+            if iso in mapping:
+                feats.append((mapping[iso], f["properties"]["name"], f["geometry"]))
     if moscow:  # Natural Earth inverte i nomi di Mosca citta'/oblast: decide l'area
         ms = [f for f in a1 if f["properties"]["iso_3166_2"] in ("RU-MOS", "RU-MOW")]
         ar = [(abs(area([proj(x, y) for x, y in rings(f["geometry"])[0]])), f) for f in ms]
@@ -452,6 +454,8 @@ def build_custom(a1, a0, map_id, mapping, names_fix, proj, neigh, tol, min_area,
             foreign[iso] = {"d": path_d(rs)}
     out = {"shapes": shapes, "names": {c: names.get(c, c) for c in shapes}, "foreign": foreign,
            "viewBox": [-10, -10, round(W / 4 + 20), round(H / 4 + 20)], "source": "Natural Earth 10m (public domain)"}
+    if extra:
+        out.update(extra)
     json.dump(out, open(f"{out_dir}/{map_id}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(map_id, len(shapes), "suddivisioni", out["viewBox"])
 
