@@ -1,0 +1,74 @@
+[Author]
+AuthorName=Val
+Callsign=IU3BTY
+Email=iu3bty@outlook.it
+[File]
+Revision =1.1
+LastUpdate =2026-12-19
+Description = ARI SEZIONI - Exchange: RS(T) + ARI section code (ASC, e.g. E18). Mults: ASC sections per band and mode (CW, SSB, RTTY).
+[Contest]
+Name =ARI_SEZIONI
+DisplayName = ARI SEZIONI
+CabrilloName =ARI-SEZIONI
+Mode =BOTH
+DupeType = 3
+Multiplier1Name = Sect
+Multiplier2Name = 
+Multiplier3Name = 
+Period =
+PointsPerContact =40m, 1, 160m, 3, 80m, 2, 20m, 2, 15m, 3, 10m, 4
+ShowMyCountryStations =
+ShowWarcBands =
+ZoneType = 
+MultSqlString = Section
+MultSqlString2 = 
+MultSqlString3 = 
+MultWindowType = ARI_SEZIONI
+IsMultPer = 3
+IsMult1Per = 
+IsMult2Per = 
+IsMult3Per = 
+DoNotCountMeAsMult = 
+DoNotCountMeAsMult2 = 
+DoNotCountMeAsMult3 = 
+CountMultOnlyFor = 
+CountMultOnlyFor2 =
+CountMultOnlyFor3 =
+CountMultOnlyForSec =
+CountMultOnlyForSec2 = 
+CountMultOnlyForSec3 =
+
+MultiplierBands =
+CQZoneMultContest =
+NumMults = 1
+BonusPoints = 
+
+QsoErrorString = Section
+EntryWindowInfo =SNTText, 500, RCVText, 500, Exchange1Text, 500
+FrameText =SntRpt RcvRpt Sezione
+LogInfo = SentReport, 450, ReceiveReport, 450, Exchange1, 450, IsMultiplier1, 300, Points, 350 
+DefaultContestExchange =xxxx
+CabrilloVersion =3.0
+CabrilloFormat = 99
+CabrilloString =SNT, 4, SentExch, 4, CallSign, 13, RCV, 4, Exchange1, 4
+GenericPrintString =
+GenericPrintStringHeader =
+IsWorkable = I
+SpecialInstructions = 
+
+DupeSqlString = 3
+StartOfContest =
+EndOfContest =
+MinimumOffTime =
+UsesWAECountries = 
+QsoNumbersByBand = 0
+SetSentTimeForContact =
+ScoreSummaryMultNames = Sez
+WebAddress = https://www.ari.it/contest-hf/contest-sezioni.html
+DigitalModeSqlString =True
+MultipleSessions = 
+ResetMultsEverySession = 
+
+MultMult = 1
+MultMult2 = 
+MultMult3 = 

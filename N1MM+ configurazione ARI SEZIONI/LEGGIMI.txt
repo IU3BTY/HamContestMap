@@ -1,0 +1,21 @@
+ARI SEZIONI - Contest delle Sezioni ARI (HF) per N1MM Logger+
+
+ARI_SEZIONI.udc  va in  Documenti\N1MM Logger+\UserDefinedContests
+ARI_SEZIONI.sec  va in  Documenti\N1MM Logger+\SupportFiles
+
+In N1MM+: File -> New Log in Database, Log Type = ARI_SEZIONI (ARI SEZIONI).
+Nella finestra Contest Setup scegli MIXED+DIG se usi anche la RTTY.
+Scambio: RS(T) + codice ASC della tua sezione (es. 59 E18).
+Moltiplicatori: sezioni ARI, una volta per banda in CW, SSB e RTTY
+(RTTY solo 10-80 m). Punti: 40 m 1, 80 m 2, 20 m 2, 160 m 3, 15 m 3, 10 m 4.
+
+Ham Contest Map riconosce il contest da solo (nome ARI_SEZIONI) e colora
+la provincia di ogni sezione collegata.
+
+Elenco sezioni: 279 codici ASC.
+
+v1.0.2 2017-03-13  Changed points/qso
+v1.0.3 2020-05-16  Cosmetic changes only, new Section file
+v1.1   2026-12-19  Nome ARI SEZIONI (ARI_SEZIONI), elenco sezioni aggiornato
+                   (279 codici: aggiunte F31, F32, T18; tolte B02 E02 E11 F07
+                   F20 F26 J13 K07 K10 K15 M03 N04 P28 S06 S08 non piu' presenti)
