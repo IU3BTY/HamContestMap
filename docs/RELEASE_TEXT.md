@@ -8,7 +8,9 @@ Live contest multiplier map for **N1MM Logger+** (Windows).
 - Countries that are not multipliers under the contest rules are grey and not counted (e.g. I/IS in ARI DX, YO in YO DX, W/VE in CQ 160).
 - **CQ WW CW, SSB and RTTY** are one entry each, with tabs *CQ zones* / *DXCC countries* (RTTY also *States/provinces*); QSOs of the old separate entries are moved automatically.
 - **Tabs follow your station** (DX / local): only the multipliers that count for you are shown; new local-station tabs for SP DX, PACC, ARRL DX, WAG, JIDX, LZ DX and more (DXCC countries, CQ/ITU zones).
-- **New contests**: **RDA Contest** (2784 Russian districts with their borders, missing districts in the tooltip, district borders from OpenStreetMap, most wanted districts and a built-in call history of ~19,000 Russian calls), **ARI Sections Contest (HF)** (279 ARI sections, per band and mode), **EU DX Contest** (275 EU regions + DXCC countries), **WAE DX** CW/SSB/RTTY (countries + call areas W, VE, VK, ZL, ZS, JA, PY, RA8/9/0 from the call sign; European and non-European stations count different multipliers) and **SAC** Scandinavian Activity Contest (Scandinavian call areas; DXCC countries for Scandinavian stations).
+- **New contests**: **RDA Contest** (2784 Russian districts with their borders from OpenStreetMap, missing districts in the tooltip, most wanted districts and a built-in call history of ~19,000 Russian calls), **ARI Sections Contest (HF)** (279 ARI sections, per band and mode), **EU DX Contest** (275 EU regions + DXCC countries), **WAE DX** CW/SSB/RTTY (countries + call areas W, VE, VK, ZL, ZS, JA, PY, RA8/9/0 from the call sign; European and non-European stations count different multipliers) and **SAC** Scandinavian Activity Contest (Scandinavian call areas; DXCC countries for Scandinavian stations).
+- Fixed: spots in modes the contest does not allow are no longer reported (e.g. a CW spot in ARRL DX SSB).
+- **Smartphone view**: the QR code now contains only the PC address.
 - **Qsy advisor** for DXCC countries: after a QSO with a foreign station it shows the bands (or modes) still missing for that country; missing-country spots and the 25 most wanted entities (GDXF 2025) as rares.
 
 ### Also in v1.2
@@ -28,11 +30,11 @@ Live contest multiplier map for **N1MM Logger+** (Windows).
 ### Windows warnings (normal for free, unsigned programs)
 - **SmartScreen** «Windows protected your PC»: click **More info → Run anyway**.
 - **Firewall** prompt at first start: choose **Allow** on private networks (needed only if N1MM+ runs on another PC).
-- Antivirus: the exe is built by GitHub from the public source code (see *Verify*). VirusTotal scan: VIRUSTOTAL_LINK
+- Antivirus: the exe is built by GitHub from the public source code (see *Verify*); you can also check it on virustotal.com.
 
 ### Verify the download
 `SHA256SUMS.txt` lists the SHA-256 of the exe and of the zip. In PowerShell: `Get-FileHash .\HamContestMap.exe -Algorithm SHA256`.
-With the GitHub CLI: `gh attestation verify HamContestMap.exe --repo GITHUB_USER/HamContestMap`.
+With the GitHub CLI: `gh attestation verify HamContestMap.exe --repo iu3bty/HamContestMap`.
 
 ### Problems?
 Settings ⚙ → N1MM+ → **Copy diagnostics** and paste it in a new *Issue* here on GitHub.
@@ -46,8 +48,9 @@ Languages: Italian, English; first drafts (corrections welcome) of Spanish, Port
 - I paesi che per il regolamento non sono moltiplicatori sono grigi e non contano (es. I/IS nell'ARI DX, YO nello YO DX).
 - **CQ WW CW, SSB e RTTY** in una voce ciascuno, con le schede *Zone CQ* / *Paesi DXCC* (RTTY anche *Stati/province*); i QSO delle vecchie voci separate vengono spostati da soli.
 - **Le schede seguono la tua stazione** (DX / locale): vedi solo i moltiplicatori che contano per te.
-- **Nuovi contest**: **RDA Contest** (2784 distretti russi con i loro confini, distretti mancanti nel riquadro, confini dei distretti da OpenStreetMap, distretti più ricercati e call history di circa 19.000 nominativi russi), **Contest delle Sezioni ARI (HF)** (279 sezioni, schede *Sezioni* e *Province*, file UDC/SEC per N1MM+), **EU DX Contest**, **WAE DX** CW/SSB/RTTY, **SAC** CW/SSB.
+- **Nuovi contest**: **RDA Contest** (2784 distretti russi con i loro confini da OpenStreetMap, distretti mancanti nel riquadro, distretti più ricercati e call history di circa 19.000 nominativi russi), **Contest delle Sezioni ARI (HF)** (279 sezioni, schede *Sezioni* e *Province*, file UDC/SEC per N1MM+), **EU DX Contest**, **WAE DX** CW/SSB/RTTY, **SAC** CW/SSB.
 - Corretto: gli spot in modi che il contest non prevede non vengono più segnalati (es. spot CW nell'ARRL DX SSB).
+- **Vista da smartphone**: il QR code ora contiene solo l'indirizzo del PC.
 
 ### Novità della v1.2
 - **Nuovi contest**: NAQP CW/SSB, ARRL 10 m, ARRL Sweepstakes CW/SSB, ARRL 160 m (mappa delle sezioni ARRL/RAC), NA Sprint CW/SSB/RTTY, Russian 160 m, EA PSK63, SP DX RTTY, West Virginia QSO Party.
