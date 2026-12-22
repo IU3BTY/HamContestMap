@@ -1,8 +1,24 @@
-## Ham Contest Map v1.2.2 by IU3BTY
+## Ham Contest Map v1.2.3 by IU3BTY
 
 Live contest multiplier map for **N1MM Logger+** (Windows).
 
-### New in v1.2.2
+### New in v1.2.3
+- **Grayline**: Settings → General → *Grayline day/night* shows night and the grey line (sunrise/sunset terminator) on the world maps (DXCC countries, CQ and ITU zones), updated every minute; a yellow dot marks where the Sun is at the zenith. Off by default.
+- **Save the map as an image**: the 📷 button under the zoom buttons saves a PNG of the map as you see it, with the contest name, your call, the date and "I worked 98/110 provinces": ready to share on social media at the end of the contest.
+- **DXLog.net support**: in the setup wizard, step 2 is now *Logger*: choose N1MM+ or DXLog.net and the UDP port (default 12060, editable). QSOs (N1MM format or DXLog's own), radio frequency and cluster spots from DXLog.net are read like those from N1MM+; the wizard reads the DXLog.net configuration, shows what is missing and **"Set up DXLog.net for me"** fixes it (QSO/radio/spot broadcast, N1MM format, *Send spots to SmartSDR*, *Receive broadcasts* for click = QSY, automatic reconnection to the cluster at start), with a backup copy; spots on DXLog's default port 13063 are received too. Click on a spot = QSY works with DXLog.net too.
+- **New contests: Oceania DX CW and Oceania DX SSB** (N1MM+ and DXLog.net): prefixes as call areas (VK1-VK8, ZL1-ZL4…) and DXCC countries, per band; outside Oceania only Oceania counts and the map opens zoomed on Oceania; rare Oceania entities preset in Settings.
+- **All contests recognised from DXLog.net too**: every contest has its DXLog.net name (e.g. "CQ World Wide", "9A DX", "A.R.I. International DX Contest", the QSO Parties); when DXLog uses one name for CW and SSB, the right one is chosen from the mode.
+- **Several spots in one area of the map**: each click QSYs to the next spot; the order (newest → oldest or oldest → newest) is chosen in Settings → Mults Advisor.
+- **Resume Log from DXLog.net**: with DXLog.net chosen as logger, «Resume Log» reads the DXLog.net log (.dxn file) and finds it by itself: the last logs opened in DXLog.net come first, then the .dxn files in Documents. QSOs already on the map are not doubled. If DXLog.net does not send the received exchange (e.g. the county in HA DX), the program reads it from the .dxn log that DXLog is writing, so the area is coloured anyway; Resume Log also completes QSOs that arrived without it. With DXLog.net running, the **category** (single/multi operator, power) and the **mode** are read from the open DXLog log, as with N1MM+ (MIXED = all modes).
+- **CTY file always up to date** (Settings → Support Files, the former *Call History* tab): every week the program checks for a new version and installs it by itself (can be turned off); **Update CTY file** downloads the latest DXCC prefix file from country-files.com (AD1C), or takes the up-to-date one that N1MM+ keeps on your PC, whichever is newer; a cty.dat downloaded by hand works too. Prefixes change during the year, so spots and world maps stay right.
+- Fixed: a rare error when changing contest right after a new multiplier.
+- Fixed: the header now shows the logger really sending data (N1MM+ or DXLog.net) and turns yellow as soon as that program is closed.
+- Fixed: "Set up N1MM+ for me" turns on *Enable Call History Lookup* again also when N1MM+ has removed the line from its settings.
+- Fixed: the CTY file taken from N1MM+ (wl_cty.dat) was read only in part (many US, Canadian and Australian calls unknown); now it is read completely, every CTY file is checked with known callsigns before use, and the full file from country-files.com is preferred.
+- The logger chosen in the setup wizard (N1MM+ at first start) is kept after a restart; the **Set up DXLog.net for me** button is always available, in the wizard and in Settings → Logger.
+- Fixed: starting a new version while an older one was still open sometimes reopened the old one; now the old copy is always closed and replaced.
+
+### Also in v1.2.2
 - **"To check" spots**: in the missing spots box, spots of stations of the host country that are not in the call history (unknown area, maybe a new multiplier) are listed in grey with "?", below the spots with a known area. Click to QSY. Switch *To check* in the box title.
 - **Learning call history**: when you work a station of the host country that was not in the call history, the call is added with the area received in the exchange, so its next spot lands on the right area (Settings → Call history to turn it off).
 - **Last QSOs**: column headers with widths you can drag; always the latest QSOs of the contest whatever tab is shown; *NEW* now says which multiplier it was (NEW AREA, NEW DXCC, NEW ITU + DXCC…), following the contest rules and your role.
@@ -32,7 +48,7 @@ Live contest multiplier map for **N1MM Logger+** (Windows).
 - Croatian letters in the exchange are accepted (ŠI, VŽ, ŽU, KŽ, PŽ).
 
 ### Install in 3 steps
-1. Download **HamContestMap_v1.2.2.zip** below and **extract it** into a folder (e.g. `Documents\HamContestMap`). Do not start the program from inside the zip: QSOs and settings would be lost.
+1. Download **HamContestMap_v1.2.3.zip** below and **extract it** into a folder (e.g. `Documents\HamContestMap`). Do not start the program from inside the zip: QSOs and settings would be lost.
 2. Start **HamContestMap.exe**.
 3. Follow the **setup wizard**: language, N1MM+ check (with a one-click *Set up N1MM+ for me*, N1MM+ must be closed) and UDP test.
 
@@ -51,6 +67,22 @@ Settings ⚙ → N1MM+ → **Copy diagnostics** and paste it in a new *Issue* he
 Languages: Italian, English; first drafts (corrections welcome) of Spanish, Portuguese, French, German, Japanese, Russian.
 
 ---
+
+### Novità della v1.2.3
+- **Grayline**: Impostazioni → Generale → *Grayline giorno/notte* mostra la notte e la linea grigia (alba/tramonto) sulle mappe del mondo (paesi DXCC, zone CQ e ITU), aggiornate ogni minuto; un punto giallo indica dove il Sole è allo zenit. Spenta all'inizio.
+- **Salva la mappa come immagine**: il tasto 📷 sotto i tasti dello zoom salva un PNG della mappa come la vedi, con nome del contest, nominativo, data e "Ho collegato 98/110 province": pronta da condividere sui social a fine contest.
+- **Supporto DXLog.net**: nella configurazione guidata il passo 2 ora è *Logger*: scegli N1MM+ o DXLog.net e la porta UDP (predefinita 12060, modificabile). QSO (formato N1MM o quello di DXLog), frequenza della radio e spot del cluster di DXLog.net vengono letti come quelli di N1MM+; la procedura legge la configurazione di DXLog.net, mostra cosa manca e **"Configura DXLog.net per me"** lo sistema (broadcast di QSO, radio e spot, formato N1MM, *Send spots to SmartSDR*, *Receive broadcasts* per il clic = QSY, riconnessione automatica al cluster all'avvio), con copia di sicurezza; gli spot sulla porta predefinita di DXLog 13063 arrivano comunque. Clic su uno spot = QSY funziona anche con DXLog.net.
+- **Nuovi contest: Oceania DX CW e Oceania DX SSB** (N1MM+ e DXLog.net): prefissi come aree di nominativo (VK1-VK8, ZL1-ZL4…) e paesi DXCC, per banda; fuori dall'Oceania conta solo l'Oceania e la mappa parte ingrandita sull'Oceania; entità rare dell'Oceania già nelle Impostazioni.
+- **Tutti i contest riconosciuti anche da DXLog.net**: ogni contest ha il suo nome DXLog.net (es. "CQ World Wide", "9A DX", "A.R.I. International DX Contest", i QSO Party); quando DXLog usa un solo nome per CW e SSB si sceglie quello giusto dal modo.
+- **Più spot nella stessa zona della mappa**: ogni clic fa QSY sullo spot successivo; l'ordine (dal più recente al più vecchio o il contrario) si sceglie in Impostazioni → Aiutante Moltiplicatori.
+- **Riprendi Log da DXLog.net**: con DXLog.net scelto come logger, «Riprendi Log» legge il log di DXLog.net (file .dxn) e lo trova da solo: prima gli ultimi log aperti in DXLog.net, poi i file .dxn in Documenti. I QSO già sulla mappa non vengono doppiati. Se DXLog.net non manda lo scambio ricevuto (per esempio la contea nell'HA DX), il programma lo legge dal log .dxn che DXLog sta scrivendo, quindi la zona si colora comunque; Riprendi Log completa anche i QSO arrivati senza. Con DXLog.net in funzione la **categoria** (singolo/multi operatore, potenza) e il **modo** si leggono dal log aperto in DXLog, come con N1MM+ (MIXED = tutti i modi).
+- **File CTY sempre aggiornato** (Impostazioni → File di Supporto, la vecchia scheda *Call History*): ogni settimana il programma controlla se c'è una versione nuova e la installa da solo (si può disattivare); **Aggiorna file CTY** scarica il file dei prefissi DXCC più recente da country-files.com (AD1C) oppure prende quello aggiornato che N1MM+ tiene sul PC, il più nuovo dei due; va bene anche un cty.dat scaricato a mano. I prefissi cambiano durante l'anno: così spot e mappe mondiali restano giusti.
+- Corretto: un raro errore cambiando contest subito dopo un nuovo moltiplicatore.
+- Corretto: in alto compare il logger che manda davvero i dati (N1MM+ o DXLog.net) e il pallino diventa giallo appena quel programma viene chiuso.
+- Corretto: «Configura N1MM+ per me» riattiva *Enable Call History Lookup* anche quando N1MM+ ha tolto la riga dalle sue impostazioni.
+- Corretto: il file CTY preso da N1MM+ (wl_cty.dat) veniva letto solo in parte (molti nominativi USA, canadesi e australiani sconosciuti); ora si legge per intero, ogni file CTY viene provato con nominativi noti prima di usarlo e si preferisce quello completo di country-files.com.
+- Il logger scelto nella configurazione guidata (N1MM+ alla prima apertura) resta anche dopo un riavvio; il pulsante **Configura DXLog.net per me** è sempre disponibile, nella procedura guidata e in Impostazioni → Logger.
+- Corretto: avviando una versione nuova con quella vecchia ancora aperta, a volte restava in funzione la vecchia; ora la copia vecchia viene sempre chiusa e sostituita.
 
 ### Novità della v1.2.2
 - **Spot "Da verificare"**: nel riquadro degli spot mancanti, sotto gli spot con la zona nota, compaiono in grigio con "?" le stazioni del paese che non sono nella call history (zona sconosciuta, forse un moltiplicatore nuovo). Clic: QSY. Interruttore *Da verificare* nel titolo del riquadro.
@@ -79,7 +111,7 @@ Languages: Italian, English; first drafts (corrections welcome) of Spanish, Port
 - **9A DX Contest (Croatian DX)**: mappa delle 34 zone targa croate, moltiplicatori per banda e modo, riconoscimento automatico del contest *9ADX* di N1MM+, call history scaricata da sola e zone rare calcolate da essa.
 
 ### Installazione in 3 passi
-1. Scarica **HamContestMap_v1.2.2.zip** qui sotto ed **estrailo** in una cartella (es. `Documenti\HamContestMap`). Non avviare il programma dall'interno dello zip: QSO e impostazioni andrebbero persi.
+1. Scarica **HamContestMap_v1.2.3.zip** qui sotto ed **estrailo** in una cartella (es. `Documenti\HamContestMap`). Non avviare il programma dall'interno dello zip: QSO e impostazioni andrebbero persi.
 2. Avvia **HamContestMap.exe**.
 3. Segui la **configurazione guidata**: lingua, controllo di N1MM+ (con *Configura N1MM+ per me*, a N1MM+ chiuso) e test UDP.
 

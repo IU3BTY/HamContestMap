@@ -38,6 +38,7 @@ It connects to the Internet only for these features, which you can use or ignore
 - `api.github.com` – check whether a new version has been released (no data sent apart from the normal web request);
 - `contestonlinescore.com` – show the online scoreboard of the current contest;
 - `n1mmwp.hamdocs.com` – download the public call history files of N1MM Logger+.
+- `www.country-files.com` – download the latest DXCC prefix file (CTY) when you press "Update CTY file".
 
 The web page of the program is served only on your PC (`127.0.0.1`) or, if you turn on the smartphone view,
 on your local network.
