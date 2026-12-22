@@ -13,6 +13,25 @@ Ogni QSO registrato in N1MM+ colora di giallo la suddivisione collegata (provinc
 dipartimento…). Il contest e il tuo ruolo (stazione **DX** o **locale**) vengono riconosciuti da soli,
 e la mappa segue il regolamento: cosa conta, per chi, per banda o anche per modo.
 
+## Guardalo in azione
+
+![Ogni QSO registrato in N1MM+ colora la sua provincia; il nuovo moltiplicatore lampeggia in rosso](docs/img/demo-qso.gif)
+
+*ARI 40/80: ogni QSO registrato in N1MM+ colora la sua provincia, i nuovi moltiplicatori lampeggiano in rosso, gli spot mancanti lampeggiano (clic = QSY).*
+
+![Mappa del mondo con linea grigia e zoom per continente](docs/img/demo-world.gif)
+
+*CQ WW: paesi DXCC con la linea grigia (giorno/notte) e i tasti WW · EU · AS … per lo zoom.*
+
+| | |
+|---|---|
+| ![Spot mancanti con filtri per continente e azimut, spot "Da verificare"](docs/img/spots.png) | ![Aiutante Qsy: bande e modi che mancano per quel moltiplicatore](docs/img/qsy-advisor.png) |
+| **Spot dei moltiplicatori mancanti**: filtri per continente e azimut, stazioni "Da verificare" non in call history | **Aiutante Qsy**: dopo ogni QSO, le bande/modi dove quel moltiplicatore manca ancora |
+| ![Contest RDA: 2784 distretti russi](docs/img/rda-districts.png) | ![Ultimi QSO con il tipo di nuovo moltiplicatore](docs/img/last-qsos.png) |
+| **Contest RDA**: 2784 distretti russi | **Ultimi QSO**: NEW AREA, NEW ITU + DXCC… |
+| ![Mappa salvata come immagine da condividere](docs/img/share-image.png) | ![Mappa del mondo con la linea grigia](docs/img/world-grayline.png) |
+| **📷 Salva la mappa come immagine** a fine contest | **Grayline** sulle mappe del mondo |
+
 ## Avvio rapido
 
 1. Scarica `HamContestMap_vX.Y.Z.zip` da **Releases** ed **estrailo** in una cartella (es. `Documenti\HamContestMap`):
@@ -81,6 +100,8 @@ perché senza contorni pubblici delle loro aree: Hawaii, British Columbia, Ontar
 (55 contee, sigle ufficiali dello sponsor). Le contee del Connecticut sono le 9 «planning region» e restano in elenco
 senza contorno.
 
+Novità v1.2.3: **grayline** (notte e linea grigia sulle mappe del mondo, Impostazioni → Generale), il tasto 📷 per **salvare la mappa come immagine** con "Ho collegato 98/110 province", pronta per i social, l'**aggiornamento del file CTY** (prefissi DXCC) automatico ogni settimana (Impostazioni → File di Supporto) e il **supporto a DXLog.net** (configurazione guidata → Logger, e «Riprendi Log» dal log .dxn di DXLog.net).
+
 Novità v1.2.2: negli spot mancanti la parte **"Da verificare"** (stazioni del paese non presenti nella call history, quindi con zona sconosciuta) e la **call history che impara** (i nominativi collegati per la prima volta vengono aggiunti con la zona ricevuta).
 
 Suddivisioni + paesi DXCC (v1.2.1): nei contest in cui contano sia le suddivisioni sia i paesi DXCC, sopra la mappa ci sono due
@@ -116,6 +137,7 @@ Nuovi contest v1.2.1:
 | EU DX Contest | EUDX | 275 regioni UE (AT01 … SE21) + paesi DXCC | per banda | per banda |
 | WAE DX CW, WAE DX SSB (due contest) | WAEDC (scelto dal modo) | paesi DXCC + aree di nominativo W, VE, VK, ZL, ZS, JA, PY, RA8/9/0 | solo paesi europei, per banda | solo fuori Europa (paesi e aree), per banda |
 | WAE DX RTTY | WAEDC (modo RTTY) | come sopra | tutti, per banda | tutti, per banda |
+| Oceania DX CW, Oceania DX SSB (due contest) | OCEANIA-DX-CW, OCEANIA-DX-SSB (o nome unico, scelto dal modo) | prefissi: aree di nominativo (VK1-VK8, ZL1-ZL4, W, JA…) e paesi DXCC | tutti, per banda | solo Oceania, per banda (mappa già ingrandita sull'Oceania) |
 | Contest delle Sezioni ARI (HF) | SEZIONI | 279 sezioni ARI (codici ASC), colorate sulla provincia | — | per banda e modo (CW, SSB, RTTY) |
 | RDA Contest | RDAC | 2784 distretti RDA con i loro confini (OpenStreetMap); città e regioni senza confini interni come forma unica | una volta nel contest | distretti una volta nel contest + paesi DXCC per banda |
 | SAC CW / SSB | SAC | call-area scandinave (SM0-SM8, OH0-OH9, OJ0, LA0-9, OZ0-9, TF, OY, OX, JW, JX) | per banda | paesi DXCC non scandinavi, per banda |
@@ -137,7 +159,7 @@ contest sono quelli dell'elenco del regolamento/sponsor oppure sono calcolati da
 
 Call history automatica: il programma scarica il file più recente dall'archivio di N1MM+ quando apri il contest. A dicembre 2026
 l'archivio non ha file per Ukrainian DX, Ukrainian DX DIGI, YU DX, Russian WW RTTY, EA PSK63, Portugal Day, CQ WW CW/SSB e per i
-QSO Party USA: per questi carica un file tuo oppure generalo dal tuo log (Impostazioni → Call History); senza call history i rari
+QSO Party USA: per questi carica un file tuo oppure generalo dal tuo log (Impostazioni → File di Supporto); senza call history i rari
 vengono dall'elenco del profilo, dove c'è.
 
 Le suddivisioni di Russian DX e Ukrainian DX seguono le liste dei rispettivi sponsor (rdxc.org e regolamento
@@ -305,6 +327,7 @@ live.go            contest in uso, ruolo DX/locale, banda radio, cambi di banda
 spots.go           spot, call history per paese, generazione dal log, rarità, QSY
 chauto.go          call history automatico dall'archivio di N1MM+
 n1mmdb.go          ricerca e lettura del database di N1MM+ (Riprendi Log)
+dxn.go             ricerca e lettura del log .dxn di DXLog.net (Riprendi Log)
 n1mmsetup.go       installazione dei file del Contest ARI 40/80 in N1MM+
 category.go        categoria del contest (Filtri Auto, regola cambio banda)
 sqlite.go          lettore SQLite in sola lettura (Go puro, supporto WAL)
@@ -324,6 +347,9 @@ Valutati per le prossime versioni: WW Digi DX (campi locatore). Non previsti: CQ
 geografici), ARRL Digital (locatori a 4 caratteri, troppi per una mappa leggibile).
 
 ## Licenza
+
+Firma digitale: il progetto ha chiesto la firma gratuita a SignPath Foundation – vedi
+[docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md) (cosa viene firmato, ruoli e privacy).
 
 Rilasciato con licenza **MIT** – vedi [LICENSE](LICENSE). Mappe: react-italy-map (MIT, ISTAT) e
 Natural Earth (pubblico dominio) e, per la mappa 9A DX, OpenStreetMap (ODbL) – vedi [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

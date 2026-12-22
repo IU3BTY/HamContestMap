@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -47,6 +48,26 @@ func setUDPContestNr(nr string) {
 }
 
 func refreshCategory(force bool) {
+	if selectedLogger() == "dxlog" { // v1.2.3: con DXLog.net la categoria e' quella del log .dxn aperto
+		if !dxlogActive() {
+			return
+		}
+		path := dxnCurrent()
+		if path == "" {
+			return
+		}
+		c, ok := dxnCategory(path)
+		if !ok {
+			return
+		}
+		catMu.Lock()
+		if c != curCat {
+			curCat = c
+			log.Printf("Categoria DXLog.net: %s %s %s %s %s (contest %s, %s)", c.Operator, c.Transmitter, c.Band, c.Mode, c.Power, c.Contest, filepath.Base(path))
+		}
+		catMu.Unlock()
+		return
+	}
 	dbs := listDBs()
 	if len(dbs) == 0 {
 		return
@@ -114,7 +135,7 @@ func refreshCategory(force bool) {
 		SentExchange: strings.ToUpper(asString(pick(pickRow, "sentexchange", "sentexch", "exchange"))),
 		Source:       src,
 	}
-	if p := profileForContest(c.Contest); p != nil {
+	if p := profileByMode(pickByMode(c.Contest, profileForContest(c.Contest), c.Mode), c.Mode); p != nil {
 		c.Profile = p.ID
 	}
 	if c != curCat {
@@ -126,7 +147,11 @@ func refreshCategory(force bool) {
 func categoryLoop() {
 	for {
 		refreshCategory(false)
-		time.Sleep(30 * time.Second)
+		if selectedLogger() == "dxlog" { // DXLog.net: si rilegge l'intestazione del log (pochi byte)
+			time.Sleep(10 * time.Second)
+		} else {
+			time.Sleep(30 * time.Second)
+		}
 	}
 }
 

@@ -23,13 +23,23 @@ import (
 	"time"
 )
 
-const appName = "Ham Contest Map v1.2.2 by IU3BTY"
+const appName = "Ham Contest Map v1.2.3 by IU3BTY"
 const appFile = "HamContestMap"
 
-// impronta dell'interfaccia incorporata: cambia a ogni nuova versione
+// impronta della versione: interfaccia incorporata + programma stesso (v1.2.3: prima solo l'interfaccia,
+// cosi' una correzione solo nel programma lasciava aperta la copia vecchia invece di sostituirla)
 var buildID = func() string {
+	h := sha256.New()
 	b, _ := webFS.ReadFile("web/index.html")
-	return fmt.Sprintf("%x", sha256.Sum256(b))[:12]
+	h.Write(b)
+	h.Write([]byte(appVersion))
+	if exe, err := os.Executable(); err == nil {
+		if f, err := os.Open(exe); err == nil {
+			io.Copy(h, f)
+			f.Close()
+		}
+	}
+	return fmt.Sprintf("%x", h.Sum(nil))[:12]
 }()
 
 // un'altra copia del programma occupa la porta: se e' una versione diversa la chiude
@@ -219,6 +229,15 @@ type n1mmContact struct {
 	MyCall        string `xml:"mycall"`
 	Zone          string `xml:"zone"`          // v1.2: zona CQ/ITU calcolata da N1MM+ (contest mondiali)
 	CountryPrefix string `xml:"countryprefix"` // v1.2: entita' DXCC calcolata da N1MM+
+	// v1.2.3: DXLog.net (formato nativo: exch1..exch4, qsoid/guid, txfreq)
+	Logger string `xml:"logger"`
+	App    string `xml:"app"`
+	Exch1  string `xml:"exch1"`
+	Exch2  string `xml:"exch2"`
+	Nr     string `xml:"nr"`
+	QsoID  string `xml:"qsoid"`
+	GUID   string `xml:"guid"`
+	TxFreq string `xml:"txfreq"`
 }
 
 func handleUDP(b []byte) {
@@ -253,19 +272,38 @@ func handleUDP(b []byte) {
 			log.Printf("QSO cancellato: %s", c.Call)
 		}
 	case "contactinfo", "contactreplace":
+		dx := isDXLog(c.Logger, c.App)
+		if c.ID == "" { // DXLog.net, formato nativo
+			c.ID = firstNonEmpty(c.GUID, c.QsoID)
+		}
+		if c.Exchange1 == "" {
+			c.Exchange1 = c.Exch1
+		}
+		if c.Misc == "" {
+			c.Misc = c.Exch2
+		}
 		if c.ID == "" || c.Call == "" {
 			return
 		}
 		id := "n1mm-" + normID(c.ID)
-		p := profileForContest(c.ContestName)
+		src := "N1MM"
+		if dx {
+			id, src = "dxlog-"+normID(c.ID), "DXLog"
+		}
+		p := pickByMode(c.ContestName, profileForContest(c.ContestName), c.Mode) // v1.2.3: DXLog.net, stesso nome per CW e SSB
 		if p == nil {
 			p = activeProfile()
 		}
-		if strings.HasPrefix(p.ID, "wae") { // v1.2.1: WAE CW, SSB e RTTY sono contest separati (N1MM+: WAEDC)
+		if modeSplit(p.ID) { // v1.2.1: WAE CW, SSB e RTTY sono contest separati (N1MM+: WAEDC); v1.2.3: anche Oceania DX
 			setLiveMode(c.Mode)
 			p = waeByMode(p)
 		}
 		band := normBand(c.Band)
+		if dx || band == 0 { // DXLog.net: la banda si ricava dalla frequenza (unita' riconosciuta da sola)
+			if b := bandFromKHz(freqKHz(firstNonEmpty(c.RxFreq, c.TxFreq))); b != 0 {
+				band = b
+			}
+		}
 		if band == 0 {
 			band = bandFromFreq10Hz(c.RxFreq)
 		}
@@ -295,13 +333,20 @@ func handleUDP(b []byte) {
 		if code == "" && p.World != "" && !(p.World == "itu" && c.Exchange1 != "" && strings.Trim(strings.ToUpper(c.Exchange1), "0123456789") != "") {
 			code = p.worldCodeFromCall(c.Call) // tabella CTY
 		}
+		dxl := dx || dxlogActive()                       // v1.2.3: solo con DXLog.net in funzione
+		if code == "" && local && dxl && p.World == "" { // v1.2.3: DXLog.net puo' mettere lo scambio in altri campi
+			code = p.codeFor(c.Call, dxlogExchCands(b)...)
+		}
+		if code == "" && local && dxl && p.World == "" { // ... oppure non mandarlo: si legge dal log .dxn che DXLog sta scrivendo
+			go dxnLiveFix(p, id, c.Call, firstNonEmpty(c.GUID, c.QsoID, c.ID), band, normMode(c.Mode))
+		}
 		if code == "" && ctry == "" {
 			log.Printf("QSO %s (%s) senza %s riconosciuta (exch1=%q sect=%q rcv=%q)", c.Call, p.Title, p.UnitOne, c.Exchange1, c.Section, c.Rcv)
 			st.del(id)
 			return
 		}
 		chNew := local && code != "" && learnCallHistory(p, c.Call, code)
-		st.put(QSO{ID: id, Pid: p.ID, Call: strings.ToUpper(c.Call), Band: band, Mode: normMode(c.Mode), Prov: code, Ctry: ctry, Zone: p.zoneOf(c.Call, c.Zone), Time: c.Timestamp, Src: "N1MM", MyCall: strings.ToUpper(c.MyCall), ChNew: chNew})
+		st.put(QSO{ID: id, Pid: p.ID, Call: strings.ToUpper(c.Call), Band: band, Mode: normMode(c.Mode), Prov: code, Ctry: ctry, Zone: p.zoneOf(c.Call, c.Zone), Time: c.Timestamp, Src: src, MyCall: strings.ToUpper(c.MyCall), ChNew: chNew})
 		st.mu.Lock()
 		st.lastUDP = time.Now().UnixMilli()
 		st.mu.Unlock()
@@ -621,6 +666,9 @@ func main() {
 	go chAutoLoop()
 	go categoryLoop()
 	go udpLoop(*udpPort)
+	if savedLogger() == "dxlog" { // v1.2.3: porta degli spot di DXLog.net
+		go setLogger("dxlog")
+	}
 	go func() { log.Fatal(http.Serve(ln, localOnly(mux))) }()
 	log.Printf("Mappa: %s", url)
 	if *noBrowser {

@@ -424,8 +424,8 @@ func handleSpot(b []byte) {
 		return
 	}
 	call := strings.ToUpper(strings.TrimSpace(s.DxCall))
-	f, _ := strconv.ParseFloat(strings.TrimSpace(s.Freq), 64)
-	if f > 0 && f < 100 { // MHz
+	f, _ := strconv.ParseFloat(strings.ReplaceAll(strings.TrimSpace(s.Freq), ",", "."), 64) // v1.2.3: DXLog.net su Windows italiano scrive "7012,5"
+	if f > 0 && f < 100 {                                                                   // MHz
 		f *= 1000
 	}
 	band := bandFromKHz(f)

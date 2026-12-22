@@ -1,4 +1,4 @@
-Ham Contest Map v1.2.2 by IU3BTY
+Ham Contest Map v1.2.3 by IU3BTY
 Real-time map of the geographic multipliers of HF contests, linked to N1MM Logger+.
 (Italian guide: LEGGIMI.txt)
 
@@ -20,6 +20,37 @@ N1MM+ SETTINGS (once; the Guided setup checks them for you)
     separated by a space)
   - then in N1MM+ Config tick "Enable Call History Lookup".
 
+NEW IN v1.2.3
+- Grayline: Settings -> General -> "Grayline day/night" shows night and
+  the grey line (sunrise/sunset) on the world maps (DXCC countries, CQ
+  and ITU zones), updated every minute; a yellow dot marks where the Sun
+  is at the zenith. Off by default.
+- Save the map as an image: the camera button under the zoom buttons
+  saves a PNG of the map as you see it, with contest, call, date and
+  "I worked 98/110 provinces", ready to share at the end of the contest.
+- DXLog.net support: setup wizard step 2 is now "Logger": choose
+  N1MM+ or DXLog.net and the UDP port (default 12060, editable).
+  "Set up DXLog.net for me" writes the settings below by itself
+  (DXLog.net closed, backup copy made).
+  In DXLog.net: Options -> Configure Network: QSO, radio and spot
+  broadcast to 127.0.0.1:12060; Options -> Broadcast: QSOs, Use N1MM
+  QSO format, Radio information; Options -> DX Cluster: Send spots to
+  SmartSDR; Options -> Enable Network.
+- "Resume Log from DXLog.net": with DXLog.net chosen as logger,
+  "Resume Log" reads the DXLog.net log (.dxn file) and finds it by
+  itself: the last logs opened in DXLog.net first, then the .dxn files
+  in Documents. QSOs already on the map are not doubled.
+  If DXLog.net does not send the received exchange (e.g. the county in
+  HA DX), the program reads it from the .dxn log DXLog is writing.
+  Category (single/multi operator, power) and mode are read
+  automatically from the log open in DXLog.net (MIXED = all modes).
+- CTY file (DXCC prefixes) kept up to date by itself: every week the
+  program checks for a new version and installs it (Settings ->
+  Support Files, can be turned off). With one click "Update CTY file" downloads the latest file from country-files.com
+  (AD1C) or takes the one N1MM+ keeps up to date, whichever is newer
+  ("Load file" for a cty.dat downloaded by hand). Saved as
+  HamContestMap_cty.dat next to the exe.
+
 NEW IN v1.2.2
 - "To check" in the missing spots box: below the spots with a known area,
   spots of stations of the host country that are not in the call history
@@ -31,7 +62,7 @@ NEW IN v1.2.2
   was not in the call history, the call is added with the area received
   in the exchange (small notice), so its next spot lands on the right
   area. File HamContestMap_callhistory_<map>.txt next to the exe. Turn it
-  off in Settings -> Call history. A wrong exchange in the log puts the
+  off in Settings -> Support Files. A wrong exchange in the log puts the
   wrong area in the file: fix it there.
 - Last QSOs: column headers; drag a column border to change its width
   (double click: automatic again). Always shows the latest QSOs of the
@@ -90,6 +121,12 @@ NEW IN v1.2.1
   WAE DX CW, WAE DX SSB and WAE RTTY are three separate contests: with
     WAEDC open in N1MM+ the program picks the one of the mode in use.
   WAE DX RTTY: everybody counts all countries and call areas.
+  Oceania DX CW and SSB (October, two weekends): multipliers are the
+    prefixes, once per band; on the map they are the call areas (VK1-VK8,
+    ZL1-ZL4, W1-W0, JA...) and DXCC countries. Station outside Oceania:
+    only QSOs with Oceania count (the map opens zoomed on Oceania);
+    station in Oceania: everything. Works with N1MM+ and DXLog.net (CW or
+    SSB picked from the mode).
     Band bonus and QTCs are not calculated (the map shows multipliers
     only). Call-area boundaries are indicative: the digit counts, not the
     place; RA8 is in the Extra list.
@@ -162,7 +199,7 @@ NEW IN v1.2
   - Automatic call history: for Ukrainian DX, Ukrainian DX DIGI, YU DX,
     Russian WW RTTY, EA PSK63, Portugal Day, CQ WW CW/SSB and the QSO
     Parties the N1MM+ archive has no file today: load your own or build
-    it from your log (Settings -> Call History).
+    it from your log (Settings -> Support Files).
   - Map on your smartphone or tablet: Settings -> Smartphone -> "Enable
     the smartphone view" and scan the QR code with the camera. For it to
     work, the phone must be connected via Wi-Fi to the same network as the

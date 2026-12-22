@@ -6,7 +6,6 @@ package main
 import (
 	"encoding/json"
 	"net/http"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -41,16 +40,19 @@ func activeProfile() *Profile {
 	live.mu.Lock()
 	cn := live.ContestName
 	live.mu.Unlock()
-	if p := waeByMode(profileForContest(cn)); p != nil {
+	liveMode.Lock()
+	lm := liveMode.m
+	liveMode.Unlock()
+	if p := waeByMode(pickByMode(cn, profileForContest(cn), lm)); p != nil {
 		selMu.Lock()
 		lastAuto = p.ID
 		selMu.Unlock()
 		return p
 	}
 	catMu.Lock()
-	cc := curCat.Contest
+	cc, cm := curCat.Contest, curCat.Mode
 	catMu.Unlock()
-	if p := waeByMode(profileForContest(cc)); p != nil {
+	if p := waeByMode(pickByMode(cc, profileForContest(cc), cm)); p != nil {
 		return p
 	}
 	selMu.Lock()
@@ -156,14 +158,37 @@ func setLiveMode(m string) {
 }
 
 // profilo WAE del modo attuale
+// contest con un profilo per modo, scelto dal modo della radio (N1MM+ e DXLog.net a volte mandano un nome solo)
+func modeSplit(id string) bool { return strings.HasPrefix(id, "wae") || strings.HasPrefix(id, "ocdx") }
+
+// profilo del modo indicato (categoria del log: CW, SSB, RTTY); altrimenti quello dato
+func profileByMode(p *Profile, mode string) *Profile {
+	if p == nil || !modeSplit(p.ID) {
+		return p
+	}
+	base := "wae"
+	if strings.HasPrefix(p.ID, "ocdx") {
+		base = "ocdx"
+	}
+	m := strings.ToLower(normMode(mode))
+	if q := profByID[base+m]; q != nil {
+		return q
+	}
+	return p
+}
+
 func waeByMode(p *Profile) *Profile {
-	if p == nil || !strings.HasPrefix(p.ID, "wae") {
+	if p == nil || !modeSplit(p.ID) {
 		return p
 	}
 	liveMode.Lock()
 	m := liveMode.m
 	liveMode.Unlock()
-	if q := profByID[map[string]string{"CW": "waecw", "SSB": "waessb", "RTTY": "waertty"}[m]]; q != nil {
+	ids := map[string]string{"CW": "waecw", "SSB": "waessb", "RTTY": "waertty"}
+	if strings.HasPrefix(p.ID, "ocdx") { // v1.2.3: Oceania DX, CW e SSB in due fine settimana diversi
+		ids = map[string]string{"CW": "ocdxcw", "SSB": "ocdxssb"}
+	}
+	if q := profByID[ids[m]]; q != nil {
 		return q
 	}
 	return p
@@ -173,12 +198,11 @@ func liveRadio(r n1mmRadio) {
 	if r.ActiveNr != "" && r.RadioNr != "" && r.ActiveNr != r.RadioNr {
 		return
 	}
-	n, err := strconv.ParseFloat(strings.TrimSpace(r.Freq), 64)
-	if err != nil || n <= 0 {
+	khz := freqKHz(r.Freq) // N1MM+: decine di Hz; DXLog.net: unita' riconosciuta da sola
+	if khz <= 0 {
 		return
 	}
 	setLiveMode(r.Mode)
-	khz := n / 100 // N1MM+: decine di Hz
 	live.mu.Lock()
 	live.RadioFreq = khz
 	live.RadioBand = bandFromKHz(khz)

@@ -46,6 +46,7 @@ type Profile struct {
 	Title         string                       `json:"title"`
 	Full          string                       `json:"full"`
 	N1MM          []string                     `json:"n1mm"`
+	DXLog         []string                     `json:"dxlog,omitempty"` // v1.2.3: nomi del contest in DXLog.net (stesso nome per CW e SSB: si sceglie dal modo)
 	Map           string                       `json:"map"`
 	Unit          string                       `json:"unit"`
 	UnitOne       string                       `json:"unitOne"`
@@ -162,6 +163,38 @@ func getProfile(id string) *Profile {
 	return profByID[defaultProfile]
 }
 
+// v1.2.3: profili con quel nome di DXLog.net (piu' di uno se CW e SSB sono contest separati)
+func dxlogCands(name string) []*Profile {
+	n := strings.ToUpper(strings.TrimSpace(name))
+	var out []*Profile
+	for _, p := range profiles {
+		for _, x := range p.DXLog {
+			if strings.EqualFold(x, n) {
+				out = append(out, p)
+				break
+			}
+		}
+	}
+	return out
+}
+
+// v1.2.3: tra i profili con lo stesso nome DXLog (es. "CQ World Wide") quello del modo del QSO o della categoria
+func pickByMode(name string, p *Profile, mode string) *Profile {
+	c := dxlogCands(name)
+	if len(c) < 2 {
+		return p
+	}
+	m := normMode(mode)
+	for _, q := range c {
+		for _, x := range q.Modes {
+			if normMode(x) == m {
+				return q
+			}
+		}
+	}
+	return p
+}
+
 // profilo che corrisponde al nome del contest in N1MM+
 func profileForContest(name string) *Profile {
 	n := strings.ToUpper(strings.TrimSpace(name))
@@ -174,6 +207,20 @@ func profileForContest(name string) *Profile {
 				return p
 			}
 		}
+	}
+	// v1.2.3: nomi dei contest in DXLog.net (elenco del programma)
+	if c := dxlogCands(n); len(c) > 0 {
+		return c[0]
+	}
+	// v1.2.3: DXLog.net manda il nome esteso del contest (es. "Hungarian DX Contest")
+	var byFull []*Profile
+	for _, p := range profiles {
+		if p.Full != "" && strings.EqualFold(p.Full, n) {
+			byFull = append(byFull, p)
+		}
+	}
+	if len(byFull) == 1 && dxlogActive() { // solo con DXLog.net in funzione, e se il nome e' di un contest solo (non CW/SSB separati)
+		return byFull[0]
 	}
 	// UDC con nome simile (es. "UDC_ARI-80-40" o "ARI-80-40 2026")
 	for _, p := range profiles {
@@ -387,8 +434,7 @@ func profileIDs() []string {
 func (p *Profile) isLocalStation(call string) bool {
 	if p.LocalCont != "" {
 		ent, _, _ := ctyLookup(call)
-		ctyLoad()
-		if e, ok := cty.ents[ent]; ok {
+		if e, ok := ctyEnt(ent); ok {
 			return e.Cont == p.LocalCont
 		}
 		return false

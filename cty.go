@@ -25,15 +25,25 @@ func ctyPos(call string) (cont string, lat, lon float64, ok bool) {
 	if ent == "" {
 		return "", 0, 0, false
 	}
-	e, found := cty.ents[ent]
+	e, found := ctyEnt(ent)
 	if !found {
 		return "", 0, 0, false
 	}
 	return e.Cont, e.Lat, e.Lon, true
 }
 
+// ctyEnt: dati dell'entita' DXCC (con il lucchetto: la tabella puo' essere aggiornata mentre il programma gira)
+func ctyEnt(ent string) (ctyEntity, bool) {
+	ctyLoad()
+	cty.mu.RLock()
+	defer cty.mu.RUnlock()
+	e, ok := cty.ents[ent]
+	return e, ok
+}
+
 var cty struct {
 	once   sync.Once
+	mu     sync.RWMutex // v1.2.3: la tabella si aggiorna dal file CTY nuovo senza riavviare
 	ents   map[string]ctyEntity
 	pfx    map[string][3]any
 	maxLen int
@@ -59,6 +69,7 @@ func ctyLoad() {
 				}
 			}
 		}
+		ctyLoadLocal() // v1.2.3: file CTY piu' recente accanto al programma, se c'e'
 	})
 }
 
@@ -76,6 +87,8 @@ func ctyLookup(call string) (ent string, cq, itu int) {
 		}
 		return 0
 	}
+	cty.mu.RLock()
+	defer cty.mu.RUnlock()
 	if v, ok := cty.pfx["="+c]; ok { // nominativo esatto
 		return v[0].(string), num(v[1]), num(v[2])
 	}
@@ -131,11 +144,14 @@ func (p *Profile) ctryOf(call, countryPrefix string) string {
 		if d, ok := waeToDxcc[cp]; ok {
 			cp = d
 		}
+		cty.mu.RLock()
 		for k := range cty.ents {
 			if strings.ToUpper(k) == cp {
+				cty.mu.RUnlock()
 				return k
 			}
 		}
+		cty.mu.RUnlock()
 	}
 	ent, _, _ := ctyLookup(call)
 	return ent

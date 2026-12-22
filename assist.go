@@ -22,7 +22,7 @@ import (
 )
 
 // versione e repository GitHub: la compilazione automatica di GitHub li imposta con -ldflags
-var appVersion = "1.2.2"
+var appVersion = "1.2.3"
 var githubRepo = "iu3bty/HamContestMap" // repository GitHub per l'avviso di nuova versione (vuoto = spento)
 
 // ---------- ascolto UDP riavviabile ----------
@@ -104,7 +104,7 @@ func startUDP(port int) error {
 				}
 				continue
 			}
-			b := append([]byte(nil), buf[:n]...)
+			b := sanitizeXML(append([]byte(nil), buf[:n]...)) // v1.2.3: anche pacchetti .NET (DXLog.net)
 			noteSender(b, from)
 			handleUDP(b)
 		}
@@ -136,6 +136,7 @@ func confirmPendingPort() {
 
 func noteSender(b []byte, from *net.UDPAddr) {
 	confirmPendingPort()
+	noteLogger(b)
 	kind := "?"
 	s := string(b)
 	if i := strings.Index(s, "<"); i >= 0 {
@@ -156,6 +157,7 @@ func noteSender(b []byte, from *net.UDPAddr) {
 	if from != nil {
 		f = from.IP.String()
 	}
+	noteSample(kind, b)
 	udpMu.Lock()
 	lastFrom = f
 	recent = append(recent, udpPkt{T: time.Now().UnixMilli(), Type: kind, From: f})
@@ -306,6 +308,9 @@ func readN1MMIni(port int) n1mmIni {
 				}
 			}
 		}
+	}
+	if r.CHLookup == "?" { // v1.2.3: N1MM+ non scrive la riga quando l'opzione e' spenta
+		r.CHLookup = "off"
 	}
 	mine := map[string]bool{}
 	for _, ip := range localIPs() {
@@ -601,6 +606,9 @@ func diagnose() map[string]any {
 	rec := append([]udpPkt(nil), recent...)
 	udpMu.Unlock()
 	ini := readN1MMIni(port)
+	loggerSeen.Lock()
+	lg, lgAt := loggerSeen.name, loggerSeen.at
+	loggerSeen.Unlock()
 	var issues []diagIssue
 	if envTemp {
 		issues = append(issues, diagIssue{Code: "temp", Arg: envExeDir})
@@ -639,6 +647,7 @@ func diagnose() map[string]any {
 		"port": port, "listening": listening, "err": uerr, "counts": counts, "lastMs": lastMs,
 		"now": time.Now().UnixMilli(), "from": from, "recent": rec, "ini": ini, "ips": localIPs(),
 		"issues": issues, "repo": githubRepo, "temp": envTemp, "fallback": envFallback, "exeDir": envExeDir,
+		"dxlog": readDXLogCfg(port), "logger": lg, "loggerAt": lgAt, "dxspot": dxSpotState(), "loggerSel": savedLogger(),
 	}
 }
 
@@ -695,6 +704,41 @@ func diagText(dir string) string {
 	} else {
 		sb.WriteString("N1MM Logger.ini: not found\n")
 	}
+	{ // v1.2.3: file CTY in uso e prova di alcuni nominativi
+		ctyLoad()
+		cty.mu.RLock()
+		ci := ctyInfo
+		cty.mu.RUnlock()
+		fmt.Fprintf(&sb, "CTY: source=%s version=%s entities=%d prefixes=%d\n", ci.Source, ci.Version, ci.Entities, ci.Prefixes)
+		var tl []string
+		for _, c := range []string{"K5NC", "N7PRQ", "W1AW/1", "KS5X", "VE4QP", "VA7QB", "VK2ABC", "JA1ABC"} {
+			e, cq, itu := ctyLookup(c)
+			tl = append(tl, fmt.Sprintf("%s=%s/%d/%d", c, e, cq, itu))
+		}
+		sb.WriteString("  " + strings.Join(tl, " ") + "\n")
+	}
+	if lg, _ := d["logger"].(string); lg != "" {
+		fmt.Fprintf(&sb, "Last data from logger: %s\n", lg)
+	}
+	if dx := d["dxlog"].(dxlogInfo); dx.Found {
+		fmt.Fprintf(&sb, "DXLog.net.config: %s  port in file: %s\n", dx.Path, dx.PortRef)
+		for _, it := range dx.Items {
+			fmt.Fprintf(&sb, "  %-6s ok=%v addr=%q\n", it.ID, it.OK, it.Addr)
+		}
+		fmt.Fprintf(&sb, "  DXLog.net running: %v  spot port 13063: %v\n", dx.Running, dxSpotState()["listening"])
+	} else {
+		sb.WriteString("DXLog.net.config: not found\n")
+	}
+	udpSamples.Lock()
+	sk := make([]string, 0, len(udpSamples.m))
+	for k := range udpSamples.m {
+		sk = append(sk, k)
+	}
+	sort.Strings(sk)
+	for _, k := range sk {
+		fmt.Fprintf(&sb, "Sample %s: %s\n", k, udpSamples.m[k])
+	}
+	udpSamples.Unlock()
 	for _, i := range d["issues"].([]diagIssue) {
 		fmt.Fprintf(&sb, "Issue: %s %s %s\n", i.Code, i.Arg, i.Arg2)
 	}
@@ -727,6 +771,7 @@ var (
 
 func verParts(v string) []int {
 	v = strings.TrimPrefix(strings.TrimSpace(strings.ToLower(v)), "v")
+	v = strings.TrimLeft(v, ". ") // accetta anche i tag scritti con il punto (es. "v.1.2.3")
 	var out []int
 	for _, s := range strings.Split(v, ".") {
 		n := 0
@@ -915,6 +960,8 @@ func registerAssistHandlers(mux *http.ServeMux, dir string) {
 		}
 		json.NewEncoder(w).Encode(map[string]any{"ok": true, "backup": b, "changed": changed})
 	})
+	ctyRoutes(mux)              // v1.2.3: aggiornamento del file CTY
+	registerLoggerHandlers(mux) // v1.2.3: N1MM+ o DXLog.net (porta spot 13063)
 	mux.HandleFunc("/api/env", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]any{"temp": envTemp, "fallback": envFallback, "exeDir": envExeDir})

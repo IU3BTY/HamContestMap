@@ -1,4 +1,4 @@
-Ham Contest Map v1.2.2 by IU3BTY
+Ham Contest Map v1.2.3 by IU3BTY
 (English guide: README_EN.txt)
 
 AVVIO RAPIDO (5 passi)
@@ -32,6 +32,7 @@ INDICE
   - Classifica online (contestonlinescore.com)
   - Spot province mancanti / QSY con un clic
   - Dati salvati, opzioni, firewall
+  - Novita' della v1.2.3
   - Novita' della v1.2.2
   - Novita' della v1.2.1
   - Novita' della v1.2
@@ -206,7 +207,7 @@ SPOT E PROVINCE CHE LAMPEGGIANO
   minuti, modificabile nella rotella ⚙ in alto -> "Timeout spot province mancanti").
   Call history: accanto all'exe c'e' HamContestMap_callhistory.txt
   (3958 nominativi italiani con provincia), caricato in automatico a ogni
-  avvio. Se il file manca, il programma lo ricrea dalla copia interna. Con "Update call history" (Impostazioni -> scheda Call History) scegli un
+  avvio. Se il file manca, il programma lo ricrea dalla copia interna. Con "Update call history" (Impostazioni -> scheda File di Supporto) scegli un
   nuovo file: sostituisce quello salvato e diventa la nuova call history
   anche ai prossimi avvii. Viene usata anche la call history caricata in
   N1MM+ (letta dal database, ricontrollata ogni 2 minuti).
@@ -358,6 +359,45 @@ Al primo avvio Windows puo chiedere il permesso al firewall: consenti
 almeno le reti private. SmartScreen: "Ulteriori informazioni" ->
 "Esegui comunque" (programma non firmato).
 
+NOVITA' DELLA v1.2.3
+  - Grayline: Impostazioni -> Generale -> "Grayline giorno/notte" mostra
+    la notte e la linea grigia (alba/tramonto) sulle mappe del mondo
+    (paesi DXCC, zone CQ e ITU), aggiornate ogni minuto; il punto giallo
+    indica dove il Sole e' allo zenit. Spenta all'inizio.
+  - Salva la mappa come immagine: il tasto con la macchina fotografica
+    sotto i tasti dello zoom salva un PNG della mappa come la vedi, con
+    nome del contest, nominativo, data e "Ho collegato 98/110 province":
+    pronta da condividere sui social a fine contest.
+  - Supporto DXLog.net: nella configurazione guidata il passo 2 ora e'
+    "Logger": scegli N1MM+ o DXLog.net e la porta UDP (predefinita
+    12060, modificabile). "Configura DXLog.net per me" scrive da solo le
+    impostazioni qui sotto (DXLog.net chiuso, con copia di sicurezza).
+    A mano, in DXLog.net: Options -> Configure Network:
+    broadcast di QSO, radio e spot verso 127.0.0.1:12060; Options ->
+    Broadcast: QSOs, Use N1MM QSO format, Radio information; Options ->
+    DX Cluster: Send spots to SmartSDR; Options -> Enable Network.
+  - "Riprendi Log da DXLog.net": con DXLog.net scelto come logger,
+    "Riprendi Log" legge il log di DXLog.net (file .dxn) e lo trova da
+    solo: prima gli ultimi log aperti in DXLog.net, poi i .dxn in
+    Documenti. I QSO gia' sulla mappa non vengono doppiati.
+    Se DXLog.net non manda lo scambio ricevuto (es. la contea nell'HA
+    DX), il programma lo legge dal log .dxn che DXLog sta scrivendo.
+    Categoria (singolo/multi operatore, potenza) e modo in automatico
+    dal log aperto in DXLog.net (MIXED = tutti i modi).
+  - File CTY (prefissi DXCC) aggiornato da solo: ogni settimana il
+    programma controlla se c'e' una versione nuova e la installa
+    (Impostazioni -> File di Supporto, si puo' disattivare). Con un clic
+    "Aggiorna file CTY" scarica il file piu' recente da
+    country-files.com (AD1C) oppure prende quello che N1MM+ tiene
+    aggiornato, il piu' nuovo dei due ("Carica file" per un cty.dat
+    scaricato a mano). Viene salvato come HamContestMap_cty.dat accanto
+    all'exe.
+  - Corretto: un raro errore cambiando contest subito dopo un nuovo
+    moltiplicatore.
+  - Corretto: avviando una versione nuova con quella vecchia ancora
+    aperta, a volte restava in funzione la vecchia; ora viene sempre
+    chiusa e sostituita.
+
 NOVITA' DELLA v1.2.2
   - "Da verificare" negli spot mancanti: sotto gli spot con la zona nota
     compaiono (in grigio, con "?") gli spot delle stazioni del paese che
@@ -454,6 +494,12 @@ NOVITA' DELLA v1.2.1
       WAE DX CW, WAE DX SSB e WAE RTTY sono tre contest separati: con
         WAEDC aperto in N1MM+ il programma sceglie quello del modo in uso.
       WAE DX RTTY (novembre): tutti contano tutti i paesi e le aree.
+      Oceania DX CW e SSB (ottobre, due fine settimana): i moltiplicatori
+        sono i prefissi, una volta per banda; sulla mappa sono le aree di
+        nominativo (VK1-VK8, ZL1-ZL4, W1-W0, JA...) e i paesi DXCC.
+        Stazione fuori dall'Oceania: contano solo i QSO con l'Oceania (la
+        mappa parte ingrandita sull'Oceania); stazione in Oceania: tutti.
+        Funziona con N1MM+ e con DXLog.net (CW o SSB scelto dal modo).
         Il bonus per banda e i QTC non sono calcolati (la mappa mostra
         solo i moltiplicatori). Le zone delle aree di nominativo sono
         indicative: conta la cifra, non il luogo; RA8 e' nell'elenco Extra.
@@ -539,7 +585,7 @@ NOVITA' DELLA v1.2
   - Call history automatica: per Ukrainian DX, Ukrainian DX DIGI, YU DX,
     Russian WW RTTY, EA PSK63, Portugal Day, CQ WW CW/SSB e i QSO Party
     l'archivio di N1MM+ oggi non ha file: carica un file tuo oppure
-    generalo dal tuo log (Impostazioni -> Call History).
+    generalo dal tuo log (Impostazioni -> File di Supporto).
   - Mappa sullo smartphone o sul tablet: Impostazioni -> Smartphone ->
     "Attiva la vista da smartphone" e inquadra il QR code con la
     fotocamera. Per funzionare, il telefono deve essere collegato via

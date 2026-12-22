@@ -15,6 +15,25 @@ Windows, one executable, no installation, MIT licence.
 Interface languages: English, Italian, Spanish, Portuguese, French, German, Japanese, Russian
 (the last six are first drafts: corrections from native-speaking hams are welcome).
 
+## See it in action
+
+![Every QSO logged in N1MM+ colours its province; a new multiplier flashes red](docs/img/demo-qso.gif)
+
+*ARI 40/80: each QSO logged in N1MM+ lights up its province, new multipliers flash red, missing spots blink (click = QSY).*
+
+![World map with grey line and continent zoom](docs/img/demo-world.gif)
+
+*CQ WW: DXCC countries with the grey line (day/night) and the WW · EU · AS … zoom buttons.*
+
+| | |
+|---|---|
+| ![Missing spots with continent and azimuth filters, "To check" spots](docs/img/spots.png) | ![Qsy advisor: bands and modes still missing for that multiplier](docs/img/qsy-advisor.png) |
+| **Spots of missing multipliers**: continent and azimuth filters, "To check" stations not in the call history | **Qsy advisor**: after each QSO, the bands/modes where that multiplier is still missing |
+| ![RDA contest: 2784 Russian districts](docs/img/rda-districts.png) | ![Last QSOs with the type of new multiplier](docs/img/last-qsos.png) |
+| **RDA contest**: 2784 Russian districts | **Last QSOs**: NEW AREA, NEW ITU + DXCC… |
+| ![Map saved as an image to share](docs/img/share-image.png) | ![World map with grey line](docs/img/world-grayline.png) |
+| **📷 Save the map as an image** at the end of the contest | **Grayline** on the world maps |
+
 ## Quick start
 
 1. Download `HamContestMap_vX.Y.Z.zip` from **Releases** and **extract it** to a folder
@@ -54,6 +73,7 @@ New in v1.2: NAQP CW/SSB, ARRL 10 m, ARRL Sweepstakes CW/SSB, ARRL 160 m, NA Spr
 EA PSK63, SP DX RTTY, West Virginia QSO Party and the world maps: CQ WW CW/SSB (40 CQ zones), IARU HF (90 ITU zones)
 and a DXCC map (340 entities) for CQ WW countries or any contest.
 Also new: a **smartphone view** (Settings → Smartphone, QR code): the map on your phone or tablet, read-only; the phone must be on the same Wi-Fi network as the PC.
+New in v1.2.3: **grayline** (night and grey line on the world maps, Settings → General), the 📷 button to **save the map as an image** with "I worked 98/110 provinces", ready for social media, **one-click update of the CTY file** (DXCC prefixes, automatic every week, Settings → Support Files) and **DXLog.net support** (setup wizard → Logger, and «Resume Log» from the DXLog.net .dxn log).
 New in v1.2.2: **"To check" spots** (stations of the host country not in the call history, so with an unknown area, listed under the missing spots) and a **learning call history** (calls worked for the first time are added with the area received).
 New in v1.2.1: **subdivisions + DXCC countries**. In contests where both count (9A DX, ARI DX, Russian DX, Ukrainian DX, YO DX,
 YU DX, UK/EI DX, EA RTTY, CQ 160 m, ARRL 10 m, ARRL RTTY Roundup, CQ WW RTTY, Russian WW RTTY, Ukrainian DX DIGI, UBA DX)
@@ -138,6 +158,11 @@ GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H wi
 Built-in translations are in `web/lang/*.json`. To fix one or add a language, put a JSON file in a `lang`
 folder next to the exe, starting from `lang/template.json` (keys are the Italian texts, values the translation;
 missing texts are shown in English). Pull requests and issues are welcome.
+
+## Code signing policy
+
+The project is applying for free code signing from SignPath Foundation: see [docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md)
+(what is signed, team roles and privacy).
 
 ## Licence
 

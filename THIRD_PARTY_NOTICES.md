@@ -115,6 +115,8 @@ lo strumento che lo genera è `tools/build_hr.py`.
   (https://www.country-files.com, uso libero per i programmi radioamatoriali), versione inclusa in pyhamtools
   (https://github.com/dh1tw/pyhamtools, file `test/fixtures/cty.plist`). Il file non è l'ultima versione: i nominativi
   speciali più recenti possono non essere riconosciuti (in quel caso vale l'entità mandata da N1MM+).
+  Dalla v1.2.3 il pulsante *Aggiorna file CTY* (Impostazioni → Info) scarica il file più recente da country-files.com
+  o usa quello di N1MM+, e lo salva come `HamContestMap_cty.dat` accanto al programma: il file non viene ridistribuito.
 - Contee del West Virginia QSO Party: sigle ufficiali dello sponsor (https://www.qsl.net/wvqp/).
 - Le mappe mondiali visualizzano zone e codici dei regolamenti dei contest e non esprimono posizioni sui confini.
 

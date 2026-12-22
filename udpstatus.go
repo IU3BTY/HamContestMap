@@ -32,11 +32,16 @@ func udpSeen(kind string) {
 
 func registerUDPStatus(mux *http.ServeMux) {
 	mux.HandleFunc("/api/udpstatus", func(w http.ResponseWriter, r *http.Request) {
+		lg := loggerNow() // v1.2.3: "N1MM+" o "DXLog.net"
+		udpMu.Lock()
+		from := lastFrom
+		udpMu.Unlock()
+		closed := lg != "" && loggerClosed(lg, from) // v1.2.3: logger chiuso su questo PC: non piu' "Collegato"
 		us.mu.Lock()
 		b, _ := json.Marshal(map[string]any{
 			"port": us.Port, "cmdPort": n1mmCmdPort, "listening": us.Listening, "err": us.Err,
 			"lastMs": us.LastMs, "lastType": us.LastType, "counts": us.Counts, "lastBy": us.LastBy,
-			"now": time.Now().UnixMilli(),
+			"now": time.Now().UnixMilli(), "logger": lg, "closed": closed,
 		})
 		us.mu.Unlock()
 		w.Header().Set("Content-Type", "application/json")

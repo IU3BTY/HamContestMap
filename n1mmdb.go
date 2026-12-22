@@ -209,7 +209,7 @@ func dxlogTable(db *sqliteDB) (sqlTable, map[string]sqlTable, error) {
 	}
 	t, ok := tabs["dxlog"]
 	if !ok {
-		return sqlTable{}, nil, fmt.Errorf("tabella DXLOG non trovata: e' un database di N1MM Logger+?")
+		return sqlTable{}, nil, fmt.Errorf("non e' un log di N1MM Logger+ (.s3db) ne' di DXLog.net (.dxn)")
 	}
 	return t, tabs, nil
 }
@@ -218,6 +218,9 @@ func listContests(path string) ([]contestInfo, error) {
 	db, err := openSQLite(path)
 	if err != nil {
 		return nil, err
+	}
+	if tabs, e := db.tables(); e == nil && isDXN(tabs) { // log di DXLog.net (.dxn)
+		return dxnContests(db, tabs)
 	}
 	t, tabs, err := dxlogTable(db)
 	if err != nil {
@@ -265,6 +268,9 @@ func mergeContest(path, nr string, p *Profile) (added, already, skipped int, err
 	db, err := openSQLite(path)
 	if err != nil {
 		return
+	}
+	if tabs, e := db.tables(); e == nil && isDXN(tabs) { // log di DXLog.net (.dxn)
+		return dxnMerge(db, tabs, p)
 	}
 	t, _, err := dxlogTable(db)
 	if err != nil {
@@ -324,6 +330,10 @@ func mergeContest(path, nr string, p *Profile) (added, already, skipped int, err
 
 func registerN1MMHandlers(mux *http.ServeMux) {
 	mux.HandleFunc("/api/n1mm/dbs", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("logger") == "dxlog" {
+			json.NewEncoder(w).Encode(map[string]any{"dbs": listDXN(), "dirs": dxnDirs()})
+			return
+		}
 		json.NewEncoder(w).Encode(map[string]any{"dbs": listDBs(), "dirs": n1mmDBDirs()})
 	})
 	mux.HandleFunc("/api/n1mm/contests", func(w http.ResponseWriter, r *http.Request) {
@@ -348,7 +358,7 @@ func registerN1MMHandlers(mux *http.ServeMux) {
 			json.NewEncoder(w).Encode(map[string]string{"error": err.Error()})
 			return
 		}
-		log.Printf("Merge da log N1MM+ [%s] (%s, contest %s): %d aggiunti, %d gia' presenti, %d scartati", p.ID, filepath.Base(db), nr, a, al, s)
+		log.Printf("Merge da log %s [%s] (%s, contest %s): %d aggiunti, %d gia' presenti, %d scartati", map[bool]string{true: "DXLog.net", false: "N1MM+"}[strings.HasSuffix(strings.ToLower(db), ".dxn")], p.ID, filepath.Base(db), nr, a, al, s)
 		json.NewEncoder(w).Encode(map[string]int{"added": a, "already": al, "skipped": s})
 	})
 }

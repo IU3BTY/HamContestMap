@@ -14,3 +14,13 @@ func n1mmRunning() bool {
 	_, err := os.Stat(f)
 	return err == nil
 }
+
+// come sopra, per DXLog.net (HCM_DXLOGRUNNING_FILE)
+func dxlogRunning() bool {
+	f := os.Getenv("HCM_DXLOGRUNNING_FILE")
+	if f == "" {
+		return false
+	}
+	_, err := os.Stat(f)
+	return err == nil
+}
