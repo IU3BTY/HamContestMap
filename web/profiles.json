@@ -11,6 +11,9 @@
     "ARI4080",
     "UDC_ARI-80-40"
    ],
+   "dxlog": [
+    "ARI 40/80"
+   ],
    "map": "it",
    "unit": "province",
    "unitOne": "provincia",
@@ -49,6 +52,9 @@
    "n1mm": [
     "ARIDX",
     "ARI-DX"
+   ],
+   "dxlog": [
+    "A.R.I. International DX Contest"
    ],
    "map": "it",
    "unit": "province",
@@ -111,6 +117,9 @@
    "full": "SP DX Contest",
    "n1mm": [
     "SPDX"
+   ],
+   "dxlog": [
+    "SP DX Contest"
    ],
    "map": "pl",
    "unit": "voivodati",
@@ -177,6 +186,9 @@
     "YODX",
     "YO-DX-HF"
    ],
+   "dxlog": [
+    "YO DX"
+   ],
    "map": "ro",
    "unit": "judete",
    "unitOne": "judet",
@@ -239,6 +251,9 @@
     "HADX",
     "HA-DX"
    ],
+   "dxlog": [
+    "Hungarian DX Contest"
+   ],
    "map": "hu",
    "unit": "megye",
    "unitOne": "megye",
@@ -300,6 +315,9 @@
    "full": "PACC Contest",
    "n1mm": [
     "PACC"
+   ],
+   "dxlog": [
+    "PACC Contest"
    ],
    "map": "nl",
    "unit": "province",
@@ -373,6 +391,9 @@
    "n1mm": [
     "HELVETIA"
    ],
+   "dxlog": [
+    "Helvetia Contest"
+   ],
    "map": "ch",
    "unit": "cantoni",
    "unitOne": "cantone",
@@ -421,6 +442,9 @@
    "n1mm": [
     "KINGEACW",
     "EA-MAJESTAD-CW"
+   ],
+   "dxlog": [
+    "His Majesty The King of Spain"
    ],
    "map": "es",
    "unit": "province",
@@ -493,6 +517,9 @@
    "n1mm": [
     "KINGEASSB",
     "EA-MAJESTAD-SSB"
+   ],
+   "dxlog": [
+    "His Majesty The King of Spain"
    ],
    "map": "es",
    "unit": "province",
@@ -567,6 +594,9 @@
     "REFCW",
     "REF-CW"
    ],
+   "dxlog": [
+    "REF contest"
+   ],
    "map": "fr",
    "unit": "dipartimenti",
    "unitOne": "dipartimento",
@@ -640,6 +670,9 @@
    "n1mm": [
     "REFSSB",
     "REF-SSB"
+   ],
+   "dxlog": [
+    "REF contest"
    ],
    "map": "fr",
    "unit": "dipartimenti",
@@ -719,6 +752,9 @@
     "RUSDX",
     "RUSSIAN-DX"
    ],
+   "dxlog": [
+    "Russian DX contest"
+   ],
    "map": "ru",
    "unit": "oblast",
    "unitOne": "oblast",
@@ -795,6 +831,9 @@
     "UR-DX",
     "UKRAINIAN-DX"
    ],
+   "dxlog": [
+    "Ukrainian DX Contest (URDXC)"
+   ],
    "map": "ua",
    "unit": "oblast",
    "unitOne": "oblast",
@@ -855,6 +894,9 @@
    "n1mm": [
     "ARRLDXCW",
     "ARRL-DX-CW"
+   ],
+   "dxlog": [
+    "ARRL DX"
    ],
    "map": "na",
    "unit": "stati/province",
@@ -994,6 +1036,9 @@
     "ARRLDXSSB",
     "ARRL-DX-SSB"
    ],
+   "dxlog": [
+    "ARRL DX"
+   ],
    "map": "na",
    "unit": "stati/province",
    "unitOne": "stato/provincia",
@@ -1132,6 +1177,9 @@
     "CQ160CW",
     "CQ-160-CW"
    ],
+   "dxlog": [
+    "CQ WW 160-Meter Contest"
+   ],
    "map": "na",
    "unit": "stati/province",
    "unitOne": "stato/provincia",
@@ -1256,6 +1304,9 @@
    "n1mm": [
     "CQ160SSB",
     "CQ-160-SSB"
+   ],
+   "dxlog": [
+    "CQ WW 160-Meter Contest"
    ],
    "map": "na",
    "unit": "stati/province",
@@ -1382,6 +1433,9 @@
     "JIDXCW",
     "JIDX-CW"
    ],
+   "dxlog": [
+    "Japan International DX Contest"
+   ],
    "map": "jp",
    "unit": "prefetture",
    "unitOne": "prefettura",
@@ -1488,6 +1542,9 @@
    "n1mm": [
     "JIDXSSB",
     "JIDX-SSB"
+   ],
+   "dxlog": [
+    "Japan International DX Contest"
    ],
    "map": "jp",
    "unit": "prefetture",
@@ -1596,6 +1653,9 @@
     "LZDX",
     "LZ-DX"
    ],
+   "dxlog": [
+    "LZ DX"
+   ],
    "map": "bg",
    "unit": "distretti",
    "unitOne": "distretto",
@@ -1666,6 +1726,9 @@
    "n1mm": [
     "PORTUGAL",
     "PORTUGALDAY"
+   ],
+   "dxlog": [
+    "Portugal Day Contest"
    ],
    "map": "pt",
    "unit": "distretti/comuni",
@@ -1758,6 +1821,10 @@
     "CANADA-DAY",
     "CANADA-WINTER"
    ],
+   "dxlog": [
+    "RAC Canada Day Contest",
+    "RAC Canada Winter Contest"
+   ],
    "map": "ca",
    "unit": "province/territori",
    "unitOne": "provincia/territorio",
@@ -1843,6 +1910,9 @@
     "YUDX",
     "YU-DX"
    ],
+   "dxlog": [
+    "YU DX"
+   ],
    "map": "yu",
    "unit": "distretti",
    "unitOne": "distretto",
@@ -1895,6 +1965,9 @@
    "n1mm": [
     "UBACW",
     "UBA-DX-CW"
+   ],
+   "dxlog": [
+    "UBA Contest"
    ],
    "map": "be",
    "unit": "sezioni UBA",
@@ -2172,6 +2245,9 @@
     "UBASSB",
     "UBA-DX-SSB"
    ],
+   "dxlog": [
+    "UBA Contest"
+   ],
    "map": "be",
    "unit": "sezioni UBA",
    "unitOne": "sezione UBA",
@@ -2448,6 +2524,9 @@
    "n1mm": [
     "WAG"
    ],
+   "dxlog": [
+    "Worked All Germany"
+   ],
    "map": "de",
    "unit": "distretti DARC",
    "unitOne": "distretto DARC",
@@ -2521,6 +2600,9 @@
    "n1mm": [
     "OKOMDX",
     "OK-OM-DX"
+   ],
+   "dxlog": [
+    "OK-OM DX Contest"
    ],
    "map": "okom",
    "unit": "okresy",
@@ -2910,6 +2992,9 @@
     "UDC_OKOMDXSSB",
     "OKOMDXSSB"
    ],
+   "dxlog": [
+    "OK-OM DX Contest"
+   ],
    "map": "okom",
    "unit": "okresy",
    "unitOne": "okres",
@@ -3297,6 +3382,9 @@
     "EARTTY",
     "EA-RTTY"
    ],
+   "dxlog": [
+    "EA RTTY Contest"
+   ],
    "map": "es",
    "unit": "province",
    "unitOne": "provincia",
@@ -3367,6 +3455,9 @@
     "XERTTY",
     "XE-RTTY",
     "MEXICO-RTTY"
+   ],
+   "dxlog": [
+    "XE RTTY International Contest"
    ],
    "map": "mx",
    "unit": "stati",
@@ -3459,6 +3550,9 @@
     "ARRLRTTY",
     "ARRL-RTTY",
     "ARRL-RTTY-RU"
+   ],
+   "dxlog": [
+    "ARRL RTTY Roundup"
    ],
    "map": "na",
    "unit": "stati/province",
@@ -3588,6 +3682,9 @@
     "NAQPRTTY",
     "NAQP-RTTY"
    ],
+   "dxlog": [
+    "NAQP RTTY - North American QSO Party, RTTY"
+   ],
    "map": "na",
    "unit": "stati/province",
    "unitOne": "stato/provincia",
@@ -3699,6 +3796,9 @@
     "CQWWRTTY",
     "CQ-WW-RTTY",
     "CQWWRTTY-ZONES"
+   ],
+   "dxlog": [
+    "CQ World Wide RTTY"
    ],
    "map": "na",
    "unit": "stati/province",
@@ -3833,6 +3933,9 @@
     "RUSWWRTTY",
     "RUSSIAN-RTTY"
    ],
+   "dxlog": [
+    "Russian «RADIO» RTTY WW Contest"
+   ],
    "map": "ru",
    "unit": "oblast",
    "unitOne": "oblast",
@@ -3901,6 +4004,9 @@
     "UR-DX-DIGI",
     "UKRAINIAN-DX-DIGI"
    ],
+   "dxlog": [
+    "Ukrainian DX DIGI Contest"
+   ],
    "map": "ua",
    "unit": "oblast",
    "unitOne": "oblast",
@@ -3965,6 +4071,9 @@
     "UKEIDXCW",
     "UKEI-DX-CW",
     "UKEICC-DX-CW"
+   ],
+   "dxlog": [
+    "UKEIDX Contest"
    ],
    "map": "ukei",
    "unit": "distretti UK/EI",
@@ -4348,6 +4457,9 @@
     "UKEIDXSSB",
     "UKEI-DX-SSB",
     "UKEICC-DX-SSB"
+   ],
+   "dxlog": [
+    "UKEIDX Contest"
    ],
    "map": "ukei",
    "unit": "distretti UK/EI",
@@ -4734,6 +4846,9 @@
     "CROATIANDX",
     "CROATIAN-DX"
    ],
+   "dxlog": [
+    "9A DX"
+   ],
    "map": "hr",
    "unit": "zone targa",
    "unitOne": "zona targa",
@@ -4812,6 +4927,9 @@
    "n1mm": [
     "NAQPCW",
     "NAQP-CW"
+   ],
+   "dxlog": [
+    "NAQP - North American QSO Party"
    ],
    "map": "na",
    "unit": "stati/province",
@@ -4924,6 +5042,9 @@
     "NAQPSSB",
     "NAQP-SSB"
    ],
+   "dxlog": [
+    "NAQP - North American QSO Party"
+   ],
    "map": "na",
    "unit": "stati/province",
    "unitOne": "stato/provincia",
@@ -5035,6 +5156,9 @@
     "ARRL10",
     "ARRL-10",
     "ARRL10M"
+   ],
+   "dxlog": [
+    "ARRL 10-Meter Contest"
    ],
    "map": "nax",
    "unit": "stati/province",
@@ -5200,6 +5324,9 @@
     "ARRLSSCW",
     "ARRL-SS-CW",
     "SWEEPSTAKES-CW"
+   ],
+   "dxlog": [
+    "ARRL Sweepstakes CW"
    ],
    "map": "sec",
    "unit": "sezioni ARRL/RAC",
@@ -5486,6 +5613,9 @@
     "ARRLSSPH",
     "SWEEPSTAKES-SSB"
    ],
+   "dxlog": [
+    "ARRL Sweepstakes SSB"
+   ],
    "map": "sec",
    "unit": "sezioni ARRL/RAC",
    "unitOne": "sezione",
@@ -5769,6 +5899,9 @@
     "ARRL-160",
     "ARRL160M"
    ],
+   "dxlog": [
+    "ARRL 160-Meter Contest"
+   ],
    "map": "sec",
    "unit": "sezioni ARRL/RAC",
    "unitOne": "sezione",
@@ -6049,6 +6182,9 @@
     "NASPRINTCW",
     "NA-SPRINT-CW"
    ],
+   "dxlog": [
+    "North American Sprint"
+   ],
    "map": "na",
    "unit": "stati/province",
    "unitOne": "stato/provincia",
@@ -6156,6 +6292,9 @@
     "NASPRINTSSB",
     "NA-SPRINT-SSB",
     "SPRINTPH"
+   ],
+   "dxlog": [
+    "North American SSB Sprint"
    ],
    "map": "na",
    "unit": "stati/province",
@@ -6372,6 +6511,9 @@
     "RUSSIAN-160",
     "R160"
    ],
+   "dxlog": [
+    "Russian 160m contest"
+   ],
    "map": "ru",
    "unit": "oblast",
    "unitOne": "oblast",
@@ -6437,6 +6579,9 @@
     "EA-PSK63",
     "EAPSK"
    ],
+   "dxlog": [
+    "EA PSK63 Contest"
+   ],
    "map": "es",
    "unit": "province",
    "unitOne": "provincia",
@@ -6497,6 +6642,9 @@
    "n1mm": [
     "SPDXRTTY",
     "SPDX-RTTY"
+   ],
+   "dxlog": [
+    "SPDX RTTY Contest"
    ],
    "map": "pl",
    "unit": "voivodati",
@@ -6559,6 +6707,9 @@
     "CQWWCW",
     "CQ-WW-CW"
    ],
+   "dxlog": [
+    "CQ World Wide"
+   ],
    "map": "cqz",
    "unit": "zone CQ",
    "unitOne": "zona CQ",
@@ -6590,13 +6741,6 @@
     "role": "any",
     "note": "Multi-single: restare almeno 10 minuti su una banda (massimo 8 cambi banda all'ora)."
    },
-   "callHistory": {
-    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
-    "name": "CQWWCW.txt"
-   },
-   "chMatch": [
-    "^cqww-?cw"
-   ],
    "rules": "https://cqww.com/rules/",
    "dxcc": {
     "count": {
@@ -6615,6 +6759,9 @@
    "n1mm": [
     "CQWWSSB",
     "CQ-WW-SSB"
+   ],
+   "dxlog": [
+    "CQ World Wide"
    ],
    "map": "cqz",
    "unit": "zone CQ",
@@ -6647,13 +6794,6 @@
     "role": "any",
     "note": "Multi-single: restare almeno 10 minuti su una banda (massimo 8 cambi banda all'ora)."
    },
-   "callHistory": {
-    "url": "https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/",
-    "name": "CQWWSSB.txt"
-   },
-   "chMatch": [
-    "^cqww-?ssb"
-   ],
    "rules": "https://cqww.com/rules/",
    "dxcc": {
     "count": {
@@ -6673,6 +6813,9 @@
     "IARU",
     "IARU-HF",
     "IARUHF"
+   ],
+   "dxlog": [
+    "IARU HF Championship"
    ],
    "map": "ituz",
    "unit": "zone ITU",
@@ -6767,6 +6910,9 @@
     "QSOP_AL",
     "AL-QSO-PARTY"
    ],
+   "dxlog": [
+    "Alabama QSO Party (AQP)"
+   ],
    "map": "qp_alqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -6810,6 +6956,9 @@
    "n1mm": [
     "QSOP_AR",
     "AR-QSO-PARTY"
+   ],
+   "dxlog": [
+    "Arkansas QSO Party (ARQP)"
    ],
    "map": "qp_arqp",
    "unit": "contee",
@@ -6857,6 +7006,9 @@
     "QSOP_AZ",
     "AZ-QSO-PARTY"
    ],
+   "dxlog": [
+    "Arizona QSO Party (AZQP)"
+   ],
    "map": "qp_azqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -6902,6 +7054,9 @@
     "QSOP_CO",
     "COQP"
    ],
+   "dxlog": [
+    "Colorado QSO Party (COQP)"
+   ],
    "map": "qp_coqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -6945,6 +7100,9 @@
    "n1mm": [
     "QSOP_CA",
     "CA-QSO-PARTY"
+   ],
+   "dxlog": [
+    "California QSO Party (CQP)"
    ],
    "map": "qp_cqp",
    "unit": "contee",
@@ -6990,6 +7148,9 @@
    "n1mm": [
     "QSOP_DE",
     "DE-QSO-PARTY"
+   ],
+   "dxlog": [
+    "Delaware QSO Party (DEQP)"
    ],
    "map": "qp_deqp",
    "unit": "contee",
@@ -7037,6 +7198,9 @@
     "QSOP_FL",
     "FCG-FQP"
    ],
+   "dxlog": [
+    "Florida QSO Party (FQP)"
+   ],
    "map": "qp_fqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -7079,6 +7243,9 @@
    "n1mm": [
     "QSOP_GA",
     "GA-QSO-PARTY"
+   ],
+   "dxlog": [
+    "Georgia QSO Party (GQP)"
    ],
    "map": "qp_gaqp",
    "unit": "contee",
@@ -7125,6 +7292,9 @@
     "QSOP_IA",
     "IAQP"
    ],
+   "dxlog": [
+    "Iowa QSO Party (IAQP)"
+   ],
    "map": "qp_iaqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -7169,6 +7339,9 @@
    "n1mm": [
     "QSOP_ID",
     "ID-QSO-PARTY"
+   ],
+   "dxlog": [
+    "Idaho QSO Party (IDQP)"
    ],
    "map": "qp_idqp",
    "unit": "contee",
@@ -7216,6 +7389,9 @@
     "QSOP_IL",
     "IL-QSO-PARTY"
    ],
+   "dxlog": [
+    "Illinois QSO Party (ILQP)"
+   ],
    "map": "qp_ilqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -7261,6 +7437,9 @@
    "n1mm": [
     "QSOP_IN7QPE",
     "IN7QPNE"
+   ],
+   "dxlog": [
+    "Four QSO Party (IN7QPNEDE)"
    ],
    "map": "qp_in7qpne",
    "unit": "contee",
@@ -7319,6 +7498,9 @@
     "QSOP_IN",
     "IN-QSO-PARTY"
    ],
+   "dxlog": [
+    "Indiana QSO Party (INQP)"
+   ],
    "map": "qp_inqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -7364,6 +7546,9 @@
     "QSOP_KS",
     "KS-QSO-PARTY"
    ],
+   "dxlog": [
+    "Kansas QSO Party (KSQP)"
+   ],
    "map": "qp_ksqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -7408,6 +7593,9 @@
     "QSOP_KY",
     "KYQP"
    ],
+   "dxlog": [
+    "Kentucky QSO Party (KYQP)"
+   ],
    "map": "qp_kyqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -7451,6 +7639,9 @@
    "n1mm": [
     "QSOP_LA",
     "LA-QSO-PARTY"
+   ],
+   "dxlog": [
+    "Louisiana QSO Party (LAQP)"
    ],
    "map": "qp_laqp",
    "unit": "parrocchie",
@@ -7498,6 +7689,9 @@
     "QSOP_MD",
     "MDC-QSO-PARTY"
    ],
+   "dxlog": [
+    "Maryland-DC QSO Party (MDQP)"
+   ],
    "map": "qp_mdc",
    "unit": "contee",
    "unitOne": "contea",
@@ -7542,6 +7736,9 @@
    "n1mm": [
     "QSOP_ME",
     "ME-QSO-PARTY"
+   ],
+   "dxlog": [
+    "Maine QSO Party (MEQP)"
    ],
    "map": "qp_meqp",
    "unit": "contee",
@@ -7588,6 +7785,9 @@
     "QSOP_MI",
     "MI-QSO-PARTY"
    ],
+   "dxlog": [
+    "Michigan QSO Party (MIQP)"
+   ],
    "map": "qp_miqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -7631,6 +7831,9 @@
    "n1mm": [
     "QSOP_MN",
     "MN-QSO-PARTY"
+   ],
+   "dxlog": [
+    "Minnesota QSO Party (MNQP)"
    ],
    "map": "qp_mnqp",
    "unit": "contee",
@@ -7676,6 +7879,9 @@
    "n1mm": [
     "QSOP_MO",
     "MO-QSO-PARTY"
+   ],
+   "dxlog": [
+    "Missouri QSO Party (MOQP)"
    ],
    "map": "qp_moqp",
    "unit": "contee",
@@ -7723,6 +7929,10 @@
     "QSOP_MS",
     "MS-QSO-PARTY"
    ],
+   "dxlog": [
+    "Mississippi QSO Party (MSQP)",
+    "Mississippi QSO Party (MSQP) MS Station"
+   ],
    "map": "qp_msqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -7769,6 +7979,9 @@
     "QSOP_NC",
     "NC-QSO-PARTY"
    ],
+   "dxlog": [
+    "North Carolina QSO Party (NCQP)"
+   ],
    "map": "qp_ncqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -7813,6 +8026,9 @@
    "n1mm": [
     "QSOP_ND",
     "ND-QSO-PARTY"
+   ],
+   "dxlog": [
+    "North Dakota QSO Party (NDQP)"
    ],
    "map": "qp_ndqp",
    "unit": "contee",
@@ -7860,6 +8076,9 @@
     "QSOP_NE",
     "NE-QSO-PARTY"
    ],
+   "dxlog": [
+    "Nebraska QSO Party (NEQP)"
+   ],
    "map": "qp_neqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -7905,6 +8124,9 @@
    "n1mm": [
     "QSOP_NEWE",
     "NEQP"
+   ],
+   "dxlog": [
+    "New England QSO Party (NEQP)"
    ],
    "map": "qp_newenglandqp",
    "unit": "contee",
@@ -7962,6 +8184,9 @@
     "QSOP_NH",
     "NH-QSO-PARTY"
    ],
+   "dxlog": [
+    "New Hampshire QSO Party (NHQP)"
+   ],
    "map": "qp_nhqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -8006,6 +8231,9 @@
     "QSOP_NJ",
     "NJQP"
    ],
+   "dxlog": [
+    "New Jersey QSO Party (NJQP)"
+   ],
    "map": "qp_njqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -8049,6 +8277,9 @@
    "n1mm": [
     "QSOP_NM",
     "NM-QSO-PARTY"
+   ],
+   "dxlog": [
+    "New Mexico QSO Party (NMQP)"
    ],
    "map": "qp_nmqp",
    "unit": "contee",
@@ -8096,6 +8327,9 @@
     "QSOP_NY",
     "NY-QSO-PARTY"
    ],
+   "dxlog": [
+    "New York QSO Party (NYQP)"
+   ],
    "map": "qp_nyqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -8142,6 +8376,9 @@
     "QSOP_OH",
     "MRRC-OHQP"
    ],
+   "dxlog": [
+    "Ohio QSO Party (OHQP)"
+   ],
    "map": "qp_ohqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -8186,6 +8423,9 @@
    "n1mm": [
     "QSOP_OK",
     "OK-QSO-PARTY"
+   ],
+   "dxlog": [
+    "Oklahoma QSO Party (OKQP)"
    ],
    "map": "qp_okqp",
    "unit": "contee",
@@ -8232,6 +8472,9 @@
     "QSOP_PA",
     "PA-QSO-PARTY"
    ],
+   "dxlog": [
+    "Pennsylvania QSO Party (PAQP)"
+   ],
    "map": "qp_paqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -8276,6 +8519,9 @@
    "n1mm": [
     "QSOP_SC",
     "SC-QSO-PARTY"
+   ],
+   "dxlog": [
+    "South Carolina QSO Party (SCQP)"
    ],
    "map": "qp_scqp",
    "unit": "contee",
@@ -8323,6 +8569,9 @@
     "QSOP_SD",
     "SDQSOP"
    ],
+   "dxlog": [
+    "South Dakota QSO Party (SDQP)"
+   ],
    "map": "qp_sdqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -8367,6 +8616,9 @@
    "n1mm": [
     "QSOP_7QP",
     "7QP"
+   ],
+   "dxlog": [
+    "7th Call Area QSO Party (7QP)"
    ],
    "map": "qp_sevenqp",
    "unit": "contee",
@@ -8414,6 +8666,9 @@
     "QSOP_TN",
     "TN-QSO-PARTY"
    ],
+   "dxlog": [
+    "Tennessee QSO Party (TNQP)"
+   ],
    "map": "qp_tnqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -8459,6 +8714,9 @@
     "QSOP_TX",
     "TX-QSO-PARTY"
    ],
+   "dxlog": [
+    "Texas QSO Party (TXQP)"
+   ],
    "map": "qp_tqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -8503,6 +8761,9 @@
    "n1mm": [
     "QSOP_VA",
     "VA-QSO-PARTY"
+   ],
+   "dxlog": [
+    "Virginia QSO Party (VAQP)"
    ],
    "map": "qp_vaqp",
    "unit": "contee/città",
@@ -8550,6 +8811,9 @@
     "QSOP_VT",
     "VT-QSO-PARTY"
    ],
+   "dxlog": [
+    "Vermont QSO Party (VTQP)"
+   ],
    "map": "qp_vtqp",
    "unit": "contee",
    "unitOne": "contea",
@@ -8596,6 +8860,9 @@
     "QSOP_WA",
     "WA-SALMON-RUN"
    ],
+   "dxlog": [
+    "Washington State QSO Party (Salmon Run)"
+   ],
    "map": "qp_warun",
    "unit": "contee",
    "unitOne": "contea",
@@ -8640,6 +8907,9 @@
    "n1mm": [
     "QSOP_WI",
     "WI-QSO-PARTY"
+   ],
+   "dxlog": [
+    "Wisconsin QSO Party (WIQP)"
    ],
    "map": "qp_wiqp",
    "unit": "contee",
@@ -8686,6 +8956,9 @@
    "n1mm": [
     "QSOP_WV",
     "WV-QSO-PARTY"
+   ],
+   "dxlog": [
+    "West Virginia QSO Party (WVQP)"
    ],
    "map": "qp_wvqp",
    "unit": "contee",
@@ -8736,6 +9009,9 @@
     "EUDXCC",
     "EU-DX-CONTEST",
     "EUDXCONTEST"
+   ],
+   "dxlog": [
+    "European Union DX Contest"
    ],
    "map": "eudx",
    "unit": "regioni UE",
@@ -8849,6 +9125,9 @@
     "SAC_CW",
     "SAC_SSB",
     "SCANDINAVIAN"
+   ],
+   "dxlog": [
+    "Scandinavian Activity Contest (SAC)"
    ],
    "map": "sac",
    "unit": "call-area scandinave",
@@ -9122,6 +9401,9 @@
     "WAECW",
     "WAEDC-CW"
    ],
+   "dxlog": [
+    "Worked All Europe DX"
+   ],
    "modes": [
     "CW"
    ],
@@ -9179,6 +9461,9 @@
     "WAESSB",
     "WAEDC-SSB",
     "WAE-DX-SSB"
+   ],
+   "dxlog": [
+    "Worked All Europe DX"
    ],
    "modes": [
     "SSB"
@@ -9238,6 +9523,9 @@
     "WAERTTY",
     "WAEDCRTTY"
    ],
+   "dxlog": [
+    "WAEDC RTTY"
+   ],
    "modes": [
     "RTTY"
    ],
@@ -9281,6 +9569,151 @@
    "rareSource": "Le 25 entità più ricercate (GDXF 2025) + entità europee rare (1A, R1FJ, JX, OJ0, SV/a, HV, T7, JW) e aree poco attive (VE0, VE8, VK8); elenco indicativo"
   },
   {
+   "id": "ocdxcw",
+   "title": "Oceania DX CW",
+   "full": "Oceania DX Contest CW",
+   "fullEn": "Oceania DX Contest CW",
+   "n1mm": [
+    "OCEANIA-DX-CW",
+    "OCEANIADXCW",
+    "OCDXCW",
+    "OCDX-CW",
+    "OCEANIA-CW",
+    "OCEANIACW",
+    "OCEANIA",
+    "OCEANIA-DX",
+    "OCEANIADX",
+    "OCDX",
+    "OCEANIA DX CONTEST",
+    "OCEANIA DX"
+   ],
+   "dxlog": [
+    "Oceania DX"
+   ],
+   "modes": [
+    "CW"
+   ],
+   "localCont": "OC",
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "multCont": {
+    "dx": "OC"
+   },
+   "map": "wae",
+   "world": "wae",
+   "unit": "prefissi (aree e paesi)",
+   "unitOne": "prefisso (area o paese)",
+   "unitEn": "prefixes (call areas and countries)",
+   "unitOneEn": "prefix (call area or country)",
+   "prefixes": [],
+   "exclude": [],
+   "callAreas": {
+    "K": "W",
+    "VE": "VE",
+    "VK": "VK",
+    "ZL": "ZL",
+    "ZS": "ZS",
+    "JA": "JA",
+    "PY": "PY",
+    "UA9": "RA"
+   },
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "extras": {
+    "RA8": "Asiatic Russia RA8 (same regions as RA9)"
+   },
+   "extrasCont": {
+    "RA8": "AS"
+   },
+   "localNote": "Moltiplicatori: i prefissi WPX, una volta per banda. Sulla mappa sono le aree di nominativo (VK1..VK8, ZL1..ZL4, W1..W0, JA...) e i paesi DXCC. Stazione fuori dall'Oceania: contano solo i QSO con l'Oceania. Stazione in Oceania: valgono tutte. Punti: 160 m 20, 80 m 10, 40 m 5, 20 m 1, 15 m 2, 10 m 3.",
+   "localNoteEn": "Multipliers: WPX prefixes, once per band. On the map they are the call areas (VK1..VK8, ZL1..ZL4, W1..W0, JA...) and DXCC countries. Station outside Oceania: only QSOs with Oceania count. Station in Oceania: everything counts. Points: 160 m 20, 80 m 10, 40 m 5, 20 m 1, 15 m 2, 10 m 3.",
+   "rules": "https://www.oceaniadxcontest.com/rules",
+   "rare": "KH7K KH3 VK0M KH4 KH1 ZK3 KH9 T33 T31 KH5 FK/c ZL9 ZL8 VP6/d E5/n 3D2/c 3D2/r VK9M VK9W KH8/s T32 H40 JD/m FO/m FO/a",
+   "rareSource": "Entità dell'Oceania più ricercate (GDXF 2025) e isole poco attive; elenco indicativo",
+   "zoomCont": {
+    "dx": "OC"
+   }
+  },
+  {
+   "id": "ocdxssb",
+   "title": "Oceania DX SSB",
+   "full": "Oceania DX Contest SSB",
+   "fullEn": "Oceania DX Contest SSB",
+   "n1mm": [
+    "OCEANIA-DX-SSB",
+    "OCEANIADXSSB",
+    "OCDXSSB",
+    "OCDX-SSB",
+    "OCEANIA-SSB",
+    "OCEANIASSB",
+    "OCEANIA-DX-PH",
+    "OCDX-PH",
+    "OCEANIA-PH"
+   ],
+   "dxlog": [
+    "Oceania DX"
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "localCont": "OC",
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "multCont": {
+    "dx": "OC"
+   },
+   "map": "wae",
+   "world": "wae",
+   "unit": "prefissi (aree e paesi)",
+   "unitOne": "prefisso (area o paese)",
+   "unitEn": "prefixes (call areas and countries)",
+   "unitOneEn": "prefix (call area or country)",
+   "prefixes": [],
+   "exclude": [],
+   "callAreas": {
+    "K": "W",
+    "VE": "VE",
+    "VK": "VK",
+    "ZL": "ZL",
+    "ZS": "ZS",
+    "JA": "JA",
+    "PY": "PY",
+    "UA9": "RA"
+   },
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "extras": {
+    "RA8": "Asiatic Russia RA8 (same regions as RA9)"
+   },
+   "extrasCont": {
+    "RA8": "AS"
+   },
+   "localNote": "Moltiplicatori: i prefissi WPX, una volta per banda. Sulla mappa sono le aree di nominativo (VK1..VK8, ZL1..ZL4, W1..W0, JA...) e i paesi DXCC. Stazione fuori dall'Oceania: contano solo i QSO con l'Oceania. Stazione in Oceania: valgono tutte. Punti: 160 m 20, 80 m 10, 40 m 5, 20 m 1, 15 m 2, 10 m 3.",
+   "localNoteEn": "Multipliers: WPX prefixes, once per band. On the map they are the call areas (VK1..VK8, ZL1..ZL4, W1..W0, JA...) and DXCC countries. Station outside Oceania: only QSOs with Oceania count. Station in Oceania: everything counts. Points: 160 m 20, 80 m 10, 40 m 5, 20 m 1, 15 m 2, 10 m 3.",
+   "rules": "https://www.oceaniadxcontest.com/rules",
+   "rare": "KH7K KH3 VK0M KH4 KH1 ZK3 KH9 T33 T31 KH5 FK/c ZL9 ZL8 VP6/d E5/n 3D2/c 3D2/r VK9M VK9W KH8/s T32 H40 JD/m FO/m FO/a",
+   "rareSource": "Entità dell'Oceania più ricercate (GDXF 2025) e isole poco attive; elenco indicativo",
+   "zoomCont": {
+    "dx": "OC"
+   }
+  },
+  {
    "id": "arisez",
    "title": "ARI Sezioni",
    "full": "ARI Sezioni",
@@ -9296,6 +9729,9 @@
     "ARI-SEZ",
     "SEZ-ARI",
     "CONTEST-SEZIONI"
+   ],
+   "dxlog": [
+    "ARI Sezioni"
    ],
    "map": "itsez",
    "unit": "sezioni ARI",
@@ -9927,6 +10363,9 @@
     "RDACONTEST",
     "RDA_CONTEST",
     "RDA-C"
+   ],
+   "dxlog": [
+    "RDA Contest"
    ],
    "map": "rda",
    "unit": "distretti RDA",

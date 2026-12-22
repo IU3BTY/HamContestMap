@@ -18,7 +18,7 @@ if (window.HCM_REMOTE) {
   document.documentElement.classList.add("remote");
 }
 </script>
-<title>Ham Contest Map v1.2.2 by IU3BTY</title>
+<title>Ham Contest Map v1.2.3 by IU3BTY</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <style>
   :root { --worked: #FFD400; --bg: #f4f4f4; --panel: #fff; --text: #111; --muted: #555; --muted2: #777; --border: #ccc; --btn: #f6f6f6; --btnh: #e8e8e8; --btnb: #888; --danger: #b33; --sea1: #e4f1fa; --sea2: #b6d5ea; --fore: #e3e3e3; --forestroke: #9a9a9a; color-scheme: light; }
@@ -64,6 +64,9 @@ if (window.HCM_REMOTE) {
   .prov.blink { animation: blinkFill 1s steps(1, end) infinite; }
   @keyframes blinkLbl { 0%, 100% { fill: #000; stroke: #fff; } 50% { fill: #fff; stroke: #ff1a1a; } }
   .lbl.blink { animation: blinkLbl 1s steps(1, end) infinite; }
+  .grayglow { fill: none; stroke: #b4bccb; stroke-width: 8px; opacity: .3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .grayline { fill: none; stroke: #d5dae3; stroke-width: 1.4px; opacity: .9; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .graysun { fill: #ffd400; stroke: #fff; stroke-width: 1px; vector-effect: non-scaling-stroke; pointer-events: auto; }
   #spotlist { font-family: Consolas, monospace; line-height: 1.5; white-space: nowrap; overflow-x: auto; overflow-y: hidden;
      display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; column-gap: 1.8em; max-height: calc(15 * 1.5em + 4px); }
   #spotlist .sp { display: grid; grid-template-columns: var(--spw, auto); column-gap: .7em; align-items: baseline; width: max-content; }
@@ -215,6 +218,13 @@ if (window.HCM_REMOTE) {
   .sbtn:hover { background: var(--btnh); border-color: #FFD400; }
   .sbtn b { display: block; }
   .sbtn small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .sbtn { justify-content: center; text-align: center; } .sbtn small:empty { display: none; }   /* v1.2.3: scritte al centro del riquadro */
+  /* v1.2.3: pulsanti di File di Supporto e Importa QSO grandi quanto il contenuto */
+  .ssec[data-tab="ch"] .sgrid, .ssec[data-tab="imp"] .sgrid { display: flex !important; flex-wrap: wrap; gap: 8px !important; }
+  .ssec[data-tab="ch"] .sgrid .sbtn, .ssec[data-tab="imp"] .sgrid .sbtn { flex: 0 0 auto; min-width: 150px; padding: 7px 14px; }
+  .ssec[data-tab="imp"] .slabel { margin-bottom: 16px !important; }
+  #loggerBtns { margin: 18px 0 16px !important; }   /* v1.2.3: piu' aria sopra e sotto Configurazione guidata / Copia diagnostica */
+  .ssec[data-tab="imp"] .sgrid { margin-bottom: 20px !important; }
   .si { font-size: 20px; }
   .seg { display: flex; background: var(--btn); border: 1px solid var(--btnb); border-radius: 8px; padding: 3px; gap: 3px; }
   .seg label { flex: 1; cursor: pointer; }
@@ -597,6 +607,7 @@ if (window.HCM_REMOTE) {
   .wbody { padding: 18px 24px; overflow-y: auto; flex: 1 1 auto; line-height: 1.5; }
   .wbody p { margin: 0 0 12px; }
   .wstep { display: none; }
+  .wlogsel { margin: 4px 0 10px; } .wlogsel label span { padding: 8px 18px; font-size: 15px; font-weight: 700; }
   .wstep.on { display: block; }
   .wlangs { display: flex; flex-wrap: wrap; gap: 10px; }
   .wlangs button { font: inherit; font-size: 16px; font-weight: 700; padding: 12px 22px; border-radius: 10px; border: 1px solid var(--btnb); background: var(--btn); color: var(--text); cursor: pointer; }
@@ -648,6 +659,8 @@ if (window.HCM_REMOTE) {
   #updbar.on { display: flex; }
   #updbar button { border: none; background: rgba(0,0,0,.15); color: #1a1300; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-weight: 800; line-height: 1; }
   #updSt.new { color: var(--green); font-weight: 700; }
+  .ssec[data-tab="ch"] .slabel.ctysec { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line, rgba(128,128,128,.25)); } #ctyAutoRow { margin-top: 12px; }
+  #ctySt.ok { color: var(--green); font-weight: 700; } #ctySt.ko { color: var(--red); } #ctyTxt { font-size: 13px; }
   .fixbtn { background: var(--accent) !important; border-color: var(--accent) !important; color: #1a1300 !important; }
   #envbar { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 70; display: none; align-items: flex-start; gap: 10px; max-width: min(760px, 94vw);
             padding: 10px 10px 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.45; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
@@ -945,10 +958,10 @@ if (window.HCM_REMOTE) {
 </head>
 <body>
 <header id="topbar">
-  <div class="brand"><span class="logo">Ham Contest Map</span><span class="ver">v1.2.2</span><span class="by">by IU3BTY</span></div>
+  <div class="brand"><span class="logo">Ham Contest Map</span><span class="ver">v1.2.3</span><span class="by">by IU3BTY</span></div>
   <span class="chip c" id="chipContest" title="Contest in uso">—</span>
   <span class="chip" id="chipRole" title="Tipo della tua stazione">—</span>
-  <span class="chip" id="chipCat" title="Categoria letta da N1MM+">—</span>
+  <span class="chip" id="chipCat" title="Categoria letta dal Logger">—</span>
   <span class="tbsp"></span>
   <select id="layout" title="Vista: posizione del pannello"><option value="auto">⇆ Auto</option><option value="side">▥ Laterale</option><option value="bottom">▤ Sotto</option><option value="map">🗺 Solo mappa</option></select>
   <button class="tbtn" id="btnTheme" title="Cambia tema">🌙 Dark</button>
@@ -963,7 +976,7 @@ if (window.HCM_REMOTE) {
   <div class="wbox">
     <div class="whead">
       <div class="wtitle">Benvenuto in Ham Contest Map</div>
-      <div class="wsteps"><span data-s="1">1 · Lingua</span><span data-s="2">2 · N1MM+</span><span data-s="3">3 · Test UDP</span></div>
+      <div class="wsteps"><span data-s="1">1 · Lingua</span><span data-s="2">2 · Logger</span><span data-s="3">3 · Test UDP</span></div>
     </div>
     <div class="wbody">
       <div class="wstep" data-s="1">
@@ -973,12 +986,26 @@ if (window.HCM_REMOTE) {
           <input type="text" id="wizLoc" maxlength="8" placeholder="JN65BU" spellcheck="false" autocomplete="off"><span class="wlocmsg notr" id="wizLocMsg"></span></div>
       </div>
       <div class="wstep" data-s="2">
-        <p>Ham Contest Map riceve i QSO da N1MM+ via UDP. Ecco cosa risulta su questo PC:</p>
+        <p>Scegli il programma di log da cui Ham Contest Map riceve i QSO via UDP.</p>
+        <div class="seg wlogsel" id="wizLogger">
+          <label><input type="radio" name="wizlogger" value="n1mm"><span>N1MM+</span></label>
+          <label><input type="radio" name="wizlogger" value="dxlog"><span>DXLog.net</span></label>
+        </div>
+        <div class="wportrow"><span>Porta UDP</span><input type="number" id="wizPort2" min="1024" max="65535" value="12060"><button id="wizPort2Set">Applica</button><span class="msg" id="wizPort2Msg">Predefinita 12060: cambiala solo se è già usata da un altro programma.</span></div>
+        <div id="wizDX" style="display:none">
+        <p>Ecco cosa risulta su questo PC:</p>
+        <ul class="wchk" id="wizDXChecks"></ul>
+        <div class="whow" data-i18n="wizHowDX"><b>In DXLog.net:</b> Options → <b>Configure Network</b> → nelle righe di broadcast di <b>QSO</b> (QSO UDP broadcast) e <b>radio</b> scrivi l'indirizzo <b class="udpaddr">127.0.0.1:12060</b> → OK; gli <b>spot</b> possono restare sulla porta predefinita 13063, Ham Contest Map ascolta anche lì. Poi Options → <b>Broadcast</b> → spunta <b>QSOs</b>, <b>Use N1MM QSO format</b> e <b>Radio information</b>; Options → <b>DX Cluster</b> → spunta <b>Send spots to SmartSDR</b> (senza questa spunta DXLog non manda gli spot); infine Options → <b>Enable Network</b>. DXLog manda solo gli spot validi per il contest aperto.</div>
+        <div class="wportrow" id="wizDXFixRow" style="display:none"><button id="wizDXFix" class="fixbtn">🔧 Configura DXLog.net per me</button><span class="msg" id="wizDXFixMsg">Scrive in DXLog.net indirizzi e opzioni giusti, con copia di sicurezza. DXLog.net deve essere chiuso.</span></div>
+        <div class="wportrow"><button id="wizDXRecheck">↻ Ricontrolla</button><span class="msg">Hai appena cambiato DXLog.net? Premi Ricontrolla, oppure vai al test UDP.</span></div>
+        </div>
+        <div id="wizN1"><p>Ham Contest Map riceve i QSO da N1MM+ via UDP. Ecco cosa risulta su questo PC:</p>
         <ul class="wchk" id="wizChecks"></ul>
         <div class="whow" data-i18n="wizHow"><b>In N1MM+:</b> Config → Configure Ports, Mode Control, Winkey, etc → scheda <b>Broadcast Data</b> → spunta <b>Contacts</b>, <b>Radio</b>, <b>Spots</b> e <b>Score</b> e per ognuno scrivi l'indirizzo <b class="udpaddr">127.0.0.1:12060</b> → <b>OK</b>.</div>
         <div id="wizIssues"></div>
         <div class="wportrow" id="wizFixRow" style="display:none"><button id="wizFix" class="fixbtn">🔧 Configura N1MM+ per me</button><span class="msg" id="wizFixMsg">Scrive in N1MM+ indirizzi e opzioni giusti, con copia di sicurezza. N1MM+ deve essere chiuso.</span></div>
         <div class="wportrow"><button id="wizRecheck">↻ Ricontrolla</button><span class="msg">Hai appena cambiato N1MM+? Premi Ricontrolla.</span></div>
+        </div>
       </div>
       <div class="wstep" data-s="3">
         <div id="wizTest" class="wtest wait"><div class="wbig">📡</div><div class="wmsg" id="wizMsg">In attesa di dati da N1MM+…</div><div class="wsub" id="wizSub">Con N1MM+ aperto i dati Radio arrivano ogni pochi secondi. Per provare anche i QSO registrane uno di prova.</div></div>
@@ -1008,7 +1035,7 @@ if (window.HCM_REMOTE) {
 <div id="mapwrap"><div id="mapcard">
   <div id="maphead"><span id="mapTitle">—</span><span id="mapSub"></span><span id="viewTabs" style="display:none"></span><span id="mapCountW"><span id="mapCount"></span><span class="mbar" id="mapBar"><i></i></span></span></div>
   <div id="mapbody"><div id="floatLayer"></div><svg id="map" viewBox="-10 -10 630 812" preserveAspectRatio="xMidYMid meet"></svg>
-  <div id="zoomctl"><button id="zIn" title="Ingrandisci">+</button><button id="zOut" title="Riduci">−</button><button id="zReset" title="Mappa intera (doppio clic)">⟲</button></div>
+  <div id="zoomctl"><button id="zIn" title="Ingrandisci">+</button><button id="zOut" title="Riduci">−</button><button id="zReset" title="Mappa intera (doppio clic)">⟲</button><button id="zShot" title="Salva la mappa come immagine (da condividere sui social)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:middle"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.3-2h6l1.3 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
   <div id="toasts"></div>
   <div id="newmult"></div>
   <div id="updbar" title="Apri la pagina della nuova versione su GitHub"><span id="updtxt"></span><button id="updx" title="Nascondi">×</button></div>
@@ -1020,7 +1047,7 @@ if (window.HCM_REMOTE) {
   <fieldset class="rbox mbox" data-key="contest" data-box="contest">
     <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span>Contest <span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
     <div class="zc">
-    <div class="ctrow"><select id="selProfile" title="Contest: Auto = quello aperto in N1MM+"></select>
+    <div class="ctrow"><select id="selProfile" title="Contest: Auto = quello aperto nel Logger"></select>
       <select id="selRole" title="Tipo della tua stazione per il contest scelto a mano"><option value="auto" hidden>Auto</option><option value="dx">Stazione DX</option><option value="local">Stazione Locale</option></select></div>
     <div id="ctinfo"></div>
     </div>
@@ -1097,17 +1124,18 @@ if (window.HCM_REMOTE) {
       <button class="sclose" id="gearClose" title="Chiudi (Esc)">✕</button>
     </div>
     <div class="scols"><nav class="stabs" id="stabs">
-      <button data-t="gen" class="on">Generale</button><button data-t="n1mm">N1MM+</button><button data-t="adv">Aiutante Moltiplicatori</button><button data-t="ch">Call History</button><button data-t="imp">Importa QSO</button><button data-t="phone">Smartphone</button><button data-t="info">Info</button>
+      <button data-t="gen" class="on">Generale</button><button data-t="n1mm">Logger</button><button data-t="adv">Aiutante Moltiplicatori</button><button data-t="ch">File di Supporto</button><button data-t="imp">Importa QSO</button><button data-t="phone">Smartphone</button><button data-t="info">Info</button>
     </nav><div class="sbody">
     <div class="ssec" data-tab="n1mm">
-      <div class="slabel">Collegamento UDP con N1MM+</div>
+      <div class="slabel">Collegamento UDP con il Logger</div>
       <div id="udpst" class="udpst"><span class="dot"></span><span id="udptxt">Controllo…</span></div>
       <div id="udpdet" class="shint"></div>
       <div id="diagIssues"></div>
       <div class="wportrow" id="diagFixRow" style="display:none"><button id="diagFix" class="fixbtn">🔧 Configura N1MM+ per me</button><span class="msg" id="diagFixMsg">Scrive in N1MM+ indirizzi e opzioni giusti, con copia di sicurezza. N1MM+ deve essere chiuso.</span></div>
+      <div class="wportrow" id="diagDXFixRow" style="display:none"><button id="diagDXFix" class="fixbtn">🔧 Configura DXLog.net per me</button><span class="msg" id="diagDXFixMsg">Scrive in DXLog.net indirizzi e opzioni giusti, con copia di sicurezza. DXLog.net deve essere chiuso.</span></div>
       <div class="wportrow"><span>Porta UDP</span><input type="number" id="udpPort" min="1024" max="65535"><button id="udpPortSet">Applica</button><span class="msg" id="udpPortMsg"></span></div>
-      <div class="sgrid">
-        <button class="sbtn" id="btnWizard"><span class="si">🧭</span><span><b>Configurazione guidata</b><small>lingua, controllo di N1MM+ e test UDP</small></span></button>
+      <div class="sgrid" id="loggerBtns">
+        <button class="sbtn" id="btnWizard"><span class="si">🧭</span><span><b>Configurazione guidata</b><small>lingua, controllo del Logger e test UDP</small></span></button>
         <button class="sbtn keep" id="btnDiagCopy"><span class="si">📋</span><span><b>Copia diagnostica</b><small>da incollare in una mail o su GitHub</small></span></button>
       </div>
       <div class="copied" id="diagCopied"></div>
@@ -1133,9 +1161,9 @@ if (window.HCM_REMOTE) {
       </details>
     </div>
     <div class="ssec" data-tab="n1mm">
-      <div class="slabel">Categoria da N1MM+ (Block category mode)</div>
+      <div class="slabel">Categoria dal Logger (Block category mode)</div>
       <div class="seg" id="catmode">
-        <label title="Using created log into N1MM+ (UDP bridge active)"><input type="radio" name="catmode" value="auto" checked><span>Auto</span></label>
+        <label title="Using created log into Logger (UDP bridge active)"><input type="radio" name="catmode" value="auto" checked><span>Auto</span></label>
         <label title="Not using N1MM+ contest category"><input type="radio" name="catmode" value="manual"><span>Manual</span></label>
       </div>
       <div class="shint" id="cathint"></div>
@@ -1148,7 +1176,7 @@ if (window.HCM_REMOTE) {
       <div class="shint" id="impdest"></div>
       <div id="impres"></div>
       <div class="shint">Per aggiungere alla mappa QSO registrati con un altro programma o in un altro log: file ADIF (.adi, .adif) o Cabrillo (.cbr, .log).</div>
-      <div class="shint">Per riprendere i QSO del log di N1MM+ usa invece «Riprendi Log» nel riquadro Comandi.</div>
+      <div class="shint">Per riprendere i QSO del log (N1MM+ o DXLog.net) usa invece «Riprendi Log» nel riquadro Comandi.</div>
     </div>
     <div class="ssec" data-tab="gen">
       <div class="slabel">Lingua · Language</div>
@@ -1187,6 +1215,13 @@ if (window.HCM_REMOTE) {
           <div class="seg" id="soundSel">
             <label><input type="radio" name="nmsound" value="on"><span>Acceso</span></label>
             <label><input type="radio" name="nmsound" value="off"><span>Spento</span></label>
+          </div>
+        </div>
+        <div title="Notte e linea grigia (alba/tramonto) sulle mappe del mondo: paesi DXCC, zone CQ e ITU. Si aggiorna ogni minuto.">
+          <div class="slabel">Grayline giorno/notte</div>
+          <div class="seg" id="graySel">
+            <label><input type="radio" name="grayline" value="on"><span>Acceso</span></label>
+            <label><input type="radio" name="grayline" value="off"><span>Spento</span></label>
           </div>
         </div>
       </div>
@@ -1263,21 +1298,25 @@ if (window.HCM_REMOTE) {
       <div class="slabel">Call history del contest · <span id="chTitle"></span></div>
       <div class="shint" id="chInfo" style="margin-top:0;margin-bottom:10px"></div>
       <div class="sgrid">
-        <button class="sbtn keep" id="btnCHdl"><span class="si">⤓</span><span><b>Scarica ora</b><small id="chSrc">dall'archivio Call History di N1MM+</small></span></button>
-        <button class="sbtn keep" id="btnCHgen"><span class="si">🗂</span><span><b>Genera dal log</b><small>nominativi dei tuoi log N1MM+ passati</small></span></button>
+        <button class="sbtn keep" id="btnCHdl"><span class="si">⤓</span><span><b>Scarica ora</b><small id="chSrc"></small></span></button>
+        <button class="sbtn keep" id="btnCHgen"><span class="si">🗂</span><span><b>Genera dal log</b></span></button>
         <button class="sbtn" id="btnCH"><span class="si">📇</span><span><b>Update call history</b><small class="u-chsub">nuovo file nominativi + provincia</small></span></button>
       </div>
       <div class="shint" id="chMsg"></div>
-      <label class="sopt" id="chAutoRow"><input type="checkbox" id="chAutoOn"><span><b>Scarica ed installa automaticamente Call History</b><small>quando apri un contest in N1MM+ (escluso ARI 40/80) cerca il file più recente nell'archivio Call History di N1MM+, lo scarica e lo importa; ricontrolla ogni 7 giorni</small></span></label>
+      <label class="sopt" id="chAutoRow"><input type="checkbox" id="chAutoOn"><span><b>Scarica ed installa automaticamente Call History</b></span></label>
       <div class="shint" id="chAutoSt"></div>
-      <label class="sopt" id="chAddRow"><input type="checkbox" id="chAddOn"><span><b>Aggiungi i nominativi collegati che non conosceva</b><small>quando colleghi una stazione del paese che non è nella call history, il nominativo viene aggiunto con la zona ricevuta nello scambio, così il prossimo spot sa già dove metterlo</small></span></label>
+      <label class="sopt" id="chAddRow"><input type="checkbox" id="chAddOn"><span><b>Aggiungi i nominativi collegati che non conosceva</b></span></label>
       <div class="shint notr" id="chAddFile"></div>
-      <div class="shint chrem"><b>Ricorda <a href="#" id="goHelp5">(5)</a> di aggiungerlo/attivarlo anche in N1MM+</b></div>
+      <div class="slabel ctysec">Prefissi e paesi DXCC (file CTY)</div>
+      <div class="wportrow"><span id="ctyTxt">—</span><button id="ctyUpd" title="Scarica il file CTY più recente (country-files.com, AD1C) oppure usa quello aggiornato di N1MM+">⬇ Aggiorna file CTY</button><button id="ctyFileB" title="Usa un file cty.dat scaricato a mano">📂 Carica file</button><input type="file" id="ctyFile" accept=".dat,.txt" hidden><span class="msg" id="ctySt"></span></div>
+      <label class="sopt" id="ctyAutoRow"><input type="checkbox" id="ctyAutoOn"><span><b>Verifica ed aggiorna automaticamente il file CTY</b><small>ogni settimana controlla se c'è una versione nuova e la installa da sola</small></span></label>
+      <div class="shint" id="ctyAutoSt"></div>
+      <div class="shint">I prefissi cambiano durante l'anno (nuove licenze, spedizioni DX). Serve agli spot e alle mappe mondiali.</div>
     </div>
     <div class="ssec" data-tab="adv">
       <div class="slabel">La tua posizione (azimut degli spot)</div>
-      <div class="srow"><div class="sopt"><span><b>Locatore</b><small>il tuo QTH locator (es. JN65BU): l'azimut degli spot parte da qui. Se lo lasci vuoto si usa il centro del paese del tuo nominativo (da N1MM+ o dall'ultimo QSO a log)</small></span></div>
-        <div class="stime"><input type="text" id="myLoc" maxlength="8" placeholder="JN65BU" style="width:7em;text-transform:uppercase" spellcheck="false"></div></div>
+      <div class="srow"><div class="sopt"><span><b>Locatore</b><small>il tuo QTH locator (es. JN65BU): l'azimut degli spot parte da qui. Se lo lasci vuoto si usa il centro del paese del tuo nominativo (dal Logger o dall'ultimo QSO a log)</small></span></div>
+        <div class="stime"><input type="text" id="myLoc" maxlength="8" placeholder="JN65BU" style="width:7em;text-transform:uppercase;text-align:center;padding-left:6px;padding-right:6px" spellcheck="false"></div></div>
       <div class="shint notr" id="myLocMsg"></div>
     </div>
     <div class="ssec" data-tab="adv">
@@ -1303,18 +1342,23 @@ if (window.HCM_REMOTE) {
     <div class="ssec" data-tab="adv">
       <div class="slabel">Spot mancanti</div>
       <div id="spotcfg">Timeout spot mancanti <input type="number" id="spotTO" min="1" max="240" step="1" value="30"> min</div>
+      <div class="srow" style="margin-top:14px"><div class="sopt"><span><b>Spot sulla mappa: ordine dei clic</b><small>quando in una zona della mappa ci sono più spot, ogni clic fa QSY sullo spot successivo, in quest'ordine</small></span></div></div>
+      <div class="seg" id="spotOrder" style="margin:4px 0 6px">
+        <label><input type="radio" name="spotOrder" value="new"><span>Dal più recente al più vecchio</span></label>
+        <label><input type="radio" name="spotOrder" value="old"><span>Dal più vecchio al più recente</span></label>
+      </div>
     </div>
     </div></div>
   </div>
 </div>
 <div id="dlg" style="display:none">
   <div class="box">
-    <h2>Riprendi Log da N1MM+ <small id="mergeFor" style="font-weight:normal;font-size:13px"></small></h2>
-    <label class="f">Database N1MM+
+    <h2><span id="mergeTitle">Riprendi Log da N1MM+</span> <small id="mergeFor" style="font-weight:normal;font-size:13px"></small></h2>
+    <label class="f"><span id="mergeDbLbl">Database N1MM+</span>
       <select id="selDb"></select>
     </label>
     <div id="dbPathShow" style="font-size:11px;word-break:break-all"></div>
-    <label class="f">oppure percorso del file .s3db
+    <label class="f"><span id="mergePathLbl">oppure percorso del file .s3db</span>
       <input type="text" id="dbPath" placeholder="C:\Users\...\N1MM Logger+\Databases\ham.s3db">
     </label>
     <label class="f">Contest
@@ -1343,7 +1387,7 @@ const EN = {
   "Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello": "Drag: onto the map or above/below the other boxes in the panel · double click: back to the panel",
   "Trascina per ridimensionare · doppio clic: grandezza automatica": "Drag to resize · double click: automatic size",
   "Rimpicciolisci": "Smaller",
-  "Contest": "Contest", "Contest: Auto = quello aperto in N1MM+": "Contest: Auto = the one open in N1MM+",
+  "Contest": "Contest", "Contest: Auto = quello aperto nel Logger": "Contest: Auto = the one open in Logger",
   "Stazione DX": "DX Station", "Stazione Locale": "Local Station", "Stazione": "Station", "Locale": "Local", "Tipo della tua stazione per il contest scelto a mano": "Your station type for the manually chosen contest", "Tipo della tua stazione": "Your station type",
   "Ruolo": "Role",
   "Modo": "Mode", "Banda": "Band", "Collegate": "Worked",
@@ -1352,7 +1396,7 @@ const EN = {
   "Ultimi QSO": "Last QSOs", "Comandi": "Commands", "Pulisci Mappa": "Clean Map", "Riprendi Log": "Resume Log", "Riprendi i QSO dal log di N1MM+": "Resume the QSOs from the N1MM+ log", "Pulisci la mappa: cancella tutti i QSO (per un nuovo contest)": "Clean the map: deletes all QSOs (for a new contest)",
     "Impostazioni: importa file, call history, suggeritore": "Settings: import files, call history, suggester",
   "Ultimo QSO ricevuto --:--:--": "Last QSO received --:--:--", "Ultimo QSO ricevuto": "Last QSO received",
-  "⚙ Impostazioni": "⚙ Settings", "Ora UTC": "UTC time", "Collegata": "Worked", "Mancante": "Missing", "Spot mancante (clic = QSY)": "Missing spot (click = QSY)", "Rara": "Rare", "Chiudi (Esc)": "Close (Esc)", "Collegamento UDP con N1MM+": "UDP link with N1MM+",
+  "⚙ Impostazioni": "⚙ Settings", "Ora UTC": "UTC time", "Collegata": "Worked", "Mancante": "Missing", "Spot mancante (clic = QSY)": "Missing spot (click = QSY)", "Rara": "Rare", "Chiudi (Esc)": "Close (Esc)", "Collegamento UDP con il Logger": "UDP link with Logger",
   "Controllo…": "Checking…", "❓ Aiuto: cosa controllare in N1MM+": "❓ Help: what to check in N1MM+",
   "Configurazione N1MM+ per il Contest ARI 40/80": "N1MM+ setup for the ARI 40/80 Contest",
   "Cerco la cartella di N1MM+…": "Looking for the N1MM+ folder…",
@@ -1374,10 +1418,10 @@ const EN = {
   "riquadro «Aiutante Moltiplicatori» con avviso e lampeggio urgente sulla mappa": "«Mults Advisor» box with warning and urgent blinking on the map",
   "Per quanti minuti dopo lo spot resta attivo l'alert": "For how many minutes after the spot the alert stays active",
   "Rare: Auto (statistica)": "Rare: Auto (statistics)", "Rare: Elenco": "Rare: List", "Province rare": "Rare provinces",
-  "Regola cambio banda del regolamento": "Band-change rule of the contest", "Contest DX": "DX contests", "🔒 Auto": "🔒 Auto", "✋ Manuale": "✋ Manual", "Auto · N1MM+ non collegato: modi e bande a scelta (la categoria si applica quando N1MM+ trasmette)": "Auto · N1MM+ not connected: modes and bands are free (the category applies when N1MM+ is transmitting)", "Filtri: Auto (categoria di N1MM+) oppure Manuale (scegli tu modi e bande)": "Filters: Auto (N1MM+ category) or Manual (choose modes and bands yourself)", "QSO Party USA": "US QSO Parties",
+  "Regola cambio banda del regolamento": "Band-change rule of the contest", "Contest DX": "DX contests", "🔒 Auto": "🔒 Auto", "✋ Manuale": "✋ Manual", "Auto · Logger non collegato: modi e bande a scelta (la categoria si applica quando il Logger trasmette)": "Auto · Logger not connected: modes and bands are free (the category applies when Logger is transmitting)", "Filtri: Auto (categoria di N1MM+) oppure Manuale (scegli tu modi e bande)": "Filters: Auto (N1MM+ category) or Manual (choose modes and bands yourself)", "QSO Party USA": "US QSO Parties",
   "se la categoria la prevede (es. multi-single HA DX: 10 min), il QSY verso un'altra banda è segnalato con 🔒 e i minuti che mancano": "if your category has one (e.g. HA DX multi-single: 10 min), a QSY to another band is marked with 🔒 and the minutes left",
   "Spot": "Spots", "Timeout spot mancanti": "Missing spots timeout",
-  "Riprendi Log da N1MM+": "Resume Log from N1MM+", "Database N1MM+": "N1MM+ database",
+  "Riprendi Log da N1MM+": "Resume Log from N1MM+", "Database N1MM+": "N1MM+ database", "Riprendi Log da {0}": "Resume Log from {0}", "Spot sulla mappa: ordine dei clic": "Spots on the map: click order", "quando in una zona della mappa ci sono più spot, ogni clic fa QSY sullo spot successivo, in quest'ordine": "when an area of the map has several spots, each click QSYs to the next spot, in this order", "Dal più recente al più vecchio": "From newest to oldest", "Dal più vecchio al più recente": "From oldest to newest", "File di Supporto": "Support Files", "Verifica ed aggiorna automaticamente il file CTY": "Check and update the CTY file automatically", "ogni settimana controlla se c'è una versione nuova e la installa da sola": "every week it checks for a new version and installs it by itself", "I prefissi cambiano durante l'anno (nuove licenze, spedizioni DX). Serve agli spot e alle mappe mondiali.": "Prefixes change during the year (new licences, DXpeditions). It is used by spots and world maps.", "Ultimo controllo: {0}": "Last check: {0}", "installata una versione nuova": "new version installed", "già aggiornato": "already up to date", "ultimo tentativo non riuscito ({0}): riprovo più tardi": "last attempt failed ({0}): retrying later", "prossimo controllo: {0}": "next check: {0}", "primo controllo tra poco": "first check shortly", "Nessuno spot: arriveranno da DXLog.net (Send spots to SmartSDR)": "No spots: they will come from DXLog.net (Send spots to SmartSDR)", "Nessun QSO: arriveranno da DXLog.net": "No QSOs: they will come from DXLog.net", "Log di DXLog.net": "DXLog.net log", "oppure percorso del file .dxn": "or path of the .dxn file", "Cerco i log di DXLog.net…": "Looking for the DXLog.net logs…", "ultimo aperto in DXLog.net": "last opened in DXLog.net", "Nessun log di DXLog.net trovato: scrivi il percorso del file .dxn.": "No DXLog.net log found: type the path of the .dxn file.", "Riprendi i QSO dal log di DXLog.net": "Resume the QSOs from the DXLog.net log",
   "oppure percorso del file .s3db": "or path of the .s3db file", "Chiudi": "Close", "Unisci alla mappa": "Merge into the map",
   // testi dinamici
   "Chiudere Ham Contest Map?": "Close Ham Contest Map?",
@@ -1387,10 +1431,10 @@ const EN = {
   "QSO modificato": "QSO edited", "QSO cancellato": "QSO deleted", "info contest": "contest info",
   "Connessione disattiva: porta UDP {0} non disponibile": "Connection off: UDP port {0} not available",
   "Connessione attiva · porta UDP {0}": "Connection active · UDP port {0}",
-  "Ultimo dato da N1MM+: {0}, {1} fa · ": "Last data from N1MM+: {0}, {1} ago · ",
-  "Connessione disattiva: nessun dato da N1MM+ da {0}": "Connection off: no data from N1MM+ for {0}",
-  "Connessione disattiva: nessun dato ricevuto da N1MM+": "Connection off: no data received from N1MM+",
-  "In ascolto sulla porta UDP {0}. Controlla le impostazioni di N1MM+ (vedi Aiuto).": "Listening on UDP port {0}. Check the N1MM+ settings (see Help).",
+  "Ultimo dato dal Logger: {0}, {1} fa · ": "Last data from Logger: {0}, {1} ago · ",
+  "Connessione disattiva: nessun dato dal Logger da {0}": "Connection off: no data from Logger for {0}",
+  "Connessione disattiva: nessun dato ricevuto dal Logger": "Connection off: no data received from Logger",
+  "In ascolto sulla porta UDP {0}. Controlla le impostazioni del Logger (vedi Aiuto).": "Listening on UDP port {0}. Check the Logger settings (see Help).",
   "Programma non raggiungibile": "Program not reachable",
   "installato": "installed", "diverso": "different", "mancante": "missing",
   "Cartella N1MM+: <b>{0}</b>": "N1MM+ folder: <b>{0}</b>",
@@ -1401,10 +1445,10 @@ const EN = {
   "Scarico…": "Downloading…", "Leggo i log di N1MM+…": "Reading the N1MM+ logs…",
   "Fatto: {0} nominativi scaricati, totale in uso {1}.": "Done: {0} callsigns downloaded, {1} in use.",
   "Fatto: {0} nominativi trovati nei log{1}, totale in uso {2}.": "Done: {0} callsigns found in the logs{1}, {2} in use.",
-  "⇆ Auto (contest di N1MM+)": "⇆ Auto (N1MM+ contest)", "N1MM+: nessun contest ricevuto": "N1MM+: no contest received",
+  "⇆ Auto (contest del Logger)": "⇆ Auto (Logger contest)", "Logger: nessun contest ricevuto": "Logger: no contest received",
   "Contest «{0}» non previsto: mostro {1}. Sceglilo qui sopra.": "Contest «{0}» not supported: showing {1}. Choose it above.",
   "Regola cambio banda: {0} min": "Band-change rule: {0} min", "banda attuale {0} m": "current band {0} m",
-  "{0} mancanti": "Missing {0}", "Paesi DXCC": "DXCC countries", "Zone CQ": "CQ zones", "Zone ITU": "ITU zones", "Sezioni": "Sections", "Province": "Provinces", "Distretti": "Districts", "mancano": "missing", "Ora": "Time", "Nominativo": "Call", "Nuovo": "New", "0° o 350°": "0° or 350°", "Locatore (QTH locator)": "Locator (QTH locator)", "serve per il calcolo dell'azimut degli spot (filtro Seleziona azimut)": "used to calculate the spot azimuth (Select Azimuth filter)", "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "Remember to enter your locator (e.g. JN65BU): it is used for the spot azimuth. Press Next again to continue without it.", "Azimut non applicato: manca la tua posizione. Scrivi il tuo locatore in Impostazioni ⚙ → Aiutante Moltiplicatori, oppure collega N1MM+": "Azimuth not applied: your position is missing. Enter your locator in Settings ⚙ → Mults Advisor, or connect N1MM+", "La tua posizione (azimut degli spot)": "Your position (spot azimuth)", "Locatore": "Locator", "il tuo QTH locator (es. JN65BU): l'azimut degli spot parte da qui. Se lo lasci vuoto si usa il centro del paese del tuo nominativo (da N1MM+ o dall'ultimo QSO a log)": "your QTH locator (e.g. JN65BU): the spot azimuth starts from here. If empty, the centre of your call's country is used (from N1MM+ or the last logged QSO)", "Locatore non valido (es. JN65 o JN65BU)": "Invalid locator (e.g. JN65 or JN65BU)", "Azimut": "Azimuth", "da": "from", "Seleziona continenti": "Select Continents", "Seleziona azimut": "Select Azimuth", "Azimut (dalla tua stazione) degli spot da mostrare": "Azimuth (from your station) of the spots to show", "Da verificare": "To check", "Da verificare: spot di stazioni del paese che non sono nella call history, quindi con zona sconosciuta: collegale per scoprire se sono un nuovo moltiplicatore": "To check: spots of stations of the country that are not in the call history, so their area is unknown: work them to find out if they are a new multiplier", "Da verificare · non in call history": "To check · not in call history", "Zona sconosciuta: collegalo per scoprire se è un nuovo moltiplicatore": "Unknown area: work it to find out if it is a new multiplier", "aggiunto alla call history locale": "added to the local call history", "Aggiungi i nominativi collegati che non conosceva": "Add worked calls it did not know", "quando colleghi una stazione del paese che non è nella call history, il nominativo viene aggiunto con la zona ricevuta nello scambio, così il prossimo spot sa già dove metterlo": "when you work a station of the country that is not in the call history, the call is added with the area received in the exchange, so the next spot already knows where it goes", "Paese DXCC": "DXCC country", "Zoom sul continente {0}": "Zoom to continent {0}", "Mondo intero": "Whole world", "Spot {0} mancanti": "Missing {0} spots", "{0} rare": "Rare {0}",
+  "{0} mancanti": "Missing {0}", "Paesi DXCC": "DXCC countries", "Zone CQ": "CQ zones", "Zone ITU": "ITU zones", "Sezioni": "Sections", "Province": "Provinces", "Distretti": "Districts", "mancano": "missing", "Ora": "Time", "Nominativo": "Call", "Nuovo": "New", "non serve per questo contest: zone e paesi DXCC si ricavano dal nominativo (file CTY)": "not needed for this contest: zones and DXCC countries come from the callsign (CTY file)", "Non serve": "Not needed", "Collegato a {0}": "Connected to {0}", "Nella configurazione guidata è scelto {0}: cambialo al passo «2 · Logger» per usare le funzioni di {1}": "{0} is chosen in the setup wizard: change it in step «2 · Logger» to use the {1} features", "Connessione disattiva: {0} è stato chiuso": "Connection off: {0} was closed", "In attesa di {0}…": "Waiting for {0}…", "Clic sugli spot = QSY (Receive broadcasts)": "Click on spots = QSY (Receive broadcasts)", "Riconnessione automatica al cluster all'avvio di DXLog": "Automatic reconnection to the cluster when DXLog starts", "Invio di tutti gli spot, anche dupe (Don't send ineligible spots spento)": "All spots sent, dupes included (Don't send ineligible spots off)", "Consigliata: senza collegamento al cluster DXLog non riceve spot. Ricordati di collegarti al cluster nella finestra DX Cluster di DXLog.": "Recommended: without a cluster connection DXLog gets no spots. Remember to connect to the cluster in DXLog's DX Cluster window.", "Facoltativa: con l'opzione accesa DXLog manda solo gli spot validi per il contest (niente dupe). Va bene anche così.": "Optional: with this option on, DXLog only sends spots valid for the contest (no dupes). That is fine too.", "🔧 Configura DXLog.net per me": "🔧 Set up DXLog.net for me", "Scrive in DXLog.net indirizzi e opzioni giusti, con copia di sicurezza. DXLog.net deve essere chiuso.": "Writes the right addresses and options into DXLog.net, with a backup copy. DXLog.net must be closed.", "Invio dei QSO (QSO UDP broadcast)": "QSO sending (QSO UDP broadcast)", "Formato N1MM per i QSO": "N1MM format for QSOs", "Invio della frequenza (Radio information)": "Frequency sending (Radio information)", "Invio degli spot (Send spots to SmartSDR)": "Spot sending (Send spots to SmartSDR)", "ora: {0}": "now: {0}", "Fatto: DXLog.net configurato ({0}). Copia di sicurezza: {1}. Ora apri DXLog.net.": "Done: DXLog.net configured ({0}). Backup copy: {1}. Now open DXLog.net.", "DXLog.net era già configurato correttamente.": "DXLog.net was already set up correctly.", "Chiudi DXLog.net: lo configuro appena si chiude.": "Close DXLog.net: I will set it up as soon as it closes.", "In ascolto anche sulla porta {0}: gli spot di DXLog.net arrivano senza cambiare indirizzo": "Also listening on port {0}: DXLog.net spots arrive without changing the address", "La porta {0} degli spot è occupata da un altro programma (forse Waterfall Bandmap o SmartSDR): in DXLog.net manda gli spot a 127.0.0.1:{1}": "Spot port {0} is used by another program (maybe Waterfall Bandmap or SmartSDR): in DXLog.net send the spots to 127.0.0.1:{1}", "Spot ricevuti da DXLog.net": "Spots received from DXLog.net", "Nessuno spot ancora da DXLog.net": "No spots from DXLog.net yet", "In DXLog.net spunta Options → DX Cluster → Send spots to SmartSDR. DXLog manda solo gli spot validi per il contest aperto.": "In DXLog.net tick Options → DX Cluster → Send spots to SmartSDR. DXLog only sends spots valid for the open contest.", "Arrivano dati da DXLog.net ma nessun QSO: in DXLog.net controlla Options → Broadcast → QSOs e l'indirizzo del QSO UDP broadcast.": "Data is arriving from DXLog.net but no QSOs: in DXLog.net check Options → Broadcast → QSOs and the QSO UDP broadcast address.", "2 · Logger": "2 · Logger", "Scegli il programma di log da cui Ham Contest Map riceve i QSO via UDP.": "Choose the logging program Ham Contest Map receives QSOs from over UDP.", "Predefinita 12060: cambiala solo se è già usata da un altro programma.": "Default 12060: change it only if another program already uses it.", "Ecco cosa risulta su questo PC:": "Here is what this PC shows:", "Hai appena cambiato DXLog.net? Premi Ricontrolla, oppure vai al test UDP.": "Just changed DXLog.net? Press Check again, or go to the UDP test.", "Configurazione di DXLog.net non trovata su questo PC": "DXLog.net configuration not found on this PC", "Normale se DXLog.net è su un altro PC della rete: in DXLog.net usa l'indirizzo {0}": "Normal if DXLog.net runs on another PC on the network: in DXLog.net use the address {0}", "Configurazione di DXLog.net trovata": "DXLog.net configuration found", "Nella configurazione di DXLog.net compare la porta {0}": "Port {0} appears in the DXLog.net configuration", "Nella configurazione di DXLog.net non compare la porta {0}: impostala come spiegato qui sotto": "Port {0} does not appear in the DXLog.net configuration: set it as explained below", "Dati ricevuti da DXLog.net": "Data received from DXLog.net", "Prefissi e paesi DXCC (file CTY)": "DXCC prefixes and countries (CTY file)", "⬇ Aggiorna file CTY": "⬇ Update CTY file", "📂 Carica file": "📂 Load file", "Scarica il file CTY più recente (country-files.com, AD1C) oppure usa quello aggiornato di N1MM+": "Download the latest CTY file (country-files.com, AD1C) or use the up-to-date one from N1MM+", "Usa un file cty.dat scaricato a mano": "Use a cty.dat file downloaded by hand", "I prefissi cambiano durante l'anno (nuove licenze, spedizioni DX): aggiorna il file prima di un contest. Serve agli spot e alle mappe mondiali.": "Prefixes change during the year (new licences, DXpeditions): update the file before a contest. It is used for spots and the world maps.", "Versione {0} · {1} prefissi": "Version {0} · {1} prefixes", "Versione inclusa nel programma · {0} prefissi": "Version built into the program · {0} prefixes", "Aggiornamento…": "Updating…", "file scelto": "chosen file", "Il file in uso ({0}) è già il più recente.": "The file in use ({0}) is already the latest.", "Aggiornato da {0}: versione {1}.": "Updated from {0}: version {1}.", "Aggiornamento non riuscito: {0}": "Update failed: {0}", "Grayline giorno/notte": "Grayline day/night", "Notte e linea grigia (alba/tramonto) sulle mappe del mondo: paesi DXCC, zone CQ e ITU. Si aggiorna ogni minuto.": "Night and grey line (sunrise/sunset) on the world maps: DXCC countries, CQ and ITU zones. Updated every minute.", "Salva la mappa come immagine (da condividere sui social)": "Save the map as an image (to share on social media)", "Sole allo zenit": "Sun at the zenith", "Ho collegato {0}/{1} {2}": "I worked {0}/{1} {2}", "Immagine non riuscita: {0}": "Image failed: {0}", "0° o 350°": "0° or 350°", "Locatore (QTH locator)": "Locator (QTH locator)", "serve per il calcolo dell'azimut degli spot (filtro Seleziona azimut)": "used to calculate the spot azimuth (Select Azimuth filter)", "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "Remember to enter your locator (e.g. JN65BU): it is used for the spot azimuth. Press Next again to continue without it.", "Azimut non applicato: manca la tua posizione. Scrivi il tuo locatore in Impostazioni ⚙ → Aiutante Moltiplicatori, oppure collega N1MM+": "Azimuth not applied: your position is missing. Enter your locator in Settings ⚙ → Mults Advisor, or connect N1MM+", "La tua posizione (azimut degli spot)": "Your position (spot azimuth)", "Locatore": "Locator", "il tuo QTH locator (es. JN65BU): l'azimut degli spot parte da qui. Se lo lasci vuoto si usa il centro del paese del tuo nominativo (dal Logger o dall'ultimo QSO a log)": "your QTH locator (e.g. JN65BU): the spot azimuth starts from here. If empty, the centre of your call's country is used (from Logger or the last logged QSO)", "Locatore non valido (es. JN65 o JN65BU)": "Invalid locator (e.g. JN65 or JN65BU)", "Azimut": "Azimuth", "da": "from", "Seleziona continenti": "Select Continents", "Seleziona azimut": "Select Azimuth", "Azimut (dalla tua stazione) degli spot da mostrare": "Azimuth (from your station) of the spots to show", "Da verificare": "To check", "Da verificare: spot di stazioni del paese che non sono nella call history, quindi con zona sconosciuta: collegale per scoprire se sono un nuovo moltiplicatore": "To check: spots of stations of the country that are not in the call history, so their area is unknown: work them to find out if they are a new multiplier", "Da verificare · non in call history": "To check · not in call history", "Zona sconosciuta: collegalo per scoprire se è un nuovo moltiplicatore": "Unknown area: work it to find out if it is a new multiplier", "aggiunto alla call history locale": "added to the local call history", "Aggiungi i nominativi collegati che non conosceva": "Add worked calls it did not know", "quando colleghi una stazione del paese che non è nella call history, il nominativo viene aggiunto con la zona ricevuta nello scambio, così il prossimo spot sa già dove metterlo": "when you work a station of the country that is not in the call history, the call is added with the area received in the exchange, so the next spot already knows where it goes", "Paese DXCC": "DXCC country", "Zoom sul continente {0}": "Zoom to continent {0}", "Mondo intero": "Whole world", "Spot {0} mancanti": "Missing {0} spots", "{0} rare": "Rare {0}",
   "nuovo file nominativi + {0}": "new file of callsigns + {0}",
   "Clic: QSY su": "Click: QSY to", "regola cambio banda: mancano {0} min": "band-change rule: {0} min left",
   '⚠ Attenzione moltiplicatore raro <b>"{0}"</b> ({1}) in banda <b>{2}m</b> modo <b>{3}</b>': '⚠ Warning: rare multiplier <b>"{0}"</b> ({1}) on <b>{2}m</b> mode <b>{3}</b>',
@@ -1416,10 +1460,10 @@ const EN = {
   "Auto: {0} {1} con rarità ≥ {2}/100, calcolata su {3} nominativi della call history: {4}": "Auto: {0} {1} with rarity ≥ {2}/100, computed on {3} call history callsigns: {4}",
   "Auto: call history troppo piccola ({0} nominativi) — uso l'elenco predefinito. Scarica o genera la call history.": "Auto: call history too small ({0} callsigns) — using the default list. Download or build the call history.",
   "Elenco manuale: sigle separate da spazio.": "Manual list: codes separated by spaces.",
-  "Mostra solo modo e banda della categoria impostata in N1MM+. Se la categoria è ALL puoi scegliere tu quali bande vedere.": "Shows only the mode and band of the category set in N1MM+. If the category is ALL you can choose which bands to see.",
+  "Mostra solo modo e banda della categoria impostata nel Logger. Se la categoria è ALL puoi scegliere tu quali bande vedere.": "Shows only the mode and band of the category set in Logger. If the category is ALL you can choose which bands to see.",
   "Tutti i modi e le bande sono selezionabili liberamente.": "All modes and bands can be chosen freely.",
-  "Auto · categoria N1MM+:": "Auto · N1MM+ category:",
-  "Auto · categoria N1MM+ non trovata per questo contest: tutti i modi e le bande": "Auto · N1MM+ category not found for this contest: all modes and bands",
+  "Auto · categoria del Logger:": "Auto · Logger category:",
+  "Auto · categoria del Logger non trovata per questo contest: tutti i modi e le bande": "Auto · Logger category not found for this contest: all modes and bands",
   "{0} QSO nel filtro · {1}": "{0} QSOs in the filter · {1}",
   "Per il tuo ruolo queste suddivisioni non sono moltiplicatori.": "For your role these subdivisions are not multipliers.",
   "La mappa resta come promemoria.": "The map stays as a reminder.",
@@ -1448,7 +1492,7 @@ const EN = {
   "by IU3BTY": "by IU3BTY",
   "Contest in uso": "Contest in use",
   "Ruolo della tua stazione": "Your station role",
-  "Categoria letta da N1MM+": "Category read from N1MM+",
+  "Categoria letta dal Logger": "Category read from Logger",
   
   "Attiva/disattiva l'advisor QSY (avvisi moltiplicatori rari in spot)": "Turn the QSY advisor on/off (rare multiplier spot alerts)",
   "Aiutante Moltiplicatori": "Mults Advisor", "Raro": "Rare", "Qsy: dopo ogni QSO a log, pop-up con le bande/modi in cui quel moltiplicatore ti manca ancora": "Qsy: after each logged QSO, a pop-up with the bands/modes where that multiplier is still missing", "Rare: avviso e lampeggio sulla mappa quando un moltiplicatore raro mancante è in spot": "Rare: alert and blinking on the map when a missing rare multiplier is spotted", "Aiutante disattivo: attiva Qsy o Rare qui sopra.": "Advisor off: turn on Qsy or Rare above.", "Avvisi rari spenti: attiva Rare qui sopra.": "Rare alerts off: turn on Rare above.",
@@ -1464,7 +1508,7 @@ const EN = {
   "quando un QSO a log porta un moltiplicatore nuovo: la suddivisione lampeggia e compare l'avviso sulla mappa": "when a logged QSO brings a new multiplier: the subdivision blinks and a notice appears on the map",
   "Legenda sulla mappa": "Map legend",
   "riquadro in basso a sinistra con il significato dei colori": "box at the bottom left explaining the colours",
-  "nessun contest da N1MM+": "no contest from N1MM+",
+  "nessun contest dal Logger": "no contest from Logger",
   "manuale": "manual",
   "Stazione locale": "Local station",
   "Stazione DX": "DX Station",
@@ -1501,8 +1545,8 @@ const EN = {
   "per quanti minuti dopo lo spot resta l'avviso del moltiplicatore raro con il lampeggio sulla mappa. Si accende e spegne con l'interruttore «Rare» nel riquadro Aiutante Moltiplicatori": "how many minutes after the spot the rare multiplier alert and map blinking stay on. Turned on and off with the «Rare» switch in the Mults Advisor box",
   "Importa QSO": "Import QSOs", "Smartphone": "Smartphone", "Disattivando la vista nessun telefono può più collegarsi.": "With the view turned off, no phone can connect.", "Mappa sullo smartphone o sul tablet": "Map on your smartphone or tablet", "Attiva la vista da smartphone": "Enable the smartphone view", "sola lettura: dal telefono vedi mappa, moltiplicatori e spot, ma non puoi cambiare nulla": "read-only: the phone shows map, multipliers and spots, but cannot change anything", "Inquadra il QR code con la fotocamera del telefono": "Scan the QR code with the phone camera", "Indirizzo del PC nella rete locale": "Address of the PC on the local network", "Per funzionare, il telefono deve essere collegato via Wi-Fi alla stessa rete del PC.": "For it to work, the phone must be connected via Wi-Fi to the same network as the PC.", "Alla prima attivazione Windows può chiedere il permesso del firewall: consenti le reti private.": "The first time, Windows may ask for firewall permission: allow private networks.", "Non riesco ad aprire la porta di rete: {0}": "Cannot open the network port: {0}", "Nessuna rete locale trovata: collega il PC al Wi-Fi o alla rete di casa.": "No local network found: connect the PC to the Wi-Fi or home network.", "Attiva sulla porta {0}.": "Active on port {0}.", "Importa QSO da file esterni": "Import QSOs from external files",
   "Per aggiungere alla mappa QSO registrati con un altro programma o in un altro log: file ADIF (.adi, .adif) o Cabrillo (.cbr, .log).": "To add to the map QSOs logged with another program or in another log: ADIF (.adi, .adif) or Cabrillo (.cbr, .log) files.",
-  "Per riprendere i QSO del log di N1MM+ usa invece «Riprendi Log» nel riquadro Comandi.": "To resume the QSOs of the N1MM+ log use «Resume Log» in the Commands box instead.",
-  "Categoria da N1MM+ (Block category mode)": "Category from N1MM+ (Block category mode)",
+  "Per riprendere i QSO del log di N1MM+ usa invece «Riprendi Log» nel riquadro Comandi.": "To resume the QSOs of the N1MM+ log use «Resume Log» in the Commands box instead.", "Per riprendere i QSO del log (N1MM+ o DXLog.net) usa invece «Riprendi Log» nel riquadro Comandi.": "To resume the QSOs of the log (N1MM+ or DXLog.net) use «Resume Log» in the Commands box instead.",
+  "Categoria dal Logger (Block category mode)": "Category from Logger (Block category mode)",
   "Tempo degli avvisi": "Alert times", "Rarità": "Rarity", "Regola cambio banda": "Band-change rule", "Spot mancanti": "Missing spots",
   "I QSO vengono importati nel contest mostrato ora: <b>{0}</b>. Se il file è di un altro contest, sceglilo prima nel riquadro Contest.": "QSOs are imported into the contest shown now: <b>{0}</b>. If the file is from another contest, choose it first in the Contest box.",
   "nessun QSO valido per questo contest: controlla che il contest scelto sia quello del file.": "no valid QSO for this contest: check that the chosen contest is the one of the file.",
@@ -1510,7 +1554,7 @@ const EN = {
   "Import non riuscito ({0}): {1}": "Import failed ({0}): {1}",
   "Scarica ed installa automaticamente Call History": "Auto Call History", "Nel software N1MM+ ricorda: menu": "In N1MM+ software remember: menu", "Automatico": "Automatic",
   "Ricorda sempre di aggiungerlo/attivarlo anche in N1MM+: leggi il punto": "Always remember to add/enable into N1MM+, please read", "nella sezione «N1MM+».": "in the \"N1MM+\" section.",
-  "Benvenuto in Ham Contest Map": "Welcome to Ham Contest Map", "1 · Lingua": "1 · Language", "2 · N1MM+": "2 · N1MM+", "3 · Test UDP": "3 · UDP test", "Scegli la lingua del programma.": "Choose the program language.", "Ham Contest Map riceve i QSO da N1MM+ via UDP. Ecco cosa risulta su questo PC:": "Ham Contest Map receives the QSOs from N1MM+ via UDP. This is what I found on this PC:", "↻ Ricontrolla": "↻ Check again", "Hai appena cambiato N1MM+? Premi Ricontrolla.": "Just changed N1MM+? Press Check again.", "In attesa di dati da N1MM+…": "Waiting for data from N1MM+…", "Con N1MM+ aperto i dati Radio arrivano ogni pochi secondi. Per provare anche i QSO registrane uno di prova.": "With N1MM+ open, Radio data arrives every few seconds. To test QSOs too, log a test QSO.", "Non arriva nulla? I 3 motivi più probabili:": "Nothing arriving? The 3 most likely reasons:", "Porta UDP": "UDP port", "Applica": "Apply", "Salta": "Skip", "📋 Copia diagnostica": "📋 Copy diagnostics", "Indietro": "Back", "Avanti": "Next", "Fine": "Finish", "Configurazione guidata": "Guided setup", "lingua, controllo di N1MM+ e test UDP": "language, N1MM+ check and UDP test", "Copia diagnostica": "Copy diagnostics", "da incollare in una mail o su GitHub": "to paste into an e-mail or on GitHub", "Versione": "Version", "Controlla aggiornamenti": "Check for updates", "Apri la pagina della nuova versione su GitHub": "Open the new version page on GitHub", "Nascondi": "Hide", "La porta UDP {0} è usata da un altro programma: usa la {1} e aggiungila anche in N1MM+ (127.0.0.1:{1}).": "UDP port {0} is used by another program: use {1} and add it in N1MM+ too (127.0.0.1:{1}).", "Usa la porta {0}": "Use port {0}", "In N1MM+ l'invio «Contacts» è spento: attivalo in Config → Configure Ports, Mode Control, Winkey, etc → Broadcast Data.": "In N1MM+ the «Contacts» broadcast is off: turn it on in Config → Configure Ports, Mode Control, Winkey, etc → Broadcast Data.", "N1MM+ invia a {0}, ma questo programma ascolta sulla porta {1}: in N1MM+ aggiungi 127.0.0.1:{1} (separato da uno spazio).": "N1MM+ sends to {0}, but this program listens on port {1}: in N1MM+ add 127.0.0.1:{1} (separated by a space).", "Ascolta su {0}": "Listen on {0}", "N1MM+ invia a {0}, che non è un indirizzo di questo PC ({1}). Usa 127.0.0.1 se N1MM+ è su questo PC.": "N1MM+ sends to {0}, which is not an address of this PC ({1}). Use 127.0.0.1 if N1MM+ runs on this PC.", "Arrivano dati da N1MM+ ma nessun QSO: controlla che in Broadcast Data sia spuntato anche «Contacts».": "Data is arriving from N1MM+ but no QSOs: check that «Contacts» is also ticked in Broadcast Data.", "I dati arrivano dal PC {0} della rete. Se smettono di arrivare controlla il firewall di Windows su questo PC.": "Data is coming from PC {0} on the network. If it stops arriving, check the Windows firewall on this PC.", "Porta non valida (1024-65535)": "Invalid port (1024-65535)", "In ascolto sulla porta {0}: usala anche in N1MM+ (127.0.0.1:{0}).": "Listening on port {0}: use it in N1MM+ too (127.0.0.1:{0}).", "Porta {0} non disponibile: {1}": "Port {0} not available: {1}", "Copiato! Incollalo in una mail o su GitHub.": "Copied! Paste it into an e-mail or on GitHub.", "Copia non riuscita": "Copy failed", "Controllo…": "Checking…", "Ham Contest Map è in ascolto sulla porta UDP {0}": "Ham Contest Map is listening on UDP port {0}", "La porta UDP {0} è occupata da un altro programma": "UDP port {0} is taken by another program", "Impostazioni di N1MM+ non trovate su questo PC": "N1MM+ settings not found on this PC", "Normale se N1MM+ è su un altro PC della rete: in N1MM+ usa l'indirizzo {0}": "Normal if N1MM+ runs on another PC on the network: in N1MM+ use the address {0}", "Impostazioni di N1MM+ trovate": "N1MM+ settings found", "Invio dei QSO («Contacts») attivo": "QSO broadcast («Contacts») on", "Invio dei QSO («Contacts») spento": "QSO broadcast («Contacts») off", "Nessun indirizzo di invio in N1MM+: aggiungi 127.0.0.1:{0}": "No broadcast address in N1MM+: add 127.0.0.1:{0}", "N1MM+ invia i dati a questo programma": "N1MM+ sends the data to this program", "N1MM+ invia i dati a un altro indirizzo": "N1MM+ sends the data to another address", "Ricevuto!": "Received!", "Arrivano anche i QSO: tutto pronto. Dati ricevuti: {0}": "QSOs are arriving too: all set. Data received: {0}", "Il collegamento con N1MM+ funziona (dati: {0}). Registra un QSO per provare anche i QSO, oppure premi Fine.": "The link with N1MM+ works (data: {0}). Log a QSO to test QSOs too, or press Finish.", "Nessun dato da N1MM+ dopo 30 secondi": "No data from N1MM+ after 30 seconds", "Continuo ad ascoltare: appena arriva qualcosa lo vedi qui.": "Still listening: as soon as something arrives you will see it here.", "Nuova versione disponibile: {0}": "New version available: {0}", "Nuova versione {0} disponibile": "New version {0} available", "Controllo non riuscito ({0})": "Check failed ({0})", "È la versione più recente": "This is the latest version", "🔧 Configura N1MM+ per me": "🔧 Set up N1MM+ for me", "Scrive in N1MM+ indirizzi e opzioni giusti, con copia di sicurezza. N1MM+ deve essere chiuso.": "Writes the right addresses and options into N1MM+, with a backup copy. N1MM+ must be closed.", "In N1MM+ l'invio «{0}» è spento: attivalo in Broadcast Data.": "In N1MM+ the «{0}» broadcast is off: turn it on in Broadcast Data.", "In N1MM+ l'invio «{0}» non arriva a questo programma: aggiungi 127.0.0.1:{1}.": "In N1MM+ the «{0}» broadcast does not reach this program: add 127.0.0.1:{1}.", "In N1MM+ «Enable Call History Lookup» è spento: senza, lo scambio dei nominativi noti non si compila da solo.": "In N1MM+ «Enable Call History Lookup» is off: without it the exchange of known callsigns is not filled in automatically.", "Fatto: N1MM+ configurato ({0}). Copia di sicurezza: {1}. Ora apri N1MM+.": "Done: N1MM+ set up ({0}). Backup copy: {1}. Now open N1MM+.", "N1MM+ era già configurato correttamente.": "N1MM+ was already set up correctly.", "Chiudi N1MM+ e riprova: N1MM+ riscrive le sue impostazioni quando si chiude.": "Close N1MM+ and try again: N1MM+ rewrites its settings when it closes.", "Configurazione non riuscita: {0}": "Setup failed: {0}", "Invio «{0}» spento": "«{0}» broadcast off", "Invio «{0}» attivo verso questo programma": "«{0}» broadcast on, to this program", "Invio «{0}» verso un altro indirizzo": "«{0}» broadcast to another address", "Enable Call History Lookup attivo": "Enable Call History Lookup on", "Enable Call History Lookup spento": "Enable Call History Lookup off", "Il programma è stato avviato dall'interno dello zip (cartella temporanea): QSO e impostazioni andranno persi alla chiusura. Chiudi, estrai lo zip in una cartella (es. Documenti\\HamContestMap) e avvia HamContestMap.exe da lì.": "The program was started from inside the zip (temporary folder): QSOs and settings will be lost when it closes. Close it, extract the zip into a folder (e.g. Documents\\HamContestMap) and start HamContestMap.exe from there.", "La cartella del programma non è scrivibile: QSO e impostazioni vengono salvati in {0}": "The program folder is not writable: QSOs and settings are saved in {0}", "Chiudi N1MM+: lo configuro appena si chiude.": "Close N1MM+: I will set it up as soon as it closes.", "⏹ Annulla attesa": "⏹ Cancel waiting", "Attesa annullata.": "Waiting cancelled.", "Auto: using created log into N1MM+ (UDP bridge active).": "Auto: using created log into N1MM+ (UDP bridge active).", "Manual: not using N1MM+ contest category.": "Manual: not using N1MM+ contest category.", "contest ARI 80/40 (User Defined Contest)": "ARI 80/40 contest (User Defined Contest)", "elenco delle province (moltiplicatori)": "list of provinces (multipliers)", "call history nominativo → provincia": "call history callsign → province", "Info": "Info", "Verrà memorizzata appena arrivano dati da N1MM+.": "It will be saved as soon as data arrives from N1MM+.", "Già in ascolto sulla porta {0}.": "Already listening on port {0}.", "Classifica online": "Online scores", "Contest su contestonlinescore.com": "Contest on contestonlinescore.com", "Categoria della classifica": "Scoreboard category", "Apri la classifica su contestonlinescore.com": "Open the scoreboard on contestonlinescore.com", "Nessuno": "None", "contestonlinescore.com non raggiungibile ({0})": "contestonlinescore.com not reachable ({0})", "Carico la classifica…": "Loading the scoreboard…", "Classifica online spenta per questo contest.": "Online scores turned off for this contest.", "Contest non presente su contestonlinescore.com": "Contest not on contestonlinescore.com", "Nessun punteggio online per questo contest (ancora).": "No online scores for this contest (yet).", "Nominativo": "Call", "Punti": "Score", "ultimo invio": "last update", "ultimo aggiornamento": "last update", "Nessuna versione pubblicata su GitHub (ancora).": "No version published on GitHub (yet).", "Suggerimenti": "Tips", "Riquadri da mostrare": "Boxes to show", "Seleziona tutto": "Select all", "Il tasto ⤺ in alto li rimostra tutti.": "The ⤺ button at the top shows them all again.", "Ripristina il layout originale: tutti i riquadri (anche i nascosti) nel pannello, posizioni e dimensioni iniziali": "Restore the original layout: all boxes (hidden ones too) in the panel, initial positions and sizes", "ultimo": "last", "mancano {0}": "{0} to go", "tutte collegate!": "all worked!", "Collegato a N1MM+": "Connected to N1MM+", "Errore di connessione": "Connection error", "In attesa di N1MM+…": "Waiting for N1MM+…", "Nessuno spot: arriveranno da N1MM+ (flag Spots)": "No spots: they will come from N1MM+ (Spots flag)", "Nessun QSO: arriveranno da N1MM+ (flag Contacts)": "No QSOs: they will come from N1MM+ (Contacts flag)", "Colori della mappa": "Map colours", "Standard": "Standard", "Daltonici": "Colour-blind", "Blu e arancio: leggibili anche con daltonismo (rosso-verde)": "Blue and orange: readable with (red-green) colour blindness", "Suono nuovo moltiplicatore": "New multiplier sound", "Acceso": "On", "Spento": "Off", "Disposizioni pronte": "Ready-made layouts", "Tutti i riquadri compatti, uno accanto all'altro": "All boxes compact, side by side", "▦ Compatta": "▦ Compact", "Classifica online in alto, grande": "Online scores at the top, large", "🏆 Classifica grande": "🏆 Large scores", "Nasconde i riquadri: solo la mappa (si torna indietro dal menu della vista in alto)": "Hides the boxes: map only (go back from the view menu at the top)", "🗺 Solo mappa": "🗺 Map only", "contestonlinescore.com non raggiungibile (Internet?): riprovo tra 2 minuti.": "contestonlinescore.com not reachable (Internet?): retrying in 2 minutes.", "non presente su contestonlinescore.com: punteggio da N1MM+, posizione calcolata": "not on contestonlinescore.com: score from N1MM+, calculated position", "Riduci il riquadro": "Collapse the box", "Risposta di contestonlinescore.com non riconosciuta: riprovo tra 2 minuti. Se continua, manda il file HamContestMap_cos_debug.html (accanto al programma) all'autore.": "Unrecognised reply from contestonlinescore.com: retrying in 2 minutes. If it persists, send the file HamContestMap_cos_debug.html (next to the program) to the author.", "Espandi il riquadro": "Expand the box", "Aspetto": "Skin", "Moderna": "Modern", "Classica": "Classic", "Tema": "Theme", "Scuro": "Dark", "Chiaro": "Light", "Ricorda": "Remember", "di aggiungerlo/attivarlo anche in N1MM+": "to add/enable also into N1MM+", "Download OK": "Download OK", "Download KO (aggiungi manualmente)": "Download failed (add manually)",
+  "Benvenuto in Ham Contest Map": "Welcome to Ham Contest Map", "1 · Lingua": "1 · Language", "2 · N1MM+": "2 · N1MM+", "3 · Test UDP": "3 · UDP test", "Scegli la lingua del programma.": "Choose the program language.", "Ham Contest Map riceve i QSO da N1MM+ via UDP. Ecco cosa risulta su questo PC:": "Ham Contest Map receives the QSOs from N1MM+ via UDP. This is what I found on this PC:", "↻ Ricontrolla": "↻ Check again", "Hai appena cambiato N1MM+? Premi Ricontrolla.": "Just changed N1MM+? Press Check again.", "In attesa di dati da N1MM+…": "Waiting for data from N1MM+…", "Con N1MM+ aperto i dati Radio arrivano ogni pochi secondi. Per provare anche i QSO registrane uno di prova.": "With N1MM+ open, Radio data arrives every few seconds. To test QSOs too, log a test QSO.", "Non arriva nulla? I 3 motivi più probabili:": "Nothing arriving? The 3 most likely reasons:", "Porta UDP": "UDP port", "Applica": "Apply", "Salta": "Skip", "📋 Copia diagnostica": "📋 Copy diagnostics", "Indietro": "Back", "Avanti": "Next", "Fine": "Finish", "Configurazione guidata": "Guided setup", "lingua, controllo del Logger e test UDP": "language, Logger check and UDP test", "Copia diagnostica": "Copy diagnostics", "da incollare in una mail o su GitHub": "to paste into an e-mail or on GitHub", "Versione": "Version", "Controlla aggiornamenti": "Check for updates", "Apri la pagina della nuova versione su GitHub": "Open the new version page on GitHub", "Nascondi": "Hide", "La porta UDP {0} è usata da un altro programma: usa la {1} e aggiungila anche in N1MM+ (127.0.0.1:{1}).": "UDP port {0} is used by another program: use {1} and add it in N1MM+ too (127.0.0.1:{1}).", "Usa la porta {0}": "Use port {0}", "In N1MM+ l'invio «Contacts» è spento: attivalo in Config → Configure Ports, Mode Control, Winkey, etc → Broadcast Data.": "In N1MM+ the «Contacts» broadcast is off: turn it on in Config → Configure Ports, Mode Control, Winkey, etc → Broadcast Data.", "N1MM+ invia a {0}, ma questo programma ascolta sulla porta {1}: in N1MM+ aggiungi 127.0.0.1:{1} (separato da uno spazio).": "N1MM+ sends to {0}, but this program listens on port {1}: in N1MM+ add 127.0.0.1:{1} (separated by a space).", "Ascolta su {0}": "Listen on {0}", "N1MM+ invia a {0}, che non è un indirizzo di questo PC ({1}). Usa 127.0.0.1 se N1MM+ è su questo PC.": "N1MM+ sends to {0}, which is not an address of this PC ({1}). Use 127.0.0.1 if N1MM+ runs on this PC.", "Arrivano dati da N1MM+ ma nessun QSO: controlla che in Broadcast Data sia spuntato anche «Contacts».": "Data is arriving from N1MM+ but no QSOs: check that «Contacts» is also ticked in Broadcast Data.", "I dati arrivano dal PC {0} della rete. Se smettono di arrivare controlla il firewall di Windows su questo PC.": "Data is coming from PC {0} on the network. If it stops arriving, check the Windows firewall on this PC.", "Porta non valida (1024-65535)": "Invalid port (1024-65535)", "In ascolto sulla porta {0}: usala anche in N1MM+ (127.0.0.1:{0}).": "Listening on port {0}: use it in N1MM+ too (127.0.0.1:{0}).", "Porta {0} non disponibile: {1}": "Port {0} not available: {1}", "Copiato! Incollalo in una mail o su GitHub.": "Copied! Paste it into an e-mail or on GitHub.", "Copia non riuscita": "Copy failed", "Controllo…": "Checking…", "Ham Contest Map è in ascolto sulla porta UDP {0}": "Ham Contest Map is listening on UDP port {0}", "La porta UDP {0} è occupata da un altro programma": "UDP port {0} is taken by another program", "Impostazioni di N1MM+ non trovate su questo PC": "N1MM+ settings not found on this PC", "Normale se N1MM+ è su un altro PC della rete: in N1MM+ usa l'indirizzo {0}": "Normal if N1MM+ runs on another PC on the network: in N1MM+ use the address {0}", "Impostazioni di N1MM+ trovate": "N1MM+ settings found", "Invio dei QSO («Contacts») attivo": "QSO broadcast («Contacts») on", "Invio dei QSO («Contacts») spento": "QSO broadcast («Contacts») off", "Nessun indirizzo di invio in N1MM+: aggiungi 127.0.0.1:{0}": "No broadcast address in N1MM+: add 127.0.0.1:{0}", "N1MM+ invia i dati a questo programma": "N1MM+ sends the data to this program", "N1MM+ invia i dati a un altro indirizzo": "N1MM+ sends the data to another address", "Ricevuto!": "Received!", "Arrivano anche i QSO: tutto pronto. Dati ricevuti: {0}": "QSOs are arriving too: all set. Data received: {0}", "Il collegamento con N1MM+ funziona (dati: {0}). Registra un QSO per provare anche i QSO, oppure premi Fine.": "The link with N1MM+ works (data: {0}). Log a QSO to test QSOs too, or press Finish.", "Nessun dato da N1MM+ dopo 30 secondi": "No data from N1MM+ after 30 seconds", "Continuo ad ascoltare: appena arriva qualcosa lo vedi qui.": "Still listening: as soon as something arrives you will see it here.", "Nuova versione disponibile: {0}": "New version available: {0}", "Nuova versione {0} disponibile": "New version {0} available", "Controllo non riuscito ({0})": "Check failed ({0})", "È la versione più recente": "This is the latest version", "🔧 Configura N1MM+ per me": "🔧 Set up N1MM+ for me", "Scrive in N1MM+ indirizzi e opzioni giusti, con copia di sicurezza. N1MM+ deve essere chiuso.": "Writes the right addresses and options into N1MM+, with a backup copy. N1MM+ must be closed.", "In N1MM+ l'invio «{0}» è spento: attivalo in Broadcast Data.": "In N1MM+ the «{0}» broadcast is off: turn it on in Broadcast Data.", "In N1MM+ l'invio «{0}» non arriva a questo programma: aggiungi 127.0.0.1:{1}.": "In N1MM+ the «{0}» broadcast does not reach this program: add 127.0.0.1:{1}.", "In N1MM+ «Enable Call History Lookup» è spento: senza, lo scambio dei nominativi noti non si compila da solo.": "In N1MM+ «Enable Call History Lookup» is off: without it the exchange of known callsigns is not filled in automatically.", "Fatto: N1MM+ configurato ({0}). Copia di sicurezza: {1}. Ora apri N1MM+.": "Done: N1MM+ set up ({0}). Backup copy: {1}. Now open N1MM+.", "N1MM+ era già configurato correttamente.": "N1MM+ was already set up correctly.", "Chiudi N1MM+ e riprova: N1MM+ riscrive le sue impostazioni quando si chiude.": "Close N1MM+ and try again: N1MM+ rewrites its settings when it closes.", "Configurazione non riuscita: {0}": "Setup failed: {0}", "Invio «{0}» spento": "«{0}» broadcast off", "Invio «{0}» attivo verso questo programma": "«{0}» broadcast on, to this program", "Invio «{0}» verso un altro indirizzo": "«{0}» broadcast to another address", "Enable Call History Lookup attivo": "Enable Call History Lookup on", "Enable Call History Lookup spento": "Enable Call History Lookup off", "Il programma è stato avviato dall'interno dello zip (cartella temporanea): QSO e impostazioni andranno persi alla chiusura. Chiudi, estrai lo zip in una cartella (es. Documenti\\HamContestMap) e avvia HamContestMap.exe da lì.": "The program was started from inside the zip (temporary folder): QSOs and settings will be lost when it closes. Close it, extract the zip into a folder (e.g. Documents\\HamContestMap) and start HamContestMap.exe from there.", "La cartella del programma non è scrivibile: QSO e impostazioni vengono salvati in {0}": "The program folder is not writable: QSOs and settings are saved in {0}", "Chiudi N1MM+: lo configuro appena si chiude.": "Close N1MM+: I will set it up as soon as it closes.", "⏹ Annulla attesa": "⏹ Cancel waiting", "Attesa annullata.": "Waiting cancelled.", "Auto: using created log into Logger (UDP bridge active).": "Auto: using created log into Logger (UDP bridge active).", "Manual: not using N1MM+ contest category.": "Manual: not using N1MM+ contest category.", "contest ARI 80/40 (User Defined Contest)": "ARI 80/40 contest (User Defined Contest)", "elenco delle province (moltiplicatori)": "list of provinces (multipliers)", "call history nominativo → provincia": "call history callsign → province", "Info": "Info", "Verrà memorizzata appena arrivano dati da N1MM+.": "It will be saved as soon as data arrives from N1MM+.", "Già in ascolto sulla porta {0}.": "Already listening on port {0}.", "Classifica online": "Online scores", "Contest su contestonlinescore.com": "Contest on contestonlinescore.com", "Categoria della classifica": "Scoreboard category", "Apri la classifica su contestonlinescore.com": "Open the scoreboard on contestonlinescore.com", "Nessuno": "None", "contestonlinescore.com non raggiungibile ({0})": "contestonlinescore.com not reachable ({0})", "Carico la classifica…": "Loading the scoreboard…", "Classifica online spenta per questo contest.": "Online scores turned off for this contest.", "Contest non presente su contestonlinescore.com": "Contest not on contestonlinescore.com", "Nessun punteggio online per questo contest (ancora).": "No online scores for this contest (yet).", "Nominativo": "Call", "Punti": "Score", "ultimo invio": "last update", "ultimo aggiornamento": "last update", "Nessuna versione pubblicata su GitHub (ancora).": "No version published on GitHub (yet).", "Suggerimenti": "Tips", "Riquadri da mostrare": "Boxes to show", "Seleziona tutto": "Select all", "Il tasto ⤺ in alto li rimostra tutti.": "The ⤺ button at the top shows them all again.", "Ripristina il layout originale: tutti i riquadri (anche i nascosti) nel pannello, posizioni e dimensioni iniziali": "Restore the original layout: all boxes (hidden ones too) in the panel, initial positions and sizes", "ultimo": "last", "mancano {0}": "{0} to go", "tutte collegate!": "all worked!", "Collegato a N1MM+": "Connected to N1MM+", "Errore di connessione": "Connection error", "In attesa di N1MM+…": "Waiting for N1MM+…", "Nessuno spot: arriveranno da N1MM+ (flag Spots)": "No spots: they will come from N1MM+ (Spots flag)", "Nessun QSO: arriveranno da N1MM+ (flag Contacts)": "No QSOs: they will come from N1MM+ (Contacts flag)", "Colori della mappa": "Map colours", "Standard": "Standard", "Daltonici": "Colour-blind", "Blu e arancio: leggibili anche con daltonismo (rosso-verde)": "Blue and orange: readable with (red-green) colour blindness", "Suono nuovo moltiplicatore": "New multiplier sound", "Acceso": "On", "Spento": "Off", "Disposizioni pronte": "Ready-made layouts", "Tutti i riquadri compatti, uno accanto all'altro": "All boxes compact, side by side", "▦ Compatta": "▦ Compact", "Classifica online in alto, grande": "Online scores at the top, large", "🏆 Classifica grande": "🏆 Large scores", "Nasconde i riquadri: solo la mappa (si torna indietro dal menu della vista in alto)": "Hides the boxes: map only (go back from the view menu at the top)", "🗺 Solo mappa": "🗺 Map only", "contestonlinescore.com non raggiungibile (Internet?): riprovo tra 2 minuti.": "contestonlinescore.com not reachable (Internet?): retrying in 2 minutes.", "non presente su contestonlinescore.com: punteggio da N1MM+, posizione calcolata": "not on contestonlinescore.com: score from N1MM+, calculated position", "Riduci il riquadro": "Collapse the box", "Risposta di contestonlinescore.com non riconosciuta: riprovo tra 2 minuti. Se continua, manda il file HamContestMap_cos_debug.html (accanto al programma) all'autore.": "Unrecognised reply from contestonlinescore.com: retrying in 2 minutes. If it persists, send the file HamContestMap_cos_debug.html (next to the program) to the author.", "Espandi il riquadro": "Expand the box", "Aspetto": "Skin", "Moderna": "Modern", "Classica": "Classic", "Tema": "Theme", "Scuro": "Dark", "Chiaro": "Light", "Ricorda": "Remember", "di aggiungerlo/attivarlo anche in N1MM+": "to add/enable also into N1MM+", "Download OK": "Download OK", "Download KO (aggiungi manualmente)": "Download failed (add manually)",
 };
 const EN_HTML = {
   helpTips: `<li><b>Right click</b> anywhere: choose which boxes to show. Turn them all off and only the map remains.</li>
@@ -1520,6 +1564,7 @@ const EN_HTML = {
     <li><b>Map</b>: mouse wheel to zoom, drag to move, double click or ⟲ to see the whole map again. Click on a blinking subdivision = QSY.</li>
     <li><b>⤺</b> at the top: puts everything back as at the start, hidden boxes included.</li>
     <li><b>Ready-made layouts</b>, colour-blind colours and the new multiplier sound: Settings → General.</li>`,
+  wizHowDX: `<b>In DXLog.net:</b> Options → <b>Configure Network</b> → in the broadcast rows for <b>QSO</b> (QSO UDP broadcast) and <b>radio</b> enter the address <b class="udpaddr">127.0.0.1:12060</b> → OK; <b>spots</b> can stay on the default port 13063, Ham Contest Map listens there too. Then Options → <b>Broadcast</b> → tick <b>QSOs</b>, <b>Use N1MM QSO format</b> and <b>Radio information</b>; Options → <b>DX Cluster</b> → tick <b>Send spots to SmartSDR</b> (without it DXLog sends no spots); finally Options → <b>Enable Network</b>. DXLog only sends spots valid for the open contest.`,
   wizHow: `<b>In N1MM+:</b> Config → Configure Ports, Mode Control, Winkey, etc → <b>Broadcast Data</b> tab → tick <b>Contacts</b>, <b>Radio</b>, <b>Spots</b> and <b>Score</b> and for each one type the address <b class="udpaddr">127.0.0.1:12060</b> → <b>OK</b>.`,
   wizWhy: `<li><b>Broadcast Data off or wrong address.</b> In N1MM+: Config → Configure Ports, Mode Control, Winkey, etc → Broadcast Data: tick Contacts and Radio and type <b class="udpaddr">127.0.0.1:12060</b>. If N1MM+ runs on another PC use the address of this PC: <b class="lanaddr"></b>.</li>
     <li class="fw"><b>Windows firewall.</b> At the first start Windows asks whether to allow Ham Contest Map: choose «Allow» on private networks. If you pressed Cancel: Control Panel → Windows Defender Firewall → Allow an app → tick HamContestMap (Private).</li>
@@ -1772,7 +1817,7 @@ function renderDetect() {
   const rule = (PROF.count || {})[role] || "band", bc = bcRule();
   const nU = PROF.groups ? Object.keys(PROF.extras || {}).length : Object.keys(paths).length + Object.keys(PROF.extras || {}).length;   // gruppi: i moltiplicatori sono le sezioni
   const rows = [
-    [T("Contest"), STATE.contestName ? `contestname="${esc(STATE.contestName)}"` : T("nessun contest da N1MM+"), esc(FULL(PROF)) + (auto ? "" : ` <i>(${T("manuale")})</i>`), auto ? (STATE.contestKnown ? "ok" : (STATE.contestName ? "warn" : "wait")) : "man"],
+    [T("Contest"), STATE.contestName ? `contestname="${esc(STATE.contestName)}"` : T("nessun contest dal Logger"), esc(FULL(PROF)) + (auto ? "" : ` <i>(${T("manuale")})</i>`), auto ? (STATE.contestKnown ? "ok" : (STATE.contestName ? "warn" : "wait")) : "man"],
     [T("Ruolo"), STATE.myCall ? `mycall ${esc(STATE.myCall)}` : "—", (role === "local" ? T("Stazione locale") : T("Stazione DX")) + (rauto ? " (auto)" : ` <i>(${T("manuale")})</i>`), rauto ? (STATE.myCall ? "ok" : "wait") : "man"],
     [T("Categoria"), c ? esc(c.contest || "N1MM+") : T("categoria non trovata"), c ? esc(catText(c)) || "—" : (catAuto() ? T("tutti i modi e le bande") : T("manuale")), c ? "ok" : "wait"],
     [T("Regolamento"), `${PROF.id}`, `${nU} ${esc(U())} · ${countRuleText(rule)}` + (bc ? ` · QSY ${bc.minutes} min` : ""), "ok"],
@@ -1807,6 +1852,9 @@ async function switchProfile(id, first) {
   SPOTS = []; SPOTS_RAW = [];
   renderViewTabs();
   loadRarity();
+  // v1.2.3: Oceania DX (stazione fuori dall'Oceania): la mappa parte gia' ingrandita sull'Oceania
+  const zc = (BASEPROF.zoomCont || {})[STATE.role || "dx"];
+  if (zc && PROV && PROV.cont) setTimeout(() => { try { if (CONT === "WW") setCont(zc); } catch (e) {} }, 0);
   if (!first) { render(); pollSpots(); restoreBoxes(); }
   // primo QSO di un contest appena aperto: il pop-up QSY arriva dopo il cambio di contest
   if (PENDQSY && PENDQSY.some(q => q.pid === PROF.id)) { const f = PENDQSY; PENDQSY = null; suggestAfterQSO(f); flashNewMult(viewList(f)); }
@@ -1965,7 +2013,7 @@ function updateUnitTexts() {
   document.querySelectorAll(".u-spot").forEach(e => e.textContent = LANG === "en" ? "Missing " + titleCase(one) + " Spots" : titleCase(T("Spot {0} mancanti", u)));
   document.querySelectorAll(".u-rare").forEach(e => e.textContent = T("{0} rare", cap(u)));
   document.querySelectorAll(".u-chsub").forEach(e => e.textContent = T("nuovo file nominativi + {0}", one));
-  document.title = "Ham Contest Map v1.2.2 · " + PROF.title;
+  document.title = "Ham Contest Map v1.2.3 · " + PROF.title;
   renderDetect();
 }
 async function loadMap(id) {
@@ -2003,8 +2051,16 @@ async function loadMap(id) {
     p.addEventListener("mouseleave", () => tip.style.display = "none");
     p.addEventListener("click", e => {
       if (!(p.classList.contains("blink") || p.classList.contains("rareblink")) || Date.now() - DRAGEND < 300) return;
-      const s = activeSpots().filter(x => shapesOf(x.prov).includes(code)).sort((a, b) => b.t - a.t)[0];
-      if (s) qsy(s.freq, s.call);
+      // v1.2.3: piu' spot nella stessa zona: ogni clic passa al successivo (ordine scelto in Impostazioni)
+      let old = false; try { old = localStorage.getItem("hcmspotorder") === "old"; } catch (e) {}
+      const list = activeSpots().filter(x => shapesOf(x.prov).includes(code)).sort((a, b) => old ? a.t - b.t : b.t - a.t);
+      if (!list.length) return;
+      const same = SPOTCLICK.code === code && Date.now() - SPOTCLICK.at < 120000;
+      let i = 0;
+      if (same) { const j = list.findIndex(x => x.call === SPOTCLICK.call && x.freq == SPOTCLICK.freq); i = j < 0 ? 0 : (j + 1) % list.length; }
+      const s = list[i];
+      SPOTCLICK = { code, call: s.call, freq: s.freq, at: Date.now() };
+      qsy(s.freq, s.call);
     });
     gP.appendChild(p); paths[code] = p;
     const t = document.createElementNS(NS, "text");
@@ -2022,8 +2078,10 @@ async function loadMap(id) {
     const t = document.createElementNS(NS, "text"); t.setAttribute("x", xy[0]); t.setAttribute("y", xy[1]);
     t.setAttribute("class", "lbl rlbl"); t.textContent = k; gL.appendChild(t);
   }
+  const gG = document.createElementNS(NS, "g"); gG.id = "grayG"; gG.setAttribute("pointer-events", "none"); svg.appendChild(gG);   // v1.2.3: grayline
   svg.appendChild(gL);
   applyVB();
+  drawGray();
 }
 // filtri modo/banda costruiti dal profilo
 function FLAGIDS() { return [...PROF.modes.map(m => "m_" + m), "m_ALL", ...PROF.bands.map(b => "b_" + b)]; }
@@ -2131,6 +2189,7 @@ function initZoom() {
 }
 
 // ---------- spot ----------
+let SPOTCLICK = { code: "", call: "", freq: 0, at: 0 };
 async function qsy(freq, call) {
   const r = await fetch(`/api/qsy?freq=${freq}&call=${encodeURIComponent(call)}`, { method: "POST" });
   document.getElementById("impmsg").textContent = r.ok ? `QSY ${Number(freq).toFixed(1)} kHz → ${call}` : T("QSY non riuscito: ") + await r.text();
@@ -2308,7 +2367,7 @@ function renderSpots(byProv) {
       + (u ? T("Zona sconosciuta: collegalo per scoprire se è un nuovo moltiplicatore") + " · " : "") + T("Clic: QSY su") + " " + s.freq.toFixed(1) + (lk ? " · " + T("regola cambio banda: mancano {0} min", lk) : "");
     return `<span class="sp${u ? " unk" : ""}" data-f="${s.freq}" data-c="${esc(s.call)}" title="${esc(tt)}"><span class="p">${u ? "?" : esc(s.prov)}</span><span class="sc">${esc(s.call)}</span><span class="sf">${s.freq.toFixed(1)}</span><span class="sm">${esc(s.mode || "")}</span><span class="sa">${age}'</span><span class="lk">${lk ? "🔒" + lk + "'" : ""}</span></span>`;
   };
-  el.innerHTML = (list.length ? list.map(s => row(s, false)).join("") : unk.length ? "" : `<span class="empty">${T("Nessuno spot: arriveranno da N1MM+ (flag Spots)")}</span>`)
+  el.innerHTML = (list.length ? list.map(s => row(s, false)).join("") : unk.length ? "" : `<span class="empty">${(loggerId() === "dxlog" ? T("Nessuno spot: arriveranno da DXLog.net (Send spots to SmartSDR)") : T("Nessuno spot: arriveranno da N1MM+ (flag Spots)"))}</span>`)
     + (unk.length ? `<span class="unkh">${T("Da verificare · non in call history")} <b>${unk.length}</b></span>` + unk.map(s => row(s, true)).join("") : "");
   spotCols();
   renderSugg(list);
@@ -2435,7 +2494,7 @@ async function pollUDP() {
     const u = await (await fetch("/api/udpstatus")).json();
     document.querySelectorAll(".udpaddr").forEach(e => e.textContent = "127.0.0.1:" + u.port);
     document.querySelectorAll(".cmdport").forEach(e => e.textContent = u.cmdPort);
-    const age = u.lastMs ? u.now - u.lastMs : Infinity;
+    const age = u.lastMs && !u.closed ? u.now - u.lastMs : Infinity;   // v1.2.3: logger chiuso = non piu' collegato
     setUdpHead(u.listening && age <= 5 * 60000, u);
     box.className = "udpst";
     if (!u.listening) {
@@ -2443,12 +2502,12 @@ async function pollUDP() {
       det.textContent = u.err ? T("Errore: ") + u.err : "";
     } else if (age <= 5 * 60000) {
       box.classList.add("ok"); txt.textContent = T("Connessione attiva · porta UDP {0}", u.port);
-      det.textContent = T("Ultimo dato da N1MM+: {0}, {1} fa · ", UDPNAMES[u.lastType] || u.lastType, ago(age)) +
+      det.textContent = T("Ultimo dato dal Logger: {0}, {1} fa · ", UDPNAMES[u.lastType] || u.lastType, ago(age)) +
         Object.entries(u.counts).map(([k, v]) => `${UDPNAMES[k] || k}: ${v}`).join(" · ");
     } else {
       box.classList.add("ko");
-      txt.textContent = u.lastMs ? T("Connessione disattiva: nessun dato da N1MM+ da {0}", ago(age)) : T("Connessione disattiva: nessun dato ricevuto da N1MM+");
-      det.textContent = T("In ascolto sulla porta UDP {0}. Controlla le impostazioni di N1MM+ (vedi Aiuto).", u.port);
+      txt.textContent = u.closed ? T("Connessione disattiva: {0} è stato chiuso", u.logger) : u.lastMs ? T("Connessione disattiva: nessun dato dal Logger da {0}", ago(age)) : T("Connessione disattiva: nessun dato ricevuto dal Logger");
+      det.textContent = T("In ascolto sulla porta UDP {0}. Controlla le impostazioni del Logger (vedi Aiuto).", u.port);
     }
   } catch (e) { box.className = "udpst ko"; txt.textContent = T("Programma non raggiungibile"); det.textContent = ""; setUdpHead(false, null); }
 }
@@ -2458,12 +2517,14 @@ function setUdpHead(ok, u) {
   // verde = dati da N1MM+; giallo = in ascolto, aspetto N1MM+ (normale con N1MM+ chiuso); rosso = errore vero
   const err = !u || !u.listening;
   h.className = "udpst udph " + (ok ? "ok" : err ? "ko" : "wait");
-  document.getElementById("udpheadtxt").textContent = ok ? T("Collegato a N1MM+") : err ? T("Errore di connessione") : T("In attesa di N1MM+…");
+  document.getElementById("udpheadtxt").textContent = ok ? T("Collegato a {0}", (u && u.logger) || loggerName()) : err ? T("Errore di connessione") : T("In attesa di {0}…", loggerName());   // v1.2.3: N1MM+ o DXLog.net
   const age = u && u.lastMs ? u.now - u.lastMs : 0;
   h.title = !u ? T("Programma non raggiungibile")
     : !u.listening ? T("Connessione disattiva: porta UDP {0} non disponibile", u.port)
-    : ok ? T("Connessione attiva · porta UDP {0}", u.port) + " · " + T("Ultimo dato da N1MM+: {0}, {1} fa · ", UDPNAMES[u.lastType] || u.lastType, ago(age)).replace(/ · $/, "")
-    : T("In ascolto sulla porta UDP {0}. Controlla le impostazioni di N1MM+ (vedi Aiuto).", u.port);
+    : ok ? T("Connessione attiva · porta UDP {0}", u.port) + " · " + T("Ultimo dato dal Logger: {0}, {1} fa · ", UDPNAMES[u.lastType] || u.lastType, ago(age)).replace(/ · $/, "")
+    : T("In ascolto sulla porta UDP {0}. Controlla le impostazioni del Logger (vedi Aiuto).", u.port);
+  // v1.2.3: arrivano dati da un logger diverso da quello scelto nella configurazione guidata
+  if (ok && u && u.logger && u.logger !== loggerName()) h.title += " · " + T("Nella configurazione guidata è scelto {0}: cambialo al passo «2 · Logger» per usare le funzioni di {1}", loggerName(), u.logger);
 }
 
 function initGear() {
@@ -2537,7 +2598,8 @@ async function showCH() {
   let a = null;
   try { a = await (await fetch("/api/callhistory/auto?pid=" + PROF.id)).json(); } catch (e) {}
   const avail = a && a.available;
-  document.getElementById("chSrc").textContent = avail ? T("dall'archivio Call History di N1MM+") : (PROF.id === "ari4080" ? T("call history ARI 40/80 già incluso") : T("non disponibile per questo contest"));
+  const noNeed = !avail && !!PROF.world && PROF.id !== "ari4080";   // v1.2.3: es. CQ WW CW/SSB: zone e paesi dal prefisso
+  document.getElementById("chSrc").textContent = avail ? "" : (PROF.id === "ari4080" ? T("call history ARI 40/80 già incluso") : noNeed ? T("non serve per questo contest: zone e paesi DXCC si ricavano dal nominativo (file CTY)") : T("non disponibile per questo contest"));
   document.getElementById("btnCHdl").disabled = !avail;
   document.getElementById("chAutoRow").style.display = PROF.id === "ari4080" ? "none" : "";
   document.getElementById("chAutoOn").checked = !a || a.on;
@@ -2545,13 +2607,14 @@ async function showCH() {
   st.classList.remove("dlbusy");
   if (PROF.id === "ari4080") st.textContent = "";
   else if (a && a.busy) { st.textContent = T("Download in corso ({0})…", a.busy); st.classList.add("dlbusy"); }
+  else if (!avail) st.textContent = "";   // nessun file da scaricare: niente vecchi errori
   else if (e && e.time) st.innerHTML = T("Ultimo download: <b>{0}</b> · {1} · {2} nominativi importati", esc(e.file), new Date(e.time).toLocaleString(), e.added) + (e.error ? `<br>⚠ ${esc(e.error)}` : "");
   else if (e && e.error) st.textContent = "⚠ " + e.error;
   else st.textContent = avail ? T("Nessun download ancora: parte da solo quando N1MM+ apre questo contest.") : "";
   try {
     const r = await (await fetch("/api/rarity?pid=" + PROF.id)).json();
     const ok = (r.chFile || 0) + (r.chDB || 0) > 0;
-    document.getElementById("chInfo").innerHTML = (ok ? `<span class="chok">${T("Download OK")}</span> - ` : `<span class="chko">${T("Download KO (aggiungi manualmente)")}</span> - `)
+    document.getElementById("chInfo").innerHTML = (ok ? `<span class="chok">${T("Download OK")}</span> - ` : noNeed ? `<span class="chok">${T("Non serve")}</span> - ` : `<span class="chko">${T("Download KO (aggiungi manualmente)")}</span> - `)
       + T("Mappa <b>{0}</b>: <b>{1}</b> nominativi da file, <b>{2}</b> dalla call history di N1MM+", PROF.map.toUpperCase(), r.chFile, r.chDB);
   } catch (e) {}
 }
@@ -2827,6 +2890,10 @@ function initSugg() {
   document.querySelectorAll('input[name="rareMode"]').forEach(x => x.onchange = upd);
   document.getElementById("sgQSYr").onclick = () => { qt.value = QSYT_DEF; upd(); };
   document.getElementById("sgRarer").onclick = () => { rt.value = RARET_DEF; upd(); };
+  { // v1.2.3: ordine dei clic sugli spot della mappa
+    let cur = "new"; try { cur = localStorage.getItem("hcmspotorder") === "old" ? "old" : "new"; } catch (e) {}
+    document.querySelectorAll('#spotOrder input').forEach(r => { r.checked = r.value === cur; r.onchange = () => { try { localStorage.setItem("hcmspotorder", r.value); } catch (e) {} }; });
+  }
   document.getElementById("sugglist").addEventListener("click", e => { const d = e.target.closest(".rare"); if (d) qsy(d.dataset.f, d.dataset.c); });
 }
 
@@ -3164,7 +3231,7 @@ function initDrag() {
 }
 
 // ---------- impostazioni salvate anche nel programma ----------
-const SETKEYS = ["btyflags", "c4080theme", "c4080layout", "c4080boxes", "c4080spotTO", "c4080boxpos", "c4080boxsize", "c4080autocat", "c4080autobands", "c4080sugg", "c4080panelw", "c4080panelh", "hcmprofile", "hcmrole", "hcmlang", "hcmwin", "hcmboxorder", "hcmmapopt", "hcmskin", "hcmwizard", "hcmupdskip", "hcmcos", "hcmcossec", "hcmcosfold", "hcmgrid", "hcmcoscolw", "hcmlastcolw", "hcmpalette", "hcmsound", "hcmhidden", "hcmunk", "hcmchadd", "hcmloc"];
+const SETKEYS = ["btyflags", "hcmspotorder", "c4080theme", "c4080layout", "c4080boxes", "c4080spotTO", "c4080boxpos", "c4080boxsize", "c4080autocat", "c4080autobands", "c4080sugg", "c4080panelw", "c4080panelh", "hcmprofile", "hcmrole", "hcmlang", "hcmwin", "hcmboxorder", "hcmmapopt", "hcmskin", "hcmwizard", "hcmupdskip", "hcmcos", "hcmcossec", "hcmcosfold", "hcmgrid", "hcmcoscolw", "hcmlastcolw", "hcmpalette", "hcmsound", "hcmhidden", "hcmunk", "hcmchadd", "hcmloc", "hcmgray"];
 let SETSNAP = "";
 // dimensioni e posizione della finestra, riapplicate all'avvio dal programma
 function saveWinGeom() {
@@ -3270,23 +3337,23 @@ function updateCatView() {
   if (!PROF) return;
   const info = document.getElementById("catinfo");
   document.getElementById("cathint").textContent = catAuto()
-    ? T("Auto: using created log into N1MM+ (UDP bridge active).") + " " + T("Mostra solo modo e banda della categoria impostata in N1MM+. Se la categoria è ALL puoi scegliere tu quali bande vedere.")
+    ? T("Auto: using created log into Logger (UDP bridge active).") + " " + T("Mostra solo modo e banda della categoria impostata nel Logger. Se la categoria è ALL puoi scegliere tu quali bande vedere.")
     : T("Manual: not using N1MM+ contest category.") + " " + T("Tutti i modi e le bande sono selezionabili liberamente.");
   if (catAuto() && !STATE.contestName) {
     // N1MM+ non collegato: la categoria letta dal database non vincola, modi e bande sono liberi
     if (document.querySelector("#modeChecks .lock, #bandChecks .lock")) { showAllFlags(); restoreManualFlags(); render(); }
     else showAllFlags();
-    info.textContent = T("Auto · N1MM+ non collegato: modi e bande a scelta (la categoria si applica quando N1MM+ trasmette)");
+    info.textContent = T("Auto · Logger non collegato: modi e bande a scelta (la categoria si applica quando il Logger trasmette)");
     return;
   }
   if (catAuto()) {
     const c = catForProfile();
     if (c) {
       applyCategory(c);
-      info.textContent = T("Auto · categoria N1MM+:") + ` ${catText(c) || "?"}${c.contest ? " (" + c.contest + ")" : ""}`;
+      info.textContent = T("Auto · categoria del Logger:") + ` ${catText(c) || "?"}${c.contest ? " (" + c.contest + ")" : ""}`;
     } else {
       showAllFlags();
-      info.textContent = T("Auto · categoria N1MM+ non trovata per questo contest: tutti i modi e le bande");
+      info.textContent = T("Auto · categoria del Logger non trovata per questo contest: tutti i modi e le bande");
     }
   } else {
     showAllFlags();
@@ -3387,7 +3454,7 @@ function flashNewMult(fresh) {
   b.classList.add("on");
   nmBeep();
   clearTimeout(NMTIMER);
-  NMTIMER = setTimeout(() => { b.classList.remove("on"); for (const c of shapes) { paths[c].classList.remove("newmult"); labels[c].classList.remove("newmult"); } }, 2600);
+  NMTIMER = setTimeout(() => { b.classList.remove("on"); for (const c of shapes) { paths[c]?.classList.remove("newmult"); labels[c]?.classList.remove("newmult"); } }, 2600);   // ?. : la mappa può essere cambiata nel frattempo
 }
 function workedNow() { const b = {}; for (const q of filtered()) b[q.prov] = 1; return b; }
 function render() {
@@ -3416,6 +3483,7 @@ function render() {
   const ex = Object.keys(PROF.extras || {}).filter(k => !isNoMult(k));
   const exW = ex.filter(k => byProv[k]).length;
   if (PROF.groups) missing = ex.filter(k => !byProv[k]).sort();
+  SHOTCNT = { done: PROF.groups ? exW : n + exW, tot: PROF.groups ? ex.length : codes.length + ex.length, qsos: qs.length };
   document.getElementById("count").innerHTML = PROF.groups ? exW + ` <span>/ ${ex.length} ${esc(U())}</span>`
     : (n + exW) + ` <span>/ ${codes.length}${ex.length ? " + " + ex.length : ""} ${esc(U())}</span>`;
   { const miss = PROF.groups ? ex.length - exW : codes.length + ex.length - n - exW;
@@ -3452,7 +3520,7 @@ function render() {
   document.getElementById("last").innerHTML = last.length ? `<div class="q qh"><span>${T("Ora")}</span><span>${T("Nominativo")}</span><span>${T("Banda")}</span><span>${T("Modo")}</span><span>${T("Molt.")}</span><span>${T("Nuovo")}</span></div>` + last.map(q => {
     const tg = nt.get(q.id), nw = tg ? "NEW " + tg.join(" + ") : "";
     return `<div class="q"><span class="qt">${esc((q.time || "").slice(11, 16) || "--:--")}</span><span class="qc">${esc(q.call)}</span><span class="qb">${q.band || "--"}m</span><span class="qm">${esc(q.mode || "")}</span><span class="qx">${esc(q.prov || q.ctry || q.zone || "")}</span><span class="qn" title="${esc(nw)}">${esc(nw)}</span></div>`;
-  }).join("") : `<span class="empty">${T("Nessun QSO: arriveranno da N1MM+ (flag Contacts)")}</span>`;
+  }).join("") : `<span class="empty">${(loggerId() === "dxlog" ? T("Nessun QSO: arriveranno da DXLog.net") : T("Nessun QSO: arriveranno da N1MM+ (flag Contacts)"))}</span>`;
 }
 
 function showTip(e, code) {
@@ -3580,7 +3648,7 @@ function renderIssues(d, el, onFix) {
     } else if (i.code === "iniIP") {
       out.push(`<div class="issue ko"><span>${esc(T("N1MM+ invia a {0}, che non è un indirizzo di questo PC ({1}). Usa 127.0.0.1 se N1MM+ è su questo PC.", i.arg, i.arg2))}</span></div>`);
     } else if (i.code === "noContact") {
-      out.push(`<div class="issue"><span>${esc(T("Arrivano dati da N1MM+ ma nessun QSO: controlla che in Broadcast Data sia spuntato anche «Contacts».") )}</span></div>`);
+      out.push(`<div class="issue"><span>${esc(loggerId() === "dxlog" ? T("Arrivano dati da DXLog.net ma nessun QSO: in DXLog.net controlla Options → Broadcast → QSOs e l'indirizzo del QSO UDP broadcast.") : T("Arrivano dati da N1MM+ ma nessun QSO: controlla che in Broadcast Data sia spuntato anche «Contacts».") )}</span></div>`);
     } else if (i.code === "typeOff") {
       out.push(`<div class="issue ko"><span>${esc(T("In N1MM+ l'invio «{0}» è spento: attivalo in Broadcast Data.", i.arg))}</span></div>`);
     } else if (i.code === "typeAddr") {
@@ -3632,13 +3700,13 @@ async function autoConfig(msgEl, after, btn) {
   if (after) after();
 }
 // riporta i campi "Porta UDP" al valore realmente in uso
-function syncPortInputs(d) { if (d) ["wizPort", "udpPort"].forEach(id => { const e = document.getElementById(id); if (e) e.value = d.port; }); }
+function syncPortInputs(d) { if (d) ["wizPort", "wizPort2", "udpPort"].forEach(id => { const e = document.getElementById(id); if (e) e.value = d.port; }); }
 async function setUdpPort(port, msgEl) {
   if (!(port >= 1024 && port <= 65535)) { if (msgEl) msgEl.textContent = T("Porta non valida (1024-65535)"); syncPortInputs(await getDiag()); return false; }
   try {
     const r = await (await fetch("/api/udp/port?port=" + port, { method: "POST" })).json();
     if (msgEl) msgEl.textContent = r.same ? T("Già in ascolto sulla porta {0}.", port)
-      : r.ok ? T("In ascolto sulla porta {0}: usala anche in N1MM+ (127.0.0.1:{0}).", port) + " " + T("Verrà memorizzata appena arrivano dati da N1MM+.")
+      : r.ok ? LN(T("In ascolto sulla porta {0}: usala anche in N1MM+ (127.0.0.1:{0}).", port) + " " + T("Verrà memorizzata appena arrivano dati da N1MM+."))
       : T("Porta {0} non disponibile: {1}", port, r.error || "");
     pollUDP(); syncPortInputs(await getDiag());
     return !!r.ok;
@@ -3662,7 +3730,9 @@ async function refreshDiagUI() {
   if (!m || m.style.display === "none") return;
   const d = await getDiag();
   renderIssues(d, document.getElementById("diagIssues"), () => refreshDiagUI());
-  const dfr = document.getElementById("diagFixRow"); dfr.style.display = needsFix(d) || dfr.dataset.keep ? "" : "none";
+  const dxl = loggerId() === "dxlog";   // v1.2.3: il pulsante del logger scelto
+  const dfr = document.getElementById("diagFixRow"); dfr.style.display = !dxl && (needsFix(d) || dfr.dataset.keep) ? "" : "none";
+  const dxr = document.getElementById("diagDXFixRow"); dxr.style.display = dxl && ((d && d.dxlog && d.dxlog.found) || DXW) ? "" : "none";
   const inp = document.getElementById("udpPort");
   if (d && inp && document.activeElement !== inp) inp.value = d.port;
   document.querySelectorAll(".lanaddr").forEach(e => e.textContent = lanAddr(d) || "—");
@@ -3688,7 +3758,7 @@ function wizGo(s) {
   document.getElementById("wizNext").textContent = s < 3 ? T("Avanti") : T("Fine");
   clearInterval(WIZ.timer); WIZ.timer = null;
   if (s === 1) { wizLangs(); syncLocInputs(); }
-  if (s === 2) wizCheck();
+  if (s === 2) wizLoggerShow();
   if (s === 3) wizTest();
 }
 function wizLangs() {
@@ -3699,6 +3769,87 @@ function wizLangs() {
     try { localStorage.setItem("hcmwizopen", "1"); } catch (e) {}
     setLang(b.dataset.l);
   });
+}
+// v1.2.3: programma di log (N1MM+ oppure DXLog.net)
+function loggerId() { try { return localStorage.getItem("hcmlogger") === "dxlog" ? "dxlog" : "n1mm"; } catch (e) { return "n1mm"; } }
+function loggerName() { return loggerId() === "dxlog" ? "DXLog.net" : "N1MM+"; }
+const LN = t => loggerId() === "dxlog" ? String(t).replaceAll("N1MM+", "DXLog.net") : t;   // testi del test UDP
+async function wizCheckDX() {
+  const ul = document.getElementById("wizDXChecks");
+  ul.innerHTML = `<li class="wa"><span class="ic">…</span><span>${esc(T("Controllo…"))}</span></li>`;
+  const d = await getDiag();
+  if (!d) { ul.innerHTML = `<li class="ko"><span class="ic">✗</span><span>${esc(T("Programma non raggiungibile"))}</span></li>`; return; }
+  const li = (cls, ic, txt, small) => `<li class="${cls}"><span class="ic">${ic}</span><span>${esc(txt)}${small ? `<small>${esc(small)}</small>` : ""}</span></li>`;
+  const x = d.dxlog || {}, rows = [];
+  rows.push(d.listening ? li("ok", "✓", T("Ham Contest Map è in ascolto sulla porta UDP {0}", d.port))
+                        : li("ko", "✗", T("La porta UDP {0} è occupata da un altro programma", d.port), d.err));
+  if (!x.found) rows.push(li("wa", "!", T("Configurazione di DXLog.net non trovata su questo PC"), T("Normale se DXLog.net è su un altro PC della rete: in DXLog.net usa l'indirizzo {0}", lanAddr(d) || "IP:" + d.port)));
+  else {
+    rows.push(li("ok", "✓", T("Configurazione di DXLog.net trovata"), x.path));
+    const NAMES = { qso: T("Invio dei QSO (QSO UDP broadcast)"), n1mm: T("Formato N1MM per i QSO"), radio: T("Invio della frequenza (Radio information)"), spot: T("Invio degli spot (Send spots to SmartSDR)"), qsy: T("Clic sugli spot = QSY (Receive broadcasts)"),
+      clusterauto: T("Riconnessione automatica al cluster all'avvio di DXLog"), ineligible: T("Invio di tutti gli spot, anche dupe (Don't send ineligible spots spento)") };
+    const WHY = { clusterauto: T("Consigliata: senza collegamento al cluster DXLog non riceve spot. Ricordati di collegarti al cluster nella finestra DX Cluster di DXLog."),
+      ineligible: T("Facoltativa: con l'opzione accesa DXLog manda solo gli spot validi per il contest (niente dupe). Va bene anche così.") };
+    for (const it of (x.items || [])) rows.push(it.ok ? li("ok", "✓", NAMES[it.id] || it.id, it.addr)
+      : it.opt ? li("wa", "!", NAMES[it.id] || it.id, WHY[it.id] || "")
+      : li("ko", "✗", NAMES[it.id] || it.id, it.addr ? T("ora: {0}", it.addr) : ""));
+  }
+  document.getElementById("wizDXFixRow").style.display = x.found || DXW ? "" : "none";   // v1.2.3: sempre, come per N1MM+
+  if (d.logger === "DXLog.net") rows.push(li("ok", "✓", T("Dati ricevuti da DXLog.net")));
+  const sp = d.dxspot || {};
+  rows.push(sp.listening ? li("ok", "✓", T("In ascolto anche sulla porta {0}: gli spot di DXLog.net arrivano senza cambiare indirizzo", sp.port))
+                         : li("wa", "!", T("La porta {0} degli spot è occupata da un altro programma (forse Waterfall Bandmap o SmartSDR): in DXLog.net manda gli spot a 127.0.0.1:{1}", sp.port, d.port), sp.err));
+  rows.push(((d.counts || {}).spot || 0) > 0 && d.logger === "DXLog.net" ? li("ok", "✓", T("Spot ricevuti da DXLog.net"))
+           : li("wa", "!", T("Nessuno spot ancora da DXLog.net"), T("In DXLog.net spunta Options → DX Cluster → Send spots to SmartSDR. DXLog manda solo gli spot validi per il contest aperto.")));
+  ul.innerHTML = rows.join("");
+  document.querySelectorAll(".udpaddr").forEach(e => e.textContent = "127.0.0.1:" + d.port);
+}
+// il programma (Go) apre la porta degli spot di DXLog.net solo con DXLog.net scelto
+// v1.2.3: il logger scelto e' quello salvato dal programma (HamContestMap_logger.txt): alla prima apertura N1MM+,
+// poi quello scelto nella configurazione guidata, anche dopo un riavvio
+async function syncLogger() {
+  let srv = null; try { srv = await (await fetch("/api/logger", { cache: "no-store" })).json(); } catch (e) { return; }
+  try { localStorage.setItem("hcmlogger", srv.logger === "dxlog" ? "dxlog" : "n1mm"); } catch (e) {}
+  mergeLabels();
+}
+async function chooseLogger(name) {
+  try { await fetch("/api/logger?name=" + (name === "dxlog" ? "dxlog" : "n1mm"), { method: "POST" }); } catch (e) {}
+  try { localStorage.setItem("hcmlogger", name === "dxlog" ? "dxlog" : "n1mm"); } catch (e) {}
+  mergeLabels();
+}
+// "Configura DXLog.net per me": se DXLog.net e' aperto aspetta che venga chiuso
+let DXW = null;
+async function dxAutoConfig(msgId, btnId, after) {
+  msgId = typeof msgId === "string" ? msgId : "wizDXFixMsg"; btnId = btnId || "wizDXFix"; after = after || wizCheckDX;
+  const msg = document.getElementById(msgId), btn = document.getElementById(btnId);
+  if (DXW) { clearInterval(DXW); DXW = null; btn.textContent = T("🔧 Configura DXLog.net per me"); msg.textContent = T("Attesa annullata."); return; }
+  msg.textContent = T("Controllo…");
+  let r = null; try { r = await (await fetch("/api/dxlog/autoconfig", { method: "POST" })).json(); } catch (e) {}
+  if (!r) { msg.textContent = T("Programma non raggiungibile"); return; }
+  if (r.ok) {
+    msg.textContent = (r.changed || []).length ? T("Fatto: DXLog.net configurato ({0}). Copia di sicurezza: {1}. Ora apri DXLog.net.", r.changed.join(", "), r.backup) : T("DXLog.net era già configurato correttamente.");
+    after(); return;
+  }
+  if (r.error === "running") {
+    msg.textContent = T("Chiudi DXLog.net: lo configuro appena si chiude.");
+    btn.textContent = T("⏹ Annulla attesa");
+    let free = 0;
+    DXW = setInterval(async () => {
+      const d = await getDiag();
+      if (d && d.dxlog && !d.dxlog.running) { if (++free >= 2) { clearInterval(DXW); DXW = null; btn.textContent = T("🔧 Configura DXLog.net per me"); dxAutoConfig(msgId, btnId, after); } }
+      else free = 0;
+    }, 1500);
+    return;
+  }
+  msg.textContent = r.error === "notfound" ? T("Configurazione di DXLog.net non trovata su questo PC") : T("Configurazione non riuscita: {0}", r.error || "");
+}
+function wizLoggerShow() {
+  const dx = loggerId() === "dxlog";
+  document.querySelectorAll('#wizLogger input').forEach(r => r.checked = r.value === loggerId());
+  document.getElementById("wizDX").style.display = dx ? "" : "none";
+  document.getElementById("wizN1").style.display = dx ? "none" : "";
+  if (dx) wizCheckDX(); else wizCheck();
+  getDiag().then(d => { const i = document.getElementById("wizPort2"); if (d && i && document.activeElement !== i) i.value = d.port; });
 }
 async function wizCheck() {
   const ul = document.getElementById("wizChecks");
@@ -3724,7 +3875,7 @@ async function wizCheck() {
   }
   ul.innerHTML = rows.join("");
   renderIssues({ ...d, issues: (d.issues || []).filter(i => i.code === "busy" || i.code === "iniPort") }, document.getElementById("wizIssues"), () => wizCheck());
-  const wfr = document.getElementById("wizFixRow"); wfr.style.display = needsFix(d) || wfr.dataset.keep ? "" : "none";
+  const wfr = document.getElementById("wizFixRow"); wfr.style.display = needsFix(d) || wfr.dataset.keep || (d && d.ini && d.ini.found) ? "" : "none";
   document.querySelectorAll(".udpaddr").forEach(e => e.textContent = "127.0.0.1:" + d.port);
 }
 async function wizTest() {
@@ -3733,8 +3884,8 @@ async function wizTest() {
   WIZ.base = udpTotal(d0); WIZ.t0 = Date.now(); WIZ.gotRadio = false; WIZ.gotQSO = false;
   const qso0 = d0 ? ((d0.counts || {}).contactinfo || 0) : 0;
   box.className = "wtest wait"; box.querySelector(".wbig").textContent = "📡";
-  msg.textContent = T("In attesa di dati da N1MM+…");
-  sub.textContent = T("Con N1MM+ aperto i dati Radio arrivano ogni pochi secondi. Per provare anche i QSO registrane uno di prova.");
+  msg.textContent = LN(T("In attesa di dati da N1MM+…"));
+  sub.textContent = LN(T("Con N1MM+ aperto i dati Radio arrivano ogni pochi secondi. Per provare anche i QSO registrane uno di prova."));
   why.style.display = "none";
   const inp = document.getElementById("wizPort"); if (d0) inp.value = d0.port;
   document.querySelectorAll(".lanaddr").forEach(e => e.textContent = lanAddr(d0) || "—");
@@ -3746,14 +3897,14 @@ async function wizTest() {
       msg.textContent = T("Ricevuto!");
       const kinds = [...new Set((d.recent || []).filter(p => p.t >= WIZ.t0).map(p => UDPNAMES[p.type] || p.type))].join(", ");
       sub.textContent = q ? T("Arrivano anche i QSO: tutto pronto. Dati ricevuti: {0}", kinds)
-                          : T("Il collegamento con N1MM+ funziona (dati: {0}). Registra un QSO per provare anche i QSO, oppure premi Fine.", kinds);
+                          : LN(T("Il collegamento con N1MM+ funziona (dati: {0}). Registra un QSO per provare anche i QSO, oppure premi Fine.", kinds));
       why.style.display = "none";
       if (q) { clearInterval(WIZ.timer); WIZ.timer = null; }
       return;
     }
     if (Date.now() - WIZ.t0 > 30000) {
       box.className = "wtest ko"; box.querySelector(".wbig").textContent = "⚠️";
-      msg.textContent = T("Nessun dato da N1MM+ dopo 30 secondi");
+      msg.textContent = LN(T("Nessun dato da N1MM+ dopo 30 secondi"));
       sub.textContent = T("Continuo ad ascoltare: appena arriva qualcosa lo vedi qui.");
       why.style.display = "";
       // firewall: conta solo se N1MM+ e' su un altro PC (con 127.0.0.1 Windows non blocca nulla)
@@ -3771,7 +3922,7 @@ async function checkUpd(force) {
   const st = document.getElementById("updSt");
   let u = null;
   try { u = await (await fetch("/api/update" + (force ? "?force=1" : ""), { cache: "no-store" })).json(); } catch (e) {}
-  document.getElementById("verTxt").textContent = "Ham Contest Map" + (u && u.current ? " v" + u.current : "");
+  document.getElementById("verTxt").textContent = "Ham Contest Map" + (u && u.current ? " v." + u.current : "");
   const btn = document.getElementById("updCheck");
   if (!u || !u.repo) { btn.style.display = "none"; st.textContent = ""; return; }
   st.className = "msg";
@@ -3790,6 +3941,43 @@ async function checkUpd(force) {
   else if (u.err) st.textContent = T("Controllo non riuscito ({0})", u.err);
   else if (u.checked) st.textContent = T("È la versione più recente");
   else st.textContent = "";
+}
+// ---- v1.2.3: file CTY (prefissi e paesi DXCC) ----
+async function ctyShow() {
+  let c = null; try { c = await (await fetch("/api/cty", { cache: "no-store" })).json(); } catch (e) {}
+  const el = document.getElementById("ctyTxt"); if (!el || !c) return;
+  const ao = document.getElementById("ctyAutoOn"), as = document.getElementById("ctyAutoSt");
+  ao.checked = c.auto !== false;
+  const dt = ms => new Date(ms).toLocaleString(LANG === "it" ? "it-IT" : undefined, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  let t = "";
+  if (c.lastCheck) t = T("Ultimo controllo: {0}", dt(c.lastCheck)) + (c.lastResult === "newer" ? " · " + T("installata una versione nuova") : c.lastResult === "same" ? " · " + T("già aggiornato") : "");
+  if (c.lastResult && c.lastResult !== "newer" && c.lastResult !== "same" && c.lastTry) t += (t ? " · " : "") + T("ultimo tentativo non riuscito ({0}): riprovo più tardi", dt(c.lastTry));
+  if (c.auto !== false) t += (t ? " · " : "") + (c.nextCheck ? T("prossimo controllo: {0}", dt(c.nextCheck)) : T("primo controllo tra poco"));
+  as.textContent = t;
+  el.textContent = c.source === "file"
+    ? T("Versione {0} · {1} prefissi", c.version || "?", (c.prefixes || 0).toLocaleString())
+    : T("Versione inclusa nel programma · {0} prefissi", (c.prefixes || 0).toLocaleString());
+}
+async function ctyDo(body) {
+  const st = document.getElementById("ctySt"); st.className = "msg"; st.textContent = T("Aggiornamento…");
+  ["ctyUpd", "ctyFileB"].forEach(i => document.getElementById(i).disabled = true);
+  try {
+    const r = await fetch("/api/cty" + (body ? "?upload=1" : ""), { method: "POST", body: body || undefined });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.status);
+    const src = { web: "country-files.com", n1mm: "N1MM+", file: T("file scelto") }[d.from] || d.from;
+    if (d.newer === false) st.textContent = T("Il file in uso ({0}) è già il più recente.", d.previous);
+    else { st.classList.add("ok"); st.textContent = T("Aggiornato da {0}: versione {1}.", src, d.version || "?"); }
+    ctyShow(); pollSpots();
+  } catch (e) { st.classList.add("ko"); st.textContent = T("Aggiornamento non riuscito: {0}", e.message || e); }
+  ["ctyUpd", "ctyFileB"].forEach(i => document.getElementById(i).disabled = false);
+}
+function initCty() {
+  document.getElementById("ctyUpd").onclick = () => ctyDo(null);
+  document.getElementById("ctyAutoOn").onchange = async e => { try { await fetch("/api/cty?auto=" + (e.target.checked ? 1 : 0), { method: "POST" }); } catch (x) {} ctyShow(); };
+  document.getElementById("ctyFileB").onclick = () => document.getElementById("ctyFile").click();
+  document.getElementById("ctyFile").onchange = async e => { const f = e.target.files[0]; if (f) ctyDo(await f.text()); e.target.value = ""; };
+  ctyShow();
 }
 async function checkEnv() {
   let e = null; try { e = await (await fetch("/api/env")).json(); } catch (x) {}
@@ -3815,6 +4003,12 @@ function initAssist() {
   document.getElementById("wizBack").onclick = () => WIZ.s > 1 && wizGo(WIZ.s - 1);
   document.getElementById("wizSkip").onclick = wizClose;
   document.getElementById("wizRecheck").onclick = wizCheck;
+  document.getElementById("wizDXRecheck").onclick = wizCheckDX;
+  document.getElementById("wizDXFix").onclick = () => dxAutoConfig("wizDXFixMsg", "wizDXFix", wizCheckDX);
+  document.getElementById("diagDXFix").onclick = () => dxAutoConfig("diagDXFixMsg", "diagDXFix", () => setTimeout(refreshDiagUI, 300));
+  document.querySelectorAll('#wizLogger input').forEach(r => r.onchange = async () => { await chooseLogger(r.value); wizLoggerShow(); });
+  syncLogger();
+  document.getElementById("wizPort2Set").onclick = async () => { await setUdpPort(+document.getElementById("wizPort2").value, document.getElementById("wizPort2Msg")); wizLoggerShow(); };
   document.getElementById("wizDiag").onclick = () => copyDiag(document.getElementById("wizCopied"));
   document.getElementById("wizPortSet").onclick = async () => { if (await setUdpPort(+document.getElementById("wizPort").value, document.getElementById("wizPortMsg"))) wizTest(); };
   document.getElementById("btnWizard").onclick = () => wizOpen(1);
@@ -3825,6 +4019,7 @@ function initAssist() {
   setInterval(refreshDiagUI, 3000);
   document.getElementById("btnGear").addEventListener("click", () => setTimeout(refreshDiagUI, 50));
   checkUpd(false); setTimeout(() => checkUpd(false), 30000);
+  initCty();
 }
 
 /* ---------- classifica online da contestonlinescore.com ---------- */
@@ -4139,9 +4334,132 @@ function initLook2() {
   setPalette(pal, false);
   document.querySelectorAll('#paletteSel input').forEach(r => r.onchange = () => setPalette(r.value, true));
   document.querySelectorAll('#soundSel input').forEach(r => { r.checked = r.value === (soundOn() ? "on" : "off"); r.onchange = () => { try { localStorage.setItem("hcmsound", r.value); } catch (e) {} if (r.value === "on") nmBeep(); }; });
+  document.querySelectorAll('#graySel input').forEach(r => { r.checked = r.value === (grayOn() ? "on" : "off"); r.onchange = () => { try { localStorage.setItem("hcmgray", r.value); } catch (e) {} drawGray(); }; });
+  setInterval(drawGray, 60000);
+  document.getElementById("zShot").onclick = () => exportMap();
   document.querySelectorAll('.presets button').forEach(b => b.onclick = () => applyPreset(b.dataset.preset));
   // il browser permette l'audio solo dopo un clic: lo prepara al primo clic
   document.addEventListener("pointerdown", () => { try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); AUDIO.resume(); } catch (e) {} }, { once: true });
+}
+
+// ---------- v1.2.3: grayline (notte e linea grigia) sulle mappe del mondo ----------
+// Le mappe del mondo (DXCC, zone CQ e ITU) usano la proiezione di Miller di tools/build_world.py:
+// x = ((lon + 180) * SC + 40) / 4, y = ((yMiller(lat) - yMiller(84)) * SC + 40) / 4, SC = 2400 / 360.
+const WORLDMAPS = new Set(["dxcc", "cqz", "ituz"]);
+const MSC = 2400 / 360, RAD = Math.PI / 180;
+function grayOn() { try { return localStorage.getItem("hcmgray") === "on"; } catch (e) { return false; } }
+function millerY(lat) { lat = Math.max(-84, Math.min(84, lat)); return -1.25 / RAD * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * RAD)); }
+const MY0 = millerY(84);
+function w2s(lon, lat) { return [((lon + 180) * MSC + 40) / 4, ((millerY(lat) - MY0) * MSC + 40) / 4]; }
+function s2lat(y) { const Y = -((y * 4 - 40) / MSC + MY0); return (Math.atan(Math.exp(Y / 1.25 * RAD)) - Math.PI / 4) / 0.4 / RAD; }
+function s2lon(x) { return (x * 4 - 40) / MSC - 180; }
+// punto subsolare (declinazione e longitudine) con le formule approssimate dell'Almanacco (errore < 0,1°)
+function sunPos(t) {
+  const d = t / 86400000 - 10957.5, g = (357.529 + 0.98560028 * d) * RAD, q = 280.459 + 0.98564736 * d;
+  const L = (q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * RAD, e = (23.439 - 0.00000036 * d) * RAD;
+  const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) / RAD, dec = Math.asin(Math.sin(e) * Math.sin(L)) / RAD;
+  const eqt = (((q - ra) % 360) + 540) % 360 - 180;                     // equazione del tempo, in gradi
+  const utc = ((t % 86400000) + 86400000) % 86400000 / 3600000;
+  return { dec, lon: ((-15 * (utc - 12) - eqt) % 360 + 540) % 360 - 180 };
+}
+function drawGray() {
+  const g = document.getElementById("grayG"); if (!g) return;
+  g.innerHTML = "";
+  if (!grayOn() || !WORLDMAPS.has(MAPID)) return;
+  const sp = sunPos(Date.now()), sd = Math.sin(sp.dec * RAD), cd = Math.cos(sp.dec * RAD);
+  // notte: immagine sfumata (crepuscolo fino a -12° di altezza del sole)
+  const [X0, Y0] = w2s(-180, 84), [X1, Y1] = w2s(180, -84), k = 1.5;   // solo l'area della mappa (±180°, ±84°)
+  const W = Math.round((X1 - X0) * k), H = Math.round((Y1 - Y0) * k);
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const cx = cv.getContext("2d"), im = cx.createImageData(W, H), px = im.data;
+  const cosH = new Float32Array(W);
+  for (let i = 0; i < W; i++) cosH[i] = Math.cos((s2lon(X0 + (i + .5) / k) - sp.lon) * RAD);
+  for (let j = 0; j < H; j++) {
+    const la = s2lat(Y0 + (j + .5) / k) * RAD, a = Math.sin(la) * sd, b = Math.cos(la) * cd;
+    for (let i = 0; i < W; i++) {
+      const h = Math.asin(Math.max(-1, Math.min(1, a + b * cosH[i]))) / RAD;   // altezza del sole
+      const n = Math.max(0, Math.min(1, (0.8 - h) / 12.8)), m = 1 - n;   // 0 = giorno (velo chiaro), 1 = notte (velo scuro)
+      const o = (j * W + i) * 4; px[o] = 255 * m; px[o + 1] = 238 * m; px[o + 2] = 180 * m + 6 * n; px[o + 3] = Math.round(18 * m + 115 * n);
+    }
+  }
+  cx.putImageData(im, 0, 0);
+  const img = document.createElementNS(NS, "image");
+  img.setAttribute("href", cv.toDataURL("image/png"));
+  img.setAttribute("x", X0); img.setAttribute("y", Y0); img.setAttribute("width", X1 - X0); img.setAttribute("height", Y1 - Y0);
+  img.setAttribute("preserveAspectRatio", "none"); img.setAttribute("class", "grayimg");
+  g.appendChild(img);
+  // linea grigia: il terminatore (sole all'orizzonte)
+  const dec = Math.abs(sp.dec) < 0.05 ? (sp.dec < 0 ? -0.05 : 0.05) : sp.dec, td = Math.tan(dec * RAD), pts = [];
+  for (let lon = -180; lon <= 180; lon += 1) pts.push(w2s(lon, Math.atan(-Math.cos((lon - sp.lon) * RAD) / td) / RAD).map(v => v.toFixed(1)).join(","));
+  for (const c of ["grayglow", "grayline"]) {
+    const p = document.createElementNS(NS, "polyline"); p.setAttribute("points", pts.join(" ")); p.setAttribute("class", c); g.appendChild(p);
+  }
+  const ss = w2s(sp.lon, sp.dec), sun = document.createElementNS(NS, "circle");   // punto subsolare
+  sun.setAttribute("cx", ss[0].toFixed(1)); sun.setAttribute("cy", ss[1].toFixed(1)); sun.setAttribute("r", 3.2); sun.setAttribute("class", "graysun");
+  const tt = document.createElementNS(NS, "title"); tt.textContent = T("Sole allo zenit"); sun.appendChild(tt); g.appendChild(sun);
+}
+
+// ---------- v1.2.3: salva la mappa come immagine (da condividere a fine contest) ----------
+let SHOTCNT = { done: 0, tot: 0, qsos: 0 };
+const SHOTPROPS = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-opacity", "stroke-dasharray", "stroke-linejoin", "stroke-linecap",
+  "opacity", "display", "visibility", "font-family", "font-size", "font-weight", "paint-order", "text-anchor", "dominant-baseline", "stop-color", "stop-opacity", "vector-effect"];
+function shotSvg(w, h) {
+  const cl = svg.cloneNode(true);
+  const a = [svg, ...svg.querySelectorAll("*")], b = [cl, ...cl.querySelectorAll("*")];
+  for (let i = 0; i < a.length; i++) {
+    if (a[i].tagName === "title") continue;
+    const cs = getComputedStyle(a[i]);
+    b[i].setAttribute("style", SHOTPROPS.map(p => `${p}:${cs.getPropertyValue(p)}`).join(";"));
+    b[i].removeAttribute("class");
+  }
+  cl.querySelectorAll("title").forEach(t => t.remove());
+  cl.setAttribute("xmlns", NS); cl.setAttribute("width", w); cl.setAttribute("height", h);
+  cl.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); cl.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  return new XMLSerializer().serializeToString(cl);
+}
+function shotFit(cx, s, max, font) {   // riduce il carattere finché il testo sta nella larghezza
+  let f = font.size; do { cx.font = `${font.w} ${f}px ${font.fam}`; f -= 1; } while (cx.measureText(s).width > max && f > 10); return s;
+}
+async function exportMap() {
+  const btn = document.getElementById("zShot"); btn.disabled = true;
+  try {
+    try { await document.fonts.ready; } catch (e) {}
+    const W = 1600, pad = 40, mw = W - 2 * pad;
+    let mh = Math.round(mw * vb.h / vb.w), iw = mw;
+    if (mh > 1500) { mh = 1500; iw = Math.round(mh * vb.w / vb.h); }   // mappe alte (Italia): più stretta, non tagliata
+    mh = Math.max(480, mh); const ix = pad + Math.round((mw - iw) / 2);
+    const head = 150, foot = 170, H = head + mh + foot;
+    const url = URL.createObjectURL(new Blob([shotSvg(iw, mh)], { type: "image/svg+xml" }));
+    const img = new Image(); await new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; img.src = url; });
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
+    const css = getComputedStyle(document.body), v = n => css.getPropertyValue(n).trim();
+    const bg = v("--bg") || "#0b1222", txt = v("--text") || "#e8ecf4", mut = v("--muted") || "#9fb0cc", acc = "#ffd400";
+    cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
+    // intestazione: programma, contest, nominativo e data
+    cx.textBaseline = "alphabetic"; cx.fillStyle = acc; cx.font = "26px Audiowide, Inter, sans-serif"; cx.fillText("HAM CONTEST MAP", pad, 52);
+    cx.fillStyle = txt; cx.fillText(shotFit(cx, document.getElementById("mapTitle").textContent || PROF.title, mw, { w: 800, size: 46, fam: "Inter, Arial, sans-serif" }), pad, 108);
+    const call = homeCall(), when = new Date().toISOString().slice(0, 10);
+    cx.font = "600 24px Inter, Arial, sans-serif"; cx.fillStyle = mut; cx.textAlign = "right";
+    cx.fillText([call, when].filter(Boolean).join(" · "), W - pad, 52); cx.textAlign = "left";
+    // mappa con bordo arrotondato
+    const r = 18, y0 = head;
+    cx.save(); cx.beginPath(); cx.roundRect(ix, y0, iw, mh, r); cx.clip(); cx.drawImage(img, ix, y0, iw, mh); cx.restore();
+    cx.strokeStyle = "rgba(255,212,0,.55)"; cx.lineWidth = 2; cx.beginPath(); cx.roundRect(ix, y0, iw, mh, r); cx.stroke();
+    URL.revokeObjectURL(url);
+    // risultato: "Ho collegato 98/110 province"
+    const yb = y0 + mh + 78, pc = SHOTCNT.tot ? Math.round(SHOTCNT.done * 100 / SHOTCNT.tot) : 0;
+    cx.fillStyle = txt; cx.fillText(shotFit(cx, T("Ho collegato {0}/{1} {2}", SHOTCNT.done, SHOTCNT.tot, U()), mw * 0.72, { w: 800, size: 48, fam: "Inter, Arial, sans-serif" }), pad, yb);
+    cx.font = "700 30px Inter, Arial, sans-serif"; cx.fillStyle = acc; cx.textAlign = "right"; cx.fillText(pc + "% · " + SHOTCNT.qsos + " QSO", W - pad, yb); cx.textAlign = "left";
+    cx.fillStyle = "rgba(255,255,255,.12)"; cx.fillRect(pad, yb + 22, mw, 10);
+    cx.fillStyle = acc; cx.fillRect(pad, yb + 22, Math.round(mw * pc / 100), 10);
+    cx.font = "22px 'Share Tech Mono', Consolas, monospace"; cx.fillStyle = mut;
+    cx.fillText("github.com/iu3bty/HamContestMap", pad, H - 30); cx.textAlign = "right"; cx.fillText("73 de IU3BTY", W - pad, H - 30); cx.textAlign = "left";
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = `HamContestMap_${(PROF.id || "map")}_${(call || "map").replace(/[^A-Za-z0-9]/g, "-")}_${when}.png`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (e) { alert(T("Immagine non riuscita: {0}", e && e.message || e)); }
+  btn.disabled = false;
 }
 
 // ---------- Ultimi QSO: larghezza delle colonne trascinando i bordi invisibili ----------
@@ -4223,7 +4541,7 @@ function setSkin(s) {
     let head = $("clhead");
     if (!head) {
       head = document.createElement("div"); head.id = "clhead"; head.className = "head";
-      head.innerHTML = '<div class="hrow"><h1>Ham Contest Map <small>v1.2.2 by IU3BTY</small></h1></div><div class="hbtn"></div>';
+      head.innerHTML = '<div class="hrow"><h1>Ham Contest Map <small>v1.2.3 by IU3BTY</small></h1></div><div class="hbtn"></div>';
     }
     const panel = $("panel");
     panel.insertBefore(head, panel.firstChild);
@@ -4252,14 +4570,26 @@ function setTheme(dark) {
 function curDb() {
   return document.getElementById("dbPath").value.trim() || document.getElementById("selDb").value;
 }
+// v1.2.3: il pulsante e la finestra seguono il programma di log scelto (N1MM+ oppure DXLog.net)
+function mergeLabels() {
+  const dx = loggerId() === "dxlog", b = document.getElementById("btnMerge");
+  if (b) b.title = dx ? T("Riprendi i QSO dal log di DXLog.net") : T("Riprendi i QSO dal log di N1MM+");
+  document.getElementById("mergeTitle").textContent = T("Riprendi Log da {0}", loggerName());
+  document.getElementById("mergeDbLbl").textContent = dx ? T("Log di DXLog.net") : T("Database N1MM+");
+  document.getElementById("mergePathLbl").textContent = dx ? T("oppure percorso del file .dxn") : T("oppure percorso del file .s3db");
+  document.getElementById("dbPath").placeholder = dx ? "C:\\Users\\...\\Documents\\contest.dxn" : "C:\\Users\\...\\N1MM Logger+\\Databases\\ham.s3db";
+}
 async function openMerge() {
+  const dx = loggerId() === "dxlog";
+  mergeLabels();
   document.getElementById("dlg").style.display = "flex";
   document.getElementById("mergeFor").textContent = "→ " + FULL(PROF);
-  const msg = document.getElementById("dlgMsg"); msg.textContent = T("Cerco i database di N1MM+…");
-  const d = await (await fetch("/api/n1mm/dbs")).json();
+  const msg = document.getElementById("dlgMsg"); msg.textContent = dx ? T("Cerco i log di DXLog.net…") : T("Cerco i database di N1MM+…");
+  const d = await (await fetch("/api/n1mm/dbs" + (dx ? "?logger=dxlog" : ""))).json();
   const sel = document.getElementById("selDb"); sel.innerHTML = "";
-  for (const f of d.dbs) { const o = document.createElement("option"); o.value = f.path; o.textContent = `${f.inUse ? "★ " : ""}${f.name}  (${T("modificato")} ${f.mod})${f.inUse ? "  — " + T("in uso da N1MM+") : ""}`; o.title = f.path; sel.appendChild(o); }
-  if (!d.dbs.length) { msg.textContent = T("Nessun database di N1MM+ trovato: scrivi il percorso del file .s3db."); document.getElementById("selContest").innerHTML = ""; return; }
+  const inUse = dx ? T("ultimo aperto in DXLog.net") : T("in uso da N1MM+");
+  for (const f of d.dbs) { const o = document.createElement("option"); o.value = f.path; o.textContent = `${f.inUse ? "★ " : ""}${f.name}  (${T("modificato")} ${f.mod})${f.inUse ? "  — " + inUse : ""}`; o.title = f.path; sel.appendChild(o); }
+  if (!d.dbs.length) { msg.textContent = dx ? T("Nessun log di DXLog.net trovato: scrivi il percorso del file .dxn.") : T("Nessun database di N1MM+ trovato: scrivi il percorso del file .s3db."); document.getElementById("dbPathShow").textContent = ""; document.getElementById("selContest").innerHTML = ""; return; }
   document.getElementById("dbPathShow").textContent = d.dbs[0].path;
   loadContests();
 }
@@ -4270,7 +4600,7 @@ async function loadContests() {
   const r = await fetch("/api/n1mm/contests?db=" + encodeURIComponent(db)); const d = await r.json();
   if (!r.ok) { msg.textContent = T("Errore: ") + d.error; return; }
   for (const c of d.contests) { const o = document.createElement("option"); o.value = c.nr; o.textContent = `${c.name}${c.start ? "  · " + c.start.slice(0, 10) : ""}  · ${c.count} QSO`; sel.appendChild(o); }
-  const o = document.createElement("option"); o.value = ""; o.textContent = T("Tutti i contest del database"); sel.appendChild(o);
+  if (!/\.dxn$/i.test(db)) { const o = document.createElement("option"); o.value = ""; o.textContent = T("Tutti i contest del database"); sel.appendChild(o); }   // un file .dxn contiene un solo contest
   msg.textContent = d.contests.length ? T("Scegli il contest e premi Unisci.") : T("Il database non contiene QSO.");
 }
 async function doMerge() {
