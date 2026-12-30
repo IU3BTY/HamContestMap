@@ -1,6 +1,6 @@
 ## Ham Contest Map v1.2.4 by IU3BTY
 
-Live contest multiplier map for **N1MM Logger+** (Windows).
+Live contest multiplier map for **N1MM Logger+ & DXLog.net** (Windows).
 
 ### New in v1.2.4
 - **21 new contests (127 in all): WW Digi, ARRL International Digital, Stew Perry, CQ WW VHF, ARRL VHF January / June / September, IARU Region 1 VHF/UHF, CQ WPX CW / SSB / RTTY, All Asian CW / SSB, CQ-M, KCJ, DARC 10 m, DARC Xmas, ARRL Field Day, Winter Field Day, WAPC (China) and LABRE DX (Brazil)**, each checked against its official rules (bands, modes, how multipliers count, DX or local station).
@@ -68,11 +68,11 @@ Live contest multiplier map for **N1MM Logger+** (Windows).
 ### Install in 3 steps
 1. Download **HamContestMap_v1.2.4.zip** below and **extract it** into a folder (e.g. `Documents\HamContestMap`). Do not start the program from inside the zip: QSOs and settings would be lost.
 2. Start **HamContestMap.exe**.
-3. Follow the **setup wizard**: language, N1MM+ check (with a one-click *Set up N1MM+ for me*, N1MM+ must be closed) and UDP test.
+3. Follow the **setup wizard**: language, logger (N1MM+ or DXLog.net) with a one-click *Set up N1MM+ for me* / *Set up DXLog.net for me* (the logger must be closed), and UDP test.
 
 ### Windows warnings (normal for free, unsigned programs)
 - **SmartScreen** «Windows protected your PC»: click **More info → Run anyway**.
-- **Firewall** prompt at first start: choose **Allow** on private networks (needed only if N1MM+ runs on another PC).
+- **Firewall** prompt at first start: choose **Allow** on private networks (needed only if the logger runs on another PC).
 - Antivirus: the exe is built by GitHub from the public source code (see *Verify*); you can also check it on virustotal.com.
 
 ### Verify the download
@@ -80,11 +80,13 @@ Live contest multiplier map for **N1MM Logger+** (Windows).
 With the GitHub CLI: `gh attestation verify HamContestMap.exe --repo iu3bty/HamContestMap`.
 
 ### Problems?
-Settings ⚙ → N1MM+ → **Copy diagnostics** and paste it in a new *Issue* here on GitHub.
+Settings ⚙ → Logger → **Copy diagnostics** and paste it in a new *Issue* here on GitHub.
 
 Languages: Italian, English; first drafts (corrections welcome) of Spanish, Portuguese, French, German, Japanese, Russian, Greek (new in v1.2.4).
 
 ---
+
+Mappa dei moltiplicatori dei contest in tempo reale per **N1MM Logger+ e DXLog.net** (Windows).
 
 ### Novità della v1.2.4
 - **21 contest nuovi (127 in tutto): WW Digi, ARRL International Digital, Stew Perry, CQ WW VHF, ARRL VHF gennaio / giugno / settembre, IARU Regione 1 VHF/UHF, CQ WPX CW / SSB / RTTY, All Asian CW / SSB, CQ-M, KCJ, DARC 10 m, DARC Xmas, ARRL Field Day, Winter Field Day, WAPC (Cina) e LABRE DX (Brasile)**, ognuno controllato sul suo regolamento ufficiale (bande, modi, come contano i moltiplicatori, stazione DX o locale).
@@ -149,7 +151,7 @@ Languages: Italian, English; first drafts (corrections welcome) of Spanish, Port
 ### Installazione in 3 passi
 1. Scarica **HamContestMap_v1.2.4.zip** qui sotto ed **estrailo** in una cartella (es. `Documenti\HamContestMap`). Non avviare il programma dall'interno dello zip: QSO e impostazioni andrebbero persi.
 2. Avvia **HamContestMap.exe**.
-3. Segui la **configurazione guidata**: lingua, controllo di N1MM+ (con *Configura N1MM+ per me*, a N1MM+ chiuso) e test UDP.
+3. Segui la **configurazione guidata**: lingua, logger (N1MM+ o DXLog.net) con *Configura N1MM+ per me* / *Configura DXLog.net per me* (a logger chiuso) e test UDP.
 
-Avviso SmartScreen «Windows ha protetto il PC»: **Ulteriori informazioni → Esegui comunque**. Firewall: **Consenti** sulle reti private (serve solo se N1MM+ è su un altro PC).
-Problemi? ⚙ → N1MM+ → **Copia diagnostica** e incollala in una nuova *Issue*.
+Avviso SmartScreen «Windows ha protetto il PC»: **Ulteriori informazioni → Esegui comunque**. Firewall: **Consenti** sulle reti private (serve solo se il logger è su un altro PC).
+Problemi? ⚙ → Logger → **Copia diagnostica** e incollala in una nuova *Issue*.
