@@ -1,4 +1,4 @@
-Ham Contest Map v1.2.3 by IU3BTY
+Ham Contest Map v1.2.4 by IU3BTY
 Real-time map of the geographic multipliers of HF contests, linked to N1MM Logger+.
 (Italian guide: LEGGIMI.txt)
 
@@ -20,6 +20,76 @@ N1MM+ SETTINGS (once; the Guided setup checks them for you)
     separated by a space)
   - then in N1MM+ Config tick "Enable Call History Lookup".
 
+NEW IN v1.2.4
+- Fixed: changing contest switches the Propagation table to that contest's
+  bands at once (WARC, 6 m and 2 m too); Prop Msg also works on the DXCC
+  countries and Zones tabs and in WPX contests.
+- The "Mults Advisor" box is now the "Advisor Window"; its switches are
+  "Qsy Mults" and "Rare Mults", and the new "Prop Msg" switch turns the
+  propagation messages in the box on or off (on at first; your choice is
+  kept at the next start).
+- 21 new contests (127 in all), each checked against its official rules
+  (bands, modes, multipliers, DX or local station):
+    grid locator: WW Digi, ARRL International Digital, Stew Perry,
+      CQ WW VHF, ARRL VHF January / June / September, IARU Region 1
+      VHF/UHF;
+    WPX prefixes: CQ WPX CW / SSB / RTTY, All Asian CW / SSB;
+    countries: CQ-M;
+    others: KCJ (JA prefectures), DARC 10 m and DARC Xmas (DOKs),
+      ARRL Field Day and Winter Field Day (ARRL/RAC sections), WAPC
+      (34 Chinese provinces + DXCC), LABRE DX (27 Brazilian states +
+      DXCC + HQ).
+- Locator maps: WW Digi, ARRL Digital and Stew Perry use a world map of
+  the 324 grid fields. VHF contests use a map of the grid squares around
+  your QTH (25 x 19 squares centred on your locator, Settings -> Mults
+  Advisor), with borders and coasts; squares further away still count.
+  Nearest missing squares first; distance in km in the tooltip.
+- WPX prefixes from the call as in the rules (PA/N8BJQ -> PA0,
+  K1ABC/4 -> K4, /P /M /QRP ignored). New call-area world map: the area
+  of the prefix digit lights up (IT9 -> I9 Sicily, K1ABC/4 -> W4; areas
+  in 50 countries from the official plans, other countries whole); spots of new prefixes light
+  up their area. All Asian: outside Asia only Asian prefixes count, Asian
+  stations count DXCC countries (role from your call, automatic).
+- VHF/UHF bands (6 m ... 3 cm) and FM / DIGI modes: with UDP on and the
+  contest recognised, the Logger category (2M FM, 6M FT8, 432 CW...)
+  shows only that band and mode.
+- WARC bands on the generic DXCC map.
+- Propagation box: openings by band and continent counted from the RBN /
+  cluster spots sent by the Logger (N1MM+ or DXLog.net). Each DX station
+  counts once per band in the last 15 minutes: green = open (5+
+  stations), yellow = marginal, empty = no spots. By default only
+  spotters on your continent count (what can be heard where you are).
+  The ▶ row is your radio band; click a cell to light up on the map the
+  zones/countries heard on that band. SFI, Kp and A index from NOAA every
+  30 minutes and your next sunrise/sunset from your locator. The ON/OFF
+  switch in the title shrinks the box to one line and stops everything
+  (no counting, no Internet). Settings -> Propagation: NOAA, counting
+  window, threshold, spotters (my continent / all). An empty cell does
+  not always mean a closed band: maybe nobody transmits from there.
+  Also: trend arrow (last 15 min vs the 15 before), average RBN signal in
+  dB, 2-3 hour history per band, openings towards missing multipliers in
+  the Advisor Window, a click on a cell filters the missing spots (chip
+  with X to remove it) and an optional opening alert (off by default).
+  With the filter on, the missing spots list uses the contest's per-band
+  rule, like the Advisor and the alert: it shows the spots of that band
+  and continent that you still need on that band.
+  Lower «open» threshold on 160 and 80 m (2 stations by default, 5 on
+  the other bands). With the «Colour-blind» colours the box uses blue for
+  «open» and orange for «marginal», like the map. Hidden with the right
+  click (or «Map only») the box stops: no counting and no NOAA. In
+  Settings -> Propagation on/off, NOAA, window and thresholds stay in
+  view; the rest is under «Advanced».
+  «SSB contest: lower thresholds» (on by default): applies only when the
+  contest category is SSB (or the contest is SSB only). There are no RBN
+  skimmers on phone and spots come only from the cluster: the thresholds
+  drop (5 -> 3, on 160 and 80 m 2 -> 1) and the box shows «SSB: cluster
+  spots only, no dB». With CW, RTTY or MIXED it does nothing.
+- New world-map logo. Box controls (⠿ − +) appear only when the mouse is
+  over the box (always visible on phones). Uniform titles.
+- Always on top: Settings -> General -> "Always on top" keeps the window
+  above the others, Logger included.
+- Greek interface too (first draft to be reviewed).
+
 NEW IN v1.2.3
 - Grayline: Settings -> General -> "Grayline day/night" shows night and
   the grey line (sunrise/sunset) on the world maps (DXCC countries, CQ
@@ -36,8 +106,8 @@ NEW IN v1.2.3
   broadcast to 127.0.0.1:12060; Options -> Broadcast: QSOs, Use N1MM
   QSO format, Radio information; Options -> DX Cluster: Send spots to
   SmartSDR; Options -> Enable Network.
-- "Resume Log from DXLog.net": with DXLog.net chosen as logger,
-  "Resume Log" reads the DXLog.net log (.dxn file) and finds it by
+- "Resume log from DXLog.net": with DXLog.net chosen as logger,
+  "Resume log" reads the DXLog.net log (.dxn file) and finds it by
   itself: the last logs opened in DXLog.net first, then the .dxn files
   in Documents. QSOs already on the map are not doubled.
   If DXLog.net does not send the received exchange (e.g. the county in
@@ -77,7 +147,7 @@ NEW IN v1.2.2
   50° sectors centred on the value, e.g. 50° = 25°-75°; "0° or 350°" =
   325°-25°), worked out from
   the call prefix (CTY file) and your position: your QTH locator (asked
-  in the setup wizard, step 1, or Settings -> Mults Advisor; it is saved) or the country of your call (N1MM+ or the
+  in the setup wizard, step 1, or Settings -> Advisor Window; it is saved) or the country of your call (N1MM+ or the
   logged QSOs). Shown only in the DXCC countries and zones tabs and in world
   contests, not for subdivisions.
 
@@ -99,7 +169,7 @@ NEW IN v1.2.1
   QSOs saved under the old entries move to the new ones by themselves.
 - Continent buttons WW · EU · AS · AF · NA · SA · OC: zoom to the
   continent; "Mults" and the missing list show only that continent.
-- Qsy advisor: after a QSO with a foreign station the "DXCC country"
+- Qsy Mults: after a QSO with a foreign station the "DXCC country"
   pop-up shows the missing bands (or modes) even in the Subdivisions view.
 - Missing DXCC country spots; the 25 most wanted (GDXF 2025) are marked
   as rare (rare list kept apart from the subdivisions one).

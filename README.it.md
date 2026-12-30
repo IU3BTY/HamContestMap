@@ -8,7 +8,7 @@ by **IU3BTY** — Valerio Spagnolo
 ![Ham Contest Map – tema scuro](docs/screenshot-dark.png)
 
 Evoluzione di *Contest 40-80 Map v1.0*: stesso funzionamento, ora per più contest e con una grafica nuova
-(barra in alto con il rilevamento automatico, mappa a scheda con legenda, Aiutante Moltiplicatori, impostazioni a schede, tema scuro o chiaro).
+(barra in alto con il rilevamento automatico, mappa a scheda con legenda, Advisor Window, impostazioni a schede, tema scuro o chiaro).
 Ogni QSO registrato in N1MM+ colora di giallo la suddivisione collegata (provincia, voivodato, cantone,
 dipartimento…). Il contest e il tuo ruolo (stazione **DX** o **locale**) vengono riconosciuti da soli,
 e la mappa segue il regolamento: cosa conta, per chi, per banda o anche per modo.
@@ -25,8 +25,8 @@ e la mappa segue il regolamento: cosa conta, per chi, per banda o anche per modo
 
 | | |
 |---|---|
-| ![Spot mancanti con filtri per continente e azimut, spot "Da verificare"](docs/img/spots.png) | ![Aiutante Qsy: bande e modi che mancano per quel moltiplicatore](docs/img/qsy-advisor.png) |
-| **Spot dei moltiplicatori mancanti**: filtri per continente e azimut, stazioni "Da verificare" non in call history | **Aiutante Qsy**: dopo ogni QSO, le bande/modi dove quel moltiplicatore manca ancora |
+| ![Spot mancanti con filtri per continente e azimut, spot "Da verificare"](docs/img/spots.png) | ![Qsy Mults: bande e modi che mancano per quel moltiplicatore](docs/img/qsy-advisor.png) |
+| **Spot dei moltiplicatori mancanti**: filtri per continente e azimut, stazioni "Da verificare" non in call history | **Qsy Mults** (Advisor Window): dopo ogni QSO, le bande/modi dove quel moltiplicatore manca ancora |
 | ![Contest RDA: 2784 distretti russi](docs/img/rda-districts.png) | ![Ultimi QSO con il tipo di nuovo moltiplicatore](docs/img/last-qsos.png) |
 | **Contest RDA**: 2784 distretti russi | **Ultimi QSO**: NEW AREA, NEW ITU + DXCC… |
 | ![Mappa salvata come immagine da condividere](docs/img/share-image.png) | ![Mappa del mondo con la linea grigia](docs/img/world-grayline.png) |
@@ -90,6 +90,20 @@ e la mappa segue il regolamento: cosa conta, per chi, per banda o anche per modo
 | SP DX RTTY (v1.2) | SPDXRTTY | 16 voivodati PL | per banda | per banda |
 | CQ WW CW / SSB | CQWWCW / CQWWSSB | due schede: 40 zone CQ, paesi DXCC (340 entità) | per banda | per banda |
 | DXCC, qualsiasi contest (v1.2) | scelta a mano | 340 entità DXCC | per banda | per banda |
+| WW Digi (v1.2.4) | WWDIGI | 324 campi di locator (mondo) | campi per banda | campi per banda |
+| ARRL International Digital (v1.2.4) | ARRLIDC | campi di locator | — (punti per distanza) | — |
+| Stew Perry (v1.2.4) | STEWPERRY | campi di locator | — (punti per distanza) | — |
+| CQ WW VHF (v1.2.4) | CQWWVHF | quadrati attorno al tuo QTH | quadrati per banda | quadrati per banda |
+| ARRL VHF gen / giu / set (v1.2.4) | ARRLVHFJAN / JUN / SEP | quadrati attorno al tuo QTH | quadrati per banda | quadrati per banda |
+| IARU R1 VHF/UHF (v1.2.4) | VHFREG1 | quadrati attorno al tuo QTH | — (1 punto per km) | — |
+| CQ WPX CW / SSB / RTTY (v1.2.4) | CQ-WPX-CW / SSB / RTTY | paesi DXCC (prefissi WPX) | prefissi, una volta | prefissi, una volta |
+| All Asian CW / SSB (v1.2.4) | AACW / AASSB | paesi DXCC (prefissi asiatici) | prefissi asiatici per banda | paesi DXCC per banda |
+| CQ-M (v1.2.4) | CQMDX | paesi DXCC | per banda | per banda |
+| KCJ (v1.2.4) | KCJ | 47 prefetture JA | per banda | per banda |
+| DARC 10 m / DARC Xmas (v1.2.4) | DARC10M / XMAS | distretti DARC (DOK) | DOK per modo / per banda | DOK per modo / per banda |
+| ARRL Field Day / Winter Field Day (v1.2.4) | FD / WFD | sezioni ARRL/RAC | — (promemoria) | — |
+| WAPC (v1.2.4) | WAPC | 34 province cinesi + DXCC | per banda | per banda |
+| LABRE DX (v1.2.4) | LABRE_DX | 27 stati brasiliani + DXCC + HQ | per banda | per banda |
 | IARU HF Championship (v1.2) | IARU | 90 zone ITU (mondo) | per banda (non per modo) | per banda |
 | 43 QSO Party USA | QSOP_xx (es. QSOP_CA, QSOP_7QP, QSOP_NEWE, QSOP_WV) | contee dello stato (7QP e New England: più stati) | come da regolamento: una volta, per banda, per modo o banda e modo | — |
 
@@ -100,7 +114,11 @@ perché senza contorni pubblici delle loro aree: Hawaii, British Columbia, Ontar
 (55 contee, sigle ufficiali dello sponsor). Le contee del Connecticut sono le 9 «planning region» e restano in elenco
 senza contorno.
 
-Novità v1.2.3: **grayline** (notte e linea grigia sulle mappe del mondo, Impostazioni → Generale), il tasto 📷 per **salvare la mappa come immagine** con "Ho collegato 98/110 province", pronta per i social, l'**aggiornamento del file CTY** (prefissi DXCC) automatico ogni settimana (Impostazioni → File di Supporto) e il **supporto a DXLog.net** (configurazione guidata → Logger, e «Riprendi Log» dal log .dxn di DXLog.net).
+Novità v1.2.4: **21 contest nuovi (127 in tutto): WW Digi, ARRL International Digital, Stew Perry, CQ WW VHF, ARRL VHF gennaio / giugno / settembre, IARU Regione 1 VHF/UHF, CQ WPX CW / SSB / RTTY, All Asian CW / SSB, CQ-M, KCJ, DARC 10 m, DARC Xmas, ARRL Field Day, Winter Field Day, WAPC (Cina) e LABRE DX (Brasile)**; **mappe a locator** (campi del mondo e, per i contest VHF, i quadrati attorno al tuo QTH), **prefissi WPX** ricavati dal nominativo, **bande VHF/UHF** e modi FM / DIGI con categoria automatica da N1MM+ / DXLog.net, mappe di **Cina** (WAPC) e **Brasile** (LABRE DX).
+
+Sempre nella v1.2.4: il **riquadro Propagazione** (aperture per banda e continente dagli spot RBN / cluster del Logger, tendenza, dB, storico, collegamento con l'Aiutante Moltiplicatori, avviso di apertura, SFI/Kp/A da NOAA, interruttore ON/OFF), **sempre in primo piano**, interfaccia in **greco**, l'**Advisor Window** (prima Aiutante Moltiplicatori) con il nuovo interruttore *Prop Msg*, confini più puliti su tutte le mappe e l'icona del programma.
+
+v1.2.3: **grayline** (notte e linea grigia sulle mappe del mondo, Impostazioni → Generale), il tasto 📷 per **salvare la mappa come immagine** con "Ho collegato 98/110 province", pronta per i social, l'**aggiornamento del file CTY** (prefissi DXCC) automatico ogni settimana (Impostazioni → File di Supporto) e il **supporto a DXLog.net** (configurazione guidata → Logger, e «Riprendi log» dal log .dxn di DXLog.net).
 
 Novità v1.2.2: negli spot mancanti la parte **"Da verificare"** (stazioni del paese non presenti nella call history, quindi con zona sconosciuta) e la **call history che impara** (i nominativi collegati per la prima volta vengono aggiunti con la zona ricevuta).
 
@@ -108,7 +126,7 @@ Suddivisioni + paesi DXCC (v1.2.1): nei contest in cui contano sia le suddivisio
 schede, "Suddivisioni" e "Paesi DXCC", ciascuna con il numero di moltiplicatori collegati. La vista Paesi DXCC è la mappa
 mondiale delle 340 entità con i pulsanti continente WW · EU · AS · AF · NA · SA · OC (zoom, conteggio ed elenco dei mancanti
 del solo continente). I paesi che per il regolamento non sono moltiplicatori sono grigi. Dopo un QSO con una stazione straniera
-l'aiutante Qsy indica le bande (o i modi) che mancano per quel paese anche nella vista Suddivisioni.
+l'interruttore Qsy Mults indica le bande (o i modi) che mancano per quel paese anche nella vista Suddivisioni.
 
 | Contest | Paesi DXCC (stazione DX / locale) | Paesi esclusi |
 |---|---|---|
@@ -175,9 +193,9 @@ Tutto quello della v1.0, più:
 
 - **Interfaccia v1.1** – barra in alto con contest, stazione e categoria rilevati, impostazioni ⚙, stato UDP e orologio UTC; mappa in un riquadro con titolo, conteggio moltiplicatori e legenda; nuovo moltiplicatore a log = lampeggio rosso e avviso sulla mappa; suddivisioni rare con bordo tratteggiato; impostazioni a schede (Generale, N1MM+, Aiutante Moltiplicatori, Call History, Importa QSO, Info con i suggerimenti). Tema scuro blu notte o chiaro. In Impostazioni → Generale si può scegliere la skin **Classica** (la grafica della versione 1.1 originale, con tutte le funzioni nuove); la scelta resta salvata alla riapertura.
 - **Contest Auto** – il riquadro *Contest* legge il contest aperto in N1MM+ e carica mappa, bande e modi giusti (contest, stazione e categoria rilevati sono anche nella barra in alto). Si può anche scegliere a mano.
-- **Stazione Auto** – con il contest Auto, dal tuo nominativo (`mycall`) capisce se sei stazione DX o locale; se scegli il contest a mano scegli anche *Stazione DX* o *Stazione Locale*.
+- **Stazione Auto** – con il contest Auto, dal tuo nominativo (`mycall`) capisce se sei stazione DX o locale; se scegli il contest a mano scegli anche *Stazione DX* o *Stazione locale*.
 - **Regola del regolamento** – il suggeritore propone solo le bande (o bande + modi) in cui la suddivisione conta ancora per quel contest e per il tuo ruolo.
-- **Aiutante Moltiplicatori** – due interruttori nel titolo del riquadro: *Qsy* (dopo ogni QSO un pop-up con le bande/modi in cui quel moltiplicatore ti manca ancora, per chiedere il QSY) e *Rare* (avviso e lampeggio sulla mappa quando un moltiplicatore raro mancante è in spot); gialli quando sono accesi.
+- **Advisor Window** (prima Aiutante Moltiplicatori) – tre interruttori nel titolo del riquadro: *Prop Msg* (messaggi di propagazione: banda aperta verso moltiplicatori che ti mancano), *Qsy Mults* (dopo ogni QSO un pop-up con le bande/modi in cui quel moltiplicatore ti manca ancora, per chiedere il QSY) e *Rare Mults* (avviso e lampeggio sulla mappa quando un moltiplicatore raro mancante è in spot); gialli quando sono accesi.
 - **Regola cambio banda** – per le categorie che la prevedono (es. multi-single HA DX: 10 minuti dal primo QSO sulla nuova banda) gli spot su altre bande mostrano 🔒 e i minuti che mancano.
 - **Rare predefinite** – per ogni contest un elenco di moltiplicatori rari ricavato dai Call History N1MM+ 2026 (meno nominativi noti = più rara), usato dal suggeritore fin dal primo avvio.
 - **Rarità** – per ogni suddivisione un punteggio 0–100 calcolato da quanti nominativi noti ha nella call history (pochi nominativi = rara). *Rare: Auto* usa questa statistica; *Rare: Elenco* usa la tua lista (per l'Italia resta quella della v1.0).
@@ -186,7 +204,7 @@ Tutto quello della v1.0, più:
   Labrador «LB» in ARRL DX e CQ 160, isole JD1 in JIDX, comuni di Azzorre e Madeira nel Portugal Day).
 - **Classifica online** – riquadro con i primi 10 (posizione, nominativo, punti, QSO, moltiplicatori) dalla classifica in tempo reale di [contestonlinescore.com](https://contestonlinescore.com/), per il contest aperto in N1MM+ e la tua categoria (Auto o scelti a mano); il tuo nominativo è evidenziato, anche se oltre il 10° posto. Il tasto ▴ riduce il riquadro alla sola barra del titolo (▾ lo riapre). Aggiornamento ogni ~2 minuti; il sito non ha un'API ufficiale, la pagina pubblica viene letta come da un browser.
 - **Mappe incluse** nell'eseguibile, con i paesi confinanti in grigio.
-- **Lingua** – Impostazioni → Generale: italiano, inglese, spagnolo, portoghese, francese, tedesco, giapponese, russo.
+- **Lingua** – Impostazioni → Generale: italiano, inglese, spagnolo, portoghese, francese, tedesco, giapponese, russo, greco.
 - **Tasto destro** – menu per scegliere quali riquadri vedere (anche nessuno: resta solo la mappa); ⤺ li rimostra tutti.
 - **Generale** – colori per daltonici, suono del nuovo moltiplicatore, disposizioni pronte (Compatta, Classifica grande, Solo mappa).
 - **Il tuo punteggio** – dal broadcast *Score* di N1MM+: nella Classifica online compari in rosso con la posizione calcolata anche se non sei sul sito.
@@ -284,7 +302,7 @@ Il programma controlla `releases/latest` del repository GitHub (variabile `githu
 
 ### Traduzioni
 
-Incluse: italiano, inglese e, come **prima traduzione automatica da rivedere**, spagnolo, portoghese, francese, tedesco, giapponese e russo (`web/lang/*.json`, incorporate nell'exe). Correzioni o lingue nuove: file JSON nella cartella `lang` accanto all'exe, partendo da `lang/template.json` (rigenerabile con `node tools/make_lang_template.js`); un file esterno con lo stesso codice sostituisce quello incluso. Le chiavi sono i testi italiani, i valori la traduzione; i testi mancanti compaiono in inglese. Correzioni da radioamatori di madrelingua sono benvenute (issue o pull request).
+Incluse: italiano, inglese e, come **prima traduzione automatica da rivedere**, spagnolo, portoghese, francese, tedesco, giapponese, russo e greco (`web/lang/*.json`, incorporate nell'exe). Correzioni o lingue nuove: file JSON nella cartella `lang` accanto all'exe, partendo da `lang/template.json` (rigenerabile con `node tools/make_lang_template.js`); un file esterno con lo stesso codice sostituisce quello incluso. Le chiavi sono i testi italiani, i valori la traduzione; i testi mancanti compaiono in inglese. Correzioni da radioamatori di madrelingua sono benvenute (issue o pull request).
 
 ## Opzioni da riga di comando
 
@@ -326,8 +344,8 @@ profiles.go        profili dei contest: paese, codici, regole di conteggio
 live.go            contest in uso, ruolo DX/locale, banda radio, cambi di banda
 spots.go           spot, call history per paese, generazione dal log, rarità, QSY
 chauto.go          call history automatico dall'archivio di N1MM+
-n1mmdb.go          ricerca e lettura del database di N1MM+ (Riprendi Log)
-dxn.go             ricerca e lettura del log .dxn di DXLog.net (Riprendi Log)
+n1mmdb.go          ricerca e lettura del database di N1MM+ (Riprendi log)
+dxn.go             ricerca e lettura del log .dxn di DXLog.net (Riprendi log)
 n1mmsetup.go       installazione dei file del Contest ARI 40/80 in N1MM+
 category.go        categoria del contest (Filtri Auto, regola cambio banda)
 sqlite.go          lettore SQLite in sola lettura (Go puro, supporto WAL)

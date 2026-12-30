@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-const appName = "Ham Contest Map v1.2.3 by IU3BTY"
+const appName = "Ham Contest Map v1.2.4 by IU3BTY"
 const appFile = "HamContestMap"
 
 // impronta della versione: interfaccia incorporata + programma stesso (v1.2.3: prima solo l'interfaccia,
@@ -160,6 +160,11 @@ func normMode(m string) string {
 		return "SSB"
 	case strings.HasPrefix(m, "PSK") || m == "BPSK" || m == "QPSK":
 		return "PSK"
+	case m == "FM": // v1.2.4: contest VHF
+		return "FM"
+	case strings.HasPrefix(m, "FT") || strings.HasPrefix(m, "JT") || strings.HasPrefix(m, "MSK") || strings.HasPrefix(m, "Q65") ||
+		m == "DIGI" || m == "DG" || m == "DATA" || m == "MFSK" || m == "OLIVIA" || m == "JS8": // v1.2.4: FT8/FT4 (WW Digi, ARRL Digital, VHF)
+		return "DIGI"
 	}
 	return "OTHER"
 }
@@ -170,8 +175,29 @@ func normBand(s string) int {
 	if strings.HasSuffix(s, "M") {
 		n, _ := strconv.Atoi(strings.TrimSuffix(s, "M"))
 		switch n {
-		case 160, 80, 40, 20, 15, 10:
+		case 160, 80, 40, 30, 20, 17, 15, 12, 10:
 			return n
+		case 6: // v1.2.4: VHF/UHF
+			return 50
+		case 4:
+			return 70
+		case 2:
+			return 144
+		}
+		return 0
+	}
+	if strings.HasSuffix(s, "CM") { // 70CM, 23CM ...
+		switch s {
+		case "125CM":
+			return 222
+		case "70CM":
+			return 432
+		case "33CM":
+			return 902
+		case "23CM":
+			return 1296
+		case "13CM":
+			return 2304
 		}
 		return 0
 	}
@@ -190,12 +216,41 @@ func bandFromKHz(k float64) int {
 		return 80
 	case k >= 6900 && k <= 7400:
 		return 40
+	case k >= 10100 && k <= 10150:
+		return 30
 	case k >= 14000 && k <= 14350:
 		return 20
+	case k >= 18068 && k <= 18168:
+		return 17
 	case k >= 21000 && k <= 21450:
 		return 15
+	case k >= 24890 && k <= 24990:
+		return 12
 	case k >= 28000 && k <= 29700:
 		return 10
+	// v1.2.4: bande VHF/UHF/microonde (contest VHF e a locator); il numero e' la frequenza in MHz
+	case k >= 50000 && k <= 54000:
+		return 50
+	case k >= 69900 && k <= 71000:
+		return 70
+	case k >= 144000 && k <= 148000:
+		return 144
+	case k >= 219000 && k <= 225000:
+		return 222
+	case k >= 420000 && k <= 450000:
+		return 432
+	case k >= 902000 && k <= 928000:
+		return 902
+	case k >= 1240000 && k <= 1300000:
+		return 1296
+	case k >= 2300000 && k <= 2450000:
+		return 2304
+	case k >= 3300000 && k <= 3500000:
+		return 3456
+	case k >= 5650000 && k <= 5925000:
+		return 5760
+	case k >= 10000000 && k <= 10500000:
+		return 10368
 	}
 	return 0
 }
@@ -229,6 +284,7 @@ type n1mmContact struct {
 	MyCall        string `xml:"mycall"`
 	Zone          string `xml:"zone"`          // v1.2: zona CQ/ITU calcolata da N1MM+ (contest mondiali)
 	CountryPrefix string `xml:"countryprefix"` // v1.2: entita' DXCC calcolata da N1MM+
+	GridSquare    string `xml:"gridsquare"`    // v1.2.4: locator ricevuto (contest VHF e a locator)
 	// v1.2.3: DXLog.net (formato nativo: exch1..exch4, qsoid/guid, txfreq)
 	Logger string `xml:"logger"`
 	App    string `xml:"app"`
@@ -329,7 +385,13 @@ func handleUDP(b []byte) {
 				cands = []string{c.CountryPrefix}
 			}
 		}
+		if p.Grid > 0 { // v1.2.4: contest a locator: il locator ricevuto (campo GridSquare o scambio)
+			cands = []string{c.GridSquare, c.Exchange1, c.Section, c.Rcv, c.Misc, c.Qth}
+		}
 		code := p.codeFor(c.Call, cands...)
+		if p.WPX && ctry == "" { // v1.2.4: WPX / All Asian: la mappa colora il paese del prefisso
+			ctry, _, _ = ctyLookup(c.Call)
+		}
 		if code == "" && p.World != "" && !(p.World == "itu" && c.Exchange1 != "" && strings.Trim(strings.ToUpper(c.Exchange1), "0123456789") != "") {
 			code = p.worldCodeFromCall(c.Call) // tabella CTY
 		}
@@ -400,6 +462,12 @@ func importADIF(data string, p *Profile) (int, int) {
 		code := ""
 		if local {
 			code = p.codeFor(call, f["SRX_STRING"], f["APP_N1MM_EXCHANGE1"], f["SRX"], f["STATE"], f["ARRL_SECT"], f["CNTY"])
+		}
+		if p.Grid > 0 { // v1.2.4: locator
+			code = p.codeFor(call, f["GRIDSQUARE"], f["SRX_STRING"], f["APP_N1MM_EXCHANGE1"])
+		}
+		if p.WPX && ctry == "" {
+			ctry, _, _ = ctyLookup(call)
 		}
 		if p.World == "cq" {
 			code = p.codeFor(call, f["SRX_STRING"], f["APP_N1MM_EXCHANGE1"], f["CQZ"])
@@ -606,6 +674,7 @@ func main() {
 		}()
 	})
 	registerSpotHandlers(mux)
+	registerPropHandlers(mux)
 	registerCategoryHandlers(mux)
 	registerUDPStatus(mux)
 	registerAssistHandlers(mux, dir)

@@ -299,7 +299,24 @@ func mergeContest(path, nr string, p *Profile) (added, already, skipped int, err
 		}
 		code := ""
 		if local {
-			code = p.codeFor(call, asString(pick(m, "exchange1")), asString(pick(m, "sect", "section")), asString(pick(m, "rcv")), asString(pick(m, "qth")), asString(pick(m, "misctext")))
+			ex1 := asString(pick(m, "exchange1"))
+			cands := []string{ex1, asString(pick(m, "sect", "section")), asString(pick(m, "rcv")), asString(pick(m, "qth")), asString(pick(m, "misctext")), asString(pick(m, "gridsquare"))}
+			if p.World != "" && p.Grid == 0 && !p.WPX { // v1.2.4: mappe mondiali come per i QSO in diretta (prima mancava: DXCC scartava i QSO)
+				cands = []string{ex1, asString(pick(m, "zn", "zone")), asString(pick(m, "rcv")), asString(pick(m, "misctext"))}
+				if strings.IndexFunc(ex1, func(r rune) bool { return r >= 'A' && r <= 'Z' || r >= 'a' && r <= 'z' }) >= 0 {
+					cands = []string{ex1} // IARU: stazione HQ
+				}
+				if p.World == "dxcc" { // l'entita' calcolata da N1MM+
+					cands = []string{asString(pick(m, "countryprefix"))}
+				}
+			}
+			code = p.codeFor(call, cands...)
+			if code == "" && p.World != "" && !(p.World == "itu" && ex1 != "" && strings.Trim(strings.ToUpper(ex1), "0123456789") != "") {
+				code = p.worldCodeFromCall(call)
+			}
+		}
+		if p.WPX && ctry == "" { // v1.2.4: WPX / All Asian
+			ctry, _, _ = ctyLookup(call)
 		}
 		if code == "" && ctry == "" {
 			skipped++

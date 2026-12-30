@@ -306,7 +306,9 @@ func chAddEnabled() bool {
 var chAddMu sync.Mutex
 
 func learnCallHistory(p *Profile, call, code string) bool {
-	if p == nil || p.World != "" || code == "" || call == "" || !chAddEnabled() {
+	// v1.2.4: niente da imparare dove il moltiplicatore viene dal nominativo (prefissi WPX, aree di nominativo) o cambia
+	// con la posizione della stazione (locator): prima la call history si riempiva di "OH8X -> OH8"
+	if p == nil || p.World != "" || p.WPX || p.Grid > 0 || len(p.CallAreas) > 0 || code == "" || call == "" || !chAddEnabled() {
 		return false
 	}
 	chAddMu.Lock()
@@ -393,6 +395,7 @@ type n1mmSpot struct {
 	Action  string `xml:"action"`
 	Spotter string `xml:"spottercall"` // v1.2.2: chi ha messo lo spot
 	Time    string `xml:"timestamp"`   // v1.2.2: ora dello spot (UTC, "2026-12-20 13:00:00")
+	Comment string `xml:"comment"`     // v1.2.3: commento (RBN: "CW 22 dB 26 WPM CQ")
 }
 
 // modo dalla frequenza se lo spot non lo indica (kHz, band plan IARU Regione 1)
@@ -436,6 +439,7 @@ func handleSpot(b []byte) {
 		spotMu.Unlock()
 		return
 	}
+	propAdd(call, f, s.Spotter, s.Comment) // v1.2.3: riquadro Propagazione (tutti gli spot, anche fuori dal contest)
 	p := activeProfile()
 	ctry := p.ctryOf(call, "")
 	local := p.inCountry(call) || p.prefixExtra(call) != ""
@@ -445,6 +449,18 @@ func handleSpot(b []byte) {
 	code := p.prefixExtra(call)
 	if code == "" && p.World != "" { // mappe mondiali: entita'/zona dal prefisso (CTY)
 		code = p.worldCodeFromCall(call)
+	}
+	if code == "" && p.WPX { // v1.2.4: WPX / All Asian: il prefisso del nominativo, sulla mappa il suo paese
+		code = p.wpxCode(call)
+		if e, _, _ := ctyLookup(call); e != "" {
+			ctry = e
+		}
+		if code == "" {
+			return
+		}
+	}
+	if code == "" && p.Grid > 0 { // v1.2.4: contest a locator: lo spot non dice il quadrato
+		return
 	}
 	if code == "" && local {
 		code = ch.lookup(p, call)

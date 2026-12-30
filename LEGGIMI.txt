@@ -1,4 +1,4 @@
-Ham Contest Map v1.2.3 by IU3BTY
+Ham Contest Map v1.2.4 by IU3BTY
 (English guide: README_EN.txt)
 
 AVVIO RAPIDO (5 passi)
@@ -27,11 +27,12 @@ INDICE
   - Impostazioni -> Generale (colori, suono, disposizioni pronte)
   - Mostrare o nascondere i riquadri (tasto destro)
   - Riquadri sulla mappa / Ridimensionare i riquadri
-  - Aiutante Moltiplicatori (Qsy e Rare)
+  - Advisor Window (Prop Msg, Qsy Mults e Rare Mults)
   - Dimensione mappa
   - Classifica online (contestonlinescore.com)
   - Spot province mancanti / QSY con un clic
   - Dati salvati, opzioni, firewall
+  - Novita' della v1.2.4
   - Novita' della v1.2.3
   - Novita' della v1.2.2
   - Novita' della v1.2.1
@@ -53,12 +54,12 @@ IMPOSTAZIONI (rotella ⚙ in alto), divise in schede:
     "Configurazione guidata", "Copia diagnostica",
     aiuto, categoria da N1MM+
     (Block category mode), configurazione per il Contest ARI 40/80.
-  - Aiutante Moltiplicatori: tempo degli avvisi, rarita', regola cambio
+  - Advisor Window: tempo degli avvisi, rarita', regola cambio
     banda, timeout degli spot mancanti.
   - Call History: scarica, genera dal log, carica un tuo file; sotto,
     "Scarica ed installa automaticamente Call History".
   - Importa QSO: file ADIF o Cabrillo registrati con un altro programma
-    (per i QSO del log di N1MM+ usa "Riprendi Log" nel riquadro Comandi).
+    (per i QSO del log di N1MM+ usa "Riprendi log" nel riquadro Comandi).
 
 PRIMO AVVIO: CONFIGURAZIONE GUIDATA
   Alla prima apertura parte una procedura in 3 passi:
@@ -101,7 +102,7 @@ NUOVA VERSIONE
 LINGUE
   Incluse: italiano, inglese e, come prima traduzione automatica da far
   rivedere a radioamatori di madrelingua, spagnolo, portoghese, francese,
-  tedesco, giapponese e russo. Si sceglie in Impostazioni -> Generale.
+  tedesco, giapponese, russo e greco. Si sceglie in Impostazioni -> Generale.
   Correzioni o lingue nuove: file .json nella cartella "lang" accanto al
   programma (modello: lang/template.json, istruzioni in
   lang/LEGGIMI_traduzioni.txt); un file messo li' sostituisce quello incluso.
@@ -155,7 +156,7 @@ USO
      dei QSO in N1MM+ aggiornano la mappa.
   3. Flag CW / RTTY / SSB / ALL e 40 m / 80 m: mostrano solo le
      province collegate in quel modo e su quella banda.
-  4. "Riprendi Log" (icona con le frecce): trova da solo il database di N1MM+
+  4. "Riprendi log" (icona con le frecce): trova da solo il database di N1MM+
      (quello in uso e' segnato con una stella), scegli il contest e
      premi "Unisci alla mappa". Funziona anche con N1MM+ aperto.
      I QSO gia presenti non vengono duplicati.
@@ -241,7 +242,7 @@ MOSTRARE O NASCONDERE I RIQUADRI (tasto destro)
 
 RIQUADRI SULLA MAPPA
   I riquadri Contest, Modo, Collegate, Banda, Province
-  mancanti, Spot, Aiutante Moltiplicatori, Ultimi QSO e Comandi
+  mancanti, Spot, Advisor Window, Ultimi QSO e Comandi
   si possono trascinare dal titolo (simbolo ⠿) e appoggiare dove vuoi
   sulla mappa. Per rimetterne uno nel pannello: trascinalo sul pannello
   oppure doppio clic sul titolo.
@@ -268,14 +269,19 @@ RIDIMENSIONARE I RIQUADRI
   da soli. Se allarghi soltanto, l'altezza resta automatica.
   Doppio clic sull'angolino: torna alla grandezza automatica.
 
-AIUTANTE MOLTIPLICATORI
-Nel titolo del riquadro "Aiutante Moltiplicatori" ci sono due interruttori,
-"Qsy" e "Rare" (gialli quando sono accesi), attivabili singolarmente o insieme; accanto al titolo "attivo" in verde se
-almeno uno e' acceso, "disattivo" in rosso se sono spenti tutti e due.
+ADVISOR WINDOW (prima "Advisor Window")
+Nel titolo del riquadro "Advisor Window" ci sono tre interruttori,
+"Prop Msg", "Qsy Mults" e "Rare Mults" (gialli quando sono accesi), attivabili singolarmente o insieme; accanto al titolo "attivo" in verde se
+almeno uno e' acceso, "disattivo" in rosso se sono spenti tutti.
+ - Prop Msg (messaggi di propagazione): in cima al riquadro "20 m aperta
+   verso EU ↑ · ti mancano ...", le due bande aperte verso i moltiplicatori
+   che ti mancano (clic: zone sulla mappa e spot mancanti). Funziona con il
+   riquadro Propagazione acceso. Acceso all'inizio; la tua scelta resta al
+   prossimo avvio. E' la stessa opzione di Impostazioni -> Propagazione ->
+   Segnala all'Advisor Window.
 Ritardi, rarita', regola cambio banda e timeout degli spot si regolano in:
-rotella ⚙ in alto -> Impostazioni -> Aiutante
-Moltiplicatori.
- - Qsy (moltiplicatore mancante): dopo ogni QSO inserito a log in N1MM+ compare
+rotella ⚙ in alto -> Impostazioni -> Advisor Window.
+ - Qsy Mults (moltiplicatore mancante): dopo ogni QSO inserito a log in N1MM+ compare
    al centro dello schermo un pop-up che lampeggia e poi sparisce (clic
    per chiuderlo prima). Indica nominativo e provincia dell'ultimo QSO e
    le combinazioni banda/modo che ti MANCANO ancora per quella provincia
@@ -283,7 +289,7 @@ Moltiplicatori.
    Se la provincia e' completa il bordo e' verde.
    Nelle Impostazioni: TEMPO del pop-up in secondi (predefinito 10 s);
    il tasto ↺ riporta al valore predefinito.
- - Rare (moltiplicatore raro in spot): riquadro "Aiutante Moltiplicatori" con nominativo, frequenza,
+ - Rare Mults (moltiplicatore raro in spot): riquadro "Advisor Window" con nominativo, frequenza,
    provincia rara, rarita' e banda. Scheda verde = QSY consentito; grigia
    con lucchetto = regola cambio banda della tua categoria (es. 10 minuti
    multi-single), con i minuti che mancano e la barra di avanzamento. Clic = QSY. Il messaggio scompare appena
@@ -359,6 +365,109 @@ Al primo avvio Windows puo chiedere il permesso al firewall: consenti
 almeno le reti private. SmartScreen: "Ulteriori informazioni" ->
 "Esegui comunque" (programma non firmato).
 
+NOVITA' DELLA v1.2.4
+  - Corretto: cambiando contest la tabella Propagazione passa subito alle
+    bande del contest (anche WARC, 6 m e 2 m); Prop Msg funziona anche
+    nelle schede Paesi DXCC e Zone e nei contest WPX.
+  - Il riquadro "Aiutante Moltiplicatori" si chiama "Advisor Window"; gli
+    interruttori sono "Qsy Mults" e "Rare Mults", e il nuovo "Prop Msg"
+    accende o spegne i messaggi di propagazione nel riquadro (acceso
+    all'inizio, la scelta resta al riavvio).
+  - Confini piu' puliti su tutte le mappe: zone vicine con lo stesso
+    identico confine (niente fessure o bordi seghettati); mappe mondiali
+    ridisegnate da Natural Earth 10m.
+  - Icona del programma in HamContestMap.exe; zoom (+) con due scatti
+    in piu'; l'avviso SSB del riquadro Propagazione sparisce dopo 10 s.
+  - Correzione: "Riprendi log da N1MM+" sulla mappa DXCC generica usa il
+    paese calcolato da N1MM+ (prima i QSO venivano scartati).
+  - 21 contest nuovi (127 in tutto), ognuno controllato sul regolamento
+    ufficiale (bande, modi, moltiplicatori, stazione DX o locale):
+      locator: WW Digi, ARRL International Digital, Stew Perry,
+               CQ WW VHF, ARRL VHF gennaio / giugno / settembre,
+               IARU Regione 1 VHF/UHF;
+      prefissi WPX: CQ WPX CW / SSB / RTTY, All Asian CW / SSB;
+      paesi: CQ-M;
+      altri: KCJ (prefetture JA), DARC 10 m e DARC Xmas (DOK),
+             ARRL Field Day e Winter Field Day (sezioni ARRL/RAC),
+             WAPC (34 province cinesi + DXCC), LABRE DX (27 stati
+             brasiliani + DXCC + HQ).
+  - Mappe a locator: WW Digi, ARRL Digital e Stew Perry usano la mappa
+    del mondo con i 324 campi (JN, FN...). I contest VHF usano la mappa
+    dei quadrati attorno al tuo QTH: 25 x 19 quadrati centrati sul tuo
+    locator (Impostazioni -> Advisor Window -> locator), con
+    confini e coste. I quadrati piu' lontani contano lo stesso anche se
+    non sono disegnati. Nell'elenco dei mancanti vengono prima i piu'
+    vicini; nel tooltip la distanza in km. Il locator del corrispondente
+    arriva dallo scambio o dal campo GRIDSQUARE del Logger.
+  - Prefissi WPX: il prefisso si ricava dal nominativo come da
+    regolamento (PA/N8BJQ -> PA0, K1ABC/4 -> K4, XEFTJW -> XE0; /P /M
+    /QRP non contano). Il contatore conta i prefissi. La mappa e' quella
+    mondiale delle aree di nominativo: colora l'area della cifra del
+    prefisso (IU3, IZ3, I3 -> I3; IT9 -> I9 Sicilia; IS0 -> Sardegna;
+    K1ABC/4 -> W4). 442 aree in 50 paesi, dai piani ufficiali: I, OE,
+    HA, YU, LZ, EU (Bielorussia), ES, EA, SP, YO, SV, SM, OH, Russia
+    europea (UA1 UA3 UA4 UA6 UA9) e asiatica (RA9 RA0), TA, W, VE, XE,
+    JA, B (Cina), HL, DU, YB, VK, ZL, PY, CE, OA, HK, YV, HC, ZS, 5N,
+    ST, 6W, EL, 9Q, 5H, OM, OK (OK1 Boemia, OK2 Moravia), BV, CM
+    (Cuba), HP, JT1-JT3, TF (aree storiche); Brasile stato per stato (PW8 Rondonia, PT2 Distrito
+    Federal); Ucraina, Argentina, Kazakistan e Uzbekistan dalla prima
+    lettera del suffisso
+    (UR5WAA -> Leopoli, LU1DZ -> Buenos Aires: per questi paesi
+    l'area mostra dove erano le stazioni collegate, non un
+    moltiplicatore in piu'); gli altri paesi restano interi (in molti la
+    cifra non indica la zona: DL, F, G, LA, OK, OM, 9A, CT, ON, PA;
+    in Ucraina, Kazakistan, Georgia e Argentina la zona e' la lettera
+    dopo la cifra). Le aree sono
+    indicative: conta la cifra del nominativo, non dove abita l'OM.
+    Uno spot di un prefisso nuovo accende la sua area.
+    All Asian: stazione fuori dall'Asia -> contano solo i prefissi
+    asiatici; stazione in Asia -> contano i paesi DXCC (il ruolo si
+    capisce da solo dal tuo nominativo).
+  - Bande VHF/UHF (6 m, 4 m, 2 m, 1,25 m, 70 cm, 33 cm, 23 cm, fino a
+    3 cm) e modi FM e DIGI (FT8, FT4, MSK144, Q65). Con UDP attivo e il
+    contest riconosciuto, la categoria del Logger (es. 2M FM, 6M FT8,
+    432 CW) mostra da sola solo quella banda e quel modo.
+  - Bande WARC (30, 17, 12 m) sulla mappa DXCC generica.
+  - Riquadro Propagazione: aperture per banda e continente contate dagli
+    spot RBN / cluster che manda il Logger (N1MM+ o DXLog.net). Ogni
+    stazione DX conta una volta per banda negli ultimi 15 minuti: verde =
+    aperta (5+ stazioni), giallo = marginale, vuoto = nessuno spot. Di base
+    contano solo gli spotter del tuo continente (cosa si sente da te). La
+    riga con ▶ e' la banda della radio; clic su una casella = zone/paesi
+    sentiti su quella banda illuminati sulla mappa. SFI, Kp e indice A da
+    NOAA ogni 30 minuti e prossima alba/tramonto dal tuo locatore.
+    L'interruttore ON/OFF nel titolo riduce il riquadro a una riga e ferma
+    tutto (nessun conteggio, niente Internet). Impostazioni ->
+    Propagazione: NOAA, finestra di conteggio, soglia, spotter (mio
+    continente / tutti). Una casella vuota non vuol dire per forza banda
+    chiusa: forse nessuno trasmette da li'.
+    In piu': freccia di tendenza (ultimi 15 min rispetto ai 15 prima),
+    segnale medio RBN in dB, storico di 2-3 ore per banda, aperture verso
+    moltiplicatori mancanti segnalate nell'Advisor Window, clic
+    sulla casella che filtra gli Spot mancanti (etichetta con X per
+    toglierlo) e avviso di apertura facoltativo (spento all'inizio).
+    Con il filtro attivo la lista Spot mancanti usa la regola del contest
+    per banda, come l'Advisor Window e l'avviso: mostra gli spot di quella banda
+    e di quel continente che ti mancano su quella banda.
+    Soglia «aperta» piu' bassa su 160 e 80 m (2 stazioni all'inizio, 5
+    sulle altre bande). Con i colori «Daltonici» il riquadro usa blu per
+    «aperta» e arancio per «marginale», come la mappa. Nascosto con il
+    tasto destro (o con «Solo mappa») il riquadro si ferma: niente
+    conteggi e niente NOAA. In Impostazioni -> Propagazione restano in
+    vista acceso, NOAA, finestra e soglie; il resto e' in «Avanzate».
+    «Contest in SSB: soglie piu' basse» (acceso all'inizio): vale solo
+    quando la categoria del contest e' SSB (o il contest e' solo SSB). In
+    fonia non ci sono skimmer RBN e gli spot arrivano solo dal cluster:
+    le soglie scendono (5 -> 3, su 160 e 80 m 2 -> 1) e il riquadro scrive
+    «SSB: solo spot da cluster, niente dB». Con CW, RTTY o MIXED non fa
+    nulla.
+  - Nuovo logo con la mappa del mondo. I comandi dei riquadri (⠿ − +)
+    compaiono solo passando con il mouse sopra il riquadro (sul telefono
+    restano sempre visibili). Titoli uniformi: «Spot zone CQ mancanti».
+  - Sempre in primo piano: Impostazioni -> Generale -> "Sempre in primo
+    piano" tiene la finestra sopra le altre, anche sopra il Logger.
+  - Interfaccia anche in greco (prima traduzione da rivedere).
+
 NOVITA' DELLA v1.2.3
   - Grayline: Impostazioni -> Generale -> "Grayline giorno/notte" mostra
     la notte e la linea grigia (alba/tramonto) sulle mappe del mondo
@@ -376,8 +485,8 @@ NOVITA' DELLA v1.2.3
     broadcast di QSO, radio e spot verso 127.0.0.1:12060; Options ->
     Broadcast: QSOs, Use N1MM QSO format, Radio information; Options ->
     DX Cluster: Send spots to SmartSDR; Options -> Enable Network.
-  - "Riprendi Log da DXLog.net": con DXLog.net scelto come logger,
-    "Riprendi Log" legge il log di DXLog.net (file .dxn) e lo trova da
+  - "Riprendi log da DXLog.net": con DXLog.net scelto come logger,
+    "Riprendi log" legge il log di DXLog.net (file .dxn) e lo trova da
     solo: prima gli ultimi log aperti in DXLog.net, poi i .dxn in
     Documenti. I QSO gia' sulla mappa non vengono doppiati.
     Se DXLog.net non manda lo scambio ricevuto (es. la contea nell'HA
@@ -438,7 +547,7 @@ NOVITA' DELLA v1.2.2
     75°; "0° o 350°" = da 325° a 25°, il nord). Continente e direzione si ricavano dal prefisso del
     nominativo (file CTY, centro del paese DXCC); la direzione e' calcolata
     dalla tua stazione: dal tuo locatore (es. JN65BU), che si scrive
-    nella configurazione guidata (passo 1) o in Impostazioni -> Aiutante
+    nella configurazione guidata (passo 1) o in Impostazioni -> Advisor Window
     Moltiplicatori -> "La tua posizione" e resta salvato anche dopo lo
     spegnimento del PC; altrimenti dal centro del paese del tuo nominativo (da
     N1MM+ o dall'ultimo QSO a log, anche importato da ADIF). Senza
@@ -545,7 +654,7 @@ NOVITA' DELLA v1.2.1
     entita' GDXF + 1A, R1FJ, JX, OJ0, SV/a, HV, T7, JW e VE0, VE8, VK8.
     Per questi contest il programma ricava il moltiplicatore dal
     nominativo (WAE, SAC) o dallo scambio (EU DX), senza call history.
-  - Schede secondo la stazione (Stazione DX / Stazione Locale): sopra
+  - Schede secondo la stazione (Stazione DX / Stazione locale): sopra
     la mappa compaiono solo i moltiplicatori che contano per te. Se per
     te c'e' un solo tipo, la mappa e' quella (es. stazione italiana
     nell'ARI DX = Paesi DXCC; stazione DX nello SP DX = voivodati).
@@ -629,17 +738,21 @@ NOVITA' DELLA v1.1
     Russian DX, Ukrainian DX, ARRL DX CW e SSB, CQ 160 CW e SSB,
     JIDX CW e SSB, LZ DX, Portugal Day, RAC Canada Day / Winter, YU DX,
     UBA DX CW e SSB, OK/OM DX CW e SSB, UK/EI DX CW e SSB, WAG,
-    9A DX (Croatian DX, dalla v1.1.1) e
+    9A DX (Croatian DX, dalla v1.1.1),
+    dalla v1.2.4: WW Digi, ARRL Digital, Stew Perry, CQ WW VHF,
+    ARRL VHF (gen/giu/set), IARU R1 VHF/UHF, CQ WPX CW/SSB/RTTY,
+    All Asian CW/SSB, CQ-M, KCJ, DARC 10 m, DARC Xmas, ARRL Field Day,
+    Winter Field Day, WAPC, LABRE DX e
     42 QSO Party USA (contee).
     RTTY: EA RTTY, Mexico RTTY, ARRL RTTY Roundup, NAQP RTTY, CQ WW RTTY,
     Russian WW RTTY, Ukrainian DX DIGI (oltre a ARI 40/80 e ARI DX).
     Mappe incluse.
   - Lingua: Impostazioni -> Generale -> Lingua: italiano, inglese, spagnolo,
-    portoghese, francese, tedesco, giapponese, russo (vedi LINGUE).
+    portoghese, francese, tedesco, giapponese, russo, greco (vedi LINGUE).
   - Riquadro "Contest": Auto = il contest aperto in N1MM+ (oppure
     sceglilo). Con il contest Auto anche la stazione (DX o locale) e'
     automatica, dal tuo nominativo. Se scegli il contest a mano compare la
-    tendina "Stazione DX" / "Stazione Locale". Contest, stazione e
+    tendina "Stazione DX" / "Stazione locale". Contest, stazione e
     categoria rilevati sono nella barra in alto.
   - Il suggeritore segue il regolamento del contest (per banda, per banda e
     modo) e la regola di cambio banda della tua categoria (simbolo lucchetto).

@@ -12,7 +12,7 @@ département, state, county…) in yellow. The contest and your role (**DX** or 
 detected automatically, and the map follows the rules: what counts, for whom, per band or per band and mode.
 Windows, one executable, no installation, MIT licence.
 
-Interface languages: English, Italian, Spanish, Portuguese, French, German, Japanese, Russian
+Interface languages: English, Italian, Spanish, Portuguese, French, German, Japanese, Russian, Greek
 (the last six are first drafts: corrections from native-speaking hams are welcome).
 
 ## See it in action
@@ -27,8 +27,8 @@ Interface languages: English, Italian, Spanish, Portuguese, French, German, Japa
 
 | | |
 |---|---|
-| ![Missing spots with continent and azimuth filters, "To check" spots](docs/img/spots.png) | ![Qsy advisor: bands and modes still missing for that multiplier](docs/img/qsy-advisor.png) |
-| **Spots of missing multipliers**: continent and azimuth filters, "To check" stations not in the call history | **Qsy advisor**: after each QSO, the bands/modes where that multiplier is still missing |
+| ![Missing spots with continent and azimuth filters, "To check" spots](docs/img/spots.png) | ![Qsy Mults: bands and modes still missing for that multiplier](docs/img/qsy-advisor.png) |
+| **Spots of missing multipliers**: continent and azimuth filters, "To check" stations not in the call history | **Qsy Mults** (Advisor Window): after each QSO, the bands/modes where that multiplier is still missing |
 | ![RDA contest: 2784 Russian districts](docs/img/rda-districts.png) | ![Last QSOs with the type of new multiplier](docs/img/last-qsos.png) |
 | **RDA contest**: 2784 Russian districts | **Last QSOs**: NEW AREA, NEW ITU + DXCC… |
 | ![Map saved as an image to share](docs/img/share-image.png) | ![World map with grey line](docs/img/world-grayline.png) |
@@ -72,13 +72,18 @@ México RTTY, ARRL RTTY Roundup, NAQP RTTY, CQ WW RTTY, Russian WW RTTY, Ukraini
 New in v1.2: NAQP CW/SSB, ARRL 10 m, ARRL Sweepstakes CW/SSB, ARRL 160 m, NA Sprint CW/SSB/RTTY, Russian 160 m,
 EA PSK63, SP DX RTTY, West Virginia QSO Party and the world maps: CQ WW CW/SSB (40 CQ zones), IARU HF (90 ITU zones)
 and a DXCC map (340 entities) for CQ WW countries or any contest.
+New in v1.2.4: WW Digi, ARRL International Digital, Stew Perry (world grid-field map), CQ WW VHF, ARRL VHF January/June/September, IARU Region 1 VHF/UHF (grid squares around your QTH), CQ WPX CW/SSB/RTTY, All Asian CW/SSB (WPX prefixes), CQ-M, KCJ, DARC 10 m, DARC Xmas, ARRL Field Day, Winter Field Day, WAPC (China) and LABRE DX (Brazil).
 Also new: a **smartphone view** (Settings → Smartphone, QR code): the map on your phone or tablet, read-only; the phone must be on the same Wi-Fi network as the PC.
-New in v1.2.3: **grayline** (night and grey line on the world maps, Settings → General), the 📷 button to **save the map as an image** with "I worked 98/110 provinces", ready for social media, **one-click update of the CTY file** (DXCC prefixes, automatic every week, Settings → Support Files) and **DXLog.net support** (setup wizard → Logger, and «Resume Log» from the DXLog.net .dxn log).
+New in v1.2.4: **21 new contests (127 in all): WW Digi, ARRL International Digital, Stew Perry, CQ WW VHF, ARRL VHF January / June / September, IARU Region 1 VHF/UHF, CQ WPX CW / SSB / RTTY, All Asian CW / SSB, CQ-M, KCJ, DARC 10 m, DARC Xmas, ARRL Field Day, Winter Field Day, WAPC (China) and LABRE DX (Brazil)**; **locator maps** (world grid fields, and the grid squares around your QTH for VHF contests), **WPX prefixes** worked out from the call, **VHF/UHF bands** and FM / DIGI modes with automatic category from N1MM+ / DXLog.net, maps of **China** (WAPC) and **Brazil** (LABRE DX).
+
+Also new in v1.2.4: the **Propagation box** (openings by band and continent from the RBN / cluster spots of your Logger, trend, dB, history, link with the Mults Advisor, opening alert, NOAA SFI/Kp/A, ON/OFF switch), **always on top**, **Greek** interface, the **Advisor Window** (formerly Mults Advisor) with the new *Prop Msg* switch, cleaner borders on every map and the program icon.
+
+v1.2.3: **grayline** (night and grey line on the world maps, Settings → General), the 📷 button to **save the map as an image** with "I worked 98/110 provinces", ready for social media, **one-click update of the CTY file** (DXCC prefixes, automatic every week, Settings → Support Files) and **DXLog.net support** (setup wizard → Logger, and «Resume log» from the DXLog.net .dxn log).
 New in v1.2.2: **"To check" spots** (stations of the host country not in the call history, so with an unknown area, listed under the missing spots) and a **learning call history** (calls worked for the first time are added with the area received).
 New in v1.2.1: **subdivisions + DXCC countries**. In contests where both count (9A DX, ARI DX, Russian DX, Ukrainian DX, YO DX,
 YU DX, UK/EI DX, EA RTTY, CQ 160 m, ARRL 10 m, ARRL RTTY Roundup, CQ WW RTTY, Russian WW RTTY, Ukrainian DX DIGI, UBA DX)
 two tabs above the map switch between the subdivisions and a DXCC world map, with continent zoom buttons WW · EU · AS · AF · NA · SA · OC.
-Countries that are not multipliers under the rules are grey; the Qsy advisor also warns about missing bands for a DXCC country.
+Countries that are not multipliers under the rules are grey; the Qsy Mults switch also warns about missing bands for a DXCC country.
 CQ WW CW, SSB and RTTY are now one entry each with tabs (CQ zones, DXCC countries and, for RTTY, W/VE states/provinces).
 Also new in v1.2.1: **RDA Contest** (2784 Russian districts with their borders from OpenStreetMap, most wanted districts, built-in call history), **ARI Sections Contest** (279 ARI section codes, per band and mode), **EU DX Contest** (275 EU regions + DXCC countries), **WAE DX** CW/SSB/RTTY (countries and the call areas
 W, VE, VK, ZL, ZS, JA, PY, RA from the call sign) and **SAC** Scandinavian Activity Contest (Scandinavian call areas; DXCC
@@ -92,8 +97,8 @@ The full table (N1MM+ contest name, map, what counts for DX and local stations) 
   bands and modes, and knows if you are a DX or a local station. You can also choose by hand.
 - **Rules-aware** – the map and the advisor follow the contest rules (once, per band, per band and mode) and the
   band-change rule of your category (🔒 with the minutes left).
-- **Mults Advisor** – *Qsy*: after each QSO a pop-up shows the bands/modes where that multiplier is still missing,
-  so you can ask for a QSY; *Rare*: alert and blinking map when a rare missing multiplier is spotted.
+- **Advisor Window** – *Prop Msg*: propagation messages (band open to multipliers you still need); *Qsy Mults*: after each QSO a pop-up shows the bands/modes where that multiplier is still missing,
+  so you can ask for a QSY; *Rare Mults*: alert and blinking map when a rare missing multiplier is spotted.
   One click on a spot or a blinking subdivision = QSY in N1MM+.
 - **Rarity** – a 0–100 score per subdivision from the call history; N1MM+ call history files are downloaded
   and installed automatically.

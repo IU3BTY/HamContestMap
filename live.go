@@ -91,7 +91,7 @@ func roleFor(p *Profile) (role string, auto bool) {
 		}
 		return "dx", true
 	}
-	if p.World != "" { // mappe mondiali: nessuna differenza tra stazione locale e DX
+	if p.World != "" || p.Grid > 0 || p.WPX { // mappe mondiali, locator, prefissi: nessuna differenza tra stazione locale e DX
 		return "dx", true
 	}
 	if mc != "" && p.inCountry(mc) {
@@ -253,6 +253,11 @@ func registerLiveHandlers(mux *http.ServeMux) {
 		id := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/maps/"), ".json")
 		if strings.ContainsAny(id, "./\\") {
 			http.NotFound(w, r)
+			return
+		}
+		if id == "grids" { // v1.2.4: quadrati di locator attorno alla stazione
+			w.Header().Set("Content-Type", "application/json")
+			w.Write(gridsMap(r.URL.Query().Get("loc")))
 			return
 		}
 		b, err := webFS.ReadFile("web/maps/" + id + ".json")

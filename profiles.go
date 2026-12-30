@@ -77,6 +77,9 @@ type Profile struct {
 	CallAreas     map[string]string            `json:"callAreas,omitempty"` // v1.2.1: entita' DXCC -> sigla dell'area di nominativo (SAC: SM -> SM0..SM7; WAE: K -> W1..W0)
 	LocalEnts     []string                     `json:"localEnts,omitempty"` // v1.2.1: stazioni "locali" = queste entita' DXCC (EU DX: paesi UE; SAC: Scandinavia)
 	LocalCont     string                       `json:"localCont,omitempty"` // v1.2.1: stazioni "locali" = questo continente (WAE: EU)
+	Grid          int                          `json:"grid,omitempty"`      // v1.2.4: moltiplicatore = locator: 2 = campo (JN), 4 = quadrato (JN65)
+	WPX           bool                         `json:"wpx,omitempty"`       // v1.2.4: moltiplicatore = prefisso WPX (CQ WPX, All Asian)
+	WPXCont       string                       `json:"wpxCont,omitempty"`   // v1.2.4: contano solo i prefissi di questo continente (All Asian: AS)
 
 	codes map[string]bool // suddivisioni della mappa + extra
 }
@@ -101,6 +104,9 @@ func loadProfiles() {
 	}
 	profilesJSON = b
 	for _, p := range f.Profiles {
+		if p.Map == "grids" { // v1.2.4: quadrati di locator: la mappa si disegna attorno alla stazione, qualunque quadrato vale
+			mapCodes[p.Map] = map[string]bool{}
+		}
 		if _, ok := mapCodes[p.Map]; !ok {
 			var m struct {
 				Shapes map[string]json.RawMessage `json:"shapes"`
@@ -273,7 +279,7 @@ func (p *Profile) inCountry(call string) bool {
 	if c == "" {
 		return false
 	}
-	if p.QSOParty || p.World != "" { // QSO Party: decide la contea; mappe mondiali: vale ogni nominativo
+	if p.QSOParty || p.World != "" || p.Grid > 0 || p.WPX { // QSO Party: decide la contea; mappe mondiali, locator e prefissi: vale ogni nominativo
 		return true
 	}
 	if len(p.LocalEnts) > 0 { // v1.2.1: paesi definiti per entita' DXCC
@@ -367,6 +373,17 @@ func (p *Profile) findCode(cands ...string) string {
 
 // codice del QSO: prefisso speciale oppure scambio
 func (p *Profile) codeFor(call string, cands ...string) string {
+	if p.Grid > 0 { // v1.2.4: campo o quadrato di locator dallo scambio
+		for _, c := range cands {
+			if g := gridOf(c, p.Grid); g != "" && (len(p.codes) == 0 || p.codes[g]) {
+				return g
+			}
+		}
+		return ""
+	}
+	if p.WPX { // v1.2.4: prefisso WPX (o paese DXCC per le stazioni "locali" dell'All Asian)
+		return p.wpxCode(call)
+	}
 	if p.World == "wae" { // v1.2.1: WAE: area di nominativo o entita', solo dal nominativo
 		return p.worldCodeFromCall(call)
 	}
