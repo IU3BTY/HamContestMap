@@ -18,7 +18,7 @@ if (window.HCM_REMOTE) {
   document.documentElement.classList.add("remote");
 }
 </script>
-<title>Ham Contest Map v1.2.3 by IU3BTY</title>
+<title>Ham Contest Map v1.2.4 by IU3BTY</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <style>
   :root { --worked: #FFD400; --bg: #f4f4f4; --panel: #fff; --text: #111; --muted: #555; --muted2: #777; --border: #ccc; --btn: #f6f6f6; --btnh: #e8e8e8; --btnb: #888; --danger: #b33; --sea1: #e4f1fa; --sea2: #b6d5ea; --fore: #e3e3e3; --forestroke: #9a9a9a; color-scheme: light; }
@@ -75,6 +75,7 @@ if (window.HCM_REMOTE) {
   #spotlist > .c2 { border-left: 1px solid var(--btnb, #555); padding-left: .9em; margin-left: -.9em; }
   #spotlist.onecol { flex-wrap: nowrap; overflow-y: auto; }
   .tsw2 > span { white-space: nowrap; }
+  .tsw2.dim { opacity: .5; }   /* Prop Msg con la Propagazione spenta */
   #spotlist > .unkh.c2 { margin-left: -.9em; }
   .mbox.sized.flow { display: flex; flex-direction: column; }
   .mbox.sized.flow #spotlist { flex: 1 1 auto; min-height: 0; max-height: none; }
@@ -435,6 +436,12 @@ if (window.HCM_REMOTE) {
   fieldset.mbox > legend + *, fieldset.mbox > legend ~ #spotlist, fieldset.mbox > legend ~ #last { clear: both; }   /* v1.2.2: la lista non deve finire accanto al titolo flottante se i filtri spot sono nascosti */
   fieldset.mbox > legend .sz { margin-left: auto; opacity: .5; transition: opacity .15s; }
   fieldset.mbox:hover > legend .sz { opacity: 1; }
+  /* v1.2.3: con il mouse, ⠿ − + compaiono solo passando sopra il riquadro (il posto resta, il titolo non si sposta) */
+  @media (hover: hover) and (pointer: fine) {
+    fieldset.mbox > legend .grip, fieldset.mbox > legend .sz { opacity: 0; transition: opacity .15s; }
+    fieldset.mbox:hover > legend .grip, fieldset.mbox:hover > legend .sz,
+    fieldset.mbox:focus-within > legend .grip, fieldset.mbox:focus-within > legend .sz { opacity: 1; }
+  }
   .grip { color: var(--muted2); letter-spacing: -1px; margin-right: 0; }
   .szb { border-radius: 5px; border-color: var(--btnb); background: var(--btn); color: var(--muted); }
   .szb:hover { border-color: var(--blue); color: var(--text); }
@@ -683,7 +690,7 @@ if (window.HCM_REMOTE) {
   #panel.gl > #impmsg, #panel.gl > #status { grid-column: 1 / -1; }
   #panel.gl.glresizing .mbox { transition: none; }
   #panel.gl > .mbox:not(.dragging) { transition: box-shadow .15s; }
-  /* Aiutante Moltiplicatori: le due frasi informative con lo stesso carattere (anche con − / +) */
+  /* Advisor Window: le due frasi informative con lo stesso carattere (anche con − / +) */
   /* le due frasi dell'Aiutante: stessa grandezza, colore e interlinea, anche con − / + e ridimensionando */
   #suggbox > #advinfo, #suggbox > #sugglist { --fs: .85em; font-size: calc(.85em * var(--s, 1)) !important; line-height: 1.45 !important; }
   #suggbox #advinfo, #suggbox #sugglist .sgnone { color: var(--muted) !important; }
@@ -734,7 +741,7 @@ if (window.HCM_REMOTE) {
   body.cb:not(.norareout) .prov.rarec { stroke: #f0e442 !important; }
   body.cb #newmult { background: #e66100 !important; }
   body.cb .mbar > i { background: #2a7fd4; }
-  /* Aiutante Moltiplicatori: niente righe informative sotto; interruttori Qsy / Rare (e Da verificare negli spot) più piccoli, gialli se attivi */
+  /* Advisor Window: niente righe informative sotto; interruttori Qsy / Rare (e Da verificare negli spot) più piccoli, gialli se attivi */
   #suggbox #advinfo, #suggbox #sugglist > .sgnone { display: none !important; }
   #suggbox #sugglist:not(:has(> :not(.sgnone))) { margin: 0 !important; }
   #suggbox .advsw, .rbox[data-key="spots"] .advsw { gap: .7em !important; }
@@ -763,6 +770,87 @@ if (window.HCM_REMOTE) {
   .foldb:hover { color: var(--text); border-color: var(--blue); }
   fieldset.folded { height: auto !important; min-height: 0 !important; align-self: start; resize: none !important; padding-bottom: .3em !important; }
   fieldset.folded > :not(legend) { display: none !important; }
+  /* v1.2.3: riquadro Propagazione */
+  .mbox[data-box="prop"] .pidx { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: .2em 0 .7em; }
+  .mbox[data-box="prop"] .pidx.g1 { grid-template-columns: 1fr; }
+  .mbox[data-box="prop"] .pidx div { background: var(--field, var(--btn)); border: 1px solid var(--border); border-radius: 9px; padding: 5px 6px; text-align: center; }
+  .mbox[data-box="prop"] .pidx span { display: block; font-size: .72em; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .mbox[data-box="prop"] .pidx b { font-family: var(--mono); font-size: 1.25em; color: var(--strong, var(--text)); }
+  .mbox[data-box="prop"] .pidx b.k1 { color: #2fbf71; } .mbox[data-box="prop"] .pidx b.k2 { color: #e0a800; } .mbox[data-box="prop"] .pidx b.k3 { color: #e5484d; }
+  #propTab { width: 100%; border-collapse: separate; border-spacing: 3px; font-family: var(--mono); }
+  #propTab th { font: 600 .75em var(--ui, inherit); color: var(--muted); letter-spacing: .05em; }
+  #propTab td { text-align: center; border-radius: 6px; padding: 3px 0; font-size: .95em; cursor: pointer; }
+  #propTab td.bd { text-align: left; color: var(--strong, var(--text)); padding-left: 4px; cursor: default; white-space: nowrap; }
+  #propTab td.g { background: rgba(31,157,92,.28); color: #1f9d5c; border: 1px solid rgba(31,157,92,.55); }
+  body.dark #propTab td.g { color: #5ee39a; }
+  #propTab td.a { background: rgba(245,197,24,.16); color: #a07800; border: 1px solid rgba(245,197,24,.55); }
+  body.dark #propTab td.a { color: #f5c518; }
+  #propTab td.x { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  #propTab tr.cur td.bd { color: var(--accent, #f5c518); }
+  #propTab tr.cur { outline: 2px solid var(--accent, #f5c518); outline-offset: 1px; border-radius: 8px; }
+  #propTab td.sel { outline: 2px solid var(--text); outline-offset: -1px; }
+  .mbox[data-box="prop"] .pft { display: flex; gap: 4px 10px; flex-wrap: wrap; font-size: .78em; color: var(--muted); margin-top: .6em; }
+  .mbox[data-box="prop"] .pft i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+  .mbox[data-box="prop"] .ptop { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .8em; color: var(--muted); margin: -.1em 0 .5em; }
+  .mbox[data-box="prop"] .pbody, .mbox[data-box="prop"] .poff { clear: both; }
+  .mbox[data-box="prop"] .pssb { font-size: .8em; font-weight: 600; color: #a07800; background: rgba(245,197,24,.12); border: 1px solid rgba(245,197,24,.45); border-radius: 7px; padding: 3px 8px; margin: -.2em 0 .6em; }
+  body.dark .mbox[data-box="prop"] .pssb { color: #f5c518; }
+  .mbox[data-box="prop"] .poff { display: none; font-size: .85em; color: var(--muted); margin: .1em 0 .2em; }
+  .mbox[data-box="prop"].propoff .pbody { display: none; }
+  .mbox[data-box="prop"].propoff .poff { display: block; }
+  fieldset.propoff { height: auto !important; min-height: 0 !important; align-self: start; resize: none !important; }
+  .ptg { margin-left: .7em; vertical-align: 2px; display: inline-flex; align-items: center; gap: 6px; font: 700 .72em var(--ui, inherit); letter-spacing: .06em; padding: 3px 10px 3px 4px; border-radius: 999px; border: 1px solid rgba(31,157,92,.6); background: rgba(31,157,92,.22); color: #1f9d5c; cursor: pointer; }
+  body.dark .ptg { color: #5ee39a; }
+  .ptg i { width: 16px; height: 16px; border-radius: 50%; background: #2fbf71; display: inline-block; }
+  .propoff .ptg { flex-direction: row-reverse; padding: 3px 4px 3px 10px; border-color: var(--border); background: var(--btn); color: var(--muted) !important; }
+  .propoff .ptg i { background: var(--muted); }
+  #map path.prhi { fill: rgba(31,157,92,.55) !important; stroke: #5ee39a !important; stroke-width: 1.2 !important; }
+  #proptoast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); max-width: 80%; background: var(--card, var(--bg)); border: 1px solid #2fbf71; color: var(--text); padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; z-index: 50; box-shadow: 0 6px 20px rgba(0,0,0,.35); pointer-events: none; }
+  #proptoast b { color: #2fbf71; }
+  #proptoast.cl { border-color: var(--border); } #proptoast.cl b { color: var(--muted); }
+  #prWin, #prThr, #prThrLow { width: 4.5em; font-size: 14px; padding: 4px 6px; background: var(--field, var(--btn)); color: var(--text); border: 1px solid var(--btnb); border-radius: 7px; font-family: var(--mono); }
+  .prnum { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; }
+  .prnum small { display: block; color: var(--muted); font-size: .85em; }
+  .prnum > span:last-child { white-space: nowrap; flex-shrink: 0; }
+  #propTab td { line-height: 1.05; }
+  #propTab td .tr { font-size: .75em; margin-left: 2px; } #propTab .tr.up { color: #2fbf71; } #propTab .tr.dn { color: #e5484d; } #propTab .tr.eq { color: var(--muted); }
+  #propTab td small { display: block; font: 500 .62em var(--ui, inherit); color: var(--muted); letter-spacing: .02em; }
+  .phist { margin-top: .8em; border-top: 1px solid var(--border); padding-top: .6em; }
+  .phist .ph { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: .8em; color: var(--muted); margin-bottom: .4em; }
+  .phist .chips { display: flex; gap: 3px; flex-wrap: wrap; } .phist .chips b { font: 600 .85em var(--mono); padding: 1px 6px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+  .phist .chips b.on { background: var(--accent, #f5c518); color: #111; border-color: transparent; }
+  .phist .hr { display: grid; grid-template-columns: 3.2em repeat(var(--hn, 18), 1fr); gap: 2px; align-items: center; margin: 2px 0; }
+  .phist .hr span { font: .78em var(--mono); color: var(--text); white-space: nowrap; } .phist .hr i { height: 12px; border-radius: 2px; background: var(--border); }
+  .phist .hr i.l1 { background: rgba(245,197,24,.5); } .phist .hr i.l2 { background: rgba(31,157,92,.55); } .phist .hr i.l3 { background: rgba(31,157,92,.95); }
+  .phist .ht { display: grid; grid-template-columns: 3.2em repeat(var(--hn, 18), 1fr); font: .7em var(--mono); color: var(--muted); margin-top: 3px; }
+  .advprop { display: flex; gap: 8px; align-items: flex-start; padding: 7px 9px; margin: 0 0 6px; border-radius: 9px; border: 1px solid rgba(31,157,92,.6); background: rgba(31,157,92,.14); cursor: pointer; }
+  .advprop b { color: #1f9d5c; } body.dark .advprop b { color: #5ee39a; } .advprop .z { font-family: var(--mono); color: var(--accent, #c99a00); font-weight: 700; } .advprop small { display: block; color: var(--muted); font-size: .82em; margin-top: 2px; }
+  .spchip { display: inline-flex; gap: 6px; align-items: center; font-size: .8em; padding: 2px 4px 2px 9px; border-radius: 999px; border: 1px solid #2fbf71; background: rgba(31,157,92,.18); margin: 0 0 6px; }
+  .spchip[hidden] { display: none; } .spchip b { color: #1f9d5c; } body.dark .spchip b { color: #5ee39a; } .spchip button { border: 0; background: transparent; color: var(--text); cursor: pointer; font-size: 1em; }
+  #propAlert { position: absolute; right: 16px; top: 14px; z-index: 60; width: 330px; max-width: 80%; background: var(--card, var(--bg)); border: 1px solid #f5c518; border-left: 5px solid #2fbf71; border-radius: 10px; padding: 10px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.45); font-size: 14px; color: var(--text); }
+  #propAlert .t { font-weight: 700; } #propAlert .t b { color: #1f9d5c; } body.dark #propAlert .t b { color: #5ee39a; } #propAlert small { display: block; color: var(--muted); margin-top: 3px; }
+  #propAlert .bt { display: flex; gap: 8px; margin-top: 8px; } #propAlert .bt button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 7px; border: 1px solid var(--btnb); background: var(--btn); color: var(--text); cursor: pointer; }
+  #propAlert .bt button.q { background: #2fbf71; color: #08120c; border-color: transparent; font-weight: 700; }
+  .pbell { margin-left: .6em; font-size: .9em; }
+  .mbox[data-box="prop"] .pft i.lg-g { background: rgba(31,157,92,.6); } .mbox[data-box="prop"] .pft i.lg-a { background: rgba(245,197,24,.6); } .mbox[data-box="prop"] .pft i.lg-x { border: 1px solid var(--border); }
+  .mbox[data-box="prop"] .pft { cursor: help; } .mbox[data-box="prop"] .pinfo { margin-left: auto; }
+  /* colori per daltonici: aperta = blu, marginale = arancio (come la mappa) */
+  body.cb #propTab td.g { background: rgba(42,127,212,.30); color: #1f5fa8; border-color: rgba(42,127,212,.7); }
+  body.cb.dark #propTab td.g { color: #8cc4ff; }
+  body.cb #propTab td.a { background: rgba(230,97,0,.16); color: #b34b00; border-color: rgba(230,97,0,.6); }
+  body.cb.dark #propTab td.a { color: #ffad66; }
+  body.cb .mbox[data-box="prop"] .pft i.lg-g { background: rgba(42,127,212,.75); } body.cb .mbox[data-box="prop"] .pft i.lg-a { background: rgba(230,97,0,.7); }
+  body.cb .phist .hr i.l1 { background: rgba(230,97,0,.55); } body.cb .phist .hr i.l2 { background: rgba(42,127,212,.55); } body.cb .phist .hr i.l3 { background: rgba(42,127,212,.95); }
+  body.cb #map path.prhi { fill: rgba(255,255,255,.55) !important; stroke: #fff !important; stroke-width: 2 !important; }   /* il blu sulla mappa vuol gia' dire «collegata» */
+  body.cb #propTab .tr.up { color: #2a7fd4; } body.cb #propTab .tr.dn { color: #e66100; }
+  body.cb .advprop, body.cb .spchip { border-color: rgba(42,127,212,.7); background: rgba(42,127,212,.14); }
+  body.cb .advprop b, body.cb .spchip b, body.cb #propAlert .t b, body.cb #proptoast b { color: #2a7fd4; }
+  body.cb.dark .advprop b, body.cb.dark .spchip b, body.cb.dark #propAlert .t b, body.cb.dark #proptoast b { color: #8cc4ff; }
+  body.cb #propAlert { border-left-color: #2a7fd4; } body.cb #propAlert .bt button.q { background: #2a7fd4; color: #fff; } body.cb #proptoast { border-color: #2a7fd4; }
+  body.cb .ptg { border-color: rgba(42,127,212,.6); background: rgba(42,127,212,.2); color: #2a7fd4; } body.cb .ptg i { background: #2a7fd4; } body.cb.dark .ptg { color: #8cc4ff; }
+  details.padv { margin-top: 16px; border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; }
+  details.padv > summary { cursor: pointer; font-weight: 700; color: var(--text); padding: 4px 0; }
+  details.padv[open] > summary { margin-bottom: 6px; }
   .coshead { display: flex; gap: 6px; margin-bottom: 6px; }
   .coshead select { flex: 1 1 0; min-width: 0; font: inherit; font-size: .8em; padding: 2px 4px; border-radius: 6px; border: 1px solid var(--border2, var(--border)); background: var(--field, var(--bg)); color: var(--text); }
   #cosList { --fs: .85em; font-size: calc(.85em * var(--s, 1)); }   /* segue − / + */
@@ -870,7 +958,7 @@ if (window.HCM_REMOTE) {
   #mapLegend .lr { border: 2px dashed var(--orange); }
   @keyframes lgBlink { 50% { background: #fff; } }
 
-  /* Aiutante moltiplicatori, ultimi QSO, download */
+  /* Advisor Window, ultimi QSO, download */
   #suggbox.off { display: block; }
   #suggbox > legend .advsw { margin: 0 .3em; vertical-align: middle; }
   #suggbox > legend #advst { margin-left: .3em; }
@@ -958,7 +1046,7 @@ if (window.HCM_REMOTE) {
 </head>
 <body>
 <header id="topbar">
-  <div class="brand"><span class="logo">Ham Contest Map</span><span class="ver">v1.2.3</span><span class="by">by IU3BTY</span></div>
+  <div class="brand"><span class="logo">Ham Contest Map</span><span class="ver">v1.2.4</span><span class="by">by IU3BTY</span></div>
   <span class="chip c" id="chipContest" title="Contest in uso">—</span>
   <span class="chip" id="chipRole" title="Tipo della tua stazione">—</span>
   <span class="chip" id="chipCat" title="Categoria letta dal Logger">—</span>
@@ -1048,7 +1136,7 @@ if (window.HCM_REMOTE) {
     <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span>Contest <span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
     <div class="zc">
     <div class="ctrow"><select id="selProfile" title="Contest: Auto = quello aperto nel Logger"></select>
-      <select id="selRole" title="Tipo della tua stazione per il contest scelto a mano"><option value="auto" hidden>Auto</option><option value="dx">Stazione DX</option><option value="local">Stazione Locale</option></select></div>
+      <select id="selRole" title="Tipo della tua stazione per il contest scelto a mano"><option value="auto" hidden>Auto</option><option value="dx">Stazione DX</option><option value="local">Stazione locale</option></select></div>
     <div id="ctinfo"></div>
     </div>
   </fieldset>
@@ -1063,6 +1151,20 @@ if (window.HCM_REMOTE) {
     <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span>Banda <span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
     <div class="zc">
     <div id="bandChecks"></div>
+    </div>
+  </fieldset>
+  <fieldset class="rbox mbox" data-key="prop" data-box="prop">
+    <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span>Propagazione <button class="ptg" id="propTg" title="Accendi / spegni la propagazione"><i></i><span id="propTgT">ON</span></button><span class="pbell" id="propBell" title="Avviso di apertura attivo" hidden>🔔</span><span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
+    <div class="zc">
+    <div class="poff">Spenta: nessun conteggio degli spot e nessuna richiesta a NOAA</div>
+    <div class="pbody">
+      <div class="ptop"><span id="propSrc"></span><span id="propNoaa"></span></div>
+      <div class="pssb" id="propSsb" hidden></div>
+      <div class="pidx" id="propIdx"></div>
+      <table id="propTab"></table>
+      <div class="phist" id="propHist" hidden></div>
+      <div class="pft" id="propLeg"><span><i class="lg-g"></i><span id="propLgG">aperta</span></span><span><i class="lg-a"></i>marginale</span><span><i class="lg-x"></i>nessuno spot</span><span class="pinfo">ⓘ</span></div>
+    </div>
     </div>
   </fieldset>
   <fieldset class="rbox mbox" data-key="count" data-box="count">
@@ -1084,6 +1186,7 @@ if (window.HCM_REMOTE) {
     <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span><span class="u-spot">Spot province mancanti</span><span class="advsw"><label class="tsw2" id="unkRow" title="Da verificare: spot di stazioni del paese che non sono nella call history, quindi con zona sconosciuta: collegale per scoprire se sono un nuovo moltiplicatore"><input type="checkbox" id="unkOn"><i></i><span>Da verificare</span></label></span> <span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
     <div class="coshead sphead"><div class="msel" id="spCont"><button type="button" class="mselb" id="spContB">Seleziona continenti</button><div class="mselp" id="spContP" hidden></div></div><select id="spBrg" title="Azimut (dalla tua stazione) degli spot da mostrare"><option value="">Seleziona azimut</option><option value="0">0° o 350°</option><option value="50">50°</option><option value="100">100°</option><option value="150">150°</option><option value="200">200°</option><option value="250">250°</option><option value="300">300°</option></select></div>
     <div class="shint" id="spHomeW" style="margin:0 0 4px"></div>
+    <div class="spchip" id="spchip" hidden><span id="spchipT"></span><button id="spchipX" title="Togli il filtro">✕</button></div>
     <div id="spotlist">—</div>
   </fieldset>
   <fieldset class="rbox mbox" data-key="cos" data-box="cos">
@@ -1093,7 +1196,7 @@ if (window.HCM_REMOTE) {
     <div class="cosfoot" hidden><a href="#" id="cosLink" title="Apri la classifica su contestonlinescore.com">contestonlinescore.com</a> <span id="cosTime"></span></div>
   </fieldset>
   <fieldset class="rbox mbox" data-key="sugg" data-box="sugg" id="suggbox">
-    <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span><span class="advt">Aiutante Moltiplicatori</span><span id="advst"></span><span class="advsw"><label class="tsw2" title="Qsy: dopo ogni QSO a log, pop-up con le bande/modi in cui quel moltiplicatore ti manca ancora"><input type="checkbox" id="advQSY"><i></i><span class="notr">Qsy</span></label><label class="tsw2" title="Rare: avviso e lampeggio sulla mappa quando un moltiplicatore raro mancante è in spot"><input type="checkbox" id="advRare"><i></i><span class="notr">Rare</span></label></span><span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
+    <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span><span class="advt">Advisor Window</span><span id="advst"></span><span class="advsw"><label class="tsw2" id="advPropL" title="Prop Msg: in cima all'Advisor Window i messaggi di propagazione (banda aperta verso moltiplicatori che ti mancano). Funziona con il riquadro Propagazione acceso"><input type="checkbox" id="advProp"><i></i><span class="notr">Prop Msg</span></label><label class="tsw2" title="Qsy Mults: dopo ogni QSO a log, pop-up con le bande/modi in cui quel moltiplicatore ti manca ancora"><input type="checkbox" id="advQSY"><i></i><span class="notr">Qsy Mults</span></label><label class="tsw2" title="Rare Mults: avviso e lampeggio sulla mappa quando un moltiplicatore raro mancante è in spot"><input type="checkbox" id="advRare"><i></i><span class="notr">Rare Mults</span></label></span><span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
     <div id="advinfo"></div>
     <div id="sugglist"><span class="sgnone">Nessuna suddivisione rara in spot</span></div>
   </fieldset>
@@ -1105,7 +1208,7 @@ if (window.HCM_REMOTE) {
     <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span>Comandi <span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
     <div class="zc">
     <div class="row">
-    <button class="btn ibtn" id="btnMerge" style="font-weight:bold" title="Riprendi i QSO dal log di N1MM+"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9" fill="none" stroke="#1d5f99" stroke-width="4.2" stroke-linecap="round"/><path d="M4 12a8 8 0 0 1 14.3-4.9" fill="none" stroke="#1d5f99" stroke-width="4.2" stroke-linecap="round"/><path d="M20 12a8 8 0 0 1-14.3 4.9" fill="none" stroke="#3d9be0" stroke-width="2.6" stroke-linecap="round"/><path d="M4 12a8 8 0 0 1 14.3-4.9" fill="none" stroke="#3d9be0" stroke-width="2.6" stroke-linecap="round"/><path d="M14.6 2.6 L20.6 6.6 L13.9 9.4 Z" fill="#3d9be0" stroke="#1d5f99" stroke-width="1" stroke-linejoin="round"/><path d="M9.4 21.4 L3.4 17.4 L10.1 14.6 Z" fill="#3d9be0" stroke="#1d5f99" stroke-width="1" stroke-linejoin="round"/></svg>Riprendi Log</button>
+    <button class="btn ibtn" id="btnMerge" style="font-weight:bold" title="Riprendi i QSO dal log di N1MM+"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9" fill="none" stroke="#1d5f99" stroke-width="4.2" stroke-linecap="round"/><path d="M4 12a8 8 0 0 1 14.3-4.9" fill="none" stroke="#1d5f99" stroke-width="4.2" stroke-linecap="round"/><path d="M20 12a8 8 0 0 1-14.3 4.9" fill="none" stroke="#3d9be0" stroke-width="2.6" stroke-linecap="round"/><path d="M4 12a8 8 0 0 1 14.3-4.9" fill="none" stroke="#3d9be0" stroke-width="2.6" stroke-linecap="round"/><path d="M14.6 2.6 L20.6 6.6 L13.9 9.4 Z" fill="#3d9be0" stroke="#1d5f99" stroke-width="1" stroke-linejoin="round"/><path d="M9.4 21.4 L3.4 17.4 L10.1 14.6 Z" fill="#3d9be0" stroke="#1d5f99" stroke-width="1" stroke-linejoin="round"/></svg>Riprendi log</button>
     <button class="btn ibtn danger" id="btnClear" title="Pulisci la mappa: cancella tutti i QSO (per un nuovo contest)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.2h6" fill="none" stroke="#9b1c1c" stroke-width="4" stroke-linecap="round"/><path d="M4 7h16" fill="none" stroke="#9b1c1c" stroke-width="4" stroke-linecap="round"/><path d="M6.2 9.2 L7.4 20.2 Q7.6 21.6 9 21.6 L15 21.6 Q16.4 21.6 16.6 20.2 L17.8 9.2 Z" fill="#ff6b6b" stroke="#9b1c1c" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 4.2h6" fill="none" stroke="#ff6b6b" stroke-width="2.2" stroke-linecap="round"/><path d="M4 7h16" fill="none" stroke="#ff6b6b" stroke-width="2.2" stroke-linecap="round"/><path d="M10 11.5v7M14 11.5v7" fill="none" stroke="#9b1c1c" stroke-width="1.6" stroke-linecap="round"/></svg>Pulisci Mappa</button>
     <input type="file" id="chfile" accept=".txt,.csv" style="display:none">
     <input type="file" id="adif" accept=".adi,.adif,.cbr,.log,.txt" style="display:none">
@@ -1124,7 +1227,7 @@ if (window.HCM_REMOTE) {
       <button class="sclose" id="gearClose" title="Chiudi (Esc)">✕</button>
     </div>
     <div class="scols"><nav class="stabs" id="stabs">
-      <button data-t="gen" class="on">Generale</button><button data-t="n1mm">Logger</button><button data-t="adv">Aiutante Moltiplicatori</button><button data-t="ch">File di Supporto</button><button data-t="imp">Importa QSO</button><button data-t="phone">Smartphone</button><button data-t="info">Info</button>
+      <button data-t="gen" class="on">Generale</button><button data-t="n1mm">Logger</button><button data-t="adv">Advisor Window</button><button data-t="ch">File di Supporto</button><button data-t="imp">Importa QSO</button><button data-t="phone">Smartphone</button><button data-t="prop">Propagazione</button><button data-t="info">Info</button>
     </nav><div class="sbody">
     <div class="ssec" data-tab="n1mm">
       <div class="slabel">Collegamento UDP con il Logger</div>
@@ -1176,7 +1279,7 @@ if (window.HCM_REMOTE) {
       <div class="shint" id="impdest"></div>
       <div id="impres"></div>
       <div class="shint">Per aggiungere alla mappa QSO registrati con un altro programma o in un altro log: file ADIF (.adi, .adif) o Cabrillo (.cbr, .log).</div>
-      <div class="shint">Per riprendere i QSO del log (N1MM+ o DXLog.net) usa invece «Riprendi Log» nel riquadro Comandi.</div>
+      <div class="shint">Per riprendere i QSO del log (N1MM+ o DXLog.net) usa invece «Riprendi log» nel riquadro Comandi.</div>
     </div>
     <div class="ssec" data-tab="gen">
       <div class="slabel">Lingua · Language</div>
@@ -1224,6 +1327,13 @@ if (window.HCM_REMOTE) {
             <label><input type="radio" name="grayline" value="off"><span>Spento</span></label>
           </div>
         </div>
+        <div title="La finestra di Ham Contest Map resta sopra le altre, anche sopra il Logger (con la finestra propria del programma)">
+          <div class="slabel">Sempre in primo piano</div>
+          <div class="seg" id="topSel">
+            <label><input type="radio" name="ontop" value="on"><span>Acceso</span></label>
+            <label><input type="radio" name="ontop" value="off"><span>Spento</span></label>
+          </div>
+        </div>
       </div>
       <div style="margin-top:14px">
         <div class="slabel">Disposizioni pronte</div>
@@ -1233,6 +1343,36 @@ if (window.HCM_REMOTE) {
           <button data-preset="map" title="Nasconde i riquadri: solo la mappa (si torna indietro dal menu della vista in alto)">🗺 Solo mappa</button>
         </div>
       </div>
+    </div>
+    <div class="ssec" data-tab="prop" id="secProp">
+      <div class="slabel">Propagazione</div>
+      <label class="sopt"><input type="checkbox" id="prOn"><span><b>Riquadro Propagazione acceso</b><small>aperture per banda e continente, contate dagli spot RBN / cluster che arrivano dal Logger. Spento: il riquadro si riduce a una riga e non conta nulla</small></span></label>
+      <label class="sopt"><input type="checkbox" id="prNoaa"><span><b>Indici solari da NOAA</b><small>SFI, Kp e indice A ogni 30 minuti (serve Internet: services.swpc.noaa.gov)</small></span></label>
+      <div class="prnum"><span><b>Finestra di conteggio</b><small>quanti minuti di spot considerare</small></span><span><input type="number" id="prWin" min="5" max="60" step="1"> min</span></div>
+      <div class="prnum"><span><b>Soglia «aperta»</b><small>stazioni DX diverse spottate per dire che la banda è aperta verso quel continente</small></span><span><input type="number" id="prThr" min="1" max="50" step="1"> stazioni</span></div>
+      <div class="prnum"><span><b>Soglia «aperta» su 160 e 80 m</b><small>sulle bande basse ci sono meno stazioni: basta un numero più piccolo</small></span><span><input type="number" id="prThrLow" min="1" max="50" step="1"> stazioni</span></div>
+      <label class="sopt"><input type="checkbox" id="prSsb"><span><b>Contest in SSB: soglie più basse</b><small>vale solo quando la categoria del contest è SSB: in fonia non ci sono skimmer RBN, gli spot arrivano solo dal cluster e sono meno. Abbassa le soglie (5 → 3, su 160 e 80 m 2 → 1) e lo scrive nel riquadro. Con gli altri modi non fa nulla</small></span></label>
+      <details class="padv" id="prAdvBox"><summary>Avanzate</summary>
+      <div class="srow" style="margin-top:6px"><div class="sopt"><span><b>Spot da contare</b><small>contano gli spot messi da skimmer e OM del tuo continente: dicono cosa si sente dalle tue parti</small></span></div></div>
+      <div class="seg" id="prSpot" style="margin:4px 0 6px">
+        <label><input type="radio" name="prSpot" value="cont"><span>Solo spotter del mio continente</span></label>
+        <label><input type="radio" name="prSpot" value="all"><span>Tutti gli spotter</span></label>
+      </div>
+      <div class="shint" id="prMyCont"></div>
+      <div class="slabel" style="margin-top:18px">Cosa mostrare</div>
+      <label class="sopt"><input type="checkbox" id="prTrend"><span><b>Tendenza ↑ ↓</b><small>freccia accanto al numero: confronta gli ultimi minuti con quelli di prima (banda che si apre o si chiude)</small></span></label>
+      <label class="sopt"><input type="checkbox" id="prDb"><span><b>Segnale medio (dB)</b><small>media dei dB riportati dagli skimmer RBN: dice se l'apertura è forte o al limite</small></span></label>
+      <label class="sopt"><input type="checkbox" id="prHist"><span><b>Storico delle ultime ore</b><small>striscia colorata per banda, ogni 10 minuti, verso il continente scelto</small></span></label>
+      <div class="seg" id="prHistH" style="margin:4px 0 10px 34px;max-width:260px"><label><input type="radio" name="prHistH" value="2"><span>2 ore</span></label><label><input type="radio" name="prHistH" value="3"><span>3 ore</span></label></div>
+      <div class="slabel" style="margin-top:18px">Collegamenti</div>
+      <label class="sopt"><input type="checkbox" id="prAdv"><span><b>Segnala all'Advisor Window</b><small>quando una banda è aperta verso zone o paesi che ti mancano, l'Advisor Window lo mostra in cima alla lista</small></span></label>
+      <label class="sopt"><input type="checkbox" id="prClickF"><span><b>Il clic sulla casella filtra gli Spot mancanti</b><small>oltre a illuminare la mappa, mostra solo gli spot di quella banda e di quel continente (✕ per togliere il filtro)</small></span></label>
+      <div class="slabel" style="margin-top:18px">Avviso di apertura</div>
+      <div class="srow"><div class="sopt"><span><b>Quando una casella passa da vuota ad «aperta»</b><small>solo sulle bande diverse da quella della radio · al massimo un avviso ogni 10 minuti per banda</small></span></div></div>
+      <div class="seg" id="prAlert" style="margin:4px 0 6px"><label><input type="radio" name="prAlert" value="off"><span>Spento</span></label><label><input type="radio" name="prAlert" value="msg"><span>Messaggio</span></label><label><input type="radio" name="prAlert" value="sound"><span>Messaggio e suono</span></label></div>
+      <label class="sopt"><input type="checkbox" id="prAlertMiss"><span><b>Solo se ci sono moltiplicatori che mi mancano</b><small>niente avviso per aperture verso zone già tutte collegate</small></span></label>
+      </details>
+      <div class="shint">Ogni stazione DX conta una volta per banda, anche se la spottano tanti skimmer. Verde (blu con i colori per daltonici): almeno la soglia; giallo (arancio): da 1 alla soglia; vuoto: nessuno spot. Una casella vuota non vuol dire per forza banda chiusa: forse nessuno trasmette da lì.</div>
     </div>
     <div class="ssec" data-tab="phone" id="secPhone">
       <div class="slabel">Mappa sullo smartphone o sul tablet</div>
@@ -1321,9 +1461,9 @@ if (window.HCM_REMOTE) {
     </div>
     <div class="ssec" data-tab="adv">
       <div class="slabel">Tempo degli avvisi</div>
-      <div class="srow"><div class="sopt"><input type="checkbox" id="sgQSY" hidden><span><b>Qsy: tempo del pop-up</b><small>pop-up dopo ogni QSO a log con le bande/modi in cui quel moltiplicatore ti manca ancora. Si accende e spegne con l'interruttore «Qsy» nel riquadro Aiutante Moltiplicatori</small></span></div>
+      <div class="srow"><div class="sopt"><input type="checkbox" id="sgQSY" hidden><span><b>Qsy Mults: tempo del pop-up</b><small>pop-up dopo ogni QSO a log con le bande/modi in cui quel moltiplicatore ti manca ancora. Si accende e spegne con l'interruttore «Qsy Mults» nel riquadro Advisor Window</small></span></div>
         <div class="stime" title="Per quanto resta a video il pop-up"><input type="number" id="sgQSYt" min="2" max="120" step="1"><span>s</span><button class="sreset" id="sgQSYr" title="Torna al valore predefinito (10 s)">↺</button></div></div>
-      <div class="srow"><div class="sopt"><input type="checkbox" id="sgRare" hidden><span><b>Rare: tempo dell'avviso</b><small>per quanti minuti dopo lo spot resta l'avviso del moltiplicatore raro con il lampeggio sulla mappa. Si accende e spegne con l'interruttore «Rare» nel riquadro Aiutante Moltiplicatori</small></span></div>
+      <div class="srow"><div class="sopt"><input type="checkbox" id="sgRare" hidden><span><b>Rare Mults: tempo dell'avviso</b><small>per quanti minuti dopo lo spot resta l'avviso del moltiplicatore raro con il lampeggio sulla mappa. Si accende e spegne con l'interruttore «Rare Mults» nel riquadro Advisor Window</small></span></div>
         <div class="stime" title="Per quanti minuti dopo lo spot resta attivo l'alert"><input type="number" id="sgRaret" min="1" max="240" step="1"><span>min</span><button class="sreset" id="sgRarer" title="Torna al valore predefinito (30 min)">↺</button></div></div>
     </div>
     <div class="ssec" data-tab="adv">
@@ -1353,7 +1493,7 @@ if (window.HCM_REMOTE) {
 </div>
 <div id="dlg" style="display:none">
   <div class="box">
-    <h2><span id="mergeTitle">Riprendi Log da N1MM+</span> <small id="mergeFor" style="font-weight:normal;font-size:13px"></small></h2>
+    <h2><span id="mergeTitle">Riprendi log da N1MM+</span> <small id="mergeFor" style="font-weight:normal;font-size:13px"></small></h2>
     <label class="f"><span id="mergeDbLbl">Database N1MM+</span>
       <select id="selDb"></select>
     </label>
@@ -1388,12 +1528,12 @@ const EN = {
   "Trascina per ridimensionare · doppio clic: grandezza automatica": "Drag to resize · double click: automatic size",
   "Rimpicciolisci": "Smaller",
   "Contest": "Contest", "Contest: Auto = quello aperto nel Logger": "Contest: Auto = the one open in Logger",
-  "Stazione DX": "DX Station", "Stazione Locale": "Local Station", "Stazione": "Station", "Locale": "Local", "Tipo della tua stazione per il contest scelto a mano": "Your station type for the manually chosen contest", "Tipo della tua stazione": "Your station type",
+  "Stazione DX": "DX Station", "Stazione locale": "Local station", "Stazione": "Station", "Locale": "Local", "Tipo della tua stazione per il contest scelto a mano": "Your station type for the manually chosen contest", "Tipo della tua stazione": "Your station type",
   "Ruolo": "Role",
   "Modo": "Mode", "Banda": "Band", "Collegate": "Worked",
   "Province mancanti": "Missing provinces", "Spot province mancanti": "Missing Province Spots",
   "Suggeritore": "Suggester", "Nessuna suddivisione rara in spot": "No rare multiplier spotted",
-  "Ultimi QSO": "Last QSOs", "Comandi": "Commands", "Pulisci Mappa": "Clean Map", "Riprendi Log": "Resume Log", "Riprendi i QSO dal log di N1MM+": "Resume the QSOs from the N1MM+ log", "Pulisci la mappa: cancella tutti i QSO (per un nuovo contest)": "Clean the map: deletes all QSOs (for a new contest)",
+  "Ultimi QSO": "Last QSOs", "Comandi": "Commands", "Pulisci Mappa": "Clean Map", "Riprendi log": "Resume log", "Riprendi i QSO dal log di N1MM+": "Resume the QSOs from the N1MM+ log", "Pulisci la mappa: cancella tutti i QSO (per un nuovo contest)": "Clean the map: deletes all QSOs (for a new contest)",
     "Impostazioni: importa file, call history, suggeritore": "Settings: import files, call history, suggester",
   "Ultimo QSO ricevuto --:--:--": "Last QSO received --:--:--", "Ultimo QSO ricevuto": "Last QSO received",
   "⚙ Impostazioni": "⚙ Settings", "Ora UTC": "UTC time", "Collegata": "Worked", "Mancante": "Missing", "Spot mancante (clic = QSY)": "Missing spot (click = QSY)", "Rara": "Rare", "Chiudi (Esc)": "Close (Esc)", "Collegamento UDP con il Logger": "UDP link with Logger",
@@ -1415,13 +1555,13 @@ const EN = {
   "Per quanto resta a video il pop-up": "How long the pop-up stays on screen",
   "Torna al valore predefinito (10 s)": "Back to default (10 s)", "Torna al valore predefinito (30 min)": "Back to default (30 min)",
   "Alert suddivisione rara": "Rare multiplier alert",
-  "riquadro «Aiutante Moltiplicatori» con avviso e lampeggio urgente sulla mappa": "«Mults Advisor» box with warning and urgent blinking on the map",
+  "riquadro «Advisor Window» con avviso e lampeggio urgente sulla mappa": "«Advisor Window» box with warning and urgent blinking on the map",
   "Per quanti minuti dopo lo spot resta attivo l'alert": "For how many minutes after the spot the alert stays active",
   "Rare: Auto (statistica)": "Rare: Auto (statistics)", "Rare: Elenco": "Rare: List", "Province rare": "Rare provinces",
   "Regola cambio banda del regolamento": "Band-change rule of the contest", "Contest DX": "DX contests", "🔒 Auto": "🔒 Auto", "✋ Manuale": "✋ Manual", "Auto · Logger non collegato: modi e bande a scelta (la categoria si applica quando il Logger trasmette)": "Auto · Logger not connected: modes and bands are free (the category applies when Logger is transmitting)", "Filtri: Auto (categoria di N1MM+) oppure Manuale (scegli tu modi e bande)": "Filters: Auto (N1MM+ category) or Manual (choose modes and bands yourself)", "QSO Party USA": "US QSO Parties",
   "se la categoria la prevede (es. multi-single HA DX: 10 min), il QSY verso un'altra banda è segnalato con 🔒 e i minuti che mancano": "if your category has one (e.g. HA DX multi-single: 10 min), a QSY to another band is marked with 🔒 and the minutes left",
   "Spot": "Spots", "Timeout spot mancanti": "Missing spots timeout",
-  "Riprendi Log da N1MM+": "Resume Log from N1MM+", "Database N1MM+": "N1MM+ database", "Riprendi Log da {0}": "Resume Log from {0}", "Spot sulla mappa: ordine dei clic": "Spots on the map: click order", "quando in una zona della mappa ci sono più spot, ogni clic fa QSY sullo spot successivo, in quest'ordine": "when an area of the map has several spots, each click QSYs to the next spot, in this order", "Dal più recente al più vecchio": "From newest to oldest", "Dal più vecchio al più recente": "From oldest to newest", "File di Supporto": "Support Files", "Verifica ed aggiorna automaticamente il file CTY": "Check and update the CTY file automatically", "ogni settimana controlla se c'è una versione nuova e la installa da sola": "every week it checks for a new version and installs it by itself", "I prefissi cambiano durante l'anno (nuove licenze, spedizioni DX). Serve agli spot e alle mappe mondiali.": "Prefixes change during the year (new licences, DXpeditions). It is used by spots and world maps.", "Ultimo controllo: {0}": "Last check: {0}", "installata una versione nuova": "new version installed", "già aggiornato": "already up to date", "ultimo tentativo non riuscito ({0}): riprovo più tardi": "last attempt failed ({0}): retrying later", "prossimo controllo: {0}": "next check: {0}", "primo controllo tra poco": "first check shortly", "Nessuno spot: arriveranno da DXLog.net (Send spots to SmartSDR)": "No spots: they will come from DXLog.net (Send spots to SmartSDR)", "Nessun QSO: arriveranno da DXLog.net": "No QSOs: they will come from DXLog.net", "Log di DXLog.net": "DXLog.net log", "oppure percorso del file .dxn": "or path of the .dxn file", "Cerco i log di DXLog.net…": "Looking for the DXLog.net logs…", "ultimo aperto in DXLog.net": "last opened in DXLog.net", "Nessun log di DXLog.net trovato: scrivi il percorso del file .dxn.": "No DXLog.net log found: type the path of the .dxn file.", "Riprendi i QSO dal log di DXLog.net": "Resume the QSOs from the DXLog.net log",
+  "Riprendi log da N1MM+": "Resume log from N1MM+", "Database N1MM+": "N1MM+ database", "Riprendi log da {0}": "Resume log from {0}", "Contest in SSB: soglie più basse": "SSB contest: lower thresholds", "vale solo quando la categoria del contest è SSB: in fonia non ci sono skimmer RBN, gli spot arrivano solo dal cluster e sono meno. Abbassa le soglie (5 → 3, su 160 e 80 m 2 → 1) e lo scrive nel riquadro. Con gli altri modi non fa nulla": "applies only when the contest category is SSB: there are no RBN skimmers on phone, spots come only from the cluster and are fewer. It lowers the thresholds (5 → 3, on 160 and 80 m 2 → 1) and says so in the box. With the other modes it does nothing", "SSB: solo spot da cluster, niente dB": "SSB: cluster spots only, no dB", "soglie {0} e {1} (160 e 80 m)": "thresholds {0} and {1} (160 and 80 m)", "Avanzate": "Advanced", "Soglia «aperta» su 160 e 80 m": "«Open» threshold on 160 and 80 m", "sulle bande basse ci sono meno stazioni: basta un numero più piccolo": "there are fewer stations on the low bands: a smaller number is enough", "Quando una casella passa da vuota ad «aperta»": "When a cell turns from empty to «open»", "Ogni stazione DX conta una volta per banda, anche se la spottano tanti skimmer. Verde (blu con i colori per daltonici): almeno la soglia; giallo (arancio): da 1 alla soglia; vuoto: nessuno spot. Una casella vuota non vuol dire per forza banda chiusa: forse nessuno trasmette da lì.": "Each DX station counts once per band, even if many skimmers spot it. Green (blue with the colour-blind colours): at least the threshold; yellow (orange): from 1 up to the threshold; empty: no spots. An empty cell does not always mean the band is closed: maybe nobody is transmitting from there.", "aperta: almeno {0} stazioni (160 e 80 m: {1})": "open: at least {0} stations (160 and 80 m: {1})", "marginale: da 1 alla soglia": "marginal: from 1 up to the threshold", "Solo gli spot di questa banda e continente che ti mancano su questa banda": "Only the spots of this band and continent that you still need on this band", "Avviso di apertura attivo": "Opening alert on", "Filtro propagazione:": "Propagation filter:", "Togli il filtro": "Remove the filter", "Sempre in primo piano": "Always on top", "La finestra di Ham Contest Map resta sopra le altre, anche sopra il Logger (con la finestra propria del programma)": "The Ham Contest Map window stays above the others, even above the Logger (with the program's own window)", "Cosa mostrare": "What to show", "Tendenza ↑ ↓": "Trend ↑ ↓", "freccia accanto al numero: confronta gli ultimi minuti con quelli di prima (banda che si apre o si chiude)": "arrow next to the number: compares the last minutes with the ones before (band opening or closing)", "Segnale medio (dB)": "Average signal (dB)", "media dei dB riportati dagli skimmer RBN: dice se l'apertura è forte o al limite": "average of the dB reported by RBN skimmers: tells whether the opening is strong or marginal", "Storico delle ultime ore": "History of the last hours", "striscia colorata per banda, ogni 10 minuti, verso il continente scelto": "coloured strip per band, every 10 minutes, towards the chosen continent", "2 ore": "2 hours", "3 ore": "3 hours", "Collegamenti": "Links", "Segnala all'Advisor Window": "Report to the Advisor Window", "quando una banda è aperta verso zone o paesi che ti mancano, l'Advisor Window lo mostra in cima alla lista": "when a band is open towards zones or countries you still need, the Advisor Window shows it at the top of the list", "Il clic sulla casella filtra gli Spot mancanti": "Clicking a cell filters the missing spots", "oltre a illuminare la mappa, mostra solo gli spot di quella banda e di quel continente (✕ per togliere il filtro)": "besides lighting up the map, shows only the spots of that band and continent (✕ to remove the filter)", "Avviso di apertura": "Opening alert", "solo sulle bande diverse da quella della radio · al massimo un avviso ogni 10 minuti per banda": "only on bands other than the radio's · at most one alert every 10 minutes per band", "Messaggio": "Message", "Messaggio e suono": "Message and sound", "Solo se ci sono moltiplicatori che mi mancano": "Only if there are multipliers I still need", "niente avviso per aperture verso zone già tutte collegate": "no alert for openings towards zones already all worked", "↑ ↓ rispetto ai {0} min prima": "↑ ↓ compared with the {0} min before", "dB = segnale medio RBN": "dB = average RBN signal", "{0} nei {1} min prima": "{0} in the {1} min before", "segnale medio {0} dB": "average signal {0} dB", "Ultime {0} ore · verso": "Last {0} hours · towards", "{0} stazioni": "{0} stations", "Clic: zone sulla mappa e spot mancanti di questa banda": "Click: areas on the map and missing spots of this band", "{0} m aperta verso {1}": "{0} m open to {1}", "ti mancano": "you still need", "{0} stazioni spottate": "{0} stations spotted", "{0} dB medi": "{0} dB average", "clic: mostra gli spot mancanti": "click: show the missing spots", "ti mancano: {0}": "you still need: {0}", "{0} min fa: nessuna": "{0} min ago: none", "Mostra sulla mappa": "Show on the map", "Propagazione": "Propagation", "Accendi / spegni la propagazione": "Turn propagation on / off", "Spegni la propagazione": "Turn propagation off", "Accendi la propagazione": "Turn propagation on", "Spenta: nessun conteggio degli spot e nessuna richiesta a NOAA": "Off: no spot counting and no requests to NOAA", "aperta": "open", "marginale": "marginal", "nessuno spot": "no spots", "▶ banda del Logger · clic = zone sulla mappa": "▶ Logger band · click = areas on the map", "Riquadro Propagazione acceso": "Propagation box on", "aperture per banda e continente, contate dagli spot RBN / cluster che arrivano dal Logger. Spento: il riquadro si riduce a una riga e non conta nulla": "openings by band and continent, counted from the RBN / cluster spots coming from the Logger. Off: the box shrinks to one line and counts nothing", "Indici solari da NOAA": "Solar indices from NOAA", "SFI, Kp e indice A ogni 30 minuti (serve Internet: services.swpc.noaa.gov)": "SFI, Kp and A index every 30 minutes (needs Internet: services.swpc.noaa.gov)", "Finestra di conteggio": "Counting window", "quanti minuti di spot considerare": "how many minutes of spots to consider", "Soglia «aperta»": "«Open» threshold", "stazioni DX diverse spottate per dire che la banda è aperta verso quel continente": "different DX stations spotted to say the band is open to that continent", "stazioni": "stations", "Spot da contare": "Spots to count", "contano gli spot messi da skimmer e OM del tuo continente: dicono cosa si sente dalle tue parti": "spots placed by skimmers and hams on your continent count: they tell what can be heard where you are", "Solo spotter del mio continente": "Only spotters on my continent", "Tutti gli spotter": "All spotters", "Il tuo continente: {0} ({1})": "Your continent: {0} ({1})", "Continente della tua stazione non ancora noto: finché il Logger non manda il tuo nominativo contano tutti gli spotter.": "Your station's continent is not known yet: until the Logger sends your callsign, all spotters count.", "Spot RBN / cluster · ultimi {0} min": "RBN / cluster spots · last {0} min", "spotter {0}": "{0} spotters", "tutti gli spotter": "all spotters", "NOAA non raggiungibile": "NOAA not reachable", "Flusso solare a 10,7 cm": "10.7 cm solar flux", "Indice Kp: 0–3 calmo, 4 instabile, 5 o più tempesta geomagnetica": "Kp index: 0–3 quiet, 4 unsettled, 5 or more geomagnetic storm", "Indice A": "A index", "Prossima alba o tramonto da {0}": "Next sunrise or sunset at {0}", "Scrivi il tuo locatore per l'ora di alba e tramonto": "Enter your locator for sunrise and sunset times", "Alba": "Sunrise", "Tramonto": "Sunset", "Europa": "Europe", "Nord America": "North America", "Sud America": "South America", "Asia": "Asia", "Africa": "Africa", "Oceania": "Oceania", "{0} m · {1}: {2} stazioni negli ultimi {3} min": "{0} m · {1}: {2} stations in the last {3} min", "{0} stazioni spottate negli ultimi {1} min": "{0} stations spotted in the last {1} min", "{0} sulla mappa": "{0} on the map", "nessuna zona di questa mappa": "no area on this map", "Spot sulla mappa: ordine dei clic": "Spots on the map: click order", "quando in una zona della mappa ci sono più spot, ogni clic fa QSY sullo spot successivo, in quest'ordine": "when an area of the map has several spots, each click QSYs to the next spot, in this order", "Dal più recente al più vecchio": "From newest to oldest", "Dal più vecchio al più recente": "From oldest to newest", "File di Supporto": "Support Files", "Verifica ed aggiorna automaticamente il file CTY": "Check and update the CTY file automatically", "ogni settimana controlla se c'è una versione nuova e la installa da sola": "every week it checks for a new version and installs it by itself", "I prefissi cambiano durante l'anno (nuove licenze, spedizioni DX). Serve agli spot e alle mappe mondiali.": "Prefixes change during the year (new licences, DXpeditions). It is used by spots and world maps.", "Ultimo controllo: {0}": "Last check: {0}", "installata una versione nuova": "new version installed", "già aggiornato": "already up to date", "ultimo tentativo non riuscito ({0}): riprovo più tardi": "last attempt failed ({0}): retrying later", "prossimo controllo: {0}": "next check: {0}", "primo controllo tra poco": "first check shortly", "Nessuno spot: arriveranno da DXLog.net (Send spots to SmartSDR)": "No spots: they will come from DXLog.net (Send spots to SmartSDR)", "Nessun QSO: arriveranno da DXLog.net": "No QSOs: they will come from DXLog.net", "Log di DXLog.net": "DXLog.net log", "oppure percorso del file .dxn": "or path of the .dxn file", "Cerco i log di DXLog.net…": "Looking for the DXLog.net logs…", "ultimo aperto in DXLog.net": "last opened in DXLog.net", "Nessun log di DXLog.net trovato: scrivi il percorso del file .dxn.": "No DXLog.net log found: type the path of the .dxn file.", "Riprendi i QSO dal log di DXLog.net": "Resume the QSOs from the DXLog.net log",
   "oppure percorso del file .s3db": "or path of the .s3db file", "Chiudi": "Close", "Unisci alla mappa": "Merge into the map",
   // testi dinamici
   "Chiudere Ham Contest Map?": "Close Ham Contest Map?",
@@ -1448,7 +1588,7 @@ const EN = {
   "⇆ Auto (contest del Logger)": "⇆ Auto (Logger contest)", "Logger: nessun contest ricevuto": "Logger: no contest received",
   "Contest «{0}» non previsto: mostro {1}. Sceglilo qui sopra.": "Contest «{0}» not supported: showing {1}. Choose it above.",
   "Regola cambio banda: {0} min": "Band-change rule: {0} min", "banda attuale {0} m": "current band {0} m",
-  "{0} mancanti": "Missing {0}", "Paesi DXCC": "DXCC countries", "Zone CQ": "CQ zones", "Zone ITU": "ITU zones", "Sezioni": "Sections", "Province": "Provinces", "Distretti": "Districts", "mancano": "missing", "Ora": "Time", "Nominativo": "Call", "Nuovo": "New", "non serve per questo contest: zone e paesi DXCC si ricavano dal nominativo (file CTY)": "not needed for this contest: zones and DXCC countries come from the callsign (CTY file)", "Non serve": "Not needed", "Collegato a {0}": "Connected to {0}", "Nella configurazione guidata è scelto {0}: cambialo al passo «2 · Logger» per usare le funzioni di {1}": "{0} is chosen in the setup wizard: change it in step «2 · Logger» to use the {1} features", "Connessione disattiva: {0} è stato chiuso": "Connection off: {0} was closed", "In attesa di {0}…": "Waiting for {0}…", "Clic sugli spot = QSY (Receive broadcasts)": "Click on spots = QSY (Receive broadcasts)", "Riconnessione automatica al cluster all'avvio di DXLog": "Automatic reconnection to the cluster when DXLog starts", "Invio di tutti gli spot, anche dupe (Don't send ineligible spots spento)": "All spots sent, dupes included (Don't send ineligible spots off)", "Consigliata: senza collegamento al cluster DXLog non riceve spot. Ricordati di collegarti al cluster nella finestra DX Cluster di DXLog.": "Recommended: without a cluster connection DXLog gets no spots. Remember to connect to the cluster in DXLog's DX Cluster window.", "Facoltativa: con l'opzione accesa DXLog manda solo gli spot validi per il contest (niente dupe). Va bene anche così.": "Optional: with this option on, DXLog only sends spots valid for the contest (no dupes). That is fine too.", "🔧 Configura DXLog.net per me": "🔧 Set up DXLog.net for me", "Scrive in DXLog.net indirizzi e opzioni giusti, con copia di sicurezza. DXLog.net deve essere chiuso.": "Writes the right addresses and options into DXLog.net, with a backup copy. DXLog.net must be closed.", "Invio dei QSO (QSO UDP broadcast)": "QSO sending (QSO UDP broadcast)", "Formato N1MM per i QSO": "N1MM format for QSOs", "Invio della frequenza (Radio information)": "Frequency sending (Radio information)", "Invio degli spot (Send spots to SmartSDR)": "Spot sending (Send spots to SmartSDR)", "ora: {0}": "now: {0}", "Fatto: DXLog.net configurato ({0}). Copia di sicurezza: {1}. Ora apri DXLog.net.": "Done: DXLog.net configured ({0}). Backup copy: {1}. Now open DXLog.net.", "DXLog.net era già configurato correttamente.": "DXLog.net was already set up correctly.", "Chiudi DXLog.net: lo configuro appena si chiude.": "Close DXLog.net: I will set it up as soon as it closes.", "In ascolto anche sulla porta {0}: gli spot di DXLog.net arrivano senza cambiare indirizzo": "Also listening on port {0}: DXLog.net spots arrive without changing the address", "La porta {0} degli spot è occupata da un altro programma (forse Waterfall Bandmap o SmartSDR): in DXLog.net manda gli spot a 127.0.0.1:{1}": "Spot port {0} is used by another program (maybe Waterfall Bandmap or SmartSDR): in DXLog.net send the spots to 127.0.0.1:{1}", "Spot ricevuti da DXLog.net": "Spots received from DXLog.net", "Nessuno spot ancora da DXLog.net": "No spots from DXLog.net yet", "In DXLog.net spunta Options → DX Cluster → Send spots to SmartSDR. DXLog manda solo gli spot validi per il contest aperto.": "In DXLog.net tick Options → DX Cluster → Send spots to SmartSDR. DXLog only sends spots valid for the open contest.", "Arrivano dati da DXLog.net ma nessun QSO: in DXLog.net controlla Options → Broadcast → QSOs e l'indirizzo del QSO UDP broadcast.": "Data is arriving from DXLog.net but no QSOs: in DXLog.net check Options → Broadcast → QSOs and the QSO UDP broadcast address.", "2 · Logger": "2 · Logger", "Scegli il programma di log da cui Ham Contest Map riceve i QSO via UDP.": "Choose the logging program Ham Contest Map receives QSOs from over UDP.", "Predefinita 12060: cambiala solo se è già usata da un altro programma.": "Default 12060: change it only if another program already uses it.", "Ecco cosa risulta su questo PC:": "Here is what this PC shows:", "Hai appena cambiato DXLog.net? Premi Ricontrolla, oppure vai al test UDP.": "Just changed DXLog.net? Press Check again, or go to the UDP test.", "Configurazione di DXLog.net non trovata su questo PC": "DXLog.net configuration not found on this PC", "Normale se DXLog.net è su un altro PC della rete: in DXLog.net usa l'indirizzo {0}": "Normal if DXLog.net runs on another PC on the network: in DXLog.net use the address {0}", "Configurazione di DXLog.net trovata": "DXLog.net configuration found", "Nella configurazione di DXLog.net compare la porta {0}": "Port {0} appears in the DXLog.net configuration", "Nella configurazione di DXLog.net non compare la porta {0}: impostala come spiegato qui sotto": "Port {0} does not appear in the DXLog.net configuration: set it as explained below", "Dati ricevuti da DXLog.net": "Data received from DXLog.net", "Prefissi e paesi DXCC (file CTY)": "DXCC prefixes and countries (CTY file)", "⬇ Aggiorna file CTY": "⬇ Update CTY file", "📂 Carica file": "📂 Load file", "Scarica il file CTY più recente (country-files.com, AD1C) oppure usa quello aggiornato di N1MM+": "Download the latest CTY file (country-files.com, AD1C) or use the up-to-date one from N1MM+", "Usa un file cty.dat scaricato a mano": "Use a cty.dat file downloaded by hand", "I prefissi cambiano durante l'anno (nuove licenze, spedizioni DX): aggiorna il file prima di un contest. Serve agli spot e alle mappe mondiali.": "Prefixes change during the year (new licences, DXpeditions): update the file before a contest. It is used for spots and the world maps.", "Versione {0} · {1} prefissi": "Version {0} · {1} prefixes", "Versione inclusa nel programma · {0} prefissi": "Version built into the program · {0} prefixes", "Aggiornamento…": "Updating…", "file scelto": "chosen file", "Il file in uso ({0}) è già il più recente.": "The file in use ({0}) is already the latest.", "Aggiornato da {0}: versione {1}.": "Updated from {0}: version {1}.", "Aggiornamento non riuscito: {0}": "Update failed: {0}", "Grayline giorno/notte": "Grayline day/night", "Notte e linea grigia (alba/tramonto) sulle mappe del mondo: paesi DXCC, zone CQ e ITU. Si aggiorna ogni minuto.": "Night and grey line (sunrise/sunset) on the world maps: DXCC countries, CQ and ITU zones. Updated every minute.", "Salva la mappa come immagine (da condividere sui social)": "Save the map as an image (to share on social media)", "Sole allo zenit": "Sun at the zenith", "Ho collegato {0}/{1} {2}": "I worked {0}/{1} {2}", "Immagine non riuscita: {0}": "Image failed: {0}", "0° o 350°": "0° or 350°", "Locatore (QTH locator)": "Locator (QTH locator)", "serve per il calcolo dell'azimut degli spot (filtro Seleziona azimut)": "used to calculate the spot azimuth (Select Azimuth filter)", "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "Remember to enter your locator (e.g. JN65BU): it is used for the spot azimuth. Press Next again to continue without it.", "Azimut non applicato: manca la tua posizione. Scrivi il tuo locatore in Impostazioni ⚙ → Aiutante Moltiplicatori, oppure collega N1MM+": "Azimuth not applied: your position is missing. Enter your locator in Settings ⚙ → Mults Advisor, or connect N1MM+", "La tua posizione (azimut degli spot)": "Your position (spot azimuth)", "Locatore": "Locator", "il tuo QTH locator (es. JN65BU): l'azimut degli spot parte da qui. Se lo lasci vuoto si usa il centro del paese del tuo nominativo (dal Logger o dall'ultimo QSO a log)": "your QTH locator (e.g. JN65BU): the spot azimuth starts from here. If empty, the centre of your call's country is used (from Logger or the last logged QSO)", "Locatore non valido (es. JN65 o JN65BU)": "Invalid locator (e.g. JN65 or JN65BU)", "Azimut": "Azimuth", "da": "from", "Seleziona continenti": "Select Continents", "Seleziona azimut": "Select Azimuth", "Azimut (dalla tua stazione) degli spot da mostrare": "Azimuth (from your station) of the spots to show", "Da verificare": "To check", "Da verificare: spot di stazioni del paese che non sono nella call history, quindi con zona sconosciuta: collegale per scoprire se sono un nuovo moltiplicatore": "To check: spots of stations of the country that are not in the call history, so their area is unknown: work them to find out if they are a new multiplier", "Da verificare · non in call history": "To check · not in call history", "Zona sconosciuta: collegalo per scoprire se è un nuovo moltiplicatore": "Unknown area: work it to find out if it is a new multiplier", "aggiunto alla call history locale": "added to the local call history", "Aggiungi i nominativi collegati che non conosceva": "Add worked calls it did not know", "quando colleghi una stazione del paese che non è nella call history, il nominativo viene aggiunto con la zona ricevuta nello scambio, così il prossimo spot sa già dove metterlo": "when you work a station of the country that is not in the call history, the call is added with the area received in the exchange, so the next spot already knows where it goes", "Paese DXCC": "DXCC country", "Zoom sul continente {0}": "Zoom to continent {0}", "Mondo intero": "Whole world", "Spot {0} mancanti": "Missing {0} spots", "{0} rare": "Rare {0}",
+  "{0} mancanti": "Missing {0}", "Paesi DXCC": "DXCC countries", "Zone CQ": "CQ zones", "Zone ITU": "ITU zones", "Sezioni": "Sections", "Province": "Provinces", "Distretti": "Districts", "mancano": "missing", "Ora": "Time", "Nominativo": "Call", "Nuovo": "New", "non serve per questo contest: zone e paesi DXCC si ricavano dal nominativo (file CTY)": "not needed for this contest: zones and DXCC countries come from the callsign (CTY file)", "Non serve": "Not needed", "Collegato a {0}": "Connected to {0}", "Nella configurazione guidata è scelto {0}: cambialo al passo «2 · Logger» per usare le funzioni di {1}": "{0} is chosen in the setup wizard: change it in step «2 · Logger» to use the {1} features", "Connessione disattiva: {0} è stato chiuso": "Connection off: {0} was closed", "In attesa di {0}…": "Waiting for {0}…", "Clic sugli spot = QSY (Receive broadcasts)": "Click on spots = QSY (Receive broadcasts)", "Riconnessione automatica al cluster all'avvio di DXLog": "Automatic reconnection to the cluster when DXLog starts", "Invio di tutti gli spot, anche dupe (Don't send ineligible spots spento)": "All spots sent, dupes included (Don't send ineligible spots off)", "Consigliata: senza collegamento al cluster DXLog non riceve spot. Ricordati di collegarti al cluster nella finestra DX Cluster di DXLog.": "Recommended: without a cluster connection DXLog gets no spots. Remember to connect to the cluster in DXLog's DX Cluster window.", "Facoltativa: con l'opzione accesa DXLog manda solo gli spot validi per il contest (niente dupe). Va bene anche così.": "Optional: with this option on, DXLog only sends spots valid for the contest (no dupes). That is fine too.", "🔧 Configura DXLog.net per me": "🔧 Set up DXLog.net for me", "Scrive in DXLog.net indirizzi e opzioni giusti, con copia di sicurezza. DXLog.net deve essere chiuso.": "Writes the right addresses and options into DXLog.net, with a backup copy. DXLog.net must be closed.", "Invio dei QSO (QSO UDP broadcast)": "QSO sending (QSO UDP broadcast)", "Formato N1MM per i QSO": "N1MM format for QSOs", "Invio della frequenza (Radio information)": "Frequency sending (Radio information)", "Invio degli spot (Send spots to SmartSDR)": "Spot sending (Send spots to SmartSDR)", "ora: {0}": "now: {0}", "Fatto: DXLog.net configurato ({0}). Copia di sicurezza: {1}. Ora apri DXLog.net.": "Done: DXLog.net configured ({0}). Backup copy: {1}. Now open DXLog.net.", "DXLog.net era già configurato correttamente.": "DXLog.net was already set up correctly.", "Chiudi DXLog.net: lo configuro appena si chiude.": "Close DXLog.net: I will set it up as soon as it closes.", "In ascolto anche sulla porta {0}: gli spot di DXLog.net arrivano senza cambiare indirizzo": "Also listening on port {0}: DXLog.net spots arrive without changing the address", "La porta {0} degli spot è occupata da un altro programma (forse Waterfall Bandmap o SmartSDR): in DXLog.net manda gli spot a 127.0.0.1:{1}": "Spot port {0} is used by another program (maybe Waterfall Bandmap or SmartSDR): in DXLog.net send the spots to 127.0.0.1:{1}", "Spot ricevuti da DXLog.net": "Spots received from DXLog.net", "Nessuno spot ancora da DXLog.net": "No spots from DXLog.net yet", "In DXLog.net spunta Options → DX Cluster → Send spots to SmartSDR. DXLog manda solo gli spot validi per il contest aperto.": "In DXLog.net tick Options → DX Cluster → Send spots to SmartSDR. DXLog only sends spots valid for the open contest.", "Arrivano dati da DXLog.net ma nessun QSO: in DXLog.net controlla Options → Broadcast → QSOs e l'indirizzo del QSO UDP broadcast.": "Data is arriving from DXLog.net but no QSOs: in DXLog.net check Options → Broadcast → QSOs and the QSO UDP broadcast address.", "2 · Logger": "2 · Logger", "Scegli il programma di log da cui Ham Contest Map riceve i QSO via UDP.": "Choose the logging program Ham Contest Map receives QSOs from over UDP.", "Predefinita 12060: cambiala solo se è già usata da un altro programma.": "Default 12060: change it only if another program already uses it.", "Ecco cosa risulta su questo PC:": "Here is what this PC shows:", "Hai appena cambiato DXLog.net? Premi Ricontrolla, oppure vai al test UDP.": "Just changed DXLog.net? Press Check again, or go to the UDP test.", "Configurazione di DXLog.net non trovata su questo PC": "DXLog.net configuration not found on this PC", "Normale se DXLog.net è su un altro PC della rete: in DXLog.net usa l'indirizzo {0}": "Normal if DXLog.net runs on another PC on the network: in DXLog.net use the address {0}", "Configurazione di DXLog.net trovata": "DXLog.net configuration found", "Nella configurazione di DXLog.net compare la porta {0}": "Port {0} appears in the DXLog.net configuration", "Nella configurazione di DXLog.net non compare la porta {0}: impostala come spiegato qui sotto": "Port {0} does not appear in the DXLog.net configuration: set it as explained below", "Dati ricevuti da DXLog.net": "Data received from DXLog.net", "Prefissi e paesi DXCC (file CTY)": "DXCC prefixes and countries (CTY file)", "⬇ Aggiorna file CTY": "⬇ Update CTY file", "📂 Carica file": "📂 Load file", "Scarica il file CTY più recente (country-files.com, AD1C) oppure usa quello aggiornato di N1MM+": "Download the latest CTY file (country-files.com, AD1C) or use the up-to-date one from N1MM+", "Usa un file cty.dat scaricato a mano": "Use a cty.dat file downloaded by hand", "I prefissi cambiano durante l'anno (nuove licenze, spedizioni DX): aggiorna il file prima di un contest. Serve agli spot e alle mappe mondiali.": "Prefixes change during the year (new licences, DXpeditions): update the file before a contest. It is used for spots and the world maps.", "Versione {0} · {1} prefissi": "Version {0} · {1} prefixes", "Versione inclusa nel programma · {0} prefissi": "Version built into the program · {0} prefixes", "Aggiornamento…": "Updating…", "file scelto": "chosen file", "Il file in uso ({0}) è già il più recente.": "The file in use ({0}) is already the latest.", "Aggiornato da {0}: versione {1}.": "Updated from {0}: version {1}.", "Aggiornamento non riuscito: {0}": "Update failed: {0}", "Grayline giorno/notte": "Grayline day/night", "Notte e linea grigia (alba/tramonto) sulle mappe del mondo: paesi DXCC, zone CQ e ITU. Si aggiorna ogni minuto.": "Night and grey line (sunrise/sunset) on the world maps: DXCC countries, CQ and ITU zones. Updated every minute.", "Salva la mappa come immagine (da condividere sui social)": "Save the map as an image (to share on social media)", "Sole allo zenit": "Sun at the zenith", "Ho collegato {0}/{1} {2}": "I worked {0}/{1} {2}", "Immagine non riuscita: {0}": "Image failed: {0}", "0° o 350°": "0° or 350°", "Locatore (QTH locator)": "Locator (QTH locator)", "serve per il calcolo dell'azimut degli spot (filtro Seleziona azimut)": "used to calculate the spot azimuth (Select Azimuth filter)", "Ricorda di inserire il tuo locatore (es. JN65BU): serve per l'azimut degli spot. Premi di nuovo Avanti per proseguire senza.": "Remember to enter your locator (e.g. JN65BU): it is used for the spot azimuth. Press Next again to continue without it.", "Azimut non applicato: manca la tua posizione. Scrivi il tuo locatore in Impostazioni ⚙ → Advisor Window, oppure collega N1MM+": "Azimuth not applied: your position is missing. Enter your locator in Settings ⚙ → Advisor Window, or connect N1MM+", "La tua posizione (azimut degli spot)": "Your position (spot azimuth)", "Locatore": "Locator", "il tuo QTH locator (es. JN65BU): l'azimut degli spot parte da qui. Se lo lasci vuoto si usa il centro del paese del tuo nominativo (dal Logger o dall'ultimo QSO a log)": "your QTH locator (e.g. JN65BU): the spot azimuth starts from here. If empty, the centre of your call's country is used (from Logger or the last logged QSO)", "Locatore non valido (es. JN65 o JN65BU)": "Invalid locator (e.g. JN65 or JN65BU)", "Azimut": "Azimuth", "da": "from", "Seleziona continenti": "Select Continents", "Seleziona azimut": "Select Azimuth", "Azimut (dalla tua stazione) degli spot da mostrare": "Azimuth (from your station) of the spots to show", "Da verificare": "To check", "Da verificare: spot di stazioni del paese che non sono nella call history, quindi con zona sconosciuta: collegale per scoprire se sono un nuovo moltiplicatore": "To check: spots of stations of the country that are not in the call history, so their area is unknown: work them to find out if they are a new multiplier", "Da verificare · non in call history": "To check · not in call history", "Zona sconosciuta: collegalo per scoprire se è un nuovo moltiplicatore": "Unknown area: work it to find out if it is a new multiplier", "aggiunto alla call history locale": "added to the local call history", "Aggiungi i nominativi collegati che non conosceva": "Add worked calls it did not know", "quando colleghi una stazione del paese che non è nella call history, il nominativo viene aggiunto con la zona ricevuta nello scambio, così il prossimo spot sa già dove metterlo": "when you work a station of the country that is not in the call history, the call is added with the area received in the exchange, so the next spot already knows where it goes", "Paese DXCC": "DXCC country", "Zoom sul continente {0}": "Zoom to continent {0}", "Mondo intero": "Whole world", "Spot {0} mancanti": "Missing {0} spots", "{0} rare": "Rare {0}",
   "nuovo file nominativi + {0}": "new file of callsigns + {0}",
   "Clic: QSY su": "Click: QSY to", "regola cambio banda: mancano {0} min": "band-change rule: {0} min left",
   '⚠ Attenzione moltiplicatore raro <b>"{0}"</b> ({1}) in banda <b>{2}m</b> modo <b>{3}</b>': '⚠ Warning: rare multiplier <b>"{0}"</b> ({1}) on <b>{2}m</b> mode <b>{3}</b>',
@@ -1495,7 +1635,7 @@ const EN = {
   "Categoria letta dal Logger": "Category read from Logger",
   
   "Attiva/disattiva l'advisor QSY (avvisi moltiplicatori rari in spot)": "Turn the QSY advisor on/off (rare multiplier spot alerts)",
-  "Aiutante Moltiplicatori": "Mults Advisor", "Raro": "Rare", "Qsy: dopo ogni QSO a log, pop-up con le bande/modi in cui quel moltiplicatore ti manca ancora": "Qsy: after each logged QSO, a pop-up with the bands/modes where that multiplier is still missing", "Rare: avviso e lampeggio sulla mappa quando un moltiplicatore raro mancante è in spot": "Rare: alert and blinking on the map when a missing rare multiplier is spotted", "Aiutante disattivo: attiva Qsy o Rare qui sopra.": "Advisor off: turn on Qsy or Rare above.", "Avvisi rari spenti: attiva Rare qui sopra.": "Rare alerts off: turn on Rare above.",
+  "Advisor Window": "Advisor Window", "Raro": "Rare", "Qsy Mults: dopo ogni QSO a log, pop-up con le bande/modi in cui quel moltiplicatore ti manca ancora": "Qsy Mults: after each logged QSO, a pop-up with the bands/modes where that multiplier is still missing", "Rare Mults: avviso e lampeggio sulla mappa quando un moltiplicatore raro mancante è in spot": "Rare Mults: alert and blinking on the map when a missing rare multiplier is spotted", "Prop Msg: in cima all'Advisor Window i messaggi di propagazione (banda aperta verso moltiplicatori che ti mancano). Funziona con il riquadro Propagazione acceso": "Prop Msg: propagation messages (band open to multipliers you still need) at the top of the Advisor Window. Works with the Propagation box on", "Advisor Window disattivo: attiva Qsy Mults, Rare Mults o Prop Msg qui sopra.": "Advisor Window off: turn on Qsy Mults, Rare Mults or Prop Msg above.", "Avvisi rari spenti: attiva Rare Mults qui sopra.": "Rare alerts off: turn on Rare Mults above.",
   "Nuovo moltiplicatore": "New multiplier",
   "Rara (call history)": "Rare (call history)",
   "Generale": "General",
@@ -1539,13 +1679,13 @@ const EN = {
   "Regola cambio banda del contest ({0} min, {1}): non riguarda la tua categoria.": "Contest band-change rule ({0} min, {1}): does not apply to your category.",
   "Regola cambio banda disattivata nelle impostazioni.": "Band-change rule turned off in the settings.",
   "Nessuna regola di cambio banda in questo contest: QSY sempre consentito.": "No band-change rule in this contest: QSY always allowed.",
-  "Qsy: tempo del pop-up": "Qsy: pop-up time",
-  "pop-up dopo ogni QSO a log con le bande/modi in cui quel moltiplicatore ti manca ancora. Si accende e spegne con l'interruttore «Qsy» nel riquadro Aiutante Moltiplicatori": "pop-up after each logged QSO with the bands/modes where that multiplier is still missing. Turned on and off with the «Qsy» switch in the Mults Advisor box",
-  "Rare: tempo dell'avviso": "Rare: alert time",
-  "per quanti minuti dopo lo spot resta l'avviso del moltiplicatore raro con il lampeggio sulla mappa. Si accende e spegne con l'interruttore «Rare» nel riquadro Aiutante Moltiplicatori": "how many minutes after the spot the rare multiplier alert and map blinking stay on. Turned on and off with the «Rare» switch in the Mults Advisor box",
+  "Qsy Mults: tempo del pop-up": "Qsy Mults: pop-up time",
+  "pop-up dopo ogni QSO a log con le bande/modi in cui quel moltiplicatore ti manca ancora. Si accende e spegne con l'interruttore «Qsy Mults» nel riquadro Advisor Window": "pop-up after each logged QSO with the bands/modes where that multiplier is still missing. Turned on and off with the «Qsy Mults» switch in the Advisor Window box",
+  "Rare Mults: tempo dell'avviso": "Rare Mults: alert time",
+  "per quanti minuti dopo lo spot resta l'avviso del moltiplicatore raro con il lampeggio sulla mappa. Si accende e spegne con l'interruttore «Rare Mults» nel riquadro Advisor Window": "how many minutes after the spot the rare multiplier alert and map blinking stay on. Turned on and off with the «Rare Mults» switch in the Advisor Window box",
   "Importa QSO": "Import QSOs", "Smartphone": "Smartphone", "Disattivando la vista nessun telefono può più collegarsi.": "With the view turned off, no phone can connect.", "Mappa sullo smartphone o sul tablet": "Map on your smartphone or tablet", "Attiva la vista da smartphone": "Enable the smartphone view", "sola lettura: dal telefono vedi mappa, moltiplicatori e spot, ma non puoi cambiare nulla": "read-only: the phone shows map, multipliers and spots, but cannot change anything", "Inquadra il QR code con la fotocamera del telefono": "Scan the QR code with the phone camera", "Indirizzo del PC nella rete locale": "Address of the PC on the local network", "Per funzionare, il telefono deve essere collegato via Wi-Fi alla stessa rete del PC.": "For it to work, the phone must be connected via Wi-Fi to the same network as the PC.", "Alla prima attivazione Windows può chiedere il permesso del firewall: consenti le reti private.": "The first time, Windows may ask for firewall permission: allow private networks.", "Non riesco ad aprire la porta di rete: {0}": "Cannot open the network port: {0}", "Nessuna rete locale trovata: collega il PC al Wi-Fi o alla rete di casa.": "No local network found: connect the PC to the Wi-Fi or home network.", "Attiva sulla porta {0}.": "Active on port {0}.", "Importa QSO da file esterni": "Import QSOs from external files",
   "Per aggiungere alla mappa QSO registrati con un altro programma o in un altro log: file ADIF (.adi, .adif) o Cabrillo (.cbr, .log).": "To add to the map QSOs logged with another program or in another log: ADIF (.adi, .adif) or Cabrillo (.cbr, .log) files.",
-  "Per riprendere i QSO del log di N1MM+ usa invece «Riprendi Log» nel riquadro Comandi.": "To resume the QSOs of the N1MM+ log use «Resume Log» in the Commands box instead.", "Per riprendere i QSO del log (N1MM+ o DXLog.net) usa invece «Riprendi Log» nel riquadro Comandi.": "To resume the QSOs of the log (N1MM+ or DXLog.net) use «Resume Log» in the Commands box instead.",
+  "Per riprendere i QSO del log di N1MM+ usa invece «Riprendi log» nel riquadro Comandi.": "To resume the QSOs of the N1MM+ log use «Resume Log» in the Commands box instead.", "Per riprendere i QSO del log (N1MM+ o DXLog.net) usa invece «Riprendi log» nel riquadro Comandi.": "To resume the QSOs of the log (N1MM+ or DXLog.net) use «Resume Log» in the Commands box instead.",
   "Categoria dal Logger (Block category mode)": "Category from Logger (Block category mode)",
   "Tempo degli avvisi": "Alert times", "Rarità": "Rarity", "Regola cambio banda": "Band-change rule", "Spot mancanti": "Missing spots",
   "I QSO vengono importati nel contest mostrato ora: <b>{0}</b>. Se il file è di un altro contest, sceglilo prima nel riquadro Contest.": "QSOs are imported into the contest shown now: <b>{0}</b>. If the file is from another contest, choose it first in the Contest box.",
@@ -1762,7 +1902,7 @@ function initProfileUI() {
   role.onchange = async () => { try { localStorage.setItem("hcmrole", role.value); } catch (e) {} await pollState(true); render(); };
 }
 // Contest Auto: anche la stazione è automatica (dal nominativo) e la tendina non si vede.
-// Contest scelto a mano: tendina con solo Stazione DX / Stazione Locale.
+// Contest scelto a mano: tendina con solo Stazione DX / Stazione locale.
 function syncRoleUI() {
   const sel = document.getElementById("selProfile"), role = document.getElementById("selRole");
   if (sel.value === "auto") role.value = "auto";
@@ -1799,7 +1939,8 @@ function showStateInfo() {
 const MAPNAMES = { it: ["Italia", "Italy"], itsez: ["Italia · sezioni ARI", "Italy · ARI sections"], pl: ["Polonia", "Poland"], ro: ["Romania", "Romania"], hu: ["Ungheria", "Hungary"], nl: ["Paesi Bassi", "Netherlands"],
   ch: ["Svizzera", "Switzerland"], es: ["Spagna", "Spain"], fr: ["Francia", "France"], ru: ["Russia", "Russia"], ua: ["Ucraina", "Ukraine"], na: ["USA e Canada", "USA and Canada"],
   ca: ["Canada", "Canada"], jp: ["Giappone", "Japan"], bg: ["Bulgaria", "Bulgaria"], pt: ["Portogallo", "Portugal"], yu: ["Serbia", "Serbia"], be: ["Belgio", "Belgium"],
-  okom: ["Rep. Ceca e Slovacchia", "Czech Rep. and Slovakia"], ukei: ["Regno Unito e Irlanda", "UK and Ireland"], de: ["Germania", "Germany"], mx: ["Messico", "Mexico"] };
+  okom: ["Rep. Ceca e Slovacchia", "Czech Rep. and Slovakia"], ukei: ["Regno Unito e Irlanda", "UK and Ireland"], de: ["Germania", "Germany"], mx: ["Messico", "Mexico"],
+  cn: ["Cina", "China"], br: ["Brasile", "Brazil"], gridf: ["Mondo · campi di locator", "World · grid fields"], wpx: ["Mondo · paesi e aree di nominativo", "World · countries and call areas"], grids: ["Quadrati di locator attorno al tuo QTH", "Grid squares around your QTH"] };
 function mapCountry() { const n = MAPNAMES[PROF.map]; return n ? n[LANG !== "it" ? 1 : 0] : (PROF.qsoParty ? FULL(PROF) : PROF.map.toUpperCase()); }
 function countRuleText(rule) {
   return { band: T("per banda"), bandmode: T("per banda e modo"), mode: T("per modo"), contest: T("una volta nel contest"), none: T("non moltiplicatori per il tuo ruolo") }[rule] || T("per banda");
@@ -1815,7 +1956,7 @@ function renderDetect() {
   const auto = document.getElementById("selProfile").value === "auto", rauto = document.getElementById("selRole").value === "auto";
   const role = STATE.role === "local" ? "local" : "dx", c = catForProfile();
   const rule = (PROF.count || {})[role] || "band", bc = bcRule();
-  const nU = PROF.groups ? Object.keys(PROF.extras || {}).length : Object.keys(paths).length + Object.keys(PROF.extras || {}).length;   // gruppi: i moltiplicatori sono le sezioni
+  const nU = openCount() ? "" : PROF.groups ? Object.keys(PROF.extras || {}).length : Object.keys(paths).length + Object.keys(PROF.extras || {}).length;   // gruppi: i moltiplicatori sono le sezioni
   const rows = [
     [T("Contest"), STATE.contestName ? `contestname="${esc(STATE.contestName)}"` : T("nessun contest dal Logger"), esc(FULL(PROF)) + (auto ? "" : ` <i>(${T("manuale")})</i>`), auto ? (STATE.contestKnown ? "ok" : (STATE.contestName ? "warn" : "wait")) : "man"],
     [T("Ruolo"), STATE.myCall ? `mycall ${esc(STATE.myCall)}` : "—", (role === "local" ? T("Stazione locale") : T("Stazione DX")) + (rauto ? " (auto)" : ` <i>(${T("manuale")})</i>`), rauto ? (STATE.myCall ? "ok" : "wait") : "man"],
@@ -1834,7 +1975,7 @@ function renderDetect() {
   document.getElementById("chipRole").textContent = T("Stazione") + " " + (role === "local" ? T("Locale") : "DX");
   document.getElementById("chipCat").textContent = T("Categoria") + " " + (c ? catText(c) || "—" : (catAuto() ? "Auto" : T("manuale")));
   document.getElementById("mapTitle").textContent = FULL(PROF);
-  document.getElementById("mapSub").textContent = T("Mappa") + ": " + mapCountry() + " · " + nU + " " + U();
+  document.getElementById("mapSub").textContent = T("Mappa") + ": " + mapCountry() + " · " + (nU === "" ? "" : nU + " ") + U();
 }
 async function switchProfile(id, first) {
   BASEPROF = PROFILES.find(p => p.id === id) || PROFILES[0];
@@ -1856,6 +1997,7 @@ async function switchProfile(id, first) {
   const zc = (BASEPROF.zoomCont || {})[STATE.role || "dx"];
   if (zc && PROV && PROV.cont) setTimeout(() => { try { if (CONT === "WW") setCont(zc); } catch (e) {} }, 0);
   if (!first) { render(); pollSpots(); restoreBoxes(); }
+  if (!first && typeof propPoll === "function") { PROPSEL = ""; if (PROPF || PROPHI) propClear(); propRender(); propPoll(); }   // v1.2.4
   // primo QSO di un contest appena aperto: il pop-up QSY arriva dopo il cambio di contest
   if (PENDQSY && PENDQSY.some(q => q.pid === PROF.id)) { const f = PENDQSY; PENDQSY = null; suggestAfterQSO(f); flashNewMult(viewList(f)); }
 }
@@ -1927,6 +2069,7 @@ async function applyView() {
     await loadMap(PROF.map);
     QSOS = viewList(QSOS_RAW); SPOTS = viewSpots(SPOTS_RAW);
     VTKEY = ""; updateUnitTexts(); initSuggShow(); renderViewTabs(); loadRarity();
+    if (typeof propRender === "function") propRender();   // v1.2.4: Prop Msg con i codici della scheda nuova
   } finally { VIEWBUSY = false; }
 }
 async function setView(v) {
@@ -2010,16 +2153,17 @@ function renderViewTabs() {
 function updateUnitTexts() {
   const u = U(), one = U1();
   document.querySelectorAll(".u-miss").forEach(e => e.textContent = T("{0} mancanti", cap(u)));
-  document.querySelectorAll(".u-spot").forEach(e => e.textContent = LANG === "en" ? "Missing " + titleCase(one) + " Spots" : titleCase(T("Spot {0} mancanti", u)));
+  document.querySelectorAll(".u-spot").forEach(e => e.textContent = LANG === "en" ? "Missing " + one + " spots" : T("Spot {0} mancanti", u));
   document.querySelectorAll(".u-rare").forEach(e => e.textContent = T("{0} rare", cap(u)));
   document.querySelectorAll(".u-chsub").forEach(e => e.textContent = T("nuovo file nominativi + {0}", one));
-  document.title = "Ham Contest Map v1.2.3 · " + PROF.title;
+  document.title = "Ham Contest Map v1.2.4 · " + PROF.title;
   renderDetect();
 }
 async function loadMap(id) {
-  if (MAPID === id) return;
-  PROV = await (await fetch("/maps/" + id + ".json")).json();
-  MAPID = id;
+  const key = id === "grids" ? "grids:" + (myLoc().slice(0, 4) || "-") : id;   // v1.2.4: quadrati attorno al tuo locator
+  if (MAPID === key) return;
+  PROV = await (await fetch("/maps/" + id + ".json" + (id === "grids" ? "?loc=" + encodeURIComponent(myLoc()) : ""))).json();
+  MAPID = key;
   svg.innerHTML = "";
   for (const k in paths) delete paths[k];
   for (const k in labels) delete labels[k];
@@ -2095,7 +2239,7 @@ function buildFlags() {
   document.getElementById("modeChecks").innerHTML = [...PROF.modes, "ALL"].map(m =>
     `<label class="chk"><input type="checkbox" id="m_${m}" checked> ${m}</label>`).join("");
   document.getElementById("bandChecks").innerHTML = PROF.bands.map(b =>
-    `<label class="chk"><input type="checkbox" id="b_${b}" checked> ${b} m</label>`).join("");
+    `<label class="chk"><input type="checkbox" id="b_${b}" checked> ${BL(b)}</label>`).join("");
   for (const id of FLAGIDS()) document.getElementById(id).addEventListener("change", onFlag);
   restoreManualFlags();
 }
@@ -2114,13 +2258,47 @@ function groupCount() {
   for (const [k, g] of Object.entries(PROF.groups || {})) for (const sh of g.split(" ")) (GROUPCNT[sh] ||= [0])[0]++;
 }
 function GROUPDONE(code, byProv) { let n = 0; for (const k of Object.keys(byProv)) if (shapesOf(k).includes(code)) n++; return n; }
-function shapesOf(code) { if (!PROF || !PROF.groups) return [code]; const g = PROF.groups[code]; return g ? g.split(" ") : []; }
+// v1.2.4: nome della banda (le VHF/UHF sono salvate come MHz: 50 = 6 m, 144 = 2 m, 432 = 70 cm)
+const VBANDS = { 50: "6 m", 70: "4 m", 144: "2 m", 222: "1.25 m", 432: "70 cm", 902: "33 cm", 1296: "23 cm", 2304: "13 cm", 3456: "9 cm", 5760: "6 cm", 10368: "3 cm" };
+function BL(b) { return VBANDS[b] || (b + " m"); }
+function BLS(str, b) { return VBANDS[b] ? String(str).replace(b + " m", VBANDS[b]).replace(b + "m", VBANDS[b]) : str; }
+// v1.2.4: prefissi WPX e quadrati di locator: il numero dei moltiplicatori non ha un totale
+function openCount() { return !!(PROF && (PROF.wpx || PROF.grid === 4)); }
+// WPX: il prefisso (IU3, I3...) colora il suo paese DXCC; All Asian lato asiatico: il codice e' gia' il paese
+let WPXENT = {}, WPXLET = {};
+// v1.2.4: Ucraina e Argentina: la zona e' nella prima lettera del suffisso (UR5WAA -> W Lviv; LU1DZ -> D Buenos Aires)
+function letterArea(ent, call) {
+  const t = PROV.areaLetter && PROV.areaLetter[ent]; if (!t || !call) return "";
+  const m = String(call).toUpperCase().split("/").sort((x, y) => y.length - x.length)[0].match(/\d([A-Z]+)$/); if (!m) return "";
+  const s = m[1];
+  for (const [k, v] of Object.entries(t)) if (k.length === 5 && s.length > 1 && s[0] === k[0] && s[1] >= k[1] && s[1] <= k[4]) return v;
+  return t[s[0]] || "";
+}
+// v1.2.4: WPX: prefisso -> area di nominativo della sua cifra (IU3 -> I3, IT9 -> I9 Sicilia, K4 -> W4) o il paese intero
+function wpxShapes(code) {
+  const grp = PROV.areaGroups && PROV.areaGroups[code], ent = WPXENT[code];
+  if (grp && (!ent || ent === code)) return grp.filter(c => paths[c]);   // All Asian lato asiatico: il paese DXCC intero
+  if (ent) {
+    const a = PROV.areas && PROV.areas[ent];
+    const pf = PROV.areaPfx && PROV.areaPfx[ent];   // Brasile: PW8 -> Rondonia, PT2 -> Distrito Federal
+    if (pf && pf[code] && paths[pf[code]]) return [pf[code]];
+    if (PROV.areaLetter && PROV.areaLetter[ent]) { const s = [...(WPXLET[code] || [])].filter(c => paths[c]); return s; }   // Ucraina, Argentina
+    if (a) { const m = code.match(/(\d)\D*$/), c = (m && a[m[1]]) || a["*"]; return paths[c] ? [c] : []; }
+    return paths[ent] ? [ent] : [];
+  }
+  return paths[code] ? [code] : [];
+}
+function shapesOf(code) {
+  if (!PROF) return [code];
+  if (PROF.wpx) return wpxShapes(code);
+  if (!PROF.groups) return [code]; const g = PROF.groups[code]; return g ? g.split(" ") : []; }
 function multCodes() { return PROF.groups ? Object.keys(PROF.extras || {}) : Object.keys(paths); }
 // conteggi validi solo per la mappa del contest attuale (evita rarità di un altro contest dopo un cambio)
 function rarityCounts() { return RARITY && PROF && (!RARITY.map || RARITY.map === PROF.map) ? (RARITY.counts || {}) : {}; }
 function rarityTotal() { return Object.values(rarityCounts()).reduce((a, b) => a + b, 0); }
 function rarityScore(code) {
   const c = rarityCounts();
+  if (PROF.wpx || PROF.grid) return null;   // v1.2.4: prefissi WPX e locator: la rarita' per forma della mappa non ha senso
   if (rarityTotal() < 30 || !(paths[code] || (PROF.groups && (PROF.extras || {})[code]))) return null;
   const mx = Math.max(1, ...multCodes().map(k => c[k] || 0));
   return Math.round(100 * (1 - Math.log(1 + (c[code] || 0)) / Math.log(1 + mx)));
@@ -2158,9 +2336,10 @@ function svgPoint(cx, cy) {
   const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
   return pt.matrixTransform(svg.getScreenCTM().inverse());
 }
+let PROPSSBK = null, PROPSSBT = 0;
 function zoomAt(factor, cx, cy) {
   const p = svgPoint(cx, cy);
-  const nw = Math.min(VB0.w, Math.max(VB0.w / 15, vb.w * factor));
+  const nw = Math.min(VB0.w, Math.max(VB0.w / 34, vb.w * factor));   // v1.2.4: due scatti di (+) in piu' (15 / 0,67 / 0,67)
   const f = nw / vb.w;
   vb = { x: p.x - (p.x - vb.x) * f, y: p.y - (p.y - vb.y) * f, w: vb.w * f, h: vb.h * f };
   if (nw >= VB0.w) vb = { ...VB0 };
@@ -2274,6 +2453,8 @@ function locToLL(l) {
   if (l.length === 6) { lon += (l.charCodeAt(4) - 65) / 12 + 1 / 24; lat += (l.charCodeAt(5) - 65) / 24 + 1 / 48; } else { lon += 1; lat += .5; }
   return { lat, lon };
 }
+// v1.2.4: distanza ortodromica in km (contest a locator: punti per distanza)
+function distKm(a, b) { const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lon - a.lon) * r / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(x))); }
 function myLoc() { try { return (localStorage.getItem("hcmloc") || "").trim().toUpperCase(); } catch (e) { return ""; } }
 function homeCall() {
   const c = cosMyCall(); if (c) return c;
@@ -2303,7 +2484,7 @@ function spotPass(s) {
 function spfLabel() {
   const B = document.getElementById("spContB"), S = document.getElementById("spBrg"); if (!B) return;
   const H = B.closest(".sphead"); H.style.display = spFiltOn() ? "" : "none";
-  const W = document.getElementById("spHomeW"); if (W) W.textContent = spFiltOn() && SPF.b !== "" && !SPHOME ? T("Azimut non applicato: manca la tua posizione. Scrivi il tuo locatore in Impostazioni ⚙ → Aiutante Moltiplicatori, oppure collega N1MM+") : "";
+  const W = document.getElementById("spHomeW"); if (W) W.textContent = spFiltOn() && SPF.b !== "" && !SPHOME ? T("Azimut non applicato: manca la tua posizione. Scrivi il tuo locatore in Impostazioni ⚙ → Advisor Window, oppure collega N1MM+") : "";
   const f = spFilt();
   B.textContent = !f.c.length ? T("Seleziona continenti") : f.c.length === 6 ? "WW" : f.c.join(" + ");
   B.classList.toggle("ph", !f.c.length);
@@ -2340,12 +2521,16 @@ function initSpotFilters() {
 function renderSpots(byProv) {
   spfLabel();
   const blink = new Set(), rareOn = new Set();
-  const list = activeSpots().filter(s => !byProv[s.prov]).sort((a, b) => {
+  const cmpSp = (a, b) => {
     const ra = RARE.has(a.prov) ? 1 : 0, rb = RARE.has(b.prov) ? 1 : 0;
     return rb - ra || (rarityScore(b.prov) || 0) - (rarityScore(a.prov) || 0) || b.t - a.t;
-  });
+  };
+  const list0 = activeSpots().filter(s => !byProv[s.prov]).sort(cmpSp);
+  // v1.2.3: con il filtro del riquadro Propagazione vale la regola del contest per banda (come Advisor Window e avviso)
+  const pf = typeof propFilt === "function" ? propFilt() : null;
+  let list = pf ? activeSpots().filter(s => s.band === pf.b && s.cont === pf.c && propMissOn(s.prov, s.band)).sort(cmpSp) : list0;
   const rareMode = SG.rare;
-  for (const s of list) for (const sh of shapesOf(s.prov)) { if (rareMode && RARE.has(s.prov) && rareFresh(s)) rareOn.add(sh); else blink.add(sh); }
+  for (const s of list0) for (const sh of shapesOf(s.prov)) { if (rareMode && RARE.has(s.prov) && rareFresh(s)) rareOn.add(sh); else blink.add(sh); }
   for (const code in paths) {
     const r = rareOn.has(code), on = !r && blink.has(code);
     paths[code].classList.toggle("blink", on); labels[code].classList.toggle("blink", on);
@@ -2353,7 +2538,9 @@ function renderSpots(byProv) {
   }
   // v1.2.2: ogni spot e' una riga a colonne (sigla, nominativo, frequenza, modo, eta'), allineate anche tra le colonne affiancate
   const el = document.getElementById("spotlist");
-  const unk = unkSpots(byProv);
+  const chip = document.getElementById("spchip");   // v1.2.3: filtro dal riquadro Propagazione
+  if (chip) { chip.hidden = !pf; if (pf) { document.getElementById("spchipT").innerHTML = esc(T("Filtro propagazione:")) + ` <b>${BL(+pf.b)} · ${esc(pf.c)}</b>`; chip.title = T("Solo gli spot di questa banda e continente che ti mancano su questa banda"); } }
+  let unk = unkSpots(byProv); if (pf) unk = unk.filter(s => s.band === pf.b && s.cont === pf.c);
   const ur = document.getElementById("unkRow"); if (ur) ur.style.display = PROF.view === "sub" && !PROF.world ? "" : "none";
   const all = [...list, ...unk], len = f => Math.max(1, ...all.map(f));
   el.style.setProperty("--spw", [len(s => String(s.prov || "?").length), len(s => s.call.length), len(s => s.freq.toFixed(1).length), len(s => (s.mode || "").length), len(s => String(Math.round((SPOTNOW - s.t) / 60000)).length + 1)]
@@ -2370,7 +2557,7 @@ function renderSpots(byProv) {
   el.innerHTML = (list.length ? list.map(s => row(s, false)).join("") : unk.length ? "" : `<span class="empty">${(loggerId() === "dxlog" ? T("Nessuno spot: arriveranno da DXLog.net (Send spots to SmartSDR)") : T("Nessuno spot: arriveranno da N1MM+ (flag Spots)"))}</span>`)
     + (unk.length ? `<span class="unkh">${T("Da verificare · non in call history")} <b>${unk.length}</b></span>` + unk.map(s => row(s, true)).join("") : "");
   spotCols();
-  renderSugg(list);
+  renderSugg(list0);
 }
 // separatore verticale tra le colonne di spot affiancate (l'elenco va a capo in piu' colonne)
 function spotCols() {
@@ -2538,6 +2725,7 @@ function initGear() {
     const sb = m.querySelector(".sbody"); if (sb) sb.scrollTop = 0;
     if (t === "imp") updImpDest();
     if (t === "phone") phoneShow();
+    if (t === "prop") propInfo();
   };
   m.querySelectorAll("#stabs button").forEach(b => b.onclick = () => showTab(b.dataset.t));
   const g5 = document.getElementById("goHelp5");
@@ -2636,7 +2824,9 @@ function setMyLoc(l) {
   l = String(l || "").trim().toUpperCase();
   if (l && !locToLL(l)) return false;
   try { localStorage.setItem("hcmloc", l); SETSNAP = snapSettings(); fetch("/api/settings", { method: "POST", body: SETSNAP }).catch(() => {}); } catch (e) {}
-  pollSpots(); return true;
+  pollSpots();
+  if (PROF && PROF.map === "grids") loadMap("grids").then(render);   // v1.2.4: la mappa dei quadrati segue il tuo locator
+  return true;
 }
 function syncLocInputs() {
   const l = myLoc();
@@ -2725,19 +2915,20 @@ function renderSugg(missingSpots) {
   const live = new Set(missingSpots.map(s => `${s.call}|${s.band}|${s.mode}`));
   document.querySelectorAll("#toasts .toast:not(.info)").forEach(t => { if (!live.has(t.dataset.k)) t.remove(); });
   const el = document.getElementById("sugglist");
-  if (!SG.rare) { el.innerHTML = `<span class="sgnone">${SG.qsy ? T("Avvisi rari spenti: attiva Rare qui sopra.") : T("Aiutante disattivo: attiva Qsy o Rare qui sopra.")}</span>`; return; }
+  const pa = typeof propAdvHtml === "function" ? propAdvHtml() : "";
+  if (!SG.rare) { const m = SG.qsy ? T("Avvisi rari spenti: attiva Rare Mults qui sopra.") : pa ? "" : T("Advisor Window disattivo: attiva Qsy Mults, Rare Mults o Prop Msg qui sopra."); el.innerHTML = pa + (m ? `<span class="sgnone">${m}</span>` : ""); return; }
   const rare = missingSpots.filter(s => RARE.has(s.prov) && rareFresh(s));
-  el.innerHTML = rare.length ? rare.slice(0, 8).map(s => {
+  el.innerHTML = pa + (rare.length ? rare.slice(0, 8).map(s => {
     const lk = qsyLock(s.band), sc = rarityScore(s.prov);
     const r = bcRule(), name = (PROV.names && PROV.names[s.prov]) || "";
     const nowSrv = STATE.now + (Date.now() - STATE.at), pct = lk && r && STATE.bandSince ? Math.max(0, Math.min(100, 100 * (nowSrv - STATE.bandSince) / (r.minutes * 60000))) : 100;
     return `<div class="rare${lk ? " locked" : " go"}" data-f="${s.freq}" data-c="${esc(s.call)}" title="${T("Clic: QSY su")} ${s.freq.toFixed(1)} kHz">`
       + `<div class="sl1">${esc(s.call)} · ${s.freq.toFixed(1)} · ${esc(s.mode)}</div>`
-      + `<div class="sl2"><b>${s.prov}</b>${name ? " – " + esc(name) : ""}${sc !== null ? " · " + T("rarità {0}/100", sc) : ""} · ${T("nuovo molt. su {0} m", s.band)}</div>`
+      + `<div class="sl2"><b>${s.prov}</b>${name ? " – " + esc(name) : ""}${sc !== null ? " · " + T("rarità {0}/100", sc) : ""} · ${BLS(T("nuovo molt. su {0} m", s.band), s.band)}</div>`
       + `<div class="sl3">${lk ? T("⛔ QSY non consentito: mancano {0} min (regola {1} min {2})", lk, r ? r.minutes : "", r ? esc(r.who) : "") : T("✅ QSY consentito → {0} m · clic per QSY", s.band)}</div>`
       + `<div class="sbar"><i style="width:${pct}%"></i></div></div>`;
   }).join("")
-    : `<span class="sgnone">${T("Nessun moltiplicatore raro in spot")}</span>`;
+    : pa ? "" : `<span class="sgnone">${T("Nessun moltiplicatore raro in spot")}</span>`);
 }
 // bande/modi in cui la suddivisione serve ancora, secondo il regolamento e il ruolo
 function missingSlots(code, rule0, list0) {
@@ -2797,10 +2988,10 @@ function showQSYPop(q, miss, nm, kind) {
   d.dataset.pid = PROF.id;
   const name = nm !== undefined ? nm : (PROV.names && PROV.names[q.prov]) || (PROF.extras && PROF.extras[q.prov]) || "";
   const lock = miss.length ? qsyLock(miss.find(x => x.b && x.b !== q.band) ? miss.find(x => x.b && x.b !== q.band).b : 0) : 0;
-  const tag = x => x.b ? `${x.b}m${x.m ? " " + x.m : ""}` : (x.m || T("una volta"));
+  const tag = x => x.b ? `${BL(x.b).replace(" ", "")}${x.m ? " " + x.m : ""}` : (x.m || T("una volta"));
   d.innerHTML = `<div class="qt">${T("QSY moltiplicatore mancante")} · ${esc(PROF.title)}</div>
     <div class="qc">${esc(q.call)} — ${kind ? esc(kind) + " " : ""}<b>${q.prov}</b> ${esc(name)}</div>
-    <div class="qs">${T("QSO a log:")} ${q.band || "--"}m ${q.mode}</div>
+    <div class="qs">${T("QSO a log:")} ${q.band ? BL(q.band).replace(" ", "") : "--"} ${q.mode}</div>
     ${miss.length ? `<div class="qm">${T("Chiedi QSY: mancano")}</div><div class="qb">${miss.map(x => `<span>${tag(x)}</span>`).join("")}</div>`
                   : `<div class="qm">${T("Moltiplicatore già completo in tutte le bande/modi selezionati ✔")}</div>`}
     ${lock ? `<div class="ql">${T("🔒 Regola cambio banda: puoi cambiare banda tra {0} min", lock)}</div>` : ""}`;
@@ -2813,7 +3004,10 @@ function showQSYPop(q, miss, nm, kind) {
 function renderAdvisorInfo() {
   const q = document.getElementById("advQSY"), rr = document.getElementById("advRare");
   if (q) q.checked = !!SG.qsy; if (rr) rr.checked = !!SG.rare;
-  const on = !!SG.rare || !!SG.qsy;
+  // v1.2.4: Prop Msg = l'impostazione «Segnala all'Advisor Window» della Propagazione (acceso all'inizio, poi resta la scelta dell'utente)
+  const ap = document.getElementById("advProp"), apl = document.getElementById("advPropL"), pc = propCfg();
+  if (ap) ap.checked = !!pc.adv; if (apl) apl.classList.toggle("dim", !propActive());
+  const on = !!SG.rare || !!SG.qsy || (!!pc.adv && propActive());
   const st = document.getElementById("advst"); if (st) { st.textContent = on ? T("attivo") : T("disattivo"); st.className = on ? "on" : "off"; }
   const el = document.getElementById("advinfo"); if (!el || !PROF) return;
   const r = bcRule(), bc = PROF.bandChange;
@@ -2822,7 +3016,7 @@ function renderAdvisorInfo() {
     const nowSrv = STATE.now + (Date.now() - STATE.at), since = STATE.bandSince ? Math.max(0, Math.floor((nowSrv - STATE.bandSince) / 1000)) : null;
     const left = since !== null ? Math.max(0, r.minutes * 60 - since) : 0;
     el.innerHTML = T("Categoria <b>{0}</b>: minimo <b>{1} min</b> su una banda dal primo QSO.", esc(r.who), r.minutes)
-      + "<br>" + T("Banda attuale <b>{0}</b> · ultimo cambio banda <b>{1}</b>", STATE.qsoBand ? STATE.qsoBand + " m" : "—", since === null ? "—" : T("{0} fa", Math.floor(since / 60) + ":" + String(since % 60).padStart(2, "0")))
+      + "<br>" + T("Banda attuale <b>{0}</b> · ultimo cambio banda <b>{1}</b>", STATE.qsoBand ? BL(STATE.qsoBand) : "—", since === null ? "—" : T("{0} fa", Math.floor(since / 60) + ":" + String(since % 60).padStart(2, "0")))
       + (left > 0 ? `<br><span class="lock">🔒 ${T("cambio banda libero tra {0}", Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"))}</span>` : `<br><span class="free">✅ ${T("cambio banda libero")}</span>`);
   } else if (bc && SG.bc) el.innerHTML = T("Regola cambio banda del contest ({0} min, {1}): non riguarda la tua categoria.", bc.minutes, esc(bc.who));
   else if (bc) el.innerHTML = T("Regola cambio banda disattivata nelle impostazioni.");
@@ -2832,6 +3026,8 @@ function initAdvisor() {
   const q = document.getElementById("advQSY"), rr = document.getElementById("advRare");
   q.onchange = () => { SG.qsy = q.checked; saveSG(); initSuggShow(); render(); };
   rr.onchange = () => { SG.rare = rr.checked; saveSG(); initSuggShow(); render(); };
+  const ap = document.getElementById("advProp");
+  if (ap) ap.onchange = () => { propSet({ adv: ap.checked }); const pr = document.getElementById("prAdv"); if (pr) pr.checked = ap.checked; renderAdvisorInfo(); render(); };
   setInterval(renderAdvisorInfo, 1000);
 }
 // opzioni della mappa (Impostazioni → Mappa)
@@ -2894,7 +3090,7 @@ function initSugg() {
     let cur = "new"; try { cur = localStorage.getItem("hcmspotorder") === "old" ? "old" : "new"; } catch (e) {}
     document.querySelectorAll('#spotOrder input').forEach(r => { r.checked = r.value === cur; r.onchange = () => { try { localStorage.setItem("hcmspotorder", r.value); } catch (e) {} }; });
   }
-  document.getElementById("sugglist").addEventListener("click", e => { const d = e.target.closest(".rare"); if (d) qsy(d.dataset.f, d.dataset.c); });
+  document.getElementById("sugglist").addEventListener("click", e => { const pp = e.target.closest(".advprop"); if (pp) { propPick(pp.dataset.k, true); return; } const d = e.target.closest(".rare"); if (d) qsy(d.dataset.f, d.dataset.c); });
 }
 
 // ---------- divisore mappa / pannello ----------
@@ -2928,7 +3124,7 @@ function initSplitter() {
 let APPLY_SPLIT = () => {};
 
 // ---------- riquadri spostabili ----------
-const BOXORDER = ["contest", "mode", "band", "count", "missing", "spots", "cos", "sugg", "last", "cmd"]; // ordine di creazione
+const BOXORDER = ["contest", "mode", "band", "prop", "count", "missing", "spots", "cos", "sugg", "last", "cmd"]; // ordine di creazione
 // ordine dei riquadri nel pannello scelto dall'utente (trascinando sopra/sotto o a sinistra/destra)
 function boxOrder() {
   let o = []; try { o = JSON.parse(localStorage.getItem("hcmboxorder") || "[]"); } catch (e) {}
@@ -3000,7 +3196,7 @@ function restoreBoxes() {
 }
 // ---------- griglia del pannello (laterale e sotto): posizione e misura in colonne/righe, sempre allineate ----------
 const GL_ROW = 8, GL_GAP = 12;                       // altezza di una riga e spazio tra i riquadri (px)
-const GL_W12 = { contest: 2, mode: 2, band: 2, count: 2, missing: 2, spots: 2, cos: 2, sugg: 3, last: 3, cmd: 2 }; // larghezze iniziali su 12 colonne
+const GL_W12 = { contest: 2, mode: 2, band: 2, prop: 2, count: 2, missing: 2, spots: 2, cos: 2, sugg: 3, last: 3, cmd: 2 }; // larghezze iniziali su 12 colonne
 let GL = { key: "", cols: 4, items: {}, custom: false };
 function glAll() { try { return JSON.parse(localStorage.getItem("hcmgrid") || "{}"); } catch (e) { return {}; } }
 function glSave() { const a = glAll(); a[GL.key] = GL.items; try { localStorage.setItem("hcmgrid", JSON.stringify(a)); } catch (e) {} GL.custom = true; }
@@ -3015,7 +3211,7 @@ function glMetrics() {
 function glDefW(k) { const w = GL_W12[k] || 2; return GL.cols === 4 ? 4 : Math.max(GL.cols === 6 ? 2 : 1, Math.min(GL.cols, Math.round(w * GL.cols / 12))); }
 // righe occupate da un riquadro: altezza scelta dall'utente oppure quella naturale del contenuto
 function glRows(el, it) {
-  if (it && it.h > 0 && !el.classList.contains("folded")) return it.h;
+  if (it && it.h > 0 && !el.classList.contains("folded") && !el.classList.contains("propoff")) return it.h;
   return Math.max(2, Math.ceil((el.offsetHeight + GL_GAP) / GL_ROW));
 }
 // posizione libera: ogni riquadro resta dove l'hai messo (anche lasciando spazi vuoti);
@@ -3231,7 +3427,7 @@ function initDrag() {
 }
 
 // ---------- impostazioni salvate anche nel programma ----------
-const SETKEYS = ["btyflags", "hcmspotorder", "c4080theme", "c4080layout", "c4080boxes", "c4080spotTO", "c4080boxpos", "c4080boxsize", "c4080autocat", "c4080autobands", "c4080sugg", "c4080panelw", "c4080panelh", "hcmprofile", "hcmrole", "hcmlang", "hcmwin", "hcmboxorder", "hcmmapopt", "hcmskin", "hcmwizard", "hcmupdskip", "hcmcos", "hcmcossec", "hcmcosfold", "hcmgrid", "hcmcoscolw", "hcmlastcolw", "hcmpalette", "hcmsound", "hcmhidden", "hcmunk", "hcmchadd", "hcmloc", "hcmgray"];
+const SETKEYS = ["btyflags", "hcmspotorder", "c4080theme", "c4080layout", "c4080boxes", "c4080spotTO", "c4080boxpos", "c4080boxsize", "c4080autocat", "c4080autobands", "c4080sugg", "c4080panelw", "c4080panelh", "hcmprofile", "hcmrole", "hcmlang", "hcmwin", "hcmboxorder", "hcmmapopt", "hcmskin", "hcmwizard", "hcmupdskip", "hcmcos", "hcmcossec", "hcmcosfold", "hcmgrid", "hcmcoscolw", "hcmlastcolw", "hcmpalette", "hcmsound", "hcmhidden", "hcmunk", "hcmchadd", "hcmloc", "hcmgray", "hcmprop", "hcmontop"];
 let SETSNAP = "";
 // dimensioni e posizione della finestra, riapplicate all'avvio dal programma
 function saveWinGeom() {
@@ -3316,9 +3512,16 @@ function catForProfile() { return CAT && CAT.nr && (!CAT.profile || CAT.profile 
 // in Auto: mostra solo modo e banda della categoria, bloccati
 function applyCategory(c) {
   const band = (c.band || "").toUpperCase(), mode = (c.mode || "").toUpperCase();
-  const nb = parseInt(band, 10);
+  let nb = parseInt(band, 10);
+  // v1.2.4: categorie VHF/UHF di N1MM+ (6M, 2M, 432, 70CM...) -> banda salvata in MHz
+  if (/CM$/.test(band)) nb = { 125: 222, 70: 432, 33: 902, 23: 1296, 13: 2304, 9: 3456, 6: 5760, 3: 10368 }[nb] || nb;
+  else if (/M$/.test(band) && { 6: 1, 4: 1, 2: 1 }[nb]) nb = { 6: 50, 4: 70, 2: 144 }[nb];
+  else if (nb === 220) nb = 222; else if (nb === 440 || nb === 430) nb = 432; else if (nb === 1200 || nb === 1300) nb = 1296; else if (nb === 900) nb = 902;
   const bands = PROF.bands.includes(nb) ? [nb] : [...PROF.bands];
-  const m = mode === "CW" ? "CW" : (mode === "SSB" || mode === "PH") ? "SSB" : (mode === "RTTY" || mode === "DIGI" || mode === "RY") ? "RTTY" : "ALL";
+  const digi = PROF.modes.includes("DIGI") && !PROF.modes.includes("RTTY");
+  const m = mode === "CW" ? "CW" : (mode === "SSB" || mode === "PH" || mode === "PHONE") ? "SSB" : mode === "FM" ? "FM"
+    : /^(FT8|FT4|DIGI|DG|DIGITAL|JT65|MSK144|Q65|PSK|PSK31)$/.test(mode) ? (digi ? "DIGI" : "RTTY")
+    : (mode === "RTTY" || mode === "RY") ? (digi ? "DIGI" : "RTTY") : "ALL";
   const modes = m === "ALL" || !PROF.modes.includes(m) ? [...PROF.modes, "ALL"] : [m];
   for (const k of [...PROF.modes, "ALL"]) {
     const on = modes.includes(k), el = document.getElementById("m_" + k), l = lbl("m_" + k);
@@ -3450,7 +3653,7 @@ function flashNewMult(fresh) {
   for (const c of shapes) { paths[c].classList.remove("newmult"); labels[c].classList.remove("newmult"); void paths[c].getBBox(); paths[c].classList.add("newmult"); labels[c].classList.add("newmult"); }
   const name = (PROV.names && PROV.names[q.prov]) || (PROF.extras && PROF.extras[q.prov]) || "";
   const b = document.getElementById("newmult");
-  b.textContent = `${T("NUOVO MOLTIPLICATORE")} · ${q.prov}${name ? " – " + name : ""} · ${q.band || "--"} m`;
+  b.textContent = `${T("NUOVO MOLTIPLICATORE")} · ${q.prov}${name ? " – " + name : ""} · ${q.band ? BL(q.band) : "--"}`;
   b.classList.add("on");
   nmBeep();
   clearTimeout(NMTIMER);
@@ -3466,11 +3669,13 @@ function render() {
   let n = 0; let missing = [];
   const codes = Object.keys(paths).filter(c => { const nm = isNoMult(c); paths[c].classList.toggle("nomult", nm); labels[c].classList.toggle("nomult", nm); if (nm) paths[c].classList.remove("rarec", "worked"); return !nm; })
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));   // v1.2: zone 1, 2, ... 10
+  if (PROF.wpx) { WPXENT = {}; WPXLET = {}; const spl = {}, qset = new Set(QSOS_RAW); for (const q of [...SPOTS_RAW, ...QSOS_RAW]) if ((q.pid || BASEPROF.id) === BASEPROF.id && q.prov && q.ctry) { WPXENT[q.prov] = q.ctry; const la = letterArea(q.ctry, q.call); if (la) ((qset.has(q) ? WPXLET : spl)[q.prov] ||= new Set()).add(la); }
+    for (const k in spl) if (!WPXLET[k]) WPXLET[k] = spl[k]; }   // un prefisso solo negli spot: la zona dello spot
   const wShape = new Set(); for (const k in byProv) for (const sh of shapesOf(k)) wShape.add(sh);
   const rShape = new Set(); if (PROF.groups) for (const k of RARE) if (!byProv[k]) for (const sh of shapesOf(k)) rShape.add(sh);   // RDA: forma con un distretto raro ancora da fare
   if (PROF.groupShade) groupCount();
   for (const code of codes) {
-    const w = PROF.groups ? wShape.has(code) : !!byProv[code];
+    const w = PROF.groups || PROF.wpx ? wShape.has(code) : !!byProv[code];
     paths[code].classList.toggle("worked", w);
     labels[code].classList.toggle("worked", w);
     paths[code].classList.toggle("rarec", PROF.groups ? rShape.has(code) : !w && RARE.has(code));
@@ -3483,24 +3688,27 @@ function render() {
   const ex = Object.keys(PROF.extras || {}).filter(k => !isNoMult(k));
   const exW = ex.filter(k => byProv[k]).length;
   if (PROF.groups) missing = ex.filter(k => !byProv[k]).sort();
+  const OPEN = openCount(), nOpen = Object.keys(byProv).filter(k => !isNoMult(k)).length;   // v1.2.4: WPX / quadrati: solo quanti ne hai
+  if (OPEN && PROF.wpxCont && (STATE.role || "dx") === "dx" && PROV.cont) missing = missing.filter(c => PROV.cont[c] === PROF.wpxCont);
   SHOTCNT = { done: PROF.groups ? exW : n + exW, tot: PROF.groups ? ex.length : codes.length + ex.length, qsos: qs.length };
-  document.getElementById("count").innerHTML = PROF.groups ? exW + ` <span>/ ${ex.length} ${esc(U())}</span>`
+  if (OPEN) SHOTCNT = { done: nOpen, tot: 0, qsos: qs.length };
+  document.getElementById("count").innerHTML = OPEN ? nOpen + ` <span>${esc(U())}</span>` : PROF.groups ? exW + ` <span>/ ${ex.length} ${esc(U())}</span>`
     : (n + exW) + ` <span>/ ${codes.length}${ex.length ? " + " + ex.length : ""} ${esc(U())}</span>`;
   { const miss = PROF.groups ? ex.length - exW : codes.length + ex.length - n - exW;
     const cm = document.getElementById("countMiss");
-    cm.textContent = miss > 0 ? T("mancano {0}", miss) : T("tutte collegate!"); cm.className = miss > 0 ? "" : "done"; }
+    cm.textContent = OPEN ? "" : miss > 0 ? T("mancano {0}", miss) : T("tutte collegate!"); cm.className = miss > 0 || OPEN ? "" : "done"; }
   {   // sotto i moltiplicatori: blocco QSO (totale, ultimo QSO, QSO per banda)
     const byB = {}; for (const q of qs) byB[q.band] = (byB[q.band] || 0) + 1;
     // una riga sola: totale QSO in grassetto e QSO per banda
-    document.getElementById("qsocount").innerHTML = `<b>${qs.length} QSO</b> · ${PROF.bands.map(b => `${b} m ${byB[b] || 0}`).join(" · ")}`;
+    document.getElementById("qsocount").innerHTML = `<b>${qs.length} QSO</b> · ${PROF.bands.map(b => `${BL(b)} ${byB[b] || 0}`).join(" · ")}`;
   }
   const selB = PROF.bands.filter(b => document.getElementById("b_" + b).checked);
-  { const done = PROF.groups ? exW : n + exW, tot = PROF.groups ? ex.length : codes.length + ex.length, pc = tot ? Math.round(done * 100 / tot) : 0;
+  { const done = OPEN ? 0 : PROF.groups ? exW : n + exW, tot = OPEN ? 0 : PROF.groups ? ex.length : codes.length + ex.length, pc = tot ? Math.round(done * 100 / tot) : 0;
     const b = document.getElementById("countBar"); b.firstChild.style.width = pc + "%"; b.title = `${done}/${tot} · ${pc}%`;
     COUNTPC = pc; COUNTMISS = tot - done; document.getElementById("countPc").textContent = pc + "%";
     const mb = document.getElementById("mapBar"); mb.firstChild.style.width = pc + "%"; mb.title = b.title;
   }
-  document.getElementById("mapCount").innerHTML = `${esc(T("Molt."))}${selB.length === 1 ? " " + selB[0] + " m" : ""}: ${PROF.groups ? exW : n + exW}/${PROF.groups ? ex.length : codes.length + ex.length}`
+  document.getElementById("mapCount").innerHTML = `${esc(T("Molt."))}${selB.length === 1 ? " " + BL(selB[0]) : ""}: ${OPEN ? nOpen : (PROF.groups ? exW : n + exW) + "/" + (PROF.groups ? ex.length : codes.length + ex.length)}`
     + (PROF.isDxccView && CONT !== "WW" && PROV.cont ? ` · ${CONT} ${codes.filter(c => PROV.cont[c] === CONT && byProv[c]).length}/${codes.filter(c => PROV.cont[c] === CONT).length}` : "");
   renderViewTabs();
   document.getElementById("extras").innerHTML = ex.length && !PROF.groups ? "Extra: " + ex.map(k =>
@@ -3511,7 +3719,12 @@ function render() {
   const sortRare = (a, b) => (rarityScore(b) || 0) - (rarityScore(a) || 0) || a.localeCompare(b);
   if (PROF.isDxccView && CONT !== "WW" && PROV.cont) missing = missing.filter(c => PROV.cont[c] === CONT);
   const ms = RARE.size ? [...missing].sort((a, b) => (RARE.has(b) - RARE.has(a)) || a.localeCompare(b)) : missing;
-  document.getElementById("missing").innerHTML = ms.length ? ms.map(c => RARE.has(c) ? `<b title="${T("rara")}">${c}</b>` : c).join(" ") : T("Nessuna: tutte collegate!");
+  if (PROF.grid && locToLL(myLoc())) {   // v1.2.4: locator: prima i quadrati / campi piu' vicini (i piu' facili)
+    const me = locToLL(myLoc()), dk = c => { const ll = locToLL(c.length === 2 ? c + "55" : c); return ll ? distKm(me, ll) : 1e9; };
+    ms.sort((a, b) => dk(a) - dk(b));
+  }
+  const ms2 = ms.length > 120 ? ms.slice(0, 120) : ms;   // v1.2.4: quadrati di locator: lista corta
+  document.getElementById("missing").innerHTML = ms.length ? ms2.map(c => RARE.has(c) ? `<b title="${T("rara")}">${c}</b>` : c).join(" ") + (ms.length > ms2.length ? ` … +${ms.length - ms2.length}` : "") : T("Nessuna: tutte collegate!");
   renderSpots(byProv);
   fitAll();
   // v1.2.2: tutti i QSO del contest, qualunque scheda o filtro sia scelto; NEW con il tipo di moltiplicatore
@@ -3519,7 +3732,7 @@ function render() {
   const nt = newMultTags();
   document.getElementById("last").innerHTML = last.length ? `<div class="q qh"><span>${T("Ora")}</span><span>${T("Nominativo")}</span><span>${T("Banda")}</span><span>${T("Modo")}</span><span>${T("Molt.")}</span><span>${T("Nuovo")}</span></div>` + last.map(q => {
     const tg = nt.get(q.id), nw = tg ? "NEW " + tg.join(" + ") : "";
-    return `<div class="q"><span class="qt">${esc((q.time || "").slice(11, 16) || "--:--")}</span><span class="qc">${esc(q.call)}</span><span class="qb">${q.band || "--"}m</span><span class="qm">${esc(q.mode || "")}</span><span class="qx">${esc(q.prov || q.ctry || q.zone || "")}</span><span class="qn" title="${esc(nw)}">${esc(nw)}</span></div>`;
+    return `<div class="q"><span class="qt">${esc((q.time || "").slice(11, 16) || "--:--")}</span><span class="qc">${esc(q.call)}</span><span class="qb">${q.band ? BL(q.band).replace(" ", "") : "--"}</span><span class="qm">${esc(q.mode || "")}</span><span class="qx">${esc(q.prov || q.ctry || q.zone || "")}</span><span class="qn" title="${esc(nw)}">${esc(nw)}</span></div>`;
   }).join("") : `<span class="empty">${(loggerId() === "dxlog" ? T("Nessun QSO: arriveranno da DXLog.net") : T("Nessun QSO: arriveranno da N1MM+ (flag Contacts)"))}</span>`;
 }
 
@@ -3536,10 +3749,12 @@ function showTip(e, code) {
     } else h += "<br><small>" + secs.map(k => (wk.has(k) ? "✓" : RARE.has(k) ? "★" : "·") + k).join(" ") + "</small>";
     if (secs.some(k => RARE.has(k) && !wk.has(k))) h += `<br><small>★ ${T("RARA")}</small>`;
   }
+  if (PROF.wpx) { const px = [...new Set(qs.map(q => q.prov))].sort(); if (px.length) h += `<br><small>${esc(U())}: ${px.map(esc).join(" ")}</small>`; }
+  if (PROF.grid && myLoc().length >= 4 && /^[A-R]{2}[0-9]{2}/.test(code)) { const a = locToLL(myLoc()), b = locToLL(code.length === 2 ? code + "55" : code); if (a && b) h += `<br><small>${Math.round(distKm(a, b))} km</small>`; }
   const sc = PROF.groups ? null : rarityScore(code), cnt = rarityCounts()[code] || 0;
   if (sc !== null) h += `<br><small>${T("Rarità {0}/100 · {1} nominativi noti", sc, cnt)}${RARE.has(code) ? " · " + T("RARA") : ""}</small>`;
   else if (RARE.has(code) && !PROF.groups) h += `<br><small>${T("RARA")}</small>`;
-  h += qs.length ? "<br>" + qs.slice(0, 15).map(q => `${esc(q.call)} ${q.band}m ${q.mode}`).join("<br>") + (qs.length > 15 ? `<br>… +${qs.length - 15}` : "") : "<br>" + T("non collegata");
+  h += qs.length ? "<br>" + qs.slice(0, 15).map(q => `${esc(q.call)} ${BL(q.band).replace(" ", "")} ${q.mode}`).join("<br>") + (qs.length > 15 ? `<br>… +${qs.length - 15}` : "") : "<br>" + T("non collegata");
   const sp = activeSpots().filter(s => shapesOf(s.prov).includes(code));
   if (sp.length) h += "<br><span style='color:#ff6b6b'>SPOT: " + sp.map(s => `${esc(s.call)} ${s.freq.toFixed(1)} ${s.mode}`).join(", ") + "</span>";
   tip.innerHTML = h; tip.style.display = "block";
@@ -4238,11 +4453,12 @@ function applyHidden() {
   document.body.classList.toggle("allhidden", MENUBOXES().every(k => h.includes(k)));
   if (was !== document.body.classList.contains("allhidden")) setTimeout(() => window.dispatchEvent(new Event("resize")), 0);
   if (typeof glLayout === "function") glLayout();
+  if (window.PROPREADY) setTimeout(propPoll, 0);   // v1.2.3: Propagazione ferma da nascosta, riparte se rimostrata
 }
 function boxName(k) {   // titolo del riquadro così come appare (già tradotto)
   if (k === "status") return T("Ultimo QSO ricevuto");
   const lg = boxEl(k).querySelector("legend").cloneNode(true);
-  lg.querySelectorAll(".grip, .sz, .advsw, #advst").forEach(e => e.remove());
+  lg.querySelectorAll(".grip, .sz, .advsw, #advst, .ptg").forEach(e => e.remove());
   return lg.textContent.replace(/\s+/g, " ").trim();
 }
 function closeBoxMenu() { const m = document.getElementById("boxMenu"); if (m) m.remove(); }
@@ -4329,6 +4545,298 @@ function applyPreset(name) {
   if (wide) cosSetFold(false, true);
   GL.items = out; GL.custom = true; glSave(); glLayout();
 }
+// ---------- v1.2.3: riquadro Propagazione (aperture per banda e continente dagli spot RBN / cluster) ----------
+const PROPDEF = { on: true, noaa: true, win: 15, thr: 5, thrLow: 2, ssbAuto: true, spot: "cont", trend: true, db: true, hist: true, histH: 3, hc: "", adv: true, clickF: true, alert: "off", alertMiss: true };
+const PROPCN = { EU: "Europa", NA: "Nord America", SA: "Sud America", AS: "Asia", AF: "Africa", OC: "Oceania" };
+let PROPD = null, PROPSEL = "", PROPHI = null, PROPBAND = 0, PROPF = null, PROPLAST = null, PROPALT = {};
+function propCfg() {
+  let c = {}; try { c = JSON.parse(localStorage.getItem("hcmprop") || "{}") || {}; } catch (e) {}
+  c = Object.assign({}, PROPDEF, c);
+  c.win = Math.max(5, Math.min(60, Math.round(+c.win) || 15)); c.thr = Math.max(1, Math.min(50, Math.round(+c.thr) || 5)); c.thrLow = Math.max(1, Math.min(50, Math.round(+c.thrLow) || 2));
+  if (c.spot !== "all") c.spot = "cont";
+  c.histH = +c.histH === 2 ? 2 : 3;
+  if (!["off", "msg", "sound"].includes(c.alert)) c.alert = "off";
+  return c;
+}
+function propSet(ch) { const c = Object.assign(propCfg(), ch); try { localStorage.setItem("hcmprop", JSON.stringify(c)); } catch (e) {} propApply(); propPoll(); }
+// soglia «aperta»: piu' bassa su 160 e 80 m, dove le stazioni sono meno
+// contest in SSB: categoria del Logger SSB, oppure contest solo SSB (in fonia niente skimmer RBN)
+function propIsSSB() {
+  try {
+    const c = typeof catForProfile === "function" ? catForProfile() : null, m = c ? String(c.mode || "").toUpperCase() : "";
+    if (m) return m === "SSB" || m === "PH" || m === "PHONE";
+    return !!PROF && PROF.modes.length === 1 && PROF.modes[0] === "SSB";
+  } catch (e) { return false; }
+}
+function propSsbOn(c) { c = c || propCfg(); return c.ssbAuto && propIsSSB(); }
+function propThr(b, c) {
+  c = c || propCfg(); const low = +b === 160 || +b === 80;
+  if (propSsbOn(c)) return low ? Math.max(1, c.thrLow - 1) : Math.max(1, Math.ceil(c.thr * 0.6));
+  return low ? c.thrLow : c.thr;
+}
+// il riquadro lavora solo se e' acceso e visibile (nascosto col tasto destro o «Solo mappa»: fermo, niente NOAA)
+function propActive() {
+  if (!propCfg().on) return false;
+  try { if (hiddenBoxes().includes("prop") || document.body.classList.contains("allhidden")) return false; } catch (e) {}
+  return true;
+}
+function propBox() { return document.querySelector('fieldset[data-box="prop"]'); }
+function propFilt() { return propActive() && propCfg().clickF ? PROPF : null; }
+function propApply() {
+  const c = propCfg(), fs = propBox(); if (!fs) return;
+  fs.classList.toggle("propoff", !c.on);
+  document.getElementById("propTgT").textContent = c.on ? "ON" : "OFF";
+  document.getElementById("propTg").title = T(c.on ? "Spegni la propagazione" : "Accendi la propagazione");
+  document.getElementById("propBell").hidden = !c.on || c.alert === "off";
+  const set = (id, v) => { const e = document.getElementById(id); if (e && document.activeElement !== e) { if (e.type === "checkbox") e.checked = v; else e.value = v; } };
+  set("prOn", c.on); set("prNoaa", c.noaa); set("prWin", c.win); set("prThr", c.thr); set("prThrLow", c.thrLow); set("prSsb", c.ssbAuto);
+  set("prTrend", c.trend); set("prDb", c.db); set("prHist", c.hist); set("prAdv", c.adv); set("prClickF", c.clickF); set("prAlertMiss", c.alertMiss);
+  document.querySelectorAll('#prSpot input').forEach(r => r.checked = r.value === c.spot);
+  document.querySelectorAll('#prHistH input').forEach(r => r.checked = +r.value === c.histH);
+  document.querySelectorAll('#prAlert input').forEach(r => r.checked = r.value === c.alert);
+  if (!c.on) { propClear(); PROPD = null; PROPLAST = null; const a = document.getElementById("propAlert"); if (a) a.remove(); }
+  if (!c.clickF && PROPF) { PROPF = null; if (PROF) render(); }
+  propRender();
+}
+function propClear(keepFilter) {
+  if (PROPHI) clearTimeout(PROPHI.t); PROPHI = null;
+  document.querySelectorAll("#map path.prhi").forEach(p => p.classList.remove("prhi"));
+  const t = document.getElementById("proptoast"); if (t) t.remove();
+  if (!keepFilter) { PROPSEL = ""; if (PROPF) { PROPF = null; if (PROF) render(); } }
+}
+async function propPoll() {
+  const c = propCfg(); if (!PROF) return;
+  if (!propActive()) { if (c.on) { const a = document.getElementById("propAlert"); if (a) a.remove(); if (PROPF || PROPHI) propClear(); } return; }
+  try {
+    const q = `?pid=${encodeURIComponent(PROF.id)}&win=${c.win}&spot=${c.spot}&noaa=${c.noaa ? 1 : 0}&hist=${c.hist ? c.histH : 0}&my=${encodeURIComponent(STATE.myCall || "")}`;
+    const d = await (await fetch("/api/prop" + q, { cache: "no-store" })).json();
+    if (!propActive()) return;
+    const first = !PROPD; PROPD = d; propRender(); propAlertCheck(d);
+    if (first && c.noaa && !(d.noaa && d.noaa.got)) setTimeout(propPoll, 6000);   // primi indici NOAA in arrivo
+  } catch (e) {}
+}
+// prossima alba o tramonto (sole a -0,833°) nella tua posizione
+function propSunNext() {
+  if (!SPHOME || typeof sunPos !== "function") return null;
+  const RD = Math.PI / 180, f = SPHOME.lat * RD, alt = t => { const sp = sunPos(t), H = (SPHOME.lon - sp.lon) * RD, d = sp.dec * RD; return Math.asin(Math.sin(f) * Math.sin(d) + Math.cos(f) * Math.cos(d) * Math.cos(H)) / RD + 0.833; };
+  const t0 = Math.floor(Date.now() / 60000) * 60000; let a0 = alt(t0);
+  for (let i = 1; i <= 1500; i++) { const t = t0 + i * 60000, a = alt(t); if ((a0 < 0) !== (a < 0)) return { up: a >= 0, t }; a0 = a; }
+  return null;
+}
+function hhmm(t) { const d = new Date(t); return String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0"); }
+// tendenza: confronto con la finestra precedente
+function propTrend(n, p) {
+  if (n === p) return "eq";
+  if (!p) return n ? "up" : "eq";
+  if (n - p >= 2 && n >= p * 1.2) return "up";
+  if (p - n >= 2 && n <= p * 0.8) return "dn";
+  return "eq";
+}
+// moltiplicatore che ti manca ancora su quella banda (secondo il regolamento del tuo ruolo)
+function propMissOn(code, band) {
+  if (!PROF || !PROF.bands.includes(band) || typeof missingSlots !== "function") return false;
+  const ms = missingSlots(code); return !!ms && ms.some(x => x.b === band || x.b === 0);
+}
+function propMissing(key) {
+  const cell = PROPD && PROPD.cells[key]; if (!cell) return [];
+  // v1.2.4: i codici giusti per la scheda aperta (Suddivisioni, Zone CQ/ITU, Paesi DXCC)
+  const v = (PROF && PROF.view) || "sub", zk = BASEPROF && BASEPROF.zones && BASEPROF.zones.key;
+  const list = v === "dxcc" ? cell.ents : v === "zone" && zk !== "prov" ? (PROF.map === "ituz" ? cell.itu : cell.cq) : cell.codes;
+  const b = +key.split("|")[0]; return (list || []).filter(c => !isNoMult(c) && propMissOn(c, b));
+}
+function propRender() {
+  const c = propCfg(), tab = document.getElementById("propTab"); if (!tab) return;
+  const my = PROPD && PROPD.myCont;
+  const mc = document.getElementById("prMyCont");
+  if (mc && PROPD) mc.textContent = my ? T("Il tuo continente: {0} ({1})", T(PROPCN[my] || my), my) : T("Continente della tua stazione non ancora noto: finché il Logger non manda il tuo nominativo contano tutti gli spotter.");
+  document.getElementById("propLgG").textContent = T("aperta");
+  // legenda in una riga: il resto nel suggerimento al passaggio del mouse
+  const ssb = propSsbOn(c), se = document.getElementById("propSsb");
+  // v1.2.4: l'avviso SSB resta 10 secondi, poi sparisce (torna se cambiano le soglie o si riaccende la propagazione)
+  const sk = ssb && c.on ? T("SSB: solo spot da cluster, niente dB") + " · " + T("soglie {0} e {1} (160 e 80 m)", propThr(20, c), propThr(80, c)) : "";
+  if (sk !== PROPSSBK) { PROPSSBK = sk; clearTimeout(PROPSSBT); se.textContent = sk; se.hidden = !sk; if (sk) PROPSSBT = setTimeout(() => { se.hidden = true; }, 10000); }
+  document.getElementById("propLeg").title = [T("aperta: almeno {0} stazioni (160 e 80 m: {1})", propThr(20, c), propThr(80, c)), T("marginale: da 1 alla soglia"),
+    T("▶ banda del Logger · clic = zone sulla mappa"), c.trend ? T("↑ ↓ rispetto ai {0} min prima", c.win) : "", c.db ? T("dB = segnale medio RBN") : ""].filter(Boolean).join("\n");
+  if (!c.on) return;
+  const d = PROPD;
+  let src = T("Spot RBN / cluster · ultimi {0} min", c.win);
+  if (d) src += " · " + (d.useCont ? T("spotter {0}", d.myCont) : T("tutti gli spotter"));
+  document.getElementById("propSrc").textContent = src;
+  const n = d && d.noaa, nE = document.getElementById("propNoaa");
+  nE.textContent = !c.noaa ? "" : n && n.got ? "NOAA " + hhmm(n.got) + "z" : n && n.err ? T("NOAA non raggiungibile") : "NOAA…";
+  nE.title = n && n.err ? n.err : "";
+  const sn = propSunNext(), v = x => x || x === 0 ? x : "—";
+  const kc = n && n.got ? (n.kp >= 5 ? "k3" : n.kp >= 4 ? "k2" : "k1") : "";
+  let ix = "";
+  if (c.noaa) ix += `<div title="${esc(T("Flusso solare a 10,7 cm"))}"><span>SFI</span><b>${n && n.got && n.sfi ? Math.round(n.sfi) : "—"}</b></div>`
+    + `<div title="${esc(T("Indice Kp: 0–3 calmo, 4 instabile, 5 o più tempesta geomagnetica"))}"><span>Kp</span><b class="${kc}">${n && n.got ? (+n.kp).toFixed(1).replace(/\.0$/, "") : "—"}</b></div>`
+    + `<div title="${esc(T("Indice A"))}"><span>A</span><b>${n && n.got ? v(Math.round(n.a)) : "—"}</b></div>`;
+  ix += `<div title="${esc(SPHOME ? T("Prossima alba o tramonto da {0}", SPHOME.call) : T("Scrivi il tuo locatore per l'ora di alba e tramonto"))}"><span>${sn ? T(sn.up ? "Alba" : "Tramonto") : "Grayline"}</span><b>${sn ? hhmm(sn.t) + "z" : "—"}</b></div>`;
+  const I = document.getElementById("propIdx"); I.innerHTML = ix; I.classList.toggle("g1", !c.noaa);
+  const bands = (d ? d.bands : [160, 80, 40, 20, 15, 10]).filter(b => !PROF || !PROF.bands || PROF.bands.includes(b));
+  const conts = d ? d.conts : ["EU", "NA", "SA", "AS", "AF", "OC"];
+  const cur = STATE.radioBand || STATE.qsoBand || 0; PROPBAND = cur;
+  const AR = { up: "↑", dn: "↓", eq: "→" };
+  let h = `<tr><th></th>${conts.map(k => `<th title="${esc(T(PROPCN[k] || k))}">${k}</th>`).join("")}</tr>`;
+  for (const b of bands) {
+    h += `<tr class="${b === cur ? "cur" : ""}"><td class="bd">${b === cur ? "▶ " : ""}${BL(b)}</td>`;
+    for (const k of conts) {
+      const cell = d && d.cells[b + "|" + k], nn = cell ? cell.n : 0, pv = cell ? cell.prev : 0, key = b + "|" + k;
+      const cl = (nn >= propThr(b, c) ? "g" : nn ? "a" : "x") + (key === PROPSEL ? " sel" : "");
+      const tr = c.trend && (nn || pv) ? propTrend(nn, pv) : "";
+      const db = c.db && nn && cell && cell.db !== undefined && cell.db !== null ? cell.db : null;
+      let tt = BLS(T("{0} m · {1}: {2} stazioni negli ultimi {3} min", b, T(PROPCN[k] || k), nn, c.win), b);
+      if (c.trend && (nn || pv)) tt += " · " + T("{0} nei {1} min prima", pv, c.win);
+      if (db !== null) tt += " · " + T("segnale medio {0} dB", db);
+      h += `<td class="${cl}" data-k="${key}" title="${esc(tt)}">${nn || "·"}${tr && (nn || tr === "dn") ? `<span class="tr ${tr}">${AR[tr]}</span>` : ""}${db !== null ? `<small>${db} dB</small>` : ""}</td>`;
+    }
+    h += "</tr>";
+  }
+  tab.innerHTML = h;
+  propHistRender(bands, conts);
+  if (PROPSEL && PROPHI) propMark(PROPSEL, false);   // aggiorna le zone evidenziate con i dati nuovi
+}
+function propHistRender(bands, conts) {
+  const c = propCfg(), d = PROPD, el = document.getElementById("propHist");
+  if (!c.hist || !d || !d.histN) { el.hidden = true; el.innerHTML = ""; return; }
+  let hc = conts.includes(c.hc) ? c.hc : (d.myCont === "NA" ? "EU" : "NA");
+  const N = d.histN, H = (d.hist || {})[hc] || {};
+  let h = `<div class="ph"><span>${esc(T("Ultime {0} ore · verso", c.histH))}</span><span class="chips">${conts.map(k => `<b class="${k === hc ? "on" : ""}" data-hc="${k}" title="${esc(T(PROPCN[k] || k))}">${k}</b>`).join("")}</span></div>`;
+  for (const b of bands) {
+    const v = H[b] || [];
+    h += `<div class="hr"><span>${BL(b)}</span>` + Array.from({ length: N }, (_, i) => {
+      const x = v[i] || 0, th = propThr(b, c), l = x >= 2 * th ? "l3" : x >= th ? "l2" : x ? "l1" : "";
+      return `<i class="${l}" title="${esc(hhmm(d.histStart + i * d.histSlot) + "z · " + T("{0} stazioni", x))}"></i>`;
+    }).join("") + "</div>";
+  }
+  // ore piene sotto la striscia
+  let lab = `<div class="ht"><span></span>`;
+  for (let i = 0; i < N; i++) { const t = d.histStart + i * d.histSlot; if (new Date(t).getUTCMinutes() === 0) lab += `<span style="grid-column:${i + 2} / span 6">${hhmm(t)}z</span>`; }
+  h += lab + "</div>";
+  el.style.setProperty("--hn", N); el.innerHTML = h; el.hidden = false;
+}
+// clic su una casella (o sull'avviso / Advisor Window): zone sulla mappa e filtro degli Spot mancanti
+function propPick(key, toast) {
+  if (!key) return;
+  PROPSEL = key;
+  const [b, k] = key.split("|");
+  const cf = propCfg().clickF;
+  if (cf) { PROPF = { b: +b, c: k }; if (PROF) render(); }
+  // con il filtro attivo l'etichetta sopra gli Spot mancanti dice gia' tutto: niente messaggio sulla mappa
+  propRender(); propMark(key, toast && !cf);
+}
+function propMark(key, toast) {
+  const c = propCfg(), d = PROPD; if (!d) return;
+  const [b, k] = key.split("|"), cell = d.cells[key] || { n: 0, codes: [] };
+  document.querySelectorAll("#map path.prhi").forEach(p => p.classList.remove("prhi"));
+  let nz = 0;
+  for (const code of cell.codes || []) { const p = paths[code]; if (p) { p.classList.add("prhi"); nz++; } }
+  if (!toast) return;
+  let t = document.getElementById("proptoast");
+  if (!t) { t = document.createElement("div"); t.id = "proptoast"; document.getElementById("mapbody").appendChild(t); }
+  const st = cell.n >= propThr(b, c) ? T("aperta") : cell.n ? T("marginale") : T("nessuno spot");
+  t.classList.toggle("cl", !cell.n);
+  t.innerHTML = `${esc(b)} m · <b>${esc(T(PROPCN[k] || k))} ${esc(st)}</b> — ${esc(T("{0} stazioni spottate negli ultimi {1} min", cell.n, c.win))}`
+    + (cell.n ? " · " + esc(nz ? T("{0} sulla mappa", nz) : T("nessuna zona di questa mappa")) : "");
+  if (PROPHI) clearTimeout(PROPHI.t);
+  PROPHI = { t: setTimeout(() => { propClear(true); propRender(); }, 20000) };
+}
+// Advisor Window: bande aperte verso moltiplicatori che ti mancano (le 2 migliori)
+function propAdvHtml() {
+  const c = propCfg(), d = PROPD; if (!propActive() || !c.adv || !d) return "";
+  const AR = { up: "↑", dn: "↓", eq: "" };
+  const items = Object.entries(d.cells).filter(([k, v]) => v.n >= propThr(k.split("|")[0], c)).map(([k, v]) => ({ k, v, miss: propMissing(k) })).filter(x => x.miss.length)
+    .sort((a, b) => b.miss.length - a.miss.length || b.v.n - a.v.n).slice(0, 2);
+  return items.map(({ k, v, miss }) => {
+    const [b, ct] = k.split("|"), tr = c.trend ? AR[propTrend(v.n, v.prev)] : "";
+    const more = miss.length > 8 ? " …" : "";
+    return `<div class="advprop" data-k="${k}" title="${esc(T("Clic: zone sulla mappa e spot mancanti di questa banda"))}"><span>📡</span><span><b>${esc(BLS(T("{0} m aperta verso {1}", b, ct), b))}${tr ? " " + tr : ""}</b> · ${esc(T("ti mancano"))} ${miss.slice(0, 8).map(z => `<span class="z">${esc(z)}</span>`).join(" ")}${more}`
+      + `<small>${esc(T("{0} stazioni spottate", v.n))}${v.db !== undefined && v.db !== null && c.db ? " · " + esc(T("{0} dB medi", v.db)) : ""} · ${esc(T("clic: mostra gli spot mancanti"))}</small></span></div>`;
+  }).join("");
+}
+// avviso di apertura: casella che passa da vuota a verde su una banda diversa da quella della radio
+function propBeep() {
+  try {
+    AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)();
+    if (AUDIO.state === "suspended") AUDIO.resume();
+    const t0 = AUDIO.currentTime;
+    [[660, 0], [990, .16]].forEach(([f, dl]) => {
+      const o = AUDIO.createOscillator(), g = AUDIO.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t0 + dl); g.gain.linearRampToValueAtTime(.12, t0 + dl + .02); g.gain.exponentialRampToValueAtTime(.001, t0 + dl + .25);
+      o.connect(g).connect(AUDIO.destination); o.start(t0 + dl); o.stop(t0 + dl + .26);
+    });
+  } catch (e) {}
+}
+function propAlertCheck(d) {
+  const c = propCfg(), now = {}; for (const k in d.cells) now[k] = d.cells[k].n;
+  const last = PROPLAST; PROPLAST = now;
+  if (!last || c.alert === "off") return;
+  const cur = STATE.radioBand || STATE.qsoBand || 0, t = Date.now();
+  let best = null;
+  for (const k in now) {
+    const b = +k.split("|")[0];
+    if (now[k] < propThr(b, c) || (last[k] || 0) > 0 || b === cur || (PROF && !PROF.bands.includes(b))) continue;
+    if (PROPALT[b] && t - PROPALT[b] < 10 * 60000) continue;
+    const miss = propMissing(k);
+    if (c.alertMiss && !miss.length) continue;
+    if (!best || now[k] > now[best.k]) best = { k, miss };
+  }
+  if (!best) return;
+  PROPALT[+best.k.split("|")[0]] = t;
+  const [b, ct] = best.k.split("|"), cell = d.cells[best.k];
+  let a = document.getElementById("propAlert");
+  if (!a) { a = document.createElement("div"); a.id = "propAlert"; document.getElementById("mapbody").appendChild(a); }
+  const db = cell.db !== undefined && cell.db !== null && c.db ? " · " + T("segnale medio {0} dB", cell.db) : "";
+  const ms = best.miss.length ? " · " + T("ti mancano: {0}", best.miss.slice(0, 8).join(" ")) : "";
+  a.innerHTML = `<div class="t">🔔 <b>${esc(BLS(T("{0} m aperta verso {1}", b, T(PROPCN[ct] || ct)), b))}</b></div><small>${esc(T("{0} stazioni spottate negli ultimi {1} min", cell.n, c.win) + " (" + T("{0} min fa: nessuna", c.win) + ")" + db + ms)}</small>`
+    + `<div class="bt"><button class="q" data-k="${best.k}">${esc(T("Mostra sulla mappa"))}</button><button class="x">${esc(T("Chiudi"))}</button></div>`;
+  a.querySelector(".q").onclick = () => { a.remove(); propPick(best.k, true); };
+  a.querySelector(".x").onclick = () => a.remove();
+  clearTimeout(a._t); a._t = setTimeout(() => a.remove(), 60000);
+  if (c.alert === "sound") propBeep();
+}
+// scheda Impostazioni: continente della tua stazione anche a riquadro spento (nessuna richiesta a NOAA)
+async function propInfo() {
+  if (PROPD || !PROF) { propRender(); return; }
+  try {
+    const d = await (await fetch(`/api/prop?pid=${encodeURIComponent(PROF.id)}&noaa=0&hist=0&my=${encodeURIComponent(STATE.myCall || "")}`, { cache: "no-store" })).json();
+    const mc = document.getElementById("prMyCont");
+    if (mc && !PROPD) mc.textContent = d.myCont ? T("Il tuo continente: {0} ({1})", T(PROPCN[d.myCont] || d.myCont), d.myCont) : T("Continente della tua stazione non ancora noto: finché il Logger non manda il tuo nominativo contano tutti gli spotter.");
+  } catch (e) {}
+}
+// v1.2.3: finestra sempre in primo piano
+function onTopOn() { try { return localStorage.getItem("hcmontop") === "on"; } catch (e) { return false; } }
+function onTopApply() { if (document.documentElement.classList.contains("remote")) return; fetch("/api/ontop?on=" + (onTopOn() ? 1 : 0), { method: "POST" }).catch(() => {}); }
+function initProp() {
+  window.PROPREADY = true;
+  const tg = document.getElementById("propTg");
+  tg.addEventListener("pointerdown", e => e.stopPropagation());
+  tg.addEventListener("click", e => { e.stopPropagation(); e.preventDefault(); propSet({ on: !propCfg().on }); });
+  document.getElementById("propTab").addEventListener("click", e => {
+    const td = e.target.closest("td[data-k]"); if (!td) return;
+    if (PROPSEL === td.dataset.k) { propClear(); propRender(); return; }
+    propPick(td.dataset.k, true);
+  });
+  document.getElementById("propHist").addEventListener("click", e => { const x = e.target.closest("[data-hc]"); if (x) { const c = propCfg(); c.hc = x.dataset.hc; try { localStorage.setItem("hcmprop", JSON.stringify(c)); } catch (er) {} propRender(); } });
+  document.getElementById("spchipX").onclick = () => { propClear(); propRender(); };
+  document.getElementById("prOn").onchange = e => propSet({ on: e.target.checked });
+  document.getElementById("prNoaa").onchange = e => propSet({ noaa: e.target.checked });
+  document.getElementById("prWin").onchange = e => propSet({ win: e.target.value });
+  document.getElementById("prThr").onchange = e => propSet({ thr: e.target.value });
+  document.getElementById("prThrLow").onchange = e => propSet({ thrLow: e.target.value });
+  document.getElementById("prSsb").onchange = e => propSet({ ssbAuto: e.target.checked });
+  for (const [id, k] of [["prTrend", "trend"], ["prDb", "db"], ["prHist", "hist"], ["prAdv", "adv"], ["prClickF", "clickF"], ["prAlertMiss", "alertMiss"]])
+    document.getElementById(id).onchange = e => propSet({ [k]: e.target.checked });
+  document.querySelectorAll('#prSpot input').forEach(r => r.onchange = () => propSet({ spot: r.value }));
+  document.querySelectorAll('#prHistH input').forEach(r => r.onchange = () => propSet({ histH: +r.value }));
+  document.querySelectorAll('#prAlert input').forEach(r => r.onchange = () => { propSet({ alert: r.value }); if (r.value === "sound") propBeep(); });
+  document.querySelectorAll('#topSel input').forEach(r => { r.checked = r.value === (onTopOn() ? "on" : "off"); r.onchange = () => { try { localStorage.setItem("hcmontop", r.value); } catch (e) {} onTopApply(); }; });
+  setTimeout(onTopApply, 1500); setInterval(() => { if (onTopOn()) onTopApply(); }, 10000);   // anche se la finestra viene riaperta
+  propApply(); propPoll();
+  setInterval(propPoll, 20000);
+  setInterval(() => { const b = STATE.radioBand || STATE.qsoBand || 0; if (b !== PROPBAND && propCfg().on) propRender(); }, 2000);
+}
 function initLook2() {
   let pal = "std"; try { pal = localStorage.getItem("hcmpalette") || "std"; } catch (e) {}
   setPalette(pal, false);
@@ -4345,7 +4853,7 @@ function initLook2() {
 // ---------- v1.2.3: grayline (notte e linea grigia) sulle mappe del mondo ----------
 // Le mappe del mondo (DXCC, zone CQ e ITU) usano la proiezione di Miller di tools/build_world.py:
 // x = ((lon + 180) * SC + 40) / 4, y = ((yMiller(lat) - yMiller(84)) * SC + 40) / 4, SC = 2400 / 360.
-const WORLDMAPS = new Set(["dxcc", "cqz", "ituz"]);
+const WORLDMAPS = new Set(["dxcc", "cqz", "ituz", "wpx", "gridf"]);   // v1.2.4: anche WPX e campi di locator
 const MSC = 2400 / 360, RAD = Math.PI / 180;
 function grayOn() { try { return localStorage.getItem("hcmgray") === "on"; } catch (e) { return false; } }
 function millerY(lat) { lat = Math.max(-84, Math.min(84, lat)); return -1.25 / RAD * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * RAD)); }
@@ -4511,6 +5019,7 @@ function initLastCols() {
 function initCOS() {
   initLook2();
   initBoxMenu();
+  initProp();
   initCOSCols();
   initLastCols();
   document.getElementById("cosFold").addEventListener("click", e => { e.stopPropagation(); cosSetFold(!document.querySelector('fieldset[data-box="cos"]').classList.contains("folded"), true); });
@@ -4541,7 +5050,7 @@ function setSkin(s) {
     let head = $("clhead");
     if (!head) {
       head = document.createElement("div"); head.id = "clhead"; head.className = "head";
-      head.innerHTML = '<div class="hrow"><h1>Ham Contest Map <small>v1.2.3 by IU3BTY</small></h1></div><div class="hbtn"></div>';
+      head.innerHTML = '<div class="hrow"><h1>Ham Contest Map <small>v1.2.4 by IU3BTY</small></h1></div><div class="hbtn"></div>';
     }
     const panel = $("panel");
     panel.insertBefore(head, panel.firstChild);
@@ -4574,7 +5083,7 @@ function curDb() {
 function mergeLabels() {
   const dx = loggerId() === "dxlog", b = document.getElementById("btnMerge");
   if (b) b.title = dx ? T("Riprendi i QSO dal log di DXLog.net") : T("Riprendi i QSO dal log di N1MM+");
-  document.getElementById("mergeTitle").textContent = T("Riprendi Log da {0}", loggerName());
+  document.getElementById("mergeTitle").textContent = T("Riprendi log da {0}", loggerName());
   document.getElementById("mergeDbLbl").textContent = dx ? T("Log di DXLog.net") : T("Database N1MM+");
   document.getElementById("mergePathLbl").textContent = dx ? T("oppure percorso del file .dxn") : T("oppure percorso del file .s3db");
   document.getElementById("dbPath").placeholder = dx ? "C:\\Users\\...\\Documents\\contest.dxn" : "C:\\Users\\...\\N1MM Logger+\\Databases\\ham.s3db";
