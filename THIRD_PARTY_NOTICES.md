@@ -115,8 +115,11 @@ lo strumento che lo genera è `tools/build_hr.py`.
   (https://www.country-files.com, uso libero per i programmi radioamatoriali), versione inclusa in pyhamtools
   (https://github.com/dh1tw/pyhamtools, file `test/fixtures/cty.plist`). Il file non è l'ultima versione: i nominativi
   speciali più recenti possono non essere riconosciuti (in quel caso vale l'entità mandata da N1MM+).
-  Dalla v1.2.3 il pulsante *Aggiorna file CTY* (Impostazioni → Info) scarica il file più recente da country-files.com
+  Dalla v1.2.3 il pulsante *Aggiorna file CTY* (Impostazioni → File di Supporto) scarica il file più recente da country-files.com
   o usa quello di N1MM+, e lo salva come `HamContestMap_cty.dat` accanto al programma: il file non viene ridistribuito.
+- Indici solari del riquadro Propagazione (v1.2.3): SFI, Kp e indice A letti dai prodotti pubblici del
+  **NOAA Space Weather Prediction Center** (https://services.swpc.noaa.gov, dati del governo degli Stati Uniti, di
+  pubblico dominio), solo se il riquadro è acceso e l'opzione è attiva; i valori non vengono salvati né ridistribuiti.
 - Contee del West Virginia QSO Party: sigle ufficiali dello sponsor (https://www.qsl.net/wvqp/).
 - Le mappe mondiali visualizzano zone e codici dei regolamenti dei contest e non esprimono posizioni sui confini.
 

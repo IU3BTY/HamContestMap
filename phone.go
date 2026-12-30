@@ -40,7 +40,7 @@ var phoneAllowed = map[string]bool{
 	"/": true, "/icon.png": true, "/profiles.json": true, "/api/state": true, "/api/qsos": true,
 	"/api/ver": true, "/api/spots": true, "/api/rarity": true, "/api/langs": true, "/api/lang": true,
 	"/api/udpstatus": true, "/api/category": true, "/api/cos/contests": true, "/api/cos/board": true,
-	"/api/cos/mine": true,
+	"/api/cos/mine": true, "/api/prop": true,
 }
 
 // indirizzi IPv4 privati del PC (Wi-Fi / rete di casa)
