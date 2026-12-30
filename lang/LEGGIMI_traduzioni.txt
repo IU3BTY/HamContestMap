@@ -1,7 +1,7 @@
 TRADUZIONI / TRANSLATIONS - Ham Contest Map
 
 IT  Lingue incluse nel programma: italiano, inglese e, come prima traduzione
-    automatica da rivedere, spagnolo, portoghese, francese, tedesco, giapponese e russo.
+    automatica da rivedere, spagnolo, portoghese, francese, tedesco, giapponese, russo e greco.
     Per correggerne una: prendi il file della lingua dal repository GitHub
     (web/lang/es.json, de.json...), correggilo e mettilo in questa cartella
     "lang": sostituisce quello incluso. Per una lingua nuova: copia
@@ -13,7 +13,7 @@ IT  Lingue incluse nel programma: italiano, inglese e, come prima traduzione
 
 EN  Languages included in the program: Italian, English and, as a first
     machine draft to be reviewed, Spanish, Portuguese, French, German,
-    Japanese and Russian. To fix one: take the language file from the GitHub repository
+    Japanese, Russian and Greek. To fix one: take the language file from the GitHub repository
     (web/lang/es.json, de.json...), correct it and put it in this "lang"
     folder: it replaces the included one. For a new language: copy
     template.json, rename it with the language code (e.g. nl.json), set the
