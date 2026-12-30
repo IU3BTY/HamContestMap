@@ -8,6 +8,9 @@ Proiezione di Miller, longitudini -180..180 (i poligoni che passano la linea del
 Uso:  python build_world.py cqzones.geojson ituzones.geojson ne_50m_admin_0_countries.geojson ../web/maps
 """
 import json, math, sys
+import numpy as np
+import shapely
+import coverage as CV
 from build_maps import dp, path_d, area
 from shapely.geometry import shape, box, mapping
 from shapely.affinity import translate
@@ -109,3 +112,30 @@ def main(cq, itu, ne0, out_dir):
 
 if __name__ == "__main__":
     main(*sys.argv[1:5])
+
+
+# v1.2.4: proiezione senza arrotondare e confini comuni puliti (vedi coverage.py)
+def proj_float(g):
+    def f(a):
+        lat = np.clip(a[:, 1], -LAT_MAX, LAT_MAX)
+        y = -1.25 * np.degrees(np.log(np.tan(np.pi / 4 + 0.4 * np.radians(lat))))
+        return np.column_stack(((a[:, 0] - x0) * SC + 40, (y - y0) * SC + 40))
+    return shapely.transform(g, f)
+
+
+def clean_paths(items, skip=(), tol=0.5, eps=0.5, dec=1, min_area=0.4, land_out=None):
+    """items: [(codice, geometria lon/lat gia' portata dentro +-180)] -> {codice: path}; le forme in skip (cerchi) restano sole.
+    Copertura pulita e semplificata insieme: confini e coste comuni identici per i vicini; land_out riceve la terra (costa)."""
+    from shapely.ops import unary_union
+    keys = [k for k, _ in items]
+    P = [proj_float(g) for _, g in items]
+    idx = [i for i, k in enumerate(keys) if k not in skip]
+    G = CV.simplify(CV.repair([P[i] for i in idx], eps), tol)
+    for i, r in zip(idx, G):
+        P[i] = r
+    if land_out is not None:
+        land_out.append(unary_union([g for g in G if not g.is_empty]))
+    for i, k in enumerate(keys):
+        if k in skip:
+            P[i] = P[i].simplify(tol * 0.3)
+    return {k: CV.path_d(P[i], dec, min_area if k not in skip else 0) for i, k in enumerate(keys)}

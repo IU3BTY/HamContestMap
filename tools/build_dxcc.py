@@ -6,7 +6,7 @@ Fonti: Natural Earth 50m admin_0 e 10m admin_1 (pubblico dominio); dati delle en
 CTY di AD1C (country-files.com, copia in pyhamtools test/fixtures/cty.plist), uso libero.
 Le entita' senza contorno (isole piccole) sono cerchi nella loro posizione.
 v1.2.1: scrive anche maps/wae.json (WAE DX: entita' + aree di nominativo); con --wae solo quella.
-Uso:  python build_dxcc.py cty.plist ne_50m_admin_0.geojson ne_10m_admin_1.geojson ../web [--wae]
+Uso:  python build_dxcc.py cty.plist ne_10m_admin_0.geojson ne_10m_admin_1.geojson ../web [--wae]
 """
 import json, math, plistlib, sys
 from build_maps import dp, path_d, area
@@ -80,6 +80,21 @@ WAE_NAMES = {"W1": "New England", "W2": "New York, New Jersey", "W3": "Pennsylva
              "RA9": "Asiatic Russia (Urals, West Siberia): RA9 and RA8", "RA0": "Asiatic Russia (East Siberia, Far East)"}
 
 
+def dot(v, polys):
+    """cerchio di un'entita' senza contorno disegnabile: piccolo se sta dentro un altro paese (HB0, T7, HV, 3A, 4U1I),
+    grande in mezzo al mare (isole)"""
+    pt = Point(v["lon"], v["lat"])
+    on_land = any(g.contains(pt) for _, g in polys)
+    return pt.buffer(0.3 if on_land else 0.9, 12 if on_land else 8)
+
+
+def coast_d(land):
+    """v1.2.4: linea di costa dagli stessi dati 10m dei paesi, con decimali"""
+    from coverage import path_d as cpd
+    g = BW.proj_float(BW.wrap(land)).simplify(0.3)
+    return cpd(g, 1, 0.4)
+
+
 def write_wae(geo, ents, a1, web, polys, dots):
     geo = dict(geo)
     names = {e: ents[e]["name"] for e in geo}
@@ -98,24 +113,27 @@ def write_wae(geo, ents, a1, web, polys, dots):
             names[code] = WAE_NAMES.get(code, code)
             cont[code] = ents[e]["cont"]
     shapes = {}
+    wg = {e: BW.wrap(g) for e, g in geo.items()}
+    LAND = []
+    ds = BW.clean_paths(list(wg.items()), skip=set(dots), land_out=LAND)   # v1.2.4: confini comuni identici
     for e, g in geo.items():
-        g2 = BW.wrap(g)
-        rs = BW.proj_rings(g2, 0.15, 0.002)
-        if not rs and e in ents:
-            rs = BW.proj_rings(Point(ents[e]["lon"], ents[e]["lat"]).buffer(0.9, 8), 0.05, 0)
-        if not rs:
+        g2 = wg[e]
+        dd = ds[e]
+        if not dd and e in ents:
+            dd = BW.clean_paths([(e, dot(ents[e], polys))], skip={e})[e]
+        if not dd:
             continue
         c = g2.representative_point()
         if e in dots:   # cerchi delle entita' piccole: etichetta sul punto CTY
             c = Point(ents[e]["lon"], ents[e]["lat"])
         lx, ly = BW.px(c.x, c.y)
-        shapes[e] = {"d": path_d(rs), "label": [round(lx / 4, 1), round(ly / 4, 1)]}
+        shapes[e] = {"d": dd, "label": [round(lx / 4, 1), round(ly / 4, 1)]}
     land = unary_union([g for _, g in polys])
     W = BW.SPACE + 80
     H = (BW.y1 - BW.y0) * BW.SC + 80
     order = sorted(shapes, key=lambda k: -geo[k].area)
     out = {"shapes": {k: shapes[k] for k in order}, "names": {k: names[k] for k in order}, "foreign": {},
-           "overlay": {"coast": {"d": path_d(BW.proj_rings(land, 0.3, 0.15))}}, "cont": {k: cont[k] for k in order},
+           "overlay": {"coast": {"d": __import__("coverage").path_d(LAND[0], 1, 0.4)}}, "cont": {k: cont[k] for k in order},
            "labelScale": 0.55, "viewBox": [-10, -10, round(W / 4 + 20), round(H / 4 + 20)],
            "source": "Natural Earth (public domain); DXCC entities: AD1C CTY country files; WAE call areas"}
     json.dump(out, open(f"{web}/maps/wae.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -169,30 +187,31 @@ def main(plist, ne0, ne1, web):
         geo[e] = g
         par = used0.get(a3)
         if par and par in geo:
-            geo[par] = geo[par].difference(g.buffer(0.05)).buffer(0)
+            geo[par] = geo[par].difference(g).buffer(0)   # v1.2.4: senza il bordo vuoto di 0,05 gradi (fessure tra le forme)
     # 3) cerchi per le entita' senza contorno
     dots = []
     for e, v in ents.items():
         if e not in geo:
-            geo[e] = Point(v["lon"], v["lat"]).buffer(0.9, 8)
+            geo[e] = dot(v, polys)
             dots.append(e)
     print("cerchi:", len(dots))
     write_wae(geo, ents, a1, web, polys, dots)
     if "--wae" in sys.argv:
         return
     shapes, names = {}, {}
-    for e, g in geo.items():
-        g = BW.wrap(g)
-        rs = BW.proj_rings(g, 0.15, 0.002)
-        if not rs:
-            g2 = Point(ents[e]["lon"], ents[e]["lat"]).buffer(0.9, 8)
-            rs = BW.proj_rings(g2, 0.05, 0)
+    wg = {e: BW.wrap(g) for e, g in geo.items()}
+    LAND = []
+    ds = BW.clean_paths(list(wg.items()), skip=set(dots), land_out=LAND)   # v1.2.4: confini comuni identici tra paesi vicini
+    for e, g in wg.items():
+        dd = ds[e]
+        if not dd:   # forma troppo piccola: cerchio
+            dd = BW.clean_paths([(e, dot(ents[e], polys))], skip={e})[e]
         c = g.representative_point() if e not in dots else Point(ents[e]["lon"], ents[e]["lat"])
         lx, ly = BW.px(c.x, c.y)
-        shapes[e] = {"d": path_d(rs), "label": [round(lx / 4, 1), round(ly / 4, 1)]}
+        shapes[e] = {"d": dd, "label": [round(lx / 4, 1), round(ly / 4, 1)]}
         names[e] = ents[e]["name"]
-    land = unary_union([g for _, g in polys])
-    coast = path_d(BW.proj_rings(land, 0.3, 0.15))
+    from coverage import path_d as cpd
+    coast = cpd(LAND[0], 1, 0.4)   # la stessa costa dei paesi
     W = BW.SPACE + 80
     H = (BW.y1 - BW.y0) * BW.SC + 80
     # i piu' piccoli disegnati sopra
