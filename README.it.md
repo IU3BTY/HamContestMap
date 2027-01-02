@@ -333,7 +333,7 @@ Incluse: italiano, inglese e, come **prima traduzione automatica da rivedere**, 
 
 ## Compilare dai sorgenti
 
-Serve [Go](https://go.dev/dl/) 1.24 o successivo; nessuna dipendenza esterna.
+Serve [Go](https://go.dev/dl/) 1.27.5 o successivo (lo chiede go.mod; un Go più vecchio lo scarica da solo); nessuna dipendenza esterna.
 
 ```bash
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui -buildid=" -o HamContestMap.exe .

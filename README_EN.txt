@@ -58,6 +58,7 @@ NEW IN v1.2.5
 - 5 Canadian QSO Parties, each with its own new map, N1MM+ recognition, Super Check History call history and the HF Contest Hub button (group Canadian QSO Parties in the list): Atlantic Canada (47 NS/NB/PE counties and NL divisions, per band), British Columbia (43 federal districts 2023, per band and mode), Canadian Prairies (65 federal districts 2023 of AB/SK/MB, per band), Ontario (50 counties/districts, per band) and Quebec (17 administrative regions, per band).
 - Rules checked on the official websites for the new contests: bands, modes, multipliers and rules links fixed. Some move to a better map: grid squares for Eclipse QP, RTTYOps Sprint, UKEICC 80m, WW Argentina DX and ARRL EME; ITU zones for Ham Spirit; WPX prefixes for Batavia and Bekasi Merdeka; states/provinces + DXCC for FISTS; Brazilian states for CQ World Scout. K1USN SST now counts multipliers per band as the rules say.
 - 5 more contests with new maps: Hawaii QSO Party (the 14 HIQP districts, per band), NRAU-Baltic CW and SSB (123 Nordic and Baltic counties/regions, per band; Greenland is reduced and moved), UN DX (Kazakhstan KDA districts plus DXCC countries, per band; old J.. and V.. codes also colour the right district) and URC DX RTTY (the 1157 URC territories, per band; borders are approximate because the list gives only one point per territory).
+- Built with Go 1.27.5 (before: Go 1.24.7, no longer updated): the program includes the latest security fixes of the Go libraries (web server, network, files).
 - 198 contests in all.
 
 NEW IN v1.2.4

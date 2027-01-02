@@ -157,7 +157,7 @@ attestation with `gh attestation verify HamContestMap.exe --repo iu3bty/HamConte
 
 ## Build from source
 
-Go 1.24 or later, no external dependencies:
+Go 1.27.5 or later (go.mod asks for it; older Go downloads it by itself), no external dependencies:
 
 ```bash
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui -buildid=" -o HamContestMap.exe .
