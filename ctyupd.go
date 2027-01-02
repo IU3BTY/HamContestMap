@@ -41,6 +41,13 @@ var ctyInfo struct {
 // entita' che nel file CTY sono solo per il WAE: si contano come il paese DXCC
 var ctyWAE = map[string]string{"IT9": "I", "IG9": "I", "GM/S": "GM", "JW/B": "JW", "TA1": "TA", "4U1V": "OE"}
 
+// version and size of the CTY table embedded in the program: an older or smaller file must not replace it
+var ctyBuiltVer string
+var ctyBuiltPfx int
+
+// "#   K: K0(4)[7],...": comment that carries prefixes; every other '#' line is plain text
+var reCtyCmt = regexp.MustCompile(`^#\s*[A-Za-z0-9/]{1,7}:`)
+
 var reCtyVer = regexp.MustCompile(`=VER(\d{4})(\d{2})(\d{2})\b`)
 var reCtyMod = regexp.MustCompile(`\((\d+)\)|\[(\d+)\]|<[^>]*>|\{[^}]*\}|~[^~]*~`)
 
@@ -59,6 +66,9 @@ func parseCtyDat(text string) (ents map[string]ctyEntity, pfx map[string][3]any,
 	inCmt := false
 	for _, ln := range strings.Split(text, "\n") {
 		t := strings.TrimSpace(ln)
+		if !inCmt && strings.HasPrefix(t, "#") && !reCtyCmt.MatchString(t) {
+			continue // plain comment ("# RELEASE ...", "# ADIF 246"): it has no closing ';' and hid the whole file
+		}
 		if !inCmt && strings.HasPrefix(t, "#") {
 			inCmt = true
 			t = strings.TrimSpace(strings.TrimPrefix(t, "#"))
@@ -195,6 +205,12 @@ func ctyLocalPath() string {
 // all'avvio (dentro ctyLoad): usa il file salvato, se c'e' ed e' valido
 func ctyLoadLocal() {
 	ctyInfo.Source, ctyInfo.Entities, ctyInfo.Prefixes = "builtin", len(cty.ents), len(cty.pfx)
+	ctyBuiltPfx = len(cty.pfx)
+	for k := range cty.pfx {
+		if m := reCtyVer.FindStringSubmatch(k); m != nil {
+			ctyBuiltVer = m[1] + "-" + m[2] + "-" + m[3]
+		}
+	}
 	p := ctyLocalPath()
 	if p == "" {
 		return
@@ -206,6 +222,10 @@ func ctyLoadLocal() {
 	ents, pfx, ver, err := parseCtyDat(string(b))
 	if err != nil {
 		log.Printf("File CTY %s ignorato: %v", p, err)
+		return
+	}
+	if ver != "" && ver < ctyBuiltVer && len(pfx) < ctyBuiltPfx { // saved by an earlier version from an old N1MM+ copy
+		log.Printf("File CTY %s ignorato: versione %s piu' vecchia di quella inclusa (%s)", p, ver, ctyBuiltVer)
 		return
 	}
 	max := 0
@@ -258,6 +278,10 @@ func ctyFromWeb() (string, error) {
 		resp.Body.Close()
 		if resp.StatusCode != 200 || err != nil {
 			last = fmt.Errorf("%s: %s", u, resp.Status)
+			continue
+		}
+		if _, _, _, err := parseCtyDat(string(b)); err != nil { // unreadable: try the next address
+			last = err
 			continue
 		}
 		return string(b), nil
@@ -315,9 +339,15 @@ func ctyUpdate(upload string) (map[string]any, error) {
 	cty.mu.RLock()
 	cur, src, npfx := ctyInfo.Version, ctyInfo.Source, ctyInfo.Prefixes
 	cty.mu.RUnlock()
+	if src == "builtin" { // compare with the embedded table too, not only with a saved file
+		cur = ctyBuiltVer
+	}
 	res := map[string]any{"from": best.from, "version": best.ver, "previous": cur, "errors": errs}
 	fuller := best.from == "web" && len(best.pfx) > npfx+1000 // v1.2.3: stessa versione ma file completo (al posto di quello ridotto di N1MM+)
-	if src == "file" && cur != "" && best.ver != "" && best.ver <= cur && upload == "" && !fuller {
+	if cur != "" && best.ver != "" && best.ver <= cur && upload == "" && !fuller {
+		if best.from != "web" { // the site was not read: report it, so that the check is tried again later
+			return nil, errors.New(strings.Join(errs, "; "))
+		}
 		res["newer"] = false // quello in uso e' gia' piu' recente
 		return res, nil
 	}

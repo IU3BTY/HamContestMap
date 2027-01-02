@@ -1,7 +1,9 @@
 package main
 
 // Call history automatico: quando in N1MM+ si apre un contest (escluso ARI 40/80),
-// cerca il file piu' recente nell'archivio Call History del sito di N1MM+,
+// v1.2.5: cerca prima il file N1MM del contest su Super Check History
+// (https://supercheckhistory.com/downloads/N1MM/NOME.txt, generato dai log Cabrillo inviati),
+// poi il file piu' recente nell'archivio Call History del sito di N1MM+,
 // lo scarica e lo importa in Ham Contest Map (spot riconosciuti, suggeritore, rarita').
 // Archivio: https://n1mmwp.hamdocs.com/mmfiles/categories/callhistory/
 
@@ -23,6 +25,7 @@ import (
 
 var chSite = envOr("HCM_CHSITE", "https://n1mmwp.hamdocs.com") // variabile solo per le prove
 var chListURL = chSite + "/mmfiles/categories/callhistory/"
+var schSite = envOr("HCM_SCHSITE", "https://supercheckhistory.com") // v1.2.5: prima fonte; variabile solo per le prove
 
 func envOr(k, d string) string {
 	if v := os.Getenv(k); v != "" {
@@ -43,6 +46,8 @@ type chAutoEntry struct {
 	Time  int64  `json:"time"`  // ms ultimo download riuscito
 	Error string `json:"error"` // ultimo errore
 	ErrAt int64  `json:"errAt"` // ms ultimo errore
+	Src   string `json:"src"`   // v1.2.5: fonte del file: "sch" (Super Check History) o "n1mm"
+	Miss  int64  `json:"miss"`  // v1.2.5: ms dell'ultima ricerca senza file in nessuna delle due fonti (si riprova dopo una settimana)
 }
 
 type chAutoState struct {
@@ -259,10 +264,59 @@ func chFetchFile(slug string) ([]byte, string, error) {
 	return nil, "", lastErr
 }
 
+// v1.2.5: nomi del file N1MM su Super Check History (campo "sch" del profilo, presi dall'elenco del sito:
+// QSOP_GA, SP-DX, NAQP-CW, ARRL-10M...). Senza: il contest non c'e' sul sito e si usa solo l'archivio N1MM+
+var reSchName = regexp.MustCompile(`^[A-Z0-9][A-Z0-9_\-]{1,40}$`)
+
+func schCandidates(p *Profile) []string {
+	var out []string
+	for _, n := range p.SCH {
+		n = strings.ToUpper(strings.TrimSpace(n))
+		if reSchName.MatchString(n) {
+			out = append(out, n)
+		}
+	}
+	return out
+}
+
+func schLooksLikeCH(b []byte) bool {
+	t := strings.TrimSpace(strings.TrimPrefix(string(b[:min(len(b), 4096)]), "\uFEFF"))
+	return t != "" && !strings.HasPrefix(t, "<") && strings.Contains(strings.ToLower(t), "!!order!!")
+}
+
+// cerca il file su Super Check History: il primo nome che esiste
+func schFetch(p *Profile) ([]byte, string, error) {
+	var last error
+	for _, n := range schCandidates(p) {
+		b, _, err := chGet(schSite + "/downloads/N1MM/" + url.PathEscape(n) + ".txt")
+		if err != nil {
+			last = err
+			continue
+		}
+		if !schLooksLikeCH(b) {
+			last = fmt.Errorf("Super Check History: %s.txt non e' un file call history", n)
+			continue
+		}
+		return b, n + ".txt", nil
+	}
+	if last == nil {
+		last = fmt.Errorf("nessun nome di file per %s", p.Title)
+	}
+	return nil, "", last
+}
+
+// disponibile: c'e' almeno una delle due fonti da provare
+func chAvailable(p *Profile) bool {
+	if p.World == "dxcc" { // mappa dei paesi DXCC: il paese viene dal nominativo (file CTY), il call history non serve
+		return false
+	}
+	return p.ID != "ari4080" && (len(p.CHMatch) > 0 || len(schCandidates(p)) > 0)
+}
+
 // scarica e importa il call history per il profilo; force = ignora la settimana di attesa
 func chAutoRun(p *Profile, force bool) (*chAutoEntry, error) {
-	if len(p.CHMatch) == 0 {
-		return nil, fmt.Errorf("nessun call history nell'archivio N1MM+ per %s", p.Title)
+	if !chAvailable(p) {
+		return nil, fmt.Errorf("nessun call history per %s", p.Title)
 	}
 	chAuto.mu.Lock()
 	if chAuto.busy != "" {
@@ -287,10 +341,60 @@ func chAutoRun(p *Profile, force bool) (*chAutoEntry, error) {
 		log.Printf("Call history automatico %s: %v", p.ID, err)
 		return e, err
 	}
+	// 1) Super Check History
+	var data []byte
+	var name, slug, src string
+	var schErr error
+	if len(schCandidates(p)) > 0 {
+		if b, n, err := schFetch(p); err == nil {
+			if m := parseCallHistory(string(b), p); len(m) > 0 {
+				data, name, slug, src = b, n, "sch:"+n, "sch"
+			} else {
+				schErr = fmt.Errorf("Super Check History: %s non contiene nominativi con %s valida", n, p.UnitOne)
+			}
+		} else {
+			schErr = err
+		}
+	}
+	// 2) archivio N1MM+
+	if data == nil {
+		if len(p.CHMatch) == 0 {
+			e, err := fail(fmt.Errorf("nessun file per %s su Super Check History (%v)", p.Title, schErr))
+			chAuto.mu.Lock()
+			e.Miss = time.Now().UnixMilli()
+			chAuto.saveLocked()
+			chAuto.mu.Unlock()
+			return e, err
+		}
+		d, n, sl, err := chFromN1MM(p, force, slugs, slugsAt)
+		if err != nil {
+			return fail(err)
+		}
+		data, name, slug, src = d, n, sl, "n1mm"
+	}
+	m := parseCallHistory(string(data), p)
+	if len(m) == 0 {
+		return fail(fmt.Errorf("%s non contiene nominativi con %s valida", name, p.UnitOne))
+	}
+	tot, err := mergeIntoCallHistory(p.Map, m)
+	if err != nil {
+		return fail(err)
+	}
+	e := &chAutoEntry{Slug: slug, File: name, Added: len(m), Total: tot, Time: time.Now().UnixMilli(), Src: src}
+	chAuto.mu.Lock()
+	chAuto.Entries[p.ID] = e
+	chAuto.saveLocked()
+	chAuto.mu.Unlock()
+	log.Printf("Call history automatico %s (%s): %s, %d nominativi importati (totale %d)", p.ID, src, name, len(m), tot)
+	return e, nil
+}
+
+// file dall'archivio Call History del sito di N1MM+ (seconda fonte)
+func chFromN1MM(p *Profile, force bool, slugs []string, slugsAt int64) ([]byte, string, string, error) {
 	if force || len(slugs) == 0 || time.Since(time.UnixMilli(slugsAt)) > 24*time.Hour {
 		s, err := chListSlugs()
 		if err != nil {
-			return fail(err)
+			return nil, "", "", err
 		}
 		slugs = s
 		chAuto.mu.Lock()
@@ -303,27 +407,13 @@ func chAutoRun(p *Profile, force bool) (*chAutoEntry, error) {
 	live.mu.Unlock()
 	slug := chPickSlug(p, slugs, cn)
 	if slug == "" {
-		return fail(fmt.Errorf("nessun file per %s nell'archivio call history di N1MM+", p.Title))
+		return nil, "", "", fmt.Errorf("nessun file per %s su Super Check History e nell'archivio call history di N1MM+", p.Title)
 	}
 	data, name, err := chFetchFile(slug)
 	if err != nil {
-		return fail(err)
+		return nil, "", "", err
 	}
-	m := parseCallHistory(string(data), p)
-	if len(m) == 0 {
-		return fail(fmt.Errorf("%s non contiene nominativi con %s valida", name, p.UnitOne))
-	}
-	tot, err := mergeIntoCallHistory(p.Map, m)
-	if err != nil {
-		return fail(err)
-	}
-	e := &chAutoEntry{Slug: slug, File: name, Added: len(m), Total: tot, Time: time.Now().UnixMilli()}
-	chAuto.mu.Lock()
-	chAuto.Entries[p.ID] = e
-	chAuto.saveLocked()
-	chAuto.mu.Unlock()
-	log.Printf("Call history automatico %s: %s, %d nominativi importati (totale %d)", p.ID, name, len(m), tot)
-	return e, nil
+	return data, name, slug, nil
 }
 
 // controlla ogni 30 s il contest attivo e scarica quando serve
@@ -336,13 +426,14 @@ func chAutoLoop() {
 		chAuto.mu.Unlock()
 		if on {
 			p := activeProfile()
-			if p.ID != "ari4080" && len(p.CHMatch) > 0 {
+			if chAvailable(p) {
 				chAuto.mu.Lock()
 				e := chAuto.Entries[p.ID]
 				due := e == nil
 				if e != nil {
 					errOld := e.ErrAt == 0 || time.Since(time.UnixMilli(e.ErrAt)) > chRetry
-					due = errOld && (e.Time == 0 || time.Since(time.UnixMilli(e.Time)) > chRefresh)
+					missOld := e.Miss == 0 || time.Since(time.UnixMilli(e.Miss)) > chRefresh // nessuna fonte: riprova dopo una settimana
+					due = errOld && missOld && (e.Time == 0 || time.Since(time.UnixMilli(e.Time)) > chRefresh)
 				}
 				chAuto.mu.Unlock()
 				if due {
@@ -377,7 +468,7 @@ func registerCHAutoHandlers(mux *http.ServeMux) {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]any{
 			"on": chAuto.On, "busy": chAuto.busy, "entry": chAuto.Entries[p.ID],
-			"available": len(p.CHMatch) > 0 && p.ID != "ari4080", "archive": len(chAuto.Slugs),
+			"available": chAvailable(p), "archive": len(chAuto.Slugs),
 		})
 	})
 }

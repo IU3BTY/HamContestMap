@@ -196,3 +196,32 @@ District borders of the RDA map are derived from OpenStreetMap data, © OpenStre
 available under the Open Database License (ODbL) 1.0 (https://opendatacommons.org/licenses/odbl/),
 see https://www.openstreetmap.org/copyright. Extract used: https://github.com/timurkanaz/Russia_geojson_OSM
 (admin_level 6). The borders were simplified and matched to the RDA codes automatically (tools/build_rda.py).
+
+## Canadian QSO Party maps (web/maps/qp_acqp, qp_onqp, qp_qcqp, qp_bcqp, qp_cpqp.json) — v1.2.5
+
+- Atlantic Canada, Ontario and Quebec maps: Statistics Canada 2021 census divisions and economic regions
+  (the economic regions of Quebec are its 17 administrative regions). Contains information licensed under
+  the Open Government Licence – Canada (https://open.canada.ca/en/open-government-licence-canada).
+  Simplified geometry from the canadamaps package by Mauricio Vargas Sepulveda
+  (https://github.com/pachadotdev/canadamaps), licensed under the Apache License 2.0
+  (https://www.apache.org/licenses/LICENSE-2.0). The shapes were simplified again and re-projected.
+- British Columbia and Canadian Prairies maps: Federal Electoral Districts, 2023 Representation Order,
+  Elections Canada. Contains information licensed under the Open Government Licence – Canada.
+  File obtained from Open North, https://github.com/opennorth/represent-canada-data.
+- The contest codes come from the official rules and multiplier lists of each QSO Party
+  (acqp.ca, orcadxcc.org, cpqp.ve6hams.ca, va3cco.com/oqp, quebecqsoparty.org).
+
+## Hawaii QSO Party, NRAU-Baltic, UN DX and URC DX RTTY maps (web/maps/qp_hiqp, nrau, undx, urc.json) — v1.2.5
+
+- Hawaii QSO Party: US Census Bureau ZIP Code Tabulation Areas 2010 (public domain), via
+  https://github.com/OpenDataDE/State-zip-code-GeoJSON, grouped into the 14 districts of the
+  Hawaii QSO Party Mult Map (hawaiiqsoparty.org). Areas without a ZIP code are given to the nearest district.
+- NRAU-Baltic: Natural Earth 10m (public domain); Estonian counties and Tallinn from the Estonian Land Board
+  (Maa-amet) EHAK data, via https://github.com/buildig/EHAK (source: Estonian Land Board); Lithuanian counties and
+  city municipalities © OpenStreetMap contributors, ODbL 1.0, via https://github.com/seporaitis/lt-geojson.
+  Latvian districts rebuilt from the Natural Earth municipalities. Codes from the NRAU-Baltic rules (nraubaltic.eu).
+- UN DX: districts of Kazakhstan from the geokz package by A. Rodionov (https://github.com/arodionoff/geokz),
+  licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), based on HDX COD-AB Kazakhstan 2024.
+  Simplified; a few new districts merged with the district they came from. Codes from the KDA list (undxc.kz).
+- URC DX RTTY: territory codes and positions from the URC Territories List (unicomradioclub.com). Borders are
+  approximate: each Natural Earth 10m country is split among its territories with Voronoi cells around their points.

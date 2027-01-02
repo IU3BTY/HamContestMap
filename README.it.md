@@ -13,6 +13,8 @@ Ogni QSO registrato in N1MM+ colora di giallo la suddivisione collegata (provinc
 dipartimento…). Il contest e il tuo ruolo (stazione **DX** o **locale**) vengono riconosciuti da soli,
 e la mappa segue il regolamento: cosa conta, per chi, per banda o anche per modo.
 
+**Software gratuito**: niente pubblicità, niente abbonamenti, tutte le funzioni per tutti. Se ti è stato utile puoi offrire un caffè all'autore (☕ Coffee, in fondo alle Impostazioni): del tutto facoltativo.
+
 ## Guardalo in azione
 
 ![Ogni QSO registrato in N1MM+ colora la sua provincia; il nuovo moltiplicatore lampeggia in rosso](docs/img/demo-qso.gif)
@@ -104,6 +106,8 @@ e la mappa segue il regolamento: cosa conta, per chi, per banda o anche per modo
 | ARRL Field Day / Winter Field Day (v1.2.4) | FD / WFD | sezioni ARRL/RAC | — (promemoria) | — |
 | WAPC (v1.2.4) | WAPC | 34 province cinesi + DXCC | per banda | per banda |
 | LABRE DX (v1.2.4) | LABRE_DX | 27 stati brasiliani + DXCC + HQ | per banda | per banda |
+| YB DX (v1.2.5) | YBDX | aree di nominativo indonesiane (prefissi YB) + DXCC | prefissi YB e paesi DXCC per banda | tutti i prefissi e paesi DXCC per banda |
+| SARTG New Year RTTY (v1.2.5) | SARTG-NY-RTTY | numeri di prefisso scandinavi (JW, JX, LA, OH, OY, OZ, SM, TF 0-9) + DXCC | per banda | per banda |
 | IARU HF Championship (v1.2) | IARU | 90 zone ITU (mondo) | per banda (non per modo) | per banda |
 | 43 QSO Party USA | QSOP_xx (es. QSOP_CA, QSOP_7QP, QSOP_NEWE, QSOP_WV) | contee dello stato (7QP e New England: più stati) | come da regolamento: una volta, per banda, per modo o banda e modo | — |
 
@@ -115,6 +119,8 @@ perché senza contorni pubblici delle loro aree: Hawaii, British Columbia, Ontar
 senza contorno.
 
 Novità v1.2.4: **21 contest nuovi (127 in tutto): WW Digi, ARRL International Digital, Stew Perry, CQ WW VHF, ARRL VHF gennaio / giugno / settembre, IARU Regione 1 VHF/UHF, CQ WPX CW / SSB / RTTY, All Asian CW / SSB, CQ-M, KCJ, DARC 10 m, DARC Xmas, ARRL Field Day, Winter Field Day, WAPC (Cina) e LABRE DX (Brasile)**; **mappe a locator** (campi del mondo e, per i contest VHF, i quadrati attorno al tuo QTH), **prefissi WPX** ricavati dal nominativo, **bande VHF/UHF** e modi FM / DIGI con categoria automatica da N1MM+ / DXLog.net, mappe di **Cina** (WAPC) e **Brasile** (LABRE DX).
+
+Novità v1.2.5: **YB DX Contest** (grazie VR2XAB Chung), **SARTG New Year RTTY** (grazie IV3IPS Stefano), **interfaccia in arabo** da destra a sinistra (grazie Mohammad 8Z1IW, che ha anche corretto l'aggiornamento del file CTY e una chiusura improvvisa su alcuni PC Windows) mappa DXCC scelta da sola con i log DX / DXpedition e la scheda **☕ Coffee** in fondo alle Impostazioni per una donazione facoltativa con PayPal (il programma resta gratuito) il call history scaricato prima da Super Check History (poi dal sito di N1MM+), il controllo automatico degli aggiornamenti con finestra e download diretto del nuovo zip (si può spegnere) e i collegamenti a [HF Contest Hub](https://hfcontesthub.com/), il sito dell'autore con calendario, regolamenti e record dei contest. 19 contest in più (SCR, SST, SKCC, CVA e altri contest brasiliani, Russian WW MultiMode, Radio WW RTTY, Gagarin Cup, UBA ON/Spring, CNCW, Nevada QP) e altri 40 (HSC, ARRL 222 e 10 GHz, CWT, MST, CW Open, IOTA, EU HF Championship, YOTA, SCRY e altri, alcuni con la mappa DXCC generica). 5 QSO Party canadesi con mappe nuove (Atlantic Canada, British Columbia, Canadian Prairies, Ontario, Quebec) e regolamenti verificati sui siti ufficiali. Anche Hawaii QSO Party, NRAU-Baltic CW e SSB, UN DX e URC DX RTTY con mappe nuove. 198 contest in tutto.
 
 Sempre nella v1.2.4: il **riquadro Propagazione** (aperture per banda e continente dagli spot RBN / cluster del Logger, tendenza, dB, storico, collegamento con l'Aiutante Moltiplicatori, avviso di apertura, SFI/Kp/A da NOAA, interruttore ON/OFF), **sempre in primo piano**, interfaccia in **greco**, l'**Advisor Window** (prima Aiutante Moltiplicatori) con il nuovo interruttore *Prop Msg*, confini più puliti su tutte le mappe e l'icona del programma.
 
@@ -204,7 +210,7 @@ Tutto quello della v1.0, più:
   Labrador «LB» in ARRL DX e CQ 160, isole JD1 in JIDX, comuni di Azzorre e Madeira nel Portugal Day).
 - **Classifica online** – riquadro con i primi 10 (posizione, nominativo, punti, QSO, moltiplicatori) dalla classifica in tempo reale di [contestonlinescore.com](https://contestonlinescore.com/), per il contest aperto in N1MM+ e la tua categoria (Auto o scelti a mano); il tuo nominativo è evidenziato, anche se oltre il 10° posto. Il tasto ▴ riduce il riquadro alla sola barra del titolo (▾ lo riapre). Aggiornamento ogni ~2 minuti; il sito non ha un'API ufficiale, la pagina pubblica viene letta come da un browser.
 - **Mappe incluse** nell'eseguibile, con i paesi confinanti in grigio.
-- **Lingua** – Impostazioni → Generale: italiano, inglese, spagnolo, portoghese, francese, tedesco, giapponese, russo, greco.
+- **Lingua** – Impostazioni → Generale: italiano, inglese, spagnolo, portoghese, francese, tedesco, giapponese, russo, greco, arabo (da destra a sinistra, di Mohammad 8Z1IW).
 - **Tasto destro** – menu per scegliere quali riquadri vedere (anche nessuno: resta solo la mappa); ⤺ li rimostra tutti.
 - **Generale** – colori per daltonici, suono del nuovo moltiplicatore, disposizioni pronte (Compatta, Classifica grande, Solo mappa).
 - **Il tuo punteggio** – dal broadcast *Score* di N1MM+: nella Classifica online compari in rosso con la posizione calcolata anche se non sei sul sito.
@@ -302,7 +308,7 @@ Il programma controlla `releases/latest` del repository GitHub (variabile `githu
 
 ### Traduzioni
 
-Incluse: italiano, inglese e, come **prima traduzione automatica da rivedere**, spagnolo, portoghese, francese, tedesco, giapponese, russo e greco (`web/lang/*.json`, incorporate nell'exe). Correzioni o lingue nuove: file JSON nella cartella `lang` accanto all'exe, partendo da `lang/template.json` (rigenerabile con `node tools/make_lang_template.js`); un file esterno con lo stesso codice sostituisce quello incluso. Le chiavi sono i testi italiani, i valori la traduzione; i testi mancanti compaiono in inglese. Correzioni da radioamatori di madrelingua sono benvenute (issue o pull request).
+Incluse: italiano, inglese e, come **prima traduzione automatica da rivedere**, spagnolo, portoghese, francese, tedesco, giapponese, russo e greco, più l'**arabo** di Mohammad 8Z1IW, scritto da destra a sinistra (`web/lang/*.json`, incorporate nell'exe). Correzioni o lingue nuove: file JSON nella cartella `lang` accanto all'exe, partendo da `lang/template.json` (rigenerabile con `node tools/make_lang_template.js`); un file esterno con lo stesso codice sostituisce quello incluso. Le chiavi sono i testi italiani, i valori la traduzione; i testi mancanti compaiono in inglese. Correzioni da radioamatori di madrelingua sono benvenute (issue o pull request).
 
 ## Opzioni da riga di comando
 
@@ -370,7 +376,7 @@ Firma digitale: il progetto ha chiesto la firma gratuita a SignPath Foundation �
 [docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md) (cosa viene firmato, ruoli e privacy).
 
 Rilasciato con licenza **MIT** – vedi [LICENSE](LICENSE). Mappe: react-italy-map (MIT, ISTAT) e
-Natural Earth (pubblico dominio) e, per la mappa 9A DX, OpenStreetMap (ODbL) – vedi [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Natural Earth (pubblico dominio), Statistics Canada ed Elections Canada (Open Government Licence – Canada, mappe dei QSO Party canadesi) e, per la mappa 9A DX, OpenStreetMap (ODbL) – vedi [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 N1MM Logger+ è un marchio dei rispettivi autori; questo progetto non è affiliato a N1MM+, all'ARI
 né agli organizzatori dei contest.

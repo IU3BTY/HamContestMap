@@ -122,6 +122,17 @@ func (p *Profile) wpxCode(call string) string {
 			return ent
 		}
 	}
+	if len(p.WPXEnts) > 0 { // v1.2.4: YB DX: le stazioni indonesiane contano tutti i prefissi, le altre solo quelli indonesiani
+		if mc := liveMyCall(); mc != "" && p.isLocalStation(mc) {
+			return wpxPrefix(call)
+		}
+		for _, x := range p.WPXEnts {
+			if x == ent {
+				return wpxPrefix(call)
+			}
+		}
+		return ""
+	}
 	if p.WPXCont != "" {
 		e, ok := ctyEnt(ent)
 		if !ok || e.Cont != p.WPXCont {

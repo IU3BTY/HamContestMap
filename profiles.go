@@ -64,11 +64,13 @@ type Profile struct {
 	PadNumeric    int                          `json:"padNumeric,omitempty"`
 	BandChange    *BandChange                  `json:"bandChange,omitempty"`
 	CallHistory   *CHSource                    `json:"callHistory,omitempty"`
+	SCH           []string                     `json:"sch,omitempty"`     // v1.2.5: nomi del file su supercheckhistory.com/downloads/N1MM/ (senza .txt)
 	CHMatch       []string                     `json:"chMatch,omitempty"` // nomi dei file nell'archivio N1MM+ (regex sullo slug)
 	Rules         string                       `json:"rules,omitempty"`
 	Setup         bool                         `json:"setup,omitempty"`
 	Groups        map[string]string            `json:"groups,omitempty"`    // UBA: sezione -> provincia (la mappa colora la provincia)
 	DOK           bool                         `json:"dok,omitempty"`       // WAG: il moltiplicatore e' la prima lettera del DOK
+	Hub           json.RawMessage              `json:"hub,omitempty"`       // v1.2.5: sezione del contest su hfcontesthub.com ("arrl-10" o [["naqp-cw-jan",1],["naqp-cw-aug",8]] per mese)
 	QSOParty      bool                         `json:"qsoParty,omitempty"`  // QSO Party USA: vale lo scambio (contea), non il prefisso
 	World         string                       `json:"world,omitempty"`     // v1.2: "cq" / "itu" = zone, "dxcc" = entita' DXCC (mappe mondiali), vale ogni nominativo
 	Dxcc          *DxccMults                   `json:"dxcc"`                // v1.2.1: anche i paesi DXCC sono moltiplicatori (seconda mappa)
@@ -80,6 +82,7 @@ type Profile struct {
 	Grid          int                          `json:"grid,omitempty"`      // v1.2.4: moltiplicatore = locator: 2 = campo (JN), 4 = quadrato (JN65)
 	WPX           bool                         `json:"wpx,omitempty"`       // v1.2.4: moltiplicatore = prefisso WPX (CQ WPX, All Asian)
 	WPXCont       string                       `json:"wpxCont,omitempty"`   // v1.2.4: contano solo i prefissi di questo continente (All Asian: AS)
+	WPXEnts       []string                     `json:"wpxEnts,omitempty"`   // v1.2.4: per le stazioni DX contano solo i prefissi di queste entita' (YB DX: YB); le locali contano tutti i prefissi
 
 	codes map[string]bool // suddivisioni della mappa + extra
 }
@@ -453,6 +456,15 @@ func (p *Profile) isLocalStation(call string) bool {
 		ent, _, _ := ctyLookup(call)
 		if e, ok := ctyEnt(ent); ok {
 			return e.Cont == p.LocalCont
+		}
+		return false
+	}
+	if p.WPX && len(p.LocalEnts) > 0 { // v1.2.4: YB DX, stazione locale = entita' DXCC dell'elenco
+		ent, _, _ := ctyLookup(call)
+		for _, x := range p.LocalEnts {
+			if x == ent {
+				return true
+			}
 		}
 		return false
 	}

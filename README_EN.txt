@@ -1,6 +1,8 @@
-Ham Contest Map v1.2.4 by IU3BTY
+Ham Contest Map v1.2.5 by IU3BTY
 Real-time map of the geographic multipliers of HF contests, linked to N1MM Logger+.
 (Italian guide: LEGGIMI.txt)
+FREE program (MIT licence): no ads, no subscriptions.
+If you find it useful you can buy the author a coffee: Settings -> Coffee.
 
 QUICK START (5 steps)
   1. Extract the zip to a folder (e.g. Documents\HamContestMap): do not
@@ -19,6 +21,44 @@ N1MM+ SETTINGS (once; the Guided setup checks them for you)
   - address: 127.0.0.1:12060 (if another address is there, add this one
     separated by a space)
   - then in N1MM+ Config tick "Enable Call History Lookup".
+
+NEW IN v1.2.5
+- YB DX Contest (Indonesia, SSB) - thanks to VR2XAB Chung: from outside
+  Indonesia the Indonesian prefixes (YB, YC, YD, YE, YF, YG, YH, 7A-7I,
+  8A-8I with the digit: YB1AR/2 = YB2) and the DXCC countries count, per
+  band; Indonesian stations count every prefix and the DXCC countries.
+- SARTG New Year RTTY (1 January, 80/40 m) - thanks to IV3IPS Stefano:
+  prefix numbers JW, JX, LA, OH, OY, OZ, SM, TF (0-9) and the DXCC
+  countries outside Scandinavia, per band, for everyone.
+- Arabic interface, right to left - thanks to Mohammad 8Z1IW for the
+  translation and all the files.
+- With the contest on Auto, a DX or DXpedition log opened in N1MM+ /
+  DXLog.net selects "DXCC countries (any contest)" by itself.
+- Fixed (by 8Z1IW): the CTY update reads the new cty files completely
+  ("# RELEASE ..." lines hid part of them) and an older file never
+  replaces the built-in table.
+- Fixed (by 8Z1IW): on some Windows PCs the program exited right after
+  starting while its window was still open.
+- Coffee: at the bottom of Settings, the "Coffee" tab lets anyone who
+  wants buy the author a coffee with PayPal (2, 5, 10 euros or any
+  amount). Optional: the program stays free.
+- HF Contest Hub (https://hfcontesthub.com/), the author's website: the
+  globe button next to the contest opens that contest's page (calendar,
+  rules and records; only for contests that have a page there) in your
+  browser; Settings -> Info.
+- Automatic update check (Settings -> Info, on by default, your choice
+  is kept): at start a window tells you about a new version and
+  "Download" opens the zip of the release directly. Off: it is checked
+  only when you press "Check for updates".
+- Automatic call history: first source Super Check History
+  (supercheckhistory.com, the N1MM file of the contest), second the
+  N1MM+ website. Support Files shows which source was used.
+- 19 more contests: ARRL School Club Roundup, K1USN SST and SST Open, SKCC Weekend Sprintathon (US states, Canadian provinces and DXCC countries); CVA DX CW and SSB, 2 de Julho, Batalha Naval do Riachuelo, CBSB, Farroupilha, LABRE QRS 10m, Maratona QRS 10m CW (Brazilian states); Russian WW MultiMode and Radio WW RTTY (Russian regions + DXCC); Gagarin Cup (ITU zones); UBA ON and UBA Spring (UBA sections); CNCW (Italian provinces); Nevada QSO Party (new map of the 17 counties).
+- 40 more contests: HSC CW (DXCC countries per band); ARRL 222 MHz and Up and 10 GHz and Up (grid squares); and, with the generic DXCC map as a reminder because their multipliers are not geographic (callsigns, licence years, ages, IOTA…): 10-10 QSO Party, A1CLUB AWT, BCC QP, Eclipse QP, FOC Bill Windle, NTC QP, CWops CW Open and Mini-CWT, FISTS, HA3NS Sprint, ICWC MST, RTTYOps Sprint, Weekly RTTY Test, ARRL EME, EU HF Championship, Istra Open, PA Beker CW and SSB, RSGB IOTA, SSB Liga, Tesla HF, UKEICC 80m, KT Prvenstvo Srbije, YU KTM, Russian Cup, RAEM, UA1DZ Memorial, Batavia, Bekasi Merdeka, Cisadane, CQ World Scout, Ham Spirit, IG-RY, SCRY, WW Argentina DX, WW PMC, YOTA.
+- 5 Canadian QSO Parties, each with its own new map, N1MM+ recognition, Super Check History call history and the HF Contest Hub button (group Canadian QSO Parties in the list): Atlantic Canada (47 NS/NB/PE counties and NL divisions, per band), British Columbia (43 federal districts 2023, per band and mode), Canadian Prairies (65 federal districts 2023 of AB/SK/MB, per band), Ontario (50 counties/districts, per band) and Quebec (17 administrative regions, per band).
+- Rules checked on the official websites for the new contests: bands, modes, multipliers and rules links fixed. Some move to a better map: grid squares for Eclipse QP, RTTYOps Sprint, UKEICC 80m, WW Argentina DX and ARRL EME; ITU zones for Ham Spirit; WPX prefixes for Batavia and Bekasi Merdeka; states/provinces + DXCC for FISTS; Brazilian states for CQ World Scout. K1USN SST now counts multipliers per band as the rules say.
+- 5 more contests with new maps: Hawaii QSO Party (the 14 HIQP districts, per band), NRAU-Baltic CW and SSB (123 Nordic and Baltic counties/regions, per band; Greenland is reduced and moved), UN DX (Kazakhstan KDA districts plus DXCC countries, per band; old J.. and V.. codes also colour the right district) and URC DX RTTY (the 1157 URC territories, per band; borders are approximate because the list gives only one point per territory).
+- 198 contests in all.
 
 NEW IN v1.2.4
 - Fixed: changing contest switches the Propagation table to that contest's

@@ -20,10 +20,11 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
-const appName = "Ham Contest Map v1.2.4 by IU3BTY"
+const appName = "Ham Contest Map v1.2.5 by IU3BTY"
 const appFile = "HamContestMap"
 
 // impronta della versione: interfaccia incorporata + programma stesso (v1.2.3: prima solo l'interfaccia,
@@ -69,6 +70,27 @@ func takeOverOldInstance(base string, port int) (net.Listener, bool) {
 }
 
 var appWin *exec.Cmd
+
+// ora dell'ultima richiesta della pagina: la mappa aperta interroga il programma ogni secondo
+var lastPageReq atomic.Int64
+
+func trackPage(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		lastPageReq.Store(time.Now().UnixMilli())
+		h.ServeHTTP(w, r)
+	})
+}
+
+// Edge/Chrome possono passare la finestra a un altro loro processo e chiudere subito quello avviato:
+// la finestra e' ancora aperta, quindi si resta attivi finche' la pagina continua a fare richieste.
+// (90 s: una finestra ridotta a icona fa una richiesta al minuto)
+func waitPageClosed() {
+	log.Printf("Finestra passata a un altro processo del browser: resto attivo finche' la pagina e' aperta")
+	lastPageReq.Store(time.Now().UnixMilli())
+	for time.Since(time.UnixMilli(lastPageReq.Load())) < 90*time.Second {
+		time.Sleep(time.Second)
+	}
+}
 
 func fileExists(p string) bool { _, err := os.Stat(p); return err == nil }
 
@@ -738,7 +760,7 @@ func main() {
 	if savedLogger() == "dxlog" { // v1.2.3: porta degli spot di DXLog.net
 		go setLogger("dxlog")
 	}
-	go func() { log.Fatal(http.Serve(ln, localOnly(mux))) }()
+	go func() { log.Fatal(http.Serve(ln, trackPage(localOnly(mux)))) }()
 	log.Printf("Mappa: %s", url)
 	if *noBrowser {
 		select {}
@@ -747,7 +769,11 @@ func main() {
 	if appWin == nil {
 		select {} // browser normale: si chiude con il tasto Esci
 	}
+	started := time.Now()
 	appWin.Wait()
+	if time.Since(started) < 15*time.Second {
+		waitPageClosed()
+	}
 	time.Sleep(800 * time.Millisecond) // lascia arrivare l'ultimo salvataggio di finestra e riquadri
 	log.Printf("Finestra chiusa: programma terminato")
 	os.Exit(0)

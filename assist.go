@@ -22,7 +22,7 @@ import (
 )
 
 // versione e repository GitHub: la compilazione automatica di GitHub li imposta con -ldflags
-var appVersion = "1.2.4"
+var appVersion = "1.2.5"
 var githubRepo = "iu3bty/HamContestMap" // repository GitHub per l'avviso di nuova versione (vuoto = spento)
 
 // ---------- ascolto UDP riavviabile ----------
@@ -758,6 +758,7 @@ type updInfo struct {
 	Checked int64  `json:"checked"`
 	Latest  string `json:"latest"`
 	URL     string `json:"url"`
+	Zip     string `json:"zip"` // v1.2.5: link diretto allo zip della release (asset HamContestMap_vX.Y.Z.zip)
 	Newer   bool   `json:"newer"`
 	Err     string `json:"err"`
 	Repo    string `json:"repo"`
@@ -833,14 +834,25 @@ func checkUpdate(force bool) updInfo {
 		return upd
 	}
 	var rel struct {
-		Tag string `json:"tag_name"`
-		URL string `json:"html_url"`
+		Tag    string `json:"tag_name"`
+		URL    string `json:"html_url"`
+		Assets []struct {
+			Name string `json:"name"`
+			URL  string `json:"browser_download_url"`
+		} `json:"assets"`
 	}
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&rel); err != nil {
 		upd.Err = err.Error()
 		return upd
 	}
-	upd.Latest, upd.URL = rel.Tag, rel.URL
+	upd.Latest, upd.URL, upd.Zip = rel.Tag, rel.URL, ""
+	for _, a := range rel.Assets { // il pacchetto del programma (non SHA256SUMS.txt), solo da github.com
+		n := strings.ToLower(a.Name)
+		if strings.HasPrefix(n, "hamcontestmap") && strings.HasSuffix(n, ".zip") && strings.HasPrefix(a.URL, "https://github.com/") {
+			upd.Zip = a.URL
+			break
+		}
+	}
 	upd.Newer = verNewer(rel.Tag, appVersion)
 	if upd.Newer {
 		log.Printf("Nuova versione disponibile su GitHub: %s (questa e' %s)", rel.Tag, appVersion)
@@ -968,12 +980,20 @@ func registerAssistHandlers(mux *http.ServeMux, dir string) {
 	})
 	mux.HandleFunc("/api/update", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
+		if r.URL.Query().Get("cached") == "1" { // v1.2.5: controllo automatico spento: niente rete, solo la versione
+			updMu.Lock()
+			upd.Repo, upd.Current = githubRepo, appVersion
+			c := upd
+			updMu.Unlock()
+			json.NewEncoder(w).Encode(c)
+			return
+		}
 		json.NewEncoder(w).Encode(checkUpdate(r.URL.Query().Get("force") == "1"))
 	})
 	// apre nel browser solo pagine di GitHub e di contestonlinescore.com
 	mux.HandleFunc("/api/open", func(w http.ResponseWriter, r *http.Request) {
 		u := r.URL.Query().Get("url")
-		if r.Method != http.MethodPost || !(strings.HasPrefix(u, "https://github.com/") || strings.HasPrefix(u, "https://contestonlinescore.com/")) {
+		if r.Method != http.MethodPost || !(strings.HasPrefix(u, "https://github.com/") || strings.HasPrefix(u, "https://contestonlinescore.com/") || strings.HasPrefix(u, "https://www.paypal.com/paypalme/IU3BTY/") || strings.HasPrefix(u, "https://hfcontesthub.com/")) {
 			http.Error(w, "no", 400)
 			return
 		}
@@ -1002,5 +1022,5 @@ func registerAssistHandlers(mux *http.ServeMux, dir string) {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(lf)
 	})
-	go func() { time.Sleep(20 * time.Second); checkUpdate(false) }()
+	// v1.2.5: il controllo della nuova versione parte dalla pagina, solo se "Controllo automatico" e' acceso
 }

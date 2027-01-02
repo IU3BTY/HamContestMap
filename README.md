@@ -12,8 +12,10 @@ département, state, county…) in yellow. The contest and your role (**DX** or 
 detected automatically, and the map follows the rules: what counts, for whom, per band or per band and mode.
 Windows, one executable, no installation, MIT licence.
 
-Interface languages: English, Italian, Spanish, Portuguese, French, German, Japanese, Russian, Greek
-(the last six are first drafts: corrections from native-speaking hams are welcome).
+**Free software**: no ads, no subscriptions, every feature for everyone. If it helped you, you can buy the author a coffee (☕ Coffee, at the bottom of Settings): completely optional.
+
+Interface languages: English, Italian, Spanish, Portuguese, French, German, Japanese, Russian, Greek, Arabic
+(Spanish to Greek are first drafts: corrections from native-speaking hams are welcome; Arabic, right to left, by Mohammad 8Z1IW).
 
 ## See it in action
 
@@ -73,8 +75,11 @@ New in v1.2: NAQP CW/SSB, ARRL 10 m, ARRL Sweepstakes CW/SSB, ARRL 160 m, NA Spr
 EA PSK63, SP DX RTTY, West Virginia QSO Party and the world maps: CQ WW CW/SSB (40 CQ zones), IARU HF (90 ITU zones)
 and a DXCC map (340 entities) for CQ WW countries or any contest.
 New in v1.2.4: WW Digi, ARRL International Digital, Stew Perry (world grid-field map), CQ WW VHF, ARRL VHF January/June/September, IARU Region 1 VHF/UHF (grid squares around your QTH), CQ WPX CW/SSB/RTTY, All Asian CW/SSB (WPX prefixes), CQ-M, KCJ, DARC 10 m, DARC Xmas, ARRL Field Day, Winter Field Day, WAPC (China) and LABRE DX (Brazil).
+New in v1.2.5: YB DX (Indonesia, thanks VR2XAB Chung) and SARTG New Year RTTY (thanks IV3IPS Stefano); with *Auto*, a DX or DXpedition log selects the DXCC map.
 Also new: a **smartphone view** (Settings → Smartphone, QR code): the map on your phone or tablet, read-only; the phone must be on the same Wi-Fi network as the PC.
 New in v1.2.4: **21 new contests (127 in all): WW Digi, ARRL International Digital, Stew Perry, CQ WW VHF, ARRL VHF January / June / September, IARU Region 1 VHF/UHF, CQ WPX CW / SSB / RTTY, All Asian CW / SSB, CQ-M, KCJ, DARC 10 m, DARC Xmas, ARRL Field Day, Winter Field Day, WAPC (China) and LABRE DX (Brazil)**; **locator maps** (world grid fields, and the grid squares around your QTH for VHF contests), **WPX prefixes** worked out from the call, **VHF/UHF bands** and FM / DIGI modes with automatic category from N1MM+ / DXLog.net, maps of **China** (WAPC) and **Brazil** (LABRE DX).
+
+New in v1.2.5: **YB DX Contest** (thanks VR2XAB Chung), **SARTG New Year RTTY** (thanks IV3IPS Stefano), **Arabic interface** written right to left (thanks Mohammad 8Z1IW, who also fixed the CTY update and an early exit on some Windows PCs), the DXCC map chosen by itself for DX / DXpedition logs, and a **☕ Coffee** tab at the bottom of Settings for an optional PayPal donation (the program stays free), call history downloaded first from Super Check History (then the N1MM+ website), an automatic update check with a window and a direct download of the new zip (can be turned off), and links to [HF Contest Hub](https://hfcontesthub.com/), the author's website with the contest calendar, rules and records. 19 more contests (SCR, SST, SKCC, CVA and other Brazilian contests, Russian WW MultiMode, Radio WW RTTY, Gagarin Cup, UBA ON/Spring, CNCW, Nevada QP) and 40 more (HSC, ARRL 222 and 10 GHz, CWT, MST, CW Open, IOTA, EU HF Championship, YOTA, SCRY and others, some with the generic DXCC map). 5 Canadian QSO Parties with new maps (Atlantic Canada, British Columbia, Canadian Prairies, Ontario, Quebec) and rules checked on the official websites. Also Hawaii QSO Party, NRAU-Baltic CW and SSB, UN DX and URC DX RTTY with new maps. 198 contests in all.
 
 Also new in v1.2.4: the **Propagation box** (openings by band and continent from the RBN / cluster spots of your Logger, trend, dB, history, link with the Mults Advisor, opening alert, NOAA SFI/Kp/A, ON/OFF switch), **always on top**, **Greek** interface, the **Advisor Window** (formerly Mults Advisor) with the new *Prop Msg* switch, cleaner borders on every map and the program icon.
 
@@ -162,7 +167,7 @@ GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H wi
 
 Built-in translations are in `web/lang/*.json`. To fix one or add a language, put a JSON file in a `lang`
 folder next to the exe, starting from `lang/template.json` (keys are the Italian texts, values the translation;
-missing texts are shown in English). Pull requests and issues are welcome.
+missing texts are shown in English). Arabic (`ar.json`) switches the page to right-to-left. Pull requests and issues are welcome.
 
 ## Code signing policy
 
@@ -171,6 +176,6 @@ The project is applying for free code signing from SignPath Foundation: see [doc
 
 ## Licence
 
-**MIT** – see [LICENSE](LICENSE). Maps: react-italy-map (MIT, ISTAT), Natural Earth (public domain) and, for the 9A DX map, OpenStreetMap contributors (ODbL) –
+**MIT** – see [LICENSE](LICENSE). Maps: react-italy-map (MIT, ISTAT), Natural Earth (public domain), Statistics Canada and Elections Canada (Open Government Licence – Canada, Canadian QSO Party maps) and, for the 9A DX map, OpenStreetMap contributors (ODbL) –
 see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Online scores are read from the public pages of
 contestonlinescore.com and belong to their authors.

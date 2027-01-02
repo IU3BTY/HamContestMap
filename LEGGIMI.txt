@@ -1,5 +1,7 @@
-Ham Contest Map v1.2.4 by IU3BTY
+Ham Contest Map v1.2.5 by IU3BTY
 (English guide: README_EN.txt)
+Programma GRATUITO (licenza MIT): niente pubblicita', niente abbonamenti.
+Se ti e' utile puoi offrire un caffe' all'autore: Impostazioni -> Coffee.
 
 AVVIO RAPIDO (5 passi)
   1. Estrai lo zip in una cartella (es. Documenti\HamContestMap): non
@@ -32,6 +34,7 @@ INDICE
   - Classifica online (contestonlinescore.com)
   - Spot province mancanti / QSY con un clic
   - Dati salvati, opzioni, firewall
+  - Novita' della v1.2.5
   - Novita' della v1.2.4
   - Novita' della v1.2.3
   - Novita' della v1.2.2
@@ -102,7 +105,8 @@ NUOVA VERSIONE
 LINGUE
   Incluse: italiano, inglese e, come prima traduzione automatica da far
   rivedere a radioamatori di madrelingua, spagnolo, portoghese, francese,
-  tedesco, giapponese, russo e greco. Si sceglie in Impostazioni -> Generale.
+  tedesco, giapponese, russo e greco; arabo (da destra a sinistra) di
+  Mohammad 8Z1IW. Si sceglie in Impostazioni -> Generale.
   Correzioni o lingue nuove: file .json nella cartella "lang" accanto al
   programma (modello: lang/template.json, istruzioni in
   lang/LEGGIMI_traduzioni.txt); un file messo li' sostituisce quello incluso.
@@ -364,6 +368,44 @@ Opzioni (da collegamento o riga di comando):
 Al primo avvio Windows puo chiedere il permesso al firewall: consenti
 almeno le reti private. SmartScreen: "Ulteriori informazioni" ->
 "Esegui comunque" (programma non firmato).
+
+NOVITA' DELLA v1.2.5
+  - YB DX Contest (Indonesia, SSB) - grazie a VR2XAB Chung: fuori
+    dall'Indonesia contano i prefissi indonesiani (YB, YC, YD, YE, YF, YG,
+    YH, 7A-7I, 8A-8I con la cifra: YB1AR/2 = YB2) e i paesi DXCC, per
+    banda; le stazioni indonesiane contano tutti i prefissi e i paesi DXCC.
+  - SARTG New Year RTTY (1 gennaio, 80/40 m) - grazie a IV3IPS Stefano:
+    numeri di prefisso JW, JX, LA, OH, OY, OZ, SM, TF (0-9) e paesi DXCC
+    fuori dalla Scandinavia, per banda, per tutti.
+  - Interfaccia in arabo, da destra a sinistra - grazie a Mohammad 8Z1IW
+    per la traduzione e tutti i file.
+  - Con il contest su Auto, un log DX o DXpedition aperto in N1MM+ /
+    DXLog.net sceglie da solo "Paesi DXCC (qualsiasi contest)".
+  - Corretto (di 8Z1IW): l'aggiornamento del file CTY legge tutti i nuovi
+    file cty (le righe "# RELEASE ..." ne nascondevano una parte) e un
+    file piu' vecchio non sostituisce mai la tabella inclusa.
+  - Corretto (di 8Z1IW): su alcuni PC Windows il programma si chiudeva
+    subito dopo l'avvio con la finestra ancora aperta.
+  - Coffee: in fondo alle Impostazioni, la scheda "Coffee" permette a
+    chi vuole di offrire un caffe' all'autore con PayPal (2, 5, 10 euro o
+    l'importo che preferisci). Facoltativo: il programma resta gratuito.
+  - HF Contest Hub (https://hfcontesthub.com/), il sito dell'autore: il
+    tasto del mondo accanto al contest apre nel browser la pagina di quel
+    contest (calendario, regolamenti e record; solo per i contest che
+    hanno la loro pagina sul sito); Impostazioni -> Info.
+  - Controllo automatico degli aggiornamenti (Impostazioni -> Info,
+    acceso di default, la scelta resta salvata): all'avvio una finestra
+    avvisa della nuova versione e "Scarica" apre direttamente lo zip della
+    release. Spento: si cerca solo con "Controlla aggiornamenti".
+  - Call history automatico: prima fonte Super Check History
+    (supercheckhistory.com, file N1MM del contest), seconda il sito di
+    N1MM+. In File di Supporto si vede da quale fonte arriva.
+  - 19 contest in piu': ARRL School Club Roundup, K1USN SST e SST Open, SKCC Weekend Sprintathon (stati USA, province canadesi e paesi DXCC); CVA DX CW e SSB, 2 de Julho, Batalha Naval do Riachuelo, CBSB, Farroupilha, LABRE QRS 10m, Maratona QRS 10m CW (stati brasiliani); Russian WW MultiMode e Radio WW RTTY (regioni russe + DXCC); Gagarin Cup (zone ITU); UBA ON e UBA Spring (sezioni UBA); CNCW (province italiane); Nevada QSO Party (nuova mappa delle 17 contee).
+  - Altri 40 contest: HSC CW (paesi DXCC per banda); ARRL 222 MHz and Up e 10 GHz and Up (quadrati di locator); e, con la mappa DXCC generica come promemoria perché i loro moltiplicatori non sono geografici (nominativi, anni di licenza, età, IOTA…): 10-10 QSO Party, A1CLUB AWT, BCC QP, Eclipse QP, FOC Bill Windle, NTC QP, CWops CW Open e Mini-CWT, FISTS, HA3NS Sprint, ICWC MST, RTTYOps Sprint, Weekly RTTY Test, ARRL EME, EU HF Championship, Istra Open, PA Beker CW e SSB, RSGB IOTA, SSB Liga, Tesla HF, UKEICC 80m, KT Prvenstvo Srbije, YU KTM, Russian Cup, RAEM, UA1DZ Memorial, Batavia, Bekasi Merdeka, Cisadane, CQ World Scout, Ham Spirit, IG-RY, SCRY, WW Argentina DX, WW PMC, YOTA.
+  - 5 QSO Party canadesi, ognuno con la sua nuova mappa, il riconoscimento da N1MM+, il call history da Super Check History e il tasto HF Contest Hub (gruppo QSO Party Canada nella lista): Atlantic Canada (47 contee NS/NB/PE e divisioni NL, per banda), British Columbia (43 distretti federali 2023, per banda e modo), Canadian Prairies (65 distretti federali 2023 di AB/SK/MB, per banda), Ontario (50 contee/distretti, per banda) e Quebec (17 regioni amministrative, per banda).
+  - Regolamenti verificati sui siti ufficiali per i contest nuovi: bande, modi, moltiplicatori e link ai regolamenti corretti. Alcuni passano a una mappa più adatta: quadrati di locator per Eclipse QP, RTTYOps Sprint, UKEICC 80m, WW Argentina DX e ARRL EME; zone ITU per Ham Spirit; prefissi WPX per Batavia e Bekasi Merdeka; stati/province + DXCC per FISTS; stati brasiliani per CQ World Scout. K1USN SST ora conta i moltiplicatori per banda come da regolamento.
+  - Altri 5 contest con mappe nuove: Hawaii QSO Party (i 14 distretti del HIQP, per banda), NRAU-Baltic CW e SSB (123 contee/regioni nordiche e baltiche, per banda; la Groenlandia è ridotta e spostata), UN DX (i distretti KDA del Kazakistan più i paesi DXCC, per banda; anche i vecchi codici J.. e V.. colorano il distretto giusto) e URC DX RTTY (i 1157 territori URC, per banda; confini approssimati perché la lista dà solo un punto per territorio).
+  - 198 contest in tutto.
 
 NOVITA' DELLA v1.2.4
   - Corretto: cambiando contest la tabella Propagazione passa subito alle
@@ -742,7 +784,8 @@ NOVITA' DELLA v1.1
     dalla v1.2.4: WW Digi, ARRL Digital, Stew Perry, CQ WW VHF,
     ARRL VHF (gen/giu/set), IARU R1 VHF/UHF, CQ WPX CW/SSB/RTTY,
     All Asian CW/SSB, CQ-M, KCJ, DARC 10 m, DARC Xmas, ARRL Field Day,
-    Winter Field Day, WAPC, LABRE DX e
+    Winter Field Day, WAPC, LABRE DX,
+    dalla v1.2.5: YB DX, SARTG New Year RTTY e
     42 QSO Party USA (contee).
     RTTY: EA RTTY, Mexico RTTY, ARRL RTTY Roundup, NAQP RTTY, CQ WW RTTY,
     Russian WW RTTY, Ukrainian DX DIGI (oltre a ARI 40/80 e ARI DX).
