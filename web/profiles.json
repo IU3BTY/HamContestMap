@@ -43,7 +43,8 @@
    "fullEn": "ARI 40/80 Contest",
    "unitEn": "provinces",
    "unitOneEn": "province",
-   "rareSource": "Call history N1MM+ ARI 40/80 (nominativi per provincia), confermata da IU3BTY"
+   "rareSource": "Call history N1MM+ ARI 40/80 (nominativi per provincia), confermata da IU3BTY",
+   "hub": "ari-4080"
   },
   {
    "id": "aridx",
@@ -109,7 +110,11 @@
     ],
     "note": "Italia (I) e Sardegna (IS) non sono paesi moltiplicatori.",
     "noteEn": "Italy (I) and Sardinia (IS) are not country multipliers."
-   }
+   },
+   "hub": "ari-dx",
+   "sch": [
+    "ARI-DX"
+   ]
   },
   {
    "id": "spdx",
@@ -175,7 +180,11 @@
     ],
     "note": "Stazione polacca: paesi DXCC (escluso SP), per banda.",
     "noteEn": "Polish station: DXCC countries (except SP), per band."
-   }
+   },
+   "hub": "spdx",
+   "sch": [
+    "SP-DX"
+   ]
   },
   {
    "id": "yodx",
@@ -241,7 +250,11 @@
     ],
     "note": "La Romania (YO) non conta come paese.",
     "noteEn": "Romania (YO) does not count as a country."
-   }
+   },
+   "hub": "yo-dx",
+   "sch": [
+    "YO-DX-HF"
+   ]
   },
   {
    "id": "hadx",
@@ -307,7 +320,11 @@
     ],
     "note": "Paesi DXCC + WAE (escluso HA), per banda.",
     "noteEn": "DXCC + WAE countries (except HA), per band."
-   }
+   },
+   "hub": "hadx",
+   "sch": [
+    "HA-DX"
+   ]
   },
   {
    "id": "pacc",
@@ -382,7 +399,11 @@
     ],
     "note": "Stazione olandese: paesi DXCC per banda e modo (le aree di nominativo non sono mostrate).",
     "noteEn": "Dutch station: DXCC countries per band and mode (call areas are not shown)."
-   }
+   },
+   "hub": "pacc",
+   "sch": [
+    "PACC"
+   ]
   },
   {
    "id": "helvetia",
@@ -433,7 +454,11 @@
     "^helvetia"
    ],
    "rare": "AI UR OW GL JU NW AR",
-   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)",
+   "hub": "helvetia",
+   "sch": [
+    "HELVETIA"
+   ]
   },
   {
    "id": "kingeacw",
@@ -508,7 +533,11 @@
     },
     "note": "Entità EADX-100 (quasi uguali ai paesi DXCC), per banda, per stazioni EA e DX.",
     "noteEn": "EADX-100 entities (almost the same as DXCC countries), per band, for EA and DX stations."
-   }
+   },
+   "hub": "kos-cw",
+   "sch": [
+    "EA-MAJESTAD-CW"
+   ]
   },
   {
    "id": "kingeassb",
@@ -584,7 +613,11 @@
     },
     "note": "Entità EADX-100 (quasi uguali ai paesi DXCC), per banda, per stazioni EA e DX.",
     "noteEn": "EADX-100 entities (almost the same as DXCC countries), per band, for EA and DX stations."
-   }
+   },
+   "hub": "kos-ssb",
+   "sch": [
+    "EA-MAJESTAD-SSB"
+   ]
   },
   {
    "id": "refcw",
@@ -661,7 +694,11 @@
     "^refdx"
    ],
    "rare": "00 FW FH FP FT FJ 48 15 2B 53 23 70 52",
-   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)",
+   "hub": "ref-cw",
+   "sch": [
+    "REF-CW"
+   ]
   },
   {
    "id": "refssb",
@@ -739,7 +776,11 @@
     "^refdx"
    ],
    "rare": "00 FW FH FP FT FJ 48 15 2B 53 23 70 52",
-   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)"
+   "rareSource": "Call history N1MM+ 2026 (nominativi per suddivisione)",
+   "hub": "ref-ssb",
+   "sch": [
+    "REF-SSB"
+   ]
   },
   {
    "id": "rdxc",
@@ -818,7 +859,11 @@
     ],
     "note": "Russia europea e asiatica non contano come paese (regolamento 2026); Kaliningrad sì.",
     "noteEn": "European and Asiatic Russia do not count as countries (2026 rules); Kaliningrad does."
-   }
+   },
+   "hub": "rdxc",
+   "sch": [
+    "RDXC"
+   ]
   },
   {
    "id": "uadx",
@@ -1025,7 +1070,11 @@
     ],
     "note": "Stazione W/VE: entità DXCC (esclusi USA e Canada), per banda.",
     "noteEn": "W/VE station: DXCC entities (except USA and Canada), per band."
-   }
+   },
+   "hub": "arrl-dx-cw",
+   "sch": [
+    "ARRL-DX-CW"
+   ]
   },
   {
    "id": "arrldxssb",
@@ -1166,7 +1215,11 @@
     ],
     "note": "Stazione W/VE: entità DXCC (esclusi USA e Canada), per banda.",
     "noteEn": "W/VE station: DXCC entities (except USA and Canada), per band."
-   }
+   },
+   "hub": "arrl-dx-ssb",
+   "sch": [
+    "ARRL-DX-SSB"
+   ]
   },
   {
    "id": "cq160cw",
@@ -1294,7 +1347,11 @@
     ],
     "note": "USA e Canada contano come stati e province, non come paesi.",
     "noteEn": "USA and Canada count as states and provinces, not as countries."
-   }
+   },
+   "hub": "cq160-cw",
+   "sch": [
+    "CQ-160-CW"
+   ]
   },
   {
    "id": "cq160ssb",
@@ -1422,7 +1479,11 @@
     ],
     "note": "USA e Canada contano come stati e province, non come paesi.",
     "noteEn": "USA and Canada count as states and provinces, not as countries."
-   }
+   },
+   "hub": "cq160-ssb",
+   "sch": [
+    "CQ-160-SSB"
+   ]
   },
   {
    "id": "jidxcw",
@@ -1532,7 +1593,11 @@
     },
     "note": "Stazione JA: zone CQ, per banda.",
     "noteEn": "JA station: CQ zones, per band."
-   }
+   },
+   "hub": "jidx-cw",
+   "sch": [
+    "JIDX-CW"
+   ]
   },
   {
    "id": "jidxssb",
@@ -1642,7 +1707,11 @@
     },
     "note": "Stazione JA: zone CQ, per banda.",
     "noteEn": "JA station: CQ zones, per band."
-   }
+   },
+   "hub": "jidx-ssb",
+   "sch": [
+    "JIDX-SSB"
+   ]
   },
   {
    "id": "lzdx",
@@ -1716,7 +1785,11 @@
     },
     "note": "Stazione LZ: zone ITU, per banda.",
     "noteEn": "LZ station: ITU zones, per band."
-   }
+   },
+   "hub": "lzdx",
+   "sch": [
+    "LZ-DX"
+   ]
   },
   {
    "id": "portugal",
@@ -1809,7 +1882,11 @@
     },
     "note": "Stazione CT: entità DXCC, per banda.",
     "noteEn": "CT station: DXCC entities, per band."
-   }
+   },
+   "hub": "portugal",
+   "sch": [
+    "PORTUGAL-DAY"
+   ]
   },
   {
    "id": "rac",
@@ -1899,7 +1976,21 @@
    ],
    "rules": "https://www.rac.ca/contesting/",
    "rare": "NU NT YT PE NL",
-   "rareSource": "Call history N1MM+ RAC 2026 (NU 2, NT 5, YT 7, PE 9, NL 22)"
+   "rareSource": "Call history N1MM+ RAC 2026 (NU 2, NT 5, YT 7, PE 9, NL 22)",
+   "hub": [
+    [
+     "rac-canada",
+     7
+    ],
+    [
+     "rac-winter",
+     12
+    ]
+   ],
+   "sch": [
+    "CANADA-DAY",
+    "CANADA-WINTER"
+   ]
   },
   {
    "id": "yudx",
@@ -1955,7 +2046,11 @@
      "dx": "band",
      "local": "band"
     }
-   }
+   },
+   "hub": "yu-dx",
+   "sch": [
+    "YUDX"
+   ]
   },
   {
    "id": "ubacw",
@@ -2234,7 +2329,11 @@
     ],
     "note": "Stazione DX: contano solo i paesi dell'Unione Europea; stazione belga: tutti i paesi.",
     "noteEn": "DX station: only European Union countries count; Belgian station: all countries."
-   }
+   },
+   "hub": "uba-cw",
+   "sch": [
+    "UBA-DX-CW"
+   ]
   },
   {
    "id": "ubassb",
@@ -2514,7 +2613,11 @@
     ],
     "note": "Stazione DX: contano solo i paesi dell'Unione Europea; stazione belga: tutti i paesi.",
     "noteEn": "DX station: only European Union countries count; Belgian station: all countries."
-   }
+   },
+   "hub": "uba-ssb",
+   "sch": [
+    "UBA-DX-SSB"
+   ]
   },
   {
    "id": "wag",
@@ -2590,7 +2693,11 @@
     },
     "note": "Stazione DL: paesi DXCC/WAE, per banda una volta in CW e una in SSB.",
     "noteEn": "DL station: DXCC/WAE countries, per band once in CW and once in SSB."
-   }
+   },
+   "hub": "wag",
+   "sch": [
+    "WAG"
+   ]
   },
   {
    "id": "okomdxcw",
@@ -2981,7 +3088,11 @@
     },
     "note": "Paesi DXCC/WAE, per banda (tutte le stazioni).",
     "noteEn": "DXCC/WAE countries, per band (all stations)."
-   }
+   },
+   "hub": "okom-cw",
+   "sch": [
+    "OK-OM-DX"
+   ]
   },
   {
    "id": "okomdxssb",
@@ -3372,7 +3483,11 @@
     },
     "note": "Paesi DXCC/WAE, per banda (tutte le stazioni).",
     "noteEn": "DXCC/WAE countries, per band (all stations)."
-   }
+   },
+   "hub": "okom-ssb",
+   "sch": [
+    "OK-OM-DX"
+   ]
   },
   {
    "id": "eartty",
@@ -3444,7 +3559,11 @@
     },
     "note": "Il regolamento usa la lista EADX-100: la mappa mostra le entità DXCC, quasi uguali.",
     "noteEn": "The rules use the EADX-100 list: the map shows the DXCC entities, almost the same."
-   }
+   },
+   "hub": "ea-rtty",
+   "sch": [
+    "EARTTY"
+   ]
   },
   {
    "id": "xertty",
@@ -3539,7 +3658,11 @@
     },
     "note": "Stazione XE: paesi DXCC, per banda.",
     "noteEn": "XE station: DXCC countries, per band."
-   }
+   },
+   "hub": "xe-rtty",
+   "sch": [
+    "XE-RTTY"
+   ]
   },
   {
    "id": "arrlrtty",
@@ -3671,7 +3794,11 @@
     ],
     "note": "USA e Canada contano come stati e province; KH6 e KL7 sono paesi.",
     "noteEn": "USA and Canada count as states and provinces; KH6 and KL7 are countries."
-   }
+   },
+   "hub": "arrl-rtty",
+   "sch": [
+    "ARRL-RTTY"
+   ]
   },
   {
    "id": "naqprtty",
@@ -3785,7 +3912,20 @@
    ],
    "rules": "https://ncjweb.com/naqp/",
    "rare": "NU YT NT PE HI AK ND WY SD VT DE",
-   "rareSource": "Esperienza contest (da verificare con la call history)"
+   "rareSource": "Esperienza contest (da verificare con la call history)",
+   "hub": [
+    [
+     "naqp-rtty-feb",
+     2
+    ],
+    [
+     "naqp-rtty-jul",
+     7
+    ]
+   ],
+   "sch": [
+    "NAQP-RTTY"
+   ]
   },
   {
    "id": "cqwwrtty",
@@ -3920,7 +4060,11 @@
     },
     "note": "Zone CQ, per banda.",
     "noteEn": "CQ zones, per band."
-   }
+   },
+   "hub": "cqww-rtty",
+   "sch": [
+    "CQ-WW-RTTY"
+   ]
   },
   {
    "id": "rusrtty",
@@ -3992,7 +4136,8 @@
     },
     "note": "Paesi DXCC, per banda.",
     "noteEn": "DXCC countries, per band."
-   }
+   },
+   "hub": "rus-rtty"
   },
   {
    "id": "ukrdigi",
@@ -4446,7 +4591,11 @@
     ],
     "note": "Le stazioni UK/EI contano solo come distretto, non come paese.",
     "noteEn": "UK/EI stations count only as districts, not as countries."
-   }
+   },
+   "hub": "ukei-cw",
+   "sch": [
+    "UKEI-DX"
+   ]
   },
   {
    "id": "ukeidxssb",
@@ -4832,7 +4981,11 @@
     ],
     "note": "Le stazioni UK/EI contano solo come distretto, non come paese.",
     "noteEn": "UK/EI stations count only as districts, not as countries."
-   }
+   },
+   "hub": "ukei-ssb",
+   "sch": [
+    "UKEI-DX"
+   ]
   },
   {
    "id": "hrdx",
@@ -4917,7 +5070,11 @@
     },
     "note": "Zone ITU, per banda e modo (stazioni 9A e DX).",
     "noteEn": "ITU zones, per band and mode (9A and DX stations)."
-   }
+   },
+   "hub": "9a-dx",
+   "sch": [
+    "9A-DX"
+   ]
   },
   {
    "id": "naqpcw",
@@ -5031,7 +5188,20 @@
    ],
    "rules": "https://ncjweb.com/naqp/",
    "rare": "NU YT NT PE HI AK ND WY SD VT DE",
-   "rareSource": "Esperienza contest (da verificare con la call history)"
+   "rareSource": "Esperienza contest (da verificare con la call history)",
+   "hub": [
+    [
+     "naqp-cw-jan",
+     1
+    ],
+    [
+     "naqp-cw-aug",
+     8
+    ]
+   ],
+   "sch": [
+    "NAQP-CW"
+   ]
   },
   {
    "id": "naqpssb",
@@ -5145,7 +5315,20 @@
    ],
    "rules": "https://ncjweb.com/naqp/",
    "rare": "NU YT NT PE HI AK ND WY SD VT DE",
-   "rareSource": "Esperienza contest (da verificare con la call history)"
+   "rareSource": "Esperienza contest (da verificare con la call history)",
+   "hub": [
+    [
+     "naqp-ssb-jan",
+     1
+    ],
+    [
+     "naqp-ssb-aug",
+     8
+    ]
+   ],
+   "sch": [
+    "NAQP-SSB"
+   ]
   },
   {
    "id": "arrl10",
@@ -5312,7 +5495,11 @@
     ],
     "note": "USA (anche KH6 e KL7), Canada e Messico contano come stati/province; valgono anche le regioni ITU per i /MM, non mostrate.",
     "noteEn": "USA (KH6 and KL7 too), Canada and Mexico count as states/provinces; ITU regions for /MM count too, not shown."
-   }
+   },
+   "hub": "arrl-10",
+   "sch": [
+    "ARRL-10M"
+   ]
   },
   {
    "id": "sscw",
@@ -5599,7 +5786,11 @@
    "chMatch": [
     "^sscw"
    ],
-   "rules": "https://www.arrl.org/sweepstakes"
+   "rules": "https://www.arrl.org/sweepstakes",
+   "hub": "ss-cw",
+   "sch": [
+    "ARRL-SS-CW"
+   ]
   },
   {
    "id": "ssssb",
@@ -5887,7 +6078,11 @@
    "chMatch": [
     "^ssssb"
    ],
-   "rules": "https://www.arrl.org/sweepstakes"
+   "rules": "https://www.arrl.org/sweepstakes",
+   "hub": "ss-ssb",
+   "sch": [
+    "ARRL-SS-SSB"
+   ]
   },
   {
    "id": "arrl160",
@@ -6170,7 +6365,11 @@
    "chMatch": [
     "^arrl-?160"
    ],
-   "rules": "https://www.arrl.org/160-meter"
+   "rules": "https://www.arrl.org/160-meter",
+   "hub": "arrl-160",
+   "sch": [
+    "ARRL-160M"
+   ]
   },
   {
    "id": "nasprintcw",
@@ -6280,7 +6479,20 @@
    "chMatch": [
     "^sprintcw"
    ],
-   "rules": "https://ncjweb.com/north-american-sprint/"
+   "rules": "https://ncjweb.com/north-american-sprint/",
+   "hub": [
+    [
+     "na-sprint-cw-feb",
+     2
+    ],
+    [
+     "na-sprint-cw-sep",
+     9
+    ]
+   ],
+   "sch": [
+    "NA-SPRINT-CW"
+   ]
   },
   {
    "id": "nasprintssb",
@@ -6391,7 +6603,20 @@
    "chMatch": [
     "^sprintssb"
    ],
-   "rules": "https://ncjweb.com/north-american-sprint/"
+   "rules": "https://ncjweb.com/north-american-sprint/",
+   "hub": [
+    [
+     "na-sprint-ssb-spring",
+     3
+    ],
+    [
+     "na-sprint-ssb-fall",
+     11
+    ]
+   ],
+   "sch": [
+    "NA-SPRINT-SSB"
+   ]
   },
   {
    "id": "nasprintrtty",
@@ -6498,7 +6723,20 @@
    "chMatch": [
     "^sprintrtty"
    ],
-   "rules": "https://ncjweb.com/north-american-sprint/"
+   "rules": "https://ncjweb.com/north-american-sprint/",
+   "hub": [
+    [
+     "na-sprint-rtty-mar",
+     3
+    ],
+    [
+     "na-sprint-rtty-sep",
+     9
+    ]
+   ],
+   "sch": [
+    "NA-SPRINT-RTTY"
+   ]
   },
   {
    "id": "rus160",
@@ -6633,7 +6871,8 @@
     "^ea-?psk"
    ],
    "rare": "HQ",
-   "rareSource": "EA4URE vale come moltiplicatore per tutti"
+   "rareSource": "EA4URE vale come moltiplicatore per tutti",
+   "hub": "ea-psk63"
   },
   {
    "id": "spdxrtty",
@@ -6696,7 +6935,11 @@
     },
     "note": "Paesi DXCC, per banda (i continenti non sono mostrati).",
     "noteEn": "DXCC countries, per band (continents are not shown)."
-   }
+   },
+   "hub": "spdx-rtty",
+   "sch": [
+    "SP-DX-RTTY"
+   ]
   },
   {
    "id": "cqwwcw",
@@ -6749,7 +6992,8 @@
     },
     "note": "Paesi DXCC + WAE, per banda (IT9, IG9, GM/S, JW/B, TA1 e 4U1V sono colorati sulla loro entità DXCC).",
     "noteEn": "DXCC + WAE countries, per band (IT9, IG9, GM/S, JW/B, TA1 and 4U1V are shown on their DXCC entity)."
-   }
+   },
+   "hub": "cqww-cw"
   },
   {
    "id": "cqwwssb",
@@ -6802,7 +7046,8 @@
     },
     "note": "Paesi DXCC + WAE, per banda (IT9, IG9, GM/S, JW/B, TA1 e 4U1V sono colorati sulla loro entità DXCC).",
     "noteEn": "DXCC + WAE countries, per band (IT9, IG9, GM/S, JW/B, TA1 and 4U1V are shown on their DXCC entity)."
-   }
+   },
+   "hub": "cqww-ssb"
   },
   {
    "id": "iaru",
@@ -6850,14 +7095,21 @@
    "chMatch": [
     "^iaru"
    ],
-   "rules": "https://www.arrl.org/iaru-hf-championship"
+   "rules": "https://www.arrl.org/iaru-hf-championship",
+   "hub": "iaru-hf",
+   "sch": [
+    "IARU-HF"
+   ]
   },
   {
    "id": "dxcc",
    "title": "DXCC",
    "full": "Paesi DXCC (qualsiasi contest)",
    "fullEn": "DXCC countries (any contest)",
-   "n1mm": [],
+   "n1mm": [
+    "DX",
+    "DXPEDITION"
+   ],
    "map": "dxcc",
    "unit": "paesi DXCC",
    "unitOne": "paese DXCC",
@@ -6887,8 +7139,8 @@
     "dx": "band",
     "local": "band"
    },
-   "localNote": "Mappa generica dei paesi DXCC: si sceglie a mano e vale per qualunque contest o per il traffico DX.",
-   "localNoteEn": "Generic DXCC country map: pick it manually, it works with any contest or everyday DX.",
+   "localNote": "Mappa generica dei paesi DXCC: vale per qualunque contest o per il traffico DX. Con Auto si sceglie da sola quando in N1MM+ / DXLog.net è aperto un log DX o DXpedition.",
+   "localNoteEn": "Generic DXCC country map: it works with any contest or everyday DX. With Auto it is picked by itself when a DX or DXpedition log is open in N1MM+ / DXLog.net.",
    "rules": "https://www.arrl.org/dxcc",
    "aliases": {
     "IT9": "I",
@@ -6899,7 +7151,15 @@
     "4U1V": "OE"
    },
    "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
-   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)"
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "DX",
+    "DXPEDITION",
+    "DXpedition log",
+    "General",
+    "General log",
+    "DX log"
+   ]
   },
   {
    "id": "qp_al",
@@ -6946,7 +7206,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "alqp",
+   "sch": [
+    "QSOP_AL"
+   ]
   },
   {
    "id": "qp_ar",
@@ -6995,7 +7259,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "arqp",
+   "sch": [
+    "QSOP_AR"
+   ]
   },
   {
    "id": "qp_az",
@@ -7043,7 +7311,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "azqp",
+   "sch": [
+    "QSOP_AZ"
+   ]
   },
   {
    "id": "qp_co",
@@ -7090,7 +7362,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "coqp",
+   "sch": [
+    "QSOP_CO"
+   ]
   },
   {
    "id": "qp_ca",
@@ -7138,7 +7414,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "cqp",
+   "sch": [
+    "QSOP_CA"
+   ]
   },
   {
    "id": "qp_de",
@@ -7187,7 +7467,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "deqp",
+   "sch": [
+    "QSOP_IN7QPNE_DE"
+   ]
   },
   {
    "id": "qp_fl",
@@ -7233,7 +7517,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "flqp",
+   "sch": [
+    "QSOP_FL"
+   ]
   },
   {
    "id": "qp_ga",
@@ -7281,7 +7569,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "gaqp",
+   "sch": [
+    "QSOP_GA"
+   ]
   },
   {
    "id": "qp_ia",
@@ -7329,7 +7621,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "iaqp",
+   "sch": [
+    "QSOP_IA"
+   ]
   },
   {
    "id": "qp_id",
@@ -7378,7 +7674,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "idqp",
+   "sch": [
+    "QSOP_ID"
+   ]
   },
   {
    "id": "qp_il",
@@ -7427,7 +7727,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "ilqp",
+   "sch": [
+    "QSOP_IL"
+   ]
   },
   {
    "id": "qp_in7qpe",
@@ -7487,7 +7791,10 @@
     "CTSOC": "South Central (CT)",
     "CTSOE": "Southeastern (CT)",
     "CTWES": "Western (CT)"
-   }
+   },
+   "sch": [
+    "QSOP_IN7QPNE_DE"
+   ]
   },
   {
    "id": "qp_in",
@@ -7535,7 +7842,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "inqp",
+   "sch": [
+    "QSOP_IN7QPNE_DE"
+   ]
   },
   {
    "id": "qp_ks",
@@ -7582,7 +7893,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "ksqp",
+   "sch": [
+    "QSOP_KS"
+   ]
   },
   {
    "id": "qp_ky",
@@ -7629,7 +7944,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "kyqp",
+   "sch": [
+    "QSOP_KY"
+   ]
   },
   {
    "id": "qp_la",
@@ -7678,7 +7997,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "laqp",
+   "sch": [
+    "QSOP_LA"
+   ]
   },
   {
    "id": "qp_md",
@@ -7726,7 +8049,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "mdqp",
+   "sch": [
+    "QSOP_MDC"
+   ]
   },
   {
    "id": "qp_me",
@@ -7774,7 +8101,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "meqp",
+   "sch": [
+    "QSOP_ME"
+   ]
   },
   {
    "id": "qp_mi",
@@ -7821,7 +8152,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "miqp",
+   "sch": [
+    "QSOP_MI"
+   ]
   },
   {
    "id": "qp_mn",
@@ -7869,7 +8204,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "mnqp",
+   "sch": [
+    "QSOP_MN"
+   ]
   },
   {
    "id": "qp_mo",
@@ -7918,7 +8257,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "moqp",
+   "sch": [
+    "QSOP_MO"
+   ]
   },
   {
    "id": "qp_ms",
@@ -7968,7 +8311,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "msqp",
+   "sch": [
+    "QSOP_MS"
+   ]
   },
   {
    "id": "qp_nc",
@@ -8016,7 +8363,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "ncqp",
+   "sch": [
+    "QSOP_NC"
+   ]
   },
   {
    "id": "qp_nd",
@@ -8065,7 +8416,10 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "sch": [
+    "QSOP_ND"
+   ]
   },
   {
    "id": "qp_ne",
@@ -8114,7 +8468,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "neqso",
+   "sch": [
+    "QSOP_NE"
+   ]
   },
   {
    "id": "qp_newe",
@@ -8173,7 +8531,11 @@
     "CTSOC": "South Central (CT)",
     "CTSOE": "Southeastern (CT)",
     "CTWES": "Western (CT)"
-   }
+   },
+   "hub": "neqp",
+   "sch": [
+    "QSOP_IN7QPNE_DE"
+   ]
   },
   {
    "id": "qp_nh",
@@ -8220,7 +8582,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "nhqp",
+   "sch": [
+    "QSOP_NH"
+   ]
   },
   {
    "id": "qp_nj",
@@ -8267,7 +8633,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "njqp",
+   "sch": [
+    "QSOP_NJ"
+   ]
   },
   {
    "id": "qp_nm",
@@ -8316,7 +8686,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "nmqp",
+   "sch": [
+    "QSOP_NM"
+   ]
   },
   {
    "id": "qp_ny",
@@ -8365,7 +8739,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "nyqp",
+   "sch": [
+    "QSOP_NY"
+   ]
   },
   {
    "id": "qp_oh",
@@ -8413,7 +8791,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "ohqp",
+   "sch": [
+    "QSOP_OH"
+   ]
   },
   {
    "id": "qp_ok",
@@ -8461,7 +8843,10 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "sch": [
+    "QSOP_OK"
+   ]
   },
   {
    "id": "qp_pa",
@@ -8509,7 +8894,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "paqp",
+   "sch": [
+    "QSOP_PA"
+   ]
   },
   {
    "id": "qp_sc",
@@ -8558,7 +8947,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "scqp",
+   "sch": [
+    "QSOP_SC"
+   ]
   },
   {
    "id": "qp_sd",
@@ -8606,7 +8999,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "sdqp",
+   "sch": [
+    "QSOP_SD"
+   ]
   },
   {
    "id": "qp_7qp",
@@ -8655,7 +9052,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "7qp",
+   "sch": [
+    "QSOP_IN7QPNE_DE"
+   ]
   },
   {
    "id": "qp_tn",
@@ -8703,7 +9104,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "tnqp",
+   "sch": [
+    "QSOP_TN"
+   ]
   },
   {
    "id": "qp_tx",
@@ -8751,7 +9156,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "txqp",
+   "sch": [
+    "QSOP_TX"
+   ]
   },
   {
    "id": "qp_va",
@@ -8800,7 +9209,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "vaqp",
+   "sch": [
+    "QSOP_VA"
+   ]
   },
   {
    "id": "qp_vt",
@@ -8849,7 +9262,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "vtqp",
+   "sch": [
+    "QSOP_VT"
+   ]
   },
   {
    "id": "qp_wa",
@@ -8897,7 +9314,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "wasr",
+   "sch": [
+    "QSOP_WA"
+   ]
   },
   {
    "id": "qp_wi",
@@ -8946,7 +9367,11 @@
    ],
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "wiqp",
+   "sch": [
+    "QSOP_WI"
+   ]
   },
   {
    "id": "qp_wv",
@@ -8995,7 +9420,11 @@
    "rules": "https://www.qsl.net/wvqp/",
    "rare": "",
    "rareSource": "",
-   "qsoParty": true
+   "qsoParty": true,
+   "hub": "wvqp",
+   "sch": [
+    "QSOP_WV"
+   ]
   },
   {
    "id": "eudx",
@@ -9109,7 +9538,11 @@
    },
    "rules": "https://www.eudx-contest.com/rules/",
    "rare": "IT17 FR14 FR17 FR19 FR20 NL13 ES18 ES19 PT01 PT06 FI19 CY02 LV06 SE08 IT02 IT13 MT02 GR08 DE12 EE04",
-   "rareSource": "Elenco indicativo: regioni oltremare, isole e regioni piccole o con pochi radioamatori (nessuna call history pubblica per l'EU DX)"
+   "rareSource": "Elenco indicativo: regioni oltremare, isole e regioni piccole o con pochi radioamatori (nessuna call history pubblica per l'EU DX)",
+   "hub": "eudx",
+   "sch": [
+    "EUDXC"
+   ]
   },
   {
    "id": "sac",
@@ -9386,7 +9819,270 @@
    },
    "rules": "https://nrau.net/?p=407",
    "rare": "OJ0 OH0 SM1 SM8 JX0 JX1 JX2 JX3 JX4 JX5 JX6 JX7 JX8 JX9 JW0 JW1 JW2 JW3 JW4 JW5 JW6 JW7 JW8 JW9 OX0 OX1 OX2 OX3 OX4 OX5 OX6 OX7 OX8 OX9 OY0 OY1 OY2 OY3 OY4 OY5 OY6 OY7 OY8 OY9",
-   "rareSource": "Elenco indicativo: Market Reef, Åland, Gotland, SA8 e i paesi con poche stazioni (Jan Mayen, Svalbard, Groenlandia, Fær Øer)"
+   "rareSource": "Elenco indicativo: Market Reef, Åland, Gotland, SA8 e i paesi con poche stazioni (Jan Mayen, Svalbard, Groenlandia, Fær Øer)",
+   "hub": [
+    [
+     "sac-cw",
+     9
+    ],
+    [
+     "sac-ssb",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "sartgny",
+   "title": "SARTG NY RTTY",
+   "full": "SARTG New Year RTTY Contest",
+   "fullEn": "SARTG New Year RTTY Contest",
+   "n1mm": [
+    "SARTGNY",
+    "SARTG-NY",
+    "SARTG-NY-RTTY",
+    "SARTGNYRTTY",
+    "SARTG_NY",
+    "SARTG-NEWYEAR",
+    "SARTGNEWYEAR",
+    "SARTG-NEW-YEAR"
+   ],
+   "dxlog": [
+    "SARTG New Year RTTY",
+    "SARTG New Year RTTY Contest",
+    "SARTG New Year"
+   ],
+   "map": "sac",
+   "unit": "numeri di prefisso scandinavi",
+   "unitOne": "numero di prefisso scandinavo",
+   "unitEn": "Scandinavian prefix numbers",
+   "unitOneEn": "Scandinavian prefix number",
+   "prefixes": [],
+   "exclude": [],
+   "localEnts": [
+    "SM",
+    "LA",
+    "OH",
+    "OH0",
+    "OZ",
+    "OY",
+    "TF",
+    "JW",
+    "JX"
+   ],
+   "callAreas": {
+    "SM": "SM",
+    "LA": "LA",
+    "OH": "OH",
+    "OH0": "OH",
+    "OZ": "OZ",
+    "OY": "OY",
+    "TF": "TF",
+    "JW": "JW",
+    "JX": "JX"
+   },
+   "bands": [
+    80,
+    40
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Valgono per tutti, per banda: i numeri di prefisso JW-JX-LA-OH-OY-OZ-SM-TF (0-9) e i paesi DXCC fuori dalla Scandinavia (scheda Paesi DXCC).",
+   "localNoteEn": "For everyone, per band: the JW-JX-LA-OH-OY-OZ-SM-TF prefix numbers (0-9) and the DXCC countries outside Scandinavia (DXCC countries tab).",
+   "groups": {
+    "SM0": "SM0",
+    "SM1": "SM1",
+    "SM2": "SM2",
+    "SM3": "SM3",
+    "SM4": "SM4",
+    "SM5": "SM5",
+    "SM6": "SM6",
+    "SM7": "SM7",
+    "SM8": "",
+    "OH0": "OH0",
+    "OH1": "OH1",
+    "OH2": "OH2",
+    "OH3": "OH3",
+    "OH4": "OH4",
+    "OH5": "OH5",
+    "OH6": "OH6",
+    "OH7": "OH7",
+    "OH8": "OH8",
+    "OH9": "OH9",
+    "LA0": "LA",
+    "LA1": "LA",
+    "LA2": "LA",
+    "LA3": "LA",
+    "LA4": "LA",
+    "LA5": "LA",
+    "LA6": "LA",
+    "LA7": "LA",
+    "LA8": "LA",
+    "LA9": "LA",
+    "OZ0": "OZ",
+    "OZ1": "OZ",
+    "OZ2": "OZ",
+    "OZ3": "OZ",
+    "OZ4": "OZ",
+    "OZ5": "OZ",
+    "OZ6": "OZ",
+    "OZ7": "OZ",
+    "OZ8": "OZ",
+    "OZ9": "OZ",
+    "TF0": "TF",
+    "TF1": "TF",
+    "TF2": "TF",
+    "TF3": "TF",
+    "TF4": "TF",
+    "TF5": "TF",
+    "TF6": "TF",
+    "TF7": "TF",
+    "TF8": "TF",
+    "TF9": "TF",
+    "OY0": "OY",
+    "OY1": "OY",
+    "OY2": "OY",
+    "OY3": "OY",
+    "OY4": "OY",
+    "OY5": "OY",
+    "OY6": "OY",
+    "OY7": "OY",
+    "OY8": "OY",
+    "OY9": "OY",
+    "JW0": "JW",
+    "JW1": "JW",
+    "JW2": "JW",
+    "JW3": "JW",
+    "JW4": "JW",
+    "JW5": "JW",
+    "JW6": "JW",
+    "JW7": "JW",
+    "JW8": "JW",
+    "JW9": "JW",
+    "JX0": "JX",
+    "JX1": "JX",
+    "JX2": "JX",
+    "JX3": "JX",
+    "JX4": "JX",
+    "JX5": "JX",
+    "JX6": "JX",
+    "JX7": "JX",
+    "JX8": "JX",
+    "JX9": "JX",
+    "SM9": ""
+   },
+   "extras": {
+    "SM0": "Stockholm",
+    "SM1": "Gotland",
+    "SM2": "Norrbotten, Västerbotten",
+    "SM3": "Jämtland, Västernorrland, Gävleborg",
+    "SM4": "Dalarna, Värmland, Örebro",
+    "SM5": "Uppsala, Södermanland, Östergötland, Västmanland",
+    "SM6": "Västra Götaland, Halland",
+    "SM7": "Skåne, Blekinge, Kalmar, Kronoberg, Jönköping",
+    "SM8": "Sweden, special call area 8 (SA8)",
+    "OH0": "Åland",
+    "OH1": "Satakunta, Varsinais-Suomi",
+    "OH2": "Uusimaa",
+    "OH3": "Pirkanmaa, Kanta-Häme, Päijät-Häme",
+    "OH4": "Etelä-Savo",
+    "OH5": "Kymenlaakso, Etelä-Karjala",
+    "OH6": "Pohjanmaa, Keski-Suomi",
+    "OH7": "Pohjois-Savo, Pohjois-Karjala",
+    "OH8": "Pohjois-Pohjanmaa, Kainuu",
+    "OH9": "Lappi",
+    "LA0": "Norway, call area 0",
+    "LA1": "Norway, call area 1",
+    "LA2": "Norway, call area 2",
+    "LA3": "Norway, call area 3",
+    "LA4": "Norway, call area 4",
+    "LA5": "Norway, call area 5",
+    "LA6": "Norway, call area 6",
+    "LA7": "Norway, call area 7",
+    "LA8": "Norway, call area 8",
+    "LA9": "Norway, call area 9",
+    "OZ0": "Denmark, call area 0",
+    "OZ1": "Denmark, call area 1",
+    "OZ2": "Denmark, call area 2",
+    "OZ3": "Denmark, call area 3",
+    "OZ4": "Denmark, call area 4",
+    "OZ5": "Denmark, call area 5",
+    "OZ6": "Denmark, call area 6",
+    "OZ7": "Denmark, call area 7",
+    "OZ8": "Denmark, call area 8",
+    "OZ9": "Denmark, call area 9",
+    "TF0": "Iceland, call area 0",
+    "TF1": "Iceland, call area 1",
+    "TF2": "Iceland, call area 2",
+    "TF3": "Iceland, call area 3",
+    "TF4": "Iceland, call area 4",
+    "TF5": "Iceland, call area 5",
+    "TF6": "Iceland, call area 6",
+    "TF7": "Iceland, call area 7",
+    "TF8": "Iceland, call area 8",
+    "TF9": "Iceland, call area 9",
+    "OY0": "Faroe Islands, call area 0",
+    "OY1": "Faroe Islands, call area 1",
+    "OY2": "Faroe Islands, call area 2",
+    "OY3": "Faroe Islands, call area 3",
+    "OY4": "Faroe Islands, call area 4",
+    "OY5": "Faroe Islands, call area 5",
+    "OY6": "Faroe Islands, call area 6",
+    "OY7": "Faroe Islands, call area 7",
+    "OY8": "Faroe Islands, call area 8",
+    "OY9": "Faroe Islands, call area 9",
+    "JW0": "Svalbard, call area 0",
+    "JW1": "Svalbard, call area 1",
+    "JW2": "Svalbard, call area 2",
+    "JW3": "Svalbard, call area 3",
+    "JW4": "Svalbard, call area 4",
+    "JW5": "Svalbard, call area 5",
+    "JW6": "Svalbard, call area 6",
+    "JW7": "Svalbard, call area 7",
+    "JW8": "Svalbard, call area 8",
+    "JW9": "Svalbard, call area 9",
+    "JX0": "Jan Mayen, call area 0",
+    "JX1": "Jan Mayen, call area 1",
+    "JX2": "Jan Mayen, call area 2",
+    "JX3": "Jan Mayen, call area 3",
+    "JX4": "Jan Mayen, call area 4",
+    "JX5": "Jan Mayen, call area 5",
+    "JX6": "Jan Mayen, call area 6",
+    "JX7": "Jan Mayen, call area 7",
+    "JX8": "Jan Mayen, call area 8",
+    "JX9": "Jan Mayen, call area 9",
+    "SM9": "Sweden, special call area 9 (SA9)"
+   },
+   "dxcc": {
+    "count": {
+     "dx": "band",
+     "local": "band"
+    },
+    "exclude": [
+     "SM",
+     "LA",
+     "OH",
+     "OH0",
+     "OZ",
+     "OY",
+     "TF",
+     "JW",
+     "JX"
+    ],
+    "note": "Paesi DXCC fuori dalla Scandinavia, per banda (OX Groenlandia e OJ0 Market Reef contano come paesi).",
+    "noteEn": "DXCC countries outside Scandinavia, per band (OX Greenland and OJ0 Market Reef count as countries)."
+   },
+   "rules": "https://www.dxzone.com/events/contest/sartg-new-year-rtty-contest/",
+   "rare": "JW0 JW1 JW2 JW3 JW4 JW5 JW6 JW7 JW8 JW9 JX0 JX1 JX2 JX3 JX4 JX5 JX6 JX7 JX8 JX9 OY0 OY1 OY2 OY3 OY4 OY5 OY6 OY7 OY8 OY9 TF0 TF4 TF6 TF7 TF9 OH0 SM8 SM9",
+   "rareSource": "Elenco indicativo: Svalbard, Jan Mayen, Fær Øer, Åland e i numeri di prefisso poco attivi",
+   "hub": "sartg-ny",
+   "sch": [
+    "SARTG-NY-RTTY"
+   ]
   },
   {
    "id": "waecw",
@@ -9449,7 +10145,8 @@
    "extrasCont": {
     "RA8": "AS"
    },
-   "rareSource": "Le 25 entità più ricercate (GDXF 2025) + entità europee rare (1A, R1FJ, JX, OJ0, SV/a, HV, T7, JW) e aree poco attive (VE0, VE8, VK8); elenco indicativo"
+   "rareSource": "Le 25 entità più ricercate (GDXF 2025) + entità europee rare (1A, R1FJ, JX, OJ0, SV/a, HV, T7, JW) e aree poco attive (VE0, VE8, VK8); elenco indicativo",
+   "hub": "wae-cw"
   },
   {
    "id": "waessb",
@@ -9510,7 +10207,8 @@
    "extrasCont": {
     "RA8": "AS"
    },
-   "rareSource": "Le 25 entità più ricercate (GDXF 2025) + entità europee rare (1A, R1FJ, JX, OJ0, SV/a, HV, T7, JW) e aree poco attive (VE0, VE8, VK8); elenco indicativo"
+   "rareSource": "Le 25 entità più ricercate (GDXF 2025) + entità europee rare (1A, R1FJ, JX, OJ0, SV/a, HV, T7, JW) e aree poco attive (VE0, VE8, VK8); elenco indicativo",
+   "hub": "wae-ssb"
   },
   {
    "id": "waertty",
@@ -9566,7 +10264,8 @@
    "extrasCont": {
     "RA8": "AS"
    },
-   "rareSource": "Le 25 entità più ricercate (GDXF 2025) + entità europee rare (1A, R1FJ, JX, OJ0, SV/a, HV, T7, JW) e aree poco attive (VE0, VE8, VK8); elenco indicativo"
+   "rareSource": "Le 25 entità più ricercate (GDXF 2025) + entità europee rare (1A, R1FJ, JX, OJ0, SV/a, HV, T7, JW) e aree poco attive (VE0, VE8, VK8); elenco indicativo",
+   "hub": "wae-rtty"
   },
   {
    "id": "ocdxcw",
@@ -9640,7 +10339,8 @@
    "rareSource": "Entità dell'Oceania più ricercate (GDXF 2025) e isole poco attive; elenco indicativo",
    "zoomCont": {
     "dx": "OC"
-   }
+   },
+   "hub": "ocdx-cw"
   },
   {
    "id": "ocdxssb",
@@ -9711,7 +10411,8 @@
    "rareSource": "Entità dell'Oceania più ricercate (GDXF 2025) e isole poco attive; elenco indicativo",
    "zoomCont": {
     "dx": "OC"
-   }
+   },
+   "hub": "ocdx-ssb"
   },
   {
    "id": "arisez",
@@ -10349,7 +11050,8 @@
     },
     "note": "Le stesse sezioni, colorate sulla loro provincia.",
     "noteEn": "The same sections, coloured on their province."
-   }
+   },
+   "hub": "ari-sezioni"
   },
   {
    "id": "rda",
@@ -15973,7 +16675,11 @@
    },
    "rareSource": "RDA Most Wanted (rdaward.ru, dicembre 2026): TOP-100 per rating + TOP-100 per ultimo QSO",
    "rules": "https://rdaward.org/rdac1.htm",
-   "rare": "CK04 YA17 YA08 HK22 YA29 YA14 YA06 YA22 KT07 KT05 YA28 YA13 TU19 KT08 KT10 HK23 YA34 MG03 TU09 YA38 YA30 YA25 TU13 HK08 AM05 OM35 KT13 KT14 DA14 AM22 BU15 AM13 YA12 DA04 EA03 YA27 KT12 BU14 DA31 YA37 YA20 YA23 KK68 AM15 DA53 AM20 ZK38 YA32 TU14 AM23 YA33 DA46 BR30 AM14 MG05 ZK20 TU02 DA13 OM18 TU05 KT09 HK12 HK17 HK20 AM16 ZK25 KU30 ZK11 YA09 AM08 KR67 BR32 HK09 TU11 AR36 ZK29 TU03 AM18 ZK27 BR34 ZK24 OM08 MU11 ZK09 MG04 DA32 EA05 AL79 YA31 ZK14 CN23 DA20 DA48 BR09 ZK10 TU16 DA16 IR52 YA16 ZK36 YA24 CK08 CK05 YA10 TU18 AR10 YA11 HK21 OM13 HM17 NO01 HM02 HM15 YN03 YN13 AR16 SL25 AR12 KT04 DA52 KT11 AR22 AR11 KU20 VO19 KU10 KU33 KS09 OM40 OM38 OM12 NS31 SL20 IR15 DA45 KE30 DA23 HM13 DA27 DA50 DA33 DA51 SL22 SL23 YN08 KS14 OM26 BA43 KS02 AR30 CN15 PE14 HM09 SV77 VO22 VO10 IR32 OR21 NN47 NN37 VG46 SV72 PE10 MD07 KS13 KS20"
+   "rare": "CK04 YA17 YA08 HK22 YA29 YA14 YA06 YA22 KT07 KT05 YA28 YA13 TU19 KT08 KT10 HK23 YA34 MG03 TU09 YA38 YA30 YA25 TU13 HK08 AM05 OM35 KT13 KT14 DA14 AM22 BU15 AM13 YA12 DA04 EA03 YA27 KT12 BU14 DA31 YA37 YA20 YA23 KK68 AM15 DA53 AM20 ZK38 YA32 TU14 AM23 YA33 DA46 BR30 AM14 MG05 ZK20 TU02 DA13 OM18 TU05 KT09 HK12 HK17 HK20 AM16 ZK25 KU30 ZK11 YA09 AM08 KR67 BR32 HK09 TU11 AR36 ZK29 TU03 AM18 ZK27 BR34 ZK24 OM08 MU11 ZK09 MG04 DA32 EA05 AL79 YA31 ZK14 CN23 DA20 DA48 BR09 ZK10 TU16 DA16 IR52 YA16 ZK36 YA24 CK08 CK05 YA10 TU18 AR10 YA11 HK21 OM13 HM17 NO01 HM02 HM15 YN03 YN13 AR16 SL25 AR12 KT04 DA52 KT11 AR22 AR11 KU20 VO19 KU10 KU33 KS09 OM40 OM38 OM12 NS31 SL20 IR15 DA45 KE30 DA23 HM13 DA27 DA50 DA33 DA51 SL22 SL23 YN08 KS14 OM26 BA43 KS02 AR30 CN15 PE14 HM09 SV77 VO22 VO10 IR32 OR21 NN47 NN37 VG46 SV72 PE10 MD07 KS13 KS20",
+   "hub": "rda",
+   "sch": [
+    "RDAC"
+   ]
   },
   {
    "prefixes": [],
@@ -16014,7 +16720,11 @@
    },
    "localNote": "FT4/FT8. Scambio: locator di 4 caratteri. Moltiplicatori: i campi di 2 lettere (JN, FN...), una volta per banda (324 possibili). Punti: 1 + 1 ogni 3000 km tra i centri dei quadrati.",
    "localNoteEn": "FT4/FT8. Exchange: 4-character grid. Multipliers: 2-letter grid fields (JN, FN...), once per band (324 possible). Points: 1 + 1 per 3000 km between square centres.",
-   "rules": "https://www.ww-digi.com/rules.htm"
+   "rules": "https://www.ww-digi.com/rules.htm",
+   "hub": "ww-digi",
+   "sch": [
+    "WW-DIGI"
+   ]
   },
   {
    "prefixes": [],
@@ -16056,7 +16766,11 @@
    },
    "localNote": "Modi digitali (non RTTY), scambio: locator di 4 caratteri. Nessun moltiplicatore: ogni QSO vale 1 punto + 1 ogni 500 km. La mappa mostra i campi collegati come promemoria.",
    "localNoteEn": "Digital modes (no RTTY), exchange: 4-character grid. No multipliers: each QSO is 1 point + 1 per 500 km. The map shows the fields worked as a reminder.",
-   "rules": "https://www.arrl.org/arrl-digital-contest"
+   "rules": "https://www.arrl.org/arrl-digital-contest",
+   "hub": "arrl-digital",
+   "sch": [
+    "ARRL-DIGI"
+   ]
   },
   {
    "prefixes": [],
@@ -16090,7 +16804,11 @@
    },
    "localNote": "160 m CW, scambio: locator di 4 caratteri. Nessun moltiplicatore: 1 punto + 1 ogni 500 km tra i centri dei quadrati. La mappa mostra i campi collegati.",
    "localNoteEn": "160 m CW, exchange: 4-character grid. No multipliers: 1 point + 1 per 500 km between square centres. The map shows the fields worked.",
-   "rules": "https://www.kkn.net/stew/stew_rules.html"
+   "rules": "https://www.kkn.net/stew/stew_rules.html",
+   "hub": "stew-perry",
+   "sch": [
+    "STEW-PERRY"
+   ]
   },
   {
    "prefixes": [],
@@ -16132,7 +16850,10 @@
    },
    "localNote": "6 m e 2 m. Weekend SSB/CW/FM e weekend digitale (FT8, FT4, MSK144, Q65) separati. Moltiplicatori: i quadrati di 4 caratteri, una volta per banda. Punti: 6 m 1, 2 m 2. La mappa mostra i quadrati di locator attorno al tuo QTH (Impostazioni → il tuo locator).",
    "localNoteEn": "6 m and 2 m. Separate SSB/CW/FM weekend and digital weekend (FT8, FT4, MSK144, Q65). Multipliers: 4-character grid squares, once per band. Points: 6 m 1, 2 m 2. The map shows the grid squares around your QTH (Settings → your locator).",
-   "rules": "https://www.cqww-vhf.com/rules.htm"
+   "rules": "https://www.cqww-vhf.com/rules.htm",
+   "sch": [
+    "CQ-VHF"
+   ]
   },
   {
    "prefixes": [],
@@ -16179,7 +16900,10 @@
    },
    "localNote": "50 MHz e superiori, tutti i modi. Moltiplicatori: i quadrati di 4 caratteri, una volta per banda (i rover aggiungono i quadrati da cui trasmettono). Le stazioni fuori da W/VE collegano solo W/VE. La mappa mostra i quadrati di locator attorno al tuo QTH (Impostazioni → il tuo locator).",
    "localNoteEn": "50 MHz and up, all modes. Multipliers: 4-character grid squares, once per band (rovers add the squares they operate from). Stations outside W/VE work W/VE only. The map shows the grid squares around your QTH (Settings → your locator).",
-   "rules": "https://www.arrl.org/january-vhf"
+   "rules": "https://www.arrl.org/january-vhf",
+   "sch": [
+    "ARRL-VHF-JAN"
+   ]
   },
   {
    "prefixes": [],
@@ -16226,7 +16950,10 @@
    },
    "localNote": "50 MHz e superiori, tutti i modi. Moltiplicatori: i quadrati di 4 caratteri, una volta per banda (i rover aggiungono i quadrati da cui trasmettono). Le stazioni fuori da W/VE collegano solo W/VE. La mappa mostra i quadrati di locator attorno al tuo QTH (Impostazioni → il tuo locator).",
    "localNoteEn": "50 MHz and up, all modes. Multipliers: 4-character grid squares, once per band (rovers add the squares they operate from). Stations outside W/VE work W/VE only. The map shows the grid squares around your QTH (Settings → your locator).",
-   "rules": "https://www.arrl.org/june-vhf"
+   "rules": "https://www.arrl.org/june-vhf",
+   "sch": [
+    "ARRL-VHF-JUN"
+   ]
   },
   {
    "prefixes": [],
@@ -16273,7 +17000,10 @@
    },
    "localNote": "50 MHz e superiori, tutti i modi. Moltiplicatori: i quadrati di 4 caratteri, una volta per banda (i rover aggiungono i quadrati da cui trasmettono). Le stazioni fuori da W/VE collegano solo W/VE. La mappa mostra i quadrati di locator attorno al tuo QTH (Impostazioni → il tuo locator).",
    "localNoteEn": "50 MHz and up, all modes. Multipliers: 4-character grid squares, once per band (rovers add the squares they operate from). Stations outside W/VE work W/VE only. The map shows the grid squares around your QTH (Settings → your locator).",
-   "rules": "https://www.arrl.org/september-vhf"
+   "rules": "https://www.arrl.org/september-vhf",
+   "sch": [
+    "ARRL-VHF-SEP"
+   ]
   },
   {
    "prefixes": [],
@@ -16359,7 +17089,8 @@
    },
    "localNote": "Moltiplicatori: i prefissi WPX (IU3, I3, IZ3, IT9... sono tutti diversi), una volta sola nel contest, qualunque banda: il secondo QSO con lo stesso prefisso su un'altra banda dà punti ma non un moltiplicatore. /P, /M, /MM, /AM, /QRP non sono prefissi; K1ABC/4 vale K4, PA/N8BJQ vale PA0. La mappa colora l'area di nominativo della cifra del prefisso (Italia: I1…I9 e I0, IT9 = Sicilia; USA W1…W0; JA1…JA0; B1…B0 ...) e il resto dei paesi intero; il contatore conta i prefissi.",
    "localNoteEn": "Multipliers: WPX prefixes (IU3, I3, IZ3, IT9... are all different), once per contest, any band: a second QSO with the same prefix on another band gives points but no multiplier. /P, /M, /MM, /AM, /QRP are not prefixes; K1ABC/4 counts as K4, PA/N8BJQ as PA0. The map colours the call area of the prefix digit (Italy I1…I9 and I0, IT9 = Sicily; USA W1…W0; JA1…JA0; B1…B0 ...) and other countries whole; the counter counts prefixes.",
-   "rules": "https://www.cqwpx.com/rules.htm"
+   "rules": "https://www.cqwpx.com/rules.htm",
+   "hub": "wpx-cw"
   },
   {
    "prefixes": [],
@@ -16399,7 +17130,8 @@
    },
    "localNote": "Moltiplicatori: i prefissi WPX (IU3, I3, IZ3, IT9... sono tutti diversi), una volta sola nel contest, qualunque banda: il secondo QSO con lo stesso prefisso su un'altra banda dà punti ma non un moltiplicatore. /P, /M, /MM, /AM, /QRP non sono prefissi; K1ABC/4 vale K4, PA/N8BJQ vale PA0. La mappa colora l'area di nominativo della cifra del prefisso (Italia: I1…I9 e I0, IT9 = Sicilia; USA W1…W0; JA1…JA0; B1…B0 ...) e il resto dei paesi intero; il contatore conta i prefissi.",
    "localNoteEn": "Multipliers: WPX prefixes (IU3, I3, IZ3, IT9... are all different), once per contest, any band: a second QSO with the same prefix on another band gives points but no multiplier. /P, /M, /MM, /AM, /QRP are not prefixes; K1ABC/4 counts as K4, PA/N8BJQ as PA0. The map colours the call area of the prefix digit (Italy I1…I9 and I0, IT9 = Sicily; USA W1…W0; JA1…JA0; B1…B0 ...) and other countries whole; the counter counts prefixes.",
-   "rules": "https://www.cqwpx.com/rules.htm"
+   "rules": "https://www.cqwpx.com/rules.htm",
+   "hub": "wpx-ssb"
   },
   {
    "prefixes": [],
@@ -16437,7 +17169,8 @@
    },
    "localNote": "Moltiplicatori: i prefissi WPX (IU3, I3, IZ3, IT9... sono tutti diversi), una volta sola nel contest, qualunque banda: il secondo QSO con lo stesso prefisso su un'altra banda dà punti ma non un moltiplicatore. /P, /M, /MM, /AM, /QRP non sono prefissi; K1ABC/4 vale K4, PA/N8BJQ vale PA0. La mappa colora l'area di nominativo della cifra del prefisso (Italia: I1…I9 e I0, IT9 = Sicilia; USA W1…W0; JA1…JA0; B1…B0 ...) e il resto dei paesi intero; il contatore conta i prefissi.",
    "localNoteEn": "Multipliers: WPX prefixes (IU3, I3, IZ3, IT9... are all different), once per contest, any band: a second QSO with the same prefix on another band gives points but no multiplier. /P, /M, /MM, /AM, /QRP are not prefixes; K1ABC/4 counts as K4, PA/N8BJQ as PA0. The map colours the call area of the prefix digit (Italy I1…I9 and I0, IT9 = Sicily; USA W1…W0; JA1…JA0; B1…B0 ...) and other countries whole; the counter counts prefixes.",
-   "rules": "https://www.cqwpxrtty.com/rules.htm"
+   "rules": "https://www.cqwpxrtty.com/rules.htm",
+   "hub": "wpx-rtty"
   },
   {
    "prefixes": [],
@@ -16483,7 +17216,11 @@
    },
    "localNote": "Stazione fuori dall'Asia: moltiplicatori = i prefissi WPX asiatici, una volta per banda (contano solo i QSO con l'Asia); la mappa colora l'area di nominativo della cifra (JA1…JA0, B1…B0, RA9/RA0) o il paese. Stazione in Asia: moltiplicatori = i paesi DXCC, per banda.",
    "localNoteEn": "Station outside Asia: multipliers are Asian WPX prefixes, once per band (only QSOs with Asia count); the map colours the call area of the digit (JA1…JA0, B1…B0, RA9/RA0) or the country. Station in Asia: multipliers are DXCC countries, per band.",
-   "rules": "https://www.jarl.org/English/4_Library/A-4-3_Contests/aadx_eng.html"
+   "rules": "https://www.jarl.org/English/4_Library/A-4-3_Contests/aadx_eng.html",
+   "hub": "aadx-cw",
+   "sch": [
+    "AADX-CW"
+   ]
   },
   {
    "prefixes": [],
@@ -16531,7 +17268,80 @@
    },
    "localNote": "Stazione fuori dall'Asia: moltiplicatori = i prefissi WPX asiatici, una volta per banda (contano solo i QSO con l'Asia); la mappa colora l'area di nominativo della cifra (JA1…JA0, B1…B0, RA9/RA0) o il paese. Stazione in Asia: moltiplicatori = i paesi DXCC, per banda.",
    "localNoteEn": "Station outside Asia: multipliers are Asian WPX prefixes, once per band (only QSOs with Asia count); the map colours the call area of the digit (JA1…JA0, B1…B0, RA9/RA0) or the country. Station in Asia: multipliers are DXCC countries, per band.",
-   "rules": "https://www.jarl.org/English/4_Library/A-4-3_Contests/aadx_eng.html"
+   "rules": "https://www.jarl.org/English/4_Library/A-4-3_Contests/aadx_eng.html",
+   "hub": "aadx-ssb",
+   "sch": [
+    "AADX-SSB"
+   ]
+  },
+  {
+   "prefixes": [],
+   "exclude": [],
+   "dxlog": [
+    "YB DX",
+    "YB DX Contest",
+    "YBDX"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "id": "ybdx",
+   "title": "YB DX",
+   "full": "YB DX Contest",
+   "fullEn": "YB DX Contest",
+   "n1mm": [
+    "YBDX",
+    "YB-DX",
+    "YBDXCONTEST",
+    "YB-DX-CONTEST",
+    "YB DX CONTEST",
+    "YBDX-SSB",
+    "YB-DX-SSB"
+   ],
+   "map": "wpx",
+   "wpx": true,
+   "zoomCont": {
+    "dx": "OC"
+   },
+   "unit": "prefissi YB",
+   "unitOne": "prefisso YB",
+   "unitEn": "YB prefixes",
+   "unitOneEn": "YB prefix",
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Stazione fuori dall'Indonesia: moltiplicatori = i prefissi indonesiani (YB, YC, YD, YE, YF, YG, YH, 7A–7I, 8A–8I con la cifra: YB1AR/2 = YB2, YB0/KY1A = YB0) e i paesi DXCC (scheda Paesi DXCC), per banda. Stazione indonesiana: tutti i prefissi del mondo e i paesi DXCC, per banda.",
+   "localNoteEn": "Station outside Indonesia: multipliers are the Indonesian prefixes (YB, YC, YD, YE, YF, YG, YH, 7A–7I, 8A–8I with the digit: YB1AR/2 = YB2, YB0/KY1A = YB0) and the DXCC countries (DXCC countries tab), per band. Indonesian station: all world prefixes and the DXCC countries, per band.",
+   "rules": "https://ybdxcontest.com/",
+   "wpxEnts": [
+    "YB"
+   ],
+   "localEnts": [
+    "YB"
+   ],
+   "dxcc": {
+    "count": {
+     "dx": "band",
+     "local": "band"
+    },
+    "exclude": [],
+    "note": "Paesi DXCC, per banda (si sommano ai prefissi YB).",
+    "noteEn": "DXCC countries, per band (added to the YB prefixes)."
+   },
+   "hub": "yb-dx",
+   "sch": [
+    "YBDXPI"
+   ]
   },
   {
    "prefixes": [],
@@ -16572,7 +17382,8 @@
    },
    "localNote": "Moltiplicatori: i paesi della lista del diploma R-150-S, per banda (sulla mappa: i paesi DXCC, quasi uguali). Le stazioni /MM non danno moltiplicatori. Punti: 2 stesso continente (Europa e Asia insieme), 3 tra continenti.",
    "localNoteEn": "Multipliers: countries of the R-150-S award list, per band (on the map: DXCC countries, nearly the same). /MM stations give no multiplier. Points: 2 same continent (Europe and Asia together), 3 between continents.",
-   "rules": "https://cqm.srr.ru/"
+   "rules": "https://cqm.srr.ru/",
+   "hub": "cqm"
   },
   {
    "prefixes": [
@@ -16737,7 +17548,11 @@
    "chMatch": [
     "^darc10m"
    ],
-   "rules": "https://www.darc.de/der-club/referate/conteste/darc-10m-contest/rules"
+   "rules": "https://www.darc.de/der-club/referate/conteste/darc-10m-contest/rules",
+   "hub": "darc-10",
+   "sch": [
+    "DARC-10"
+   ]
   },
   {
    "prefixes": [
@@ -16802,7 +17617,11 @@
    "chMatch": [
     "^xmas"
    ],
-   "rules": "https://www.darc.de/der-club/referate/conteste/weihnachtswettbewerb/rules"
+   "rules": "https://www.darc.de/der-club/referate/conteste/weihnachtswettbewerb/rules",
+   "hub": "darc-xmas",
+   "sch": [
+    "XMAS"
+   ]
   },
   {
    "id": "arrlfd",
@@ -17089,7 +17908,11 @@
    "localNote": "Scambio: classe (es. 3A) + sezione ARRL/RAC; le stazioni DX mandano DX. Nessun moltiplicatore geografico: punti × moltiplicatore di potenza + bonus. La mappa mostra le sezioni collegate.",
    "localNoteEn": "Exchange: class (e.g. 3A) + ARRL/RAC section; DX stations send DX. No geographic multipliers: points × power multiplier + bonuses. The map shows the sections worked.",
    "rare": "",
-   "rareSource": ""
+   "rareSource": "",
+   "hub": "field-day",
+   "sch": [
+    "ARRL-FD"
+   ]
   },
   {
    "id": "wfd",
@@ -17375,7 +18198,11 @@
    "localNote": "Esercitazione di emergenza (non è un contest classico). Scambio: categoria + sezione ARRL/RAC. FT4 e FT8 non sono ammessi. La mappa mostra le sezioni collegate.",
    "localNoteEn": "Emergency exercise (not a classic contest). Exchange: category + ARRL/RAC section. FT4 and FT8 are not allowed. The map shows the sections worked.",
    "rare": "",
-   "rareSource": ""
+   "rareSource": "",
+   "hub": "winter-fd",
+   "sch": [
+    "WFD"
+   ]
   },
   {
    "prefixes": [
@@ -17454,7 +18281,11 @@
    },
    "localNote": "Moltiplicatori: stati brasiliani + paesi DXCC + stazioni ufficiali LABRE (HQ), per banda. I brasiliani mandano la sigla dello stato, gli altri il continente.",
    "localNoteEn": "Multipliers: Brazilian states + DXCC countries + official LABRE stations (HQ), per band. Brazilians send their state, others their continent.",
-   "rules": "https://labre.org.br/contest/en"
+   "rules": "https://labre.org.br/contest/en",
+   "hub": "labre-dx",
+   "sch": [
+    "LABRE-DX"
+   ]
   },
   {
    "prefixes": [
@@ -17526,7 +18357,4213 @@
    },
    "localNote": "Moltiplicatori: le 34 province, municipalità, regioni autonome e regioni speciali (con Taiwan, Hong Kong e Macao) e i paesi DXCC, per banda in qualunque modo. Le stazioni cinesi mandano la sigla della provincia (BJ, SH, GD...).",
    "localNoteEn": "Multipliers: the 34 provinces, municipalities, autonomous and special regions (incl. Taiwan, Hong Kong and Macao) and DXCC countries, per band in any mode. Chinese stations send their province code (BJ, SH, GD...).",
-   "rules": "https://www.mulandxc.org/"
+   "rules": "https://www.mulandxc.org/",
+   "sch": [
+    "WAPC-DX"
+   ]
+  },
+  {
+   "id": "arrlscr",
+   "title": "ARRL SCR",
+   "full": "ARRL School Club Roundup",
+   "fullEn": "ARRL School Club Roundup",
+   "n1mm": [
+    "ARRLSCR",
+    "ARRL-SCR",
+    "SCR"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "DIGI"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "extras": {
+    "LB": "Labrador (VO2)"
+   },
+   "localNote": "Stati USA, province canadesi e paesi DXCC, una volta sola nel contest (valgono per tutti).",
+   "localNoteEn": "US states, Canadian provinces and DXCC countries, once per contest (for everyone).",
+   "rules": "https://www.arrl.org/school-club-roundup",
+   "dxcc": {
+    "count": {
+     "dx": "contest",
+     "local": "contest"
+    },
+    "note": "Paesi DXCC, una volta sola.",
+    "noteEn": "DXCC countries, once."
+   },
+   "dxlog": [
+    "ARRL School Club Roundup",
+    "ARRL SCR"
+   ],
+   "sch": [
+    "ARRL-SCR"
+   ],
+   "rare": "",
+   "hub": [
+    [
+     "arrl-scr-feb",
+     2
+    ],
+    [
+     "arrl-scr-oct",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "k1usnsst",
+   "title": "K1USN SST",
+   "full": "K1USN Slow Speed Test",
+   "fullEn": "K1USN Slow Speed Test",
+   "n1mm": [
+    "K1USNSST",
+    "K1USN-SST",
+    "SST"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "extras": {
+    "LB": "Labrador (VO2)"
+   },
+   "localNote": "Stati USA, province canadesi e paesi DXCC, una volta per banda (W/VE non contano come paesi).",
+   "localNoteEn": "US states, Canadian provinces and DXCC countries, once per band (W/VE do not count as countries).",
+   "dxcc": {
+    "count": {
+     "dx": "band",
+     "local": "band"
+    },
+    "note": "Paesi DXCC, per banda.",
+    "noteEn": "DXCC countries, per band."
+   },
+   "dxlog": [
+    "K1USN Slow Speed Test",
+    "K1USN SST"
+   ],
+   "sch": [
+    "K1USNSST"
+   ],
+   "rare": "",
+   "rules": "http://www.k1usn.com/sst.html"
+  },
+  {
+   "id": "k1usnsstopen",
+   "title": "K1USN SST Open",
+   "full": "K1USN SST Open",
+   "fullEn": "K1USN SST Open",
+   "n1mm": [
+    "K1USNSST-OPEN",
+    "K1USNSSTOPEN",
+    "SST-OPEN"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "extras": {
+    "LB": "Labrador (VO2)"
+   },
+   "localNote": "Stati USA, province canadesi e paesi DXCC, una volta per banda (W/VE non contano come paesi).",
+   "localNoteEn": "US states, Canadian provinces and DXCC countries, once per band (W/VE do not count as countries).",
+   "dxcc": {
+    "count": {
+     "dx": "band",
+     "local": "band"
+    },
+    "note": "Paesi DXCC, per banda.",
+    "noteEn": "DXCC countries, per band."
+   },
+   "dxlog": [
+    "K1USN SST Open",
+    "K1USN SST Open"
+   ],
+   "sch": [
+    "K1USNSST-OPEN"
+   ],
+   "rare": "",
+   "rules": "http://www.k1usn.com/sst.html"
+  },
+  {
+   "id": "skccwes",
+   "title": "SKCC WES",
+   "full": "SKCC Weekend Sprintathon",
+   "fullEn": "SKCC Weekend Sprintathon",
+   "n1mm": [
+    "SKCC",
+    "SKCCWES",
+    "SKCC-WES"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10,
+    50
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "extras": {
+    "LB": "Labrador (VO2)"
+   },
+   "localNote": "Stati USA, province canadesi e paesi DXCC, una volta sola nel contest (valgono per tutti).",
+   "localNoteEn": "US states, Canadian provinces and DXCC countries, once per contest (for everyone).",
+   "dxcc": {
+    "count": {
+     "dx": "contest",
+     "local": "contest"
+    },
+    "note": "Paesi DXCC, una volta sola.",
+    "noteEn": "DXCC countries, once."
+   },
+   "dxlog": [
+    "SKCC Weekend Sprintathon",
+    "SKCC WES"
+   ],
+   "sch": [
+    "SKCC"
+   ],
+   "rare": "",
+   "rules": "https://www.skccgroup.com/operating_activities/weekend_sprintathon/"
+  },
+  {
+   "prefixes": [
+    "PP",
+    "PQ",
+    "PR",
+    "PS",
+    "PT",
+    "PU",
+    "PV",
+    "PW",
+    "PX",
+    "PY",
+    "ZV",
+    "ZW",
+    "ZX",
+    "ZY",
+    "ZZ"
+   ],
+   "exclude": [
+    "PY0F",
+    "PY0S",
+    "PY0T",
+    "PP0F",
+    "PP0S",
+    "PP0T",
+    "ZV0F",
+    "ZW0F",
+    "ZX0F",
+    "ZY0F",
+    "ZZ0F"
+   ],
+   "id": "cvadxcw",
+   "title": "CVA DX CW",
+   "full": "CVA DX Contest CW",
+   "fullEn": "CVA DX Contest CW",
+   "n1mm": [
+    "CVA-DX-CW",
+    "CVADXCW",
+    "CVA-CW"
+   ],
+   "map": "br",
+   "unit": "stati brasiliani",
+   "unitOne": "stato",
+   "unitEn": "Brazilian states",
+   "unitOneEn": "state",
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "extras": {
+    "HQ": "Stazioni ufficiali LABRE (HQ)"
+   },
+   "dxcc": {
+    "count": {
+     "dx": "band",
+     "local": "band"
+    },
+    "note": "Paesi DXCC, per banda.",
+    "noteEn": "DXCC countries, per band."
+   },
+   "localNote": "Stati brasiliani e paesi DXCC, per banda (valgono per tutti).",
+   "localNoteEn": "Brazilian states and DXCC countries, per band (for everyone).",
+   "rules": "https://cvadx.org/regulamento/",
+   "dxlog": [
+    "CVA DX Contest CW",
+    "CVA DX CW"
+   ],
+   "sch": [
+    "CVA-DX-CW"
+   ],
+   "rare": "",
+   "hub": "cva-cw"
+  },
+  {
+   "prefixes": [
+    "PP",
+    "PQ",
+    "PR",
+    "PS",
+    "PT",
+    "PU",
+    "PV",
+    "PW",
+    "PX",
+    "PY",
+    "ZV",
+    "ZW",
+    "ZX",
+    "ZY",
+    "ZZ"
+   ],
+   "exclude": [
+    "PY0F",
+    "PY0S",
+    "PY0T",
+    "PP0F",
+    "PP0S",
+    "PP0T",
+    "ZV0F",
+    "ZW0F",
+    "ZX0F",
+    "ZY0F",
+    "ZZ0F"
+   ],
+   "id": "cvadxssb",
+   "title": "CVA DX SSB",
+   "full": "CVA DX Contest SSB",
+   "fullEn": "CVA DX Contest SSB",
+   "n1mm": [
+    "CVA-DX-SSB",
+    "CVADXSSB",
+    "CVA-SSB"
+   ],
+   "map": "br",
+   "unit": "stati brasiliani",
+   "unitOne": "stato",
+   "unitEn": "Brazilian states",
+   "unitOneEn": "state",
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "extras": {
+    "HQ": "Stazioni ufficiali LABRE (HQ)"
+   },
+   "dxcc": {
+    "count": {
+     "dx": "band",
+     "local": "band"
+    },
+    "note": "Paesi DXCC, per banda.",
+    "noteEn": "DXCC countries, per band."
+   },
+   "localNote": "Stati brasiliani e paesi DXCC, per banda (valgono per tutti).",
+   "localNoteEn": "Brazilian states and DXCC countries, per band (for everyone).",
+   "rules": "https://cvadx.org/regulamento/",
+   "dxlog": [
+    "CVA DX Contest SSB",
+    "CVA DX SSB"
+   ],
+   "sch": [
+    "CVA-DX-SSB"
+   ],
+   "rare": "",
+   "hub": "cva-ssb"
+  },
+  {
+   "prefixes": [
+    "PP",
+    "PQ",
+    "PR",
+    "PS",
+    "PT",
+    "PU",
+    "PV",
+    "PW",
+    "PX",
+    "PY",
+    "ZV",
+    "ZW",
+    "ZX",
+    "ZY",
+    "ZZ"
+   ],
+   "exclude": [
+    "PY0F",
+    "PY0S",
+    "PY0T",
+    "PP0F",
+    "PP0S",
+    "PP0T",
+    "ZV0F",
+    "ZW0F",
+    "ZX0F",
+    "ZY0F",
+    "ZZ0F"
+   ],
+   "id": "dosdejulho",
+   "title": "2 de Julho",
+   "full": "2 de Julho Contest",
+   "fullEn": "2 de Julho Contest",
+   "n1mm": [
+    "2-DE-JULHO",
+    "2DEJULHO"
+   ],
+   "map": "br",
+   "unit": "stati brasiliani",
+   "unitOne": "stato",
+   "unitEn": "Brazilian states",
+   "unitOneEn": "state",
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "extras": {
+    "HQ": "Stazioni ufficiali LABRE (HQ)"
+   },
+   "localNote": "Contest brasiliano: moltiplicatori = stati brasiliani, una volta sola nel contest.",
+   "localNoteEn": "Brazilian contest: multipliers are Brazilian states, once per contest.",
+   "dxlog": [
+    "2 de Julho Contest",
+    "2 de Julho"
+   ],
+   "sch": [
+    "2-DE-JULHO"
+   ],
+   "rare": ""
+  },
+  {
+   "prefixes": [
+    "PP",
+    "PQ",
+    "PR",
+    "PS",
+    "PT",
+    "PU",
+    "PV",
+    "PW",
+    "PX",
+    "PY",
+    "ZV",
+    "ZW",
+    "ZX",
+    "ZY",
+    "ZZ"
+   ],
+   "exclude": [
+    "PY0F",
+    "PY0S",
+    "PY0T",
+    "PP0F",
+    "PP0S",
+    "PP0T",
+    "ZV0F",
+    "ZW0F",
+    "ZX0F",
+    "ZY0F",
+    "ZZ0F"
+   ],
+   "id": "cbnr",
+   "title": "CBNR",
+   "full": "Batalha Naval do Riachuelo Contest",
+   "fullEn": "Batalha Naval do Riachuelo Contest",
+   "n1mm": [
+    "CBNR"
+   ],
+   "map": "br",
+   "unit": "stati brasiliani",
+   "unitOne": "stato",
+   "unitEn": "Brazilian states",
+   "unitOneEn": "state",
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "extras": {
+    "HQ": "Stazioni ufficiali LABRE (HQ)"
+   },
+   "localNote": "Contest brasiliano: moltiplicatori = stati brasiliani, una volta sola nel contest.",
+   "localNoteEn": "Brazilian contest: multipliers are Brazilian states, once per contest.",
+   "dxlog": [
+    "Batalha Naval do Riachuelo Contest",
+    "CBNR"
+   ],
+   "sch": [
+    "CBNR"
+   ],
+   "rare": ""
+  },
+  {
+   "prefixes": [
+    "PP",
+    "PQ",
+    "PR",
+    "PS",
+    "PT",
+    "PU",
+    "PV",
+    "PW",
+    "PX",
+    "PY",
+    "ZV",
+    "ZW",
+    "ZX",
+    "ZY",
+    "ZZ"
+   ],
+   "exclude": [
+    "PY0F",
+    "PY0S",
+    "PY0T",
+    "PP0F",
+    "PP0S",
+    "PP0T",
+    "ZV0F",
+    "ZW0F",
+    "ZX0F",
+    "ZY0F",
+    "ZZ0F"
+   ],
+   "id": "cbsb",
+   "title": "CBSB",
+   "full": "CBSB Contest",
+   "fullEn": "CBSB Contest",
+   "n1mm": [
+    "CBSB"
+   ],
+   "map": "br",
+   "unit": "stati brasiliani",
+   "unitOne": "stato",
+   "unitEn": "Brazilian states",
+   "unitOneEn": "state",
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "extras": {
+    "HQ": "Stazioni ufficiali LABRE (HQ)"
+   },
+   "localNote": "Contest brasiliano: moltiplicatori = stati brasiliani, una volta sola nel contest.",
+   "localNoteEn": "Brazilian contest: multipliers are Brazilian states, once per contest.",
+   "dxlog": [
+    "CBSB Contest",
+    "CBSB"
+   ],
+   "sch": [
+    "CBSB"
+   ],
+   "rare": ""
+  },
+  {
+   "prefixes": [
+    "PP",
+    "PQ",
+    "PR",
+    "PS",
+    "PT",
+    "PU",
+    "PV",
+    "PW",
+    "PX",
+    "PY",
+    "ZV",
+    "ZW",
+    "ZX",
+    "ZY",
+    "ZZ"
+   ],
+   "exclude": [
+    "PY0F",
+    "PY0S",
+    "PY0T",
+    "PP0F",
+    "PP0S",
+    "PP0T",
+    "ZV0F",
+    "ZW0F",
+    "ZX0F",
+    "ZY0F",
+    "ZZ0F"
+   ],
+   "id": "farroupilha",
+   "title": "Farroupilha",
+   "full": "Concurso Farroupilha",
+   "fullEn": "Concurso Farroupilha",
+   "n1mm": [
+    "FRPHF",
+    "FARROUPILHA"
+   ],
+   "map": "br",
+   "unit": "stati brasiliani",
+   "unitOne": "stato",
+   "unitEn": "Brazilian states",
+   "unitOneEn": "state",
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "extras": {
+    "HQ": "Stazioni ufficiali LABRE (HQ)"
+   },
+   "localNote": "Contest brasiliano: moltiplicatori = stati brasiliani, una volta sola nel contest.",
+   "localNoteEn": "Brazilian contest: multipliers are Brazilian states, once per contest.",
+   "dxlog": [
+    "Concurso Farroupilha",
+    "Farroupilha"
+   ],
+   "sch": [
+    "FRPHF"
+   ],
+   "rare": "",
+   "rules": "https://www.labre.org.br/wp-content/uploads/2026/08/Farroupilha-2026.pdf"
+  },
+  {
+   "prefixes": [
+    "PP",
+    "PQ",
+    "PR",
+    "PS",
+    "PT",
+    "PU",
+    "PV",
+    "PW",
+    "PX",
+    "PY",
+    "ZV",
+    "ZW",
+    "ZX",
+    "ZY",
+    "ZZ"
+   ],
+   "exclude": [
+    "PY0F",
+    "PY0S",
+    "PY0T",
+    "PP0F",
+    "PP0S",
+    "PP0T",
+    "ZV0F",
+    "ZW0F",
+    "ZX0F",
+    "ZY0F",
+    "ZZ0F"
+   ],
+   "id": "labreqrs10",
+   "title": "LABRE QRS 10m",
+   "full": "LABRE QRS 10m",
+   "fullEn": "LABRE QRS 10m",
+   "n1mm": [
+    "LABRE-QRS10",
+    "LABREQRS10"
+   ],
+   "map": "br",
+   "unit": "stati brasiliani",
+   "unitOne": "stato",
+   "unitEn": "Brazilian states",
+   "unitOneEn": "state",
+   "bands": [
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "extras": {
+    "HQ": "Stazioni ufficiali LABRE (HQ)"
+   },
+   "localNote": "Contest brasiliano: moltiplicatori = stati brasiliani, una volta sola nel contest.",
+   "localNoteEn": "Brazilian contest: multipliers are Brazilian states, once per contest.",
+   "dxlog": [
+    "LABRE QRS 10m",
+    "LABRE QRS 10m"
+   ],
+   "sch": [
+    "LABRE-QRS10"
+   ],
+   "rare": ""
+  },
+  {
+   "prefixes": [
+    "PP",
+    "PQ",
+    "PR",
+    "PS",
+    "PT",
+    "PU",
+    "PV",
+    "PW",
+    "PX",
+    "PY",
+    "ZV",
+    "ZW",
+    "ZX",
+    "ZY",
+    "ZZ"
+   ],
+   "exclude": [
+    "PY0F",
+    "PY0S",
+    "PY0T",
+    "PP0F",
+    "PP0S",
+    "PP0T",
+    "ZV0F",
+    "ZW0F",
+    "ZX0F",
+    "ZY0F",
+    "ZZ0F"
+   ],
+   "id": "maratonaqrs10",
+   "title": "Maratona QRS 10m",
+   "full": "Maratona QRS 10m CW",
+   "fullEn": "Maratona QRS 10m CW",
+   "n1mm": [
+    "MARATONA-QRS10-CW",
+    "MARATONAQRS10"
+   ],
+   "map": "br",
+   "unit": "stati brasiliani",
+   "unitOne": "stato",
+   "unitEn": "Brazilian states",
+   "unitOneEn": "state",
+   "bands": [
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "extras": {
+    "HQ": "Stazioni ufficiali LABRE (HQ)"
+   },
+   "localNote": "Contest brasiliano: moltiplicatori = stati brasiliani, una volta sola nel contest.",
+   "localNoteEn": "Brazilian contest: multipliers are Brazilian states, once per contest.",
+   "dxlog": [
+    "Maratona QRS 10m CW",
+    "Maratona QRS 10m"
+   ],
+   "sch": [
+    "MARATONA-QRS10-CW"
+   ],
+   "rare": ""
+  },
+  {
+   "id": "ruswwmm",
+   "title": "Russian WW MM",
+   "full": "Russian WW MultiMode Contest",
+   "fullEn": "Russian WW MultiMode Contest",
+   "n1mm": [
+    "RUS-WW-MM",
+    "RUSWWMM",
+    "RUS-MM"
+   ],
+   "map": "ru",
+   "unit": "oblast",
+   "unitOne": "oblast",
+   "unitEn": "oblasts",
+   "unitOneEn": "oblast",
+   "prefixes": [
+    "R",
+    "UA",
+    "UB",
+    "UC",
+    "UD",
+    "UE",
+    "UF",
+    "UG",
+    "UH",
+    "UI"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "bandmode"
+   },
+   "extras": {
+    "FJ": "Terra di Francesco Giuseppe (RI1FJ)",
+    "AN": "Stazioni russe in Antartide (RI1AN)"
+   },
+   "rules": "https://www.rdrclub.ru/russian-ww-multimode-contest/158-rus-ww-multimode",
+   "dxcc": {
+    "count": {
+     "dx": "bandmode",
+     "local": "bandmode"
+    },
+    "note": "Paesi DXCC, per banda e modo.",
+    "noteEn": "DXCC countries, per band and mode."
+   },
+   "dxlog": [
+    "Russian WW MultiMode Contest",
+    "Russian WW MM"
+   ],
+   "sch": [
+    "RUS-WW-MM"
+   ],
+   "rare": "",
+   "localNote": "Regioni russe e paesi DXCC, per banda e modo (valgono per tutti).",
+   "localNoteEn": "Russian regions and DXCC countries, per band and mode (for everyone).",
+   "hub": "rus-mm"
+  },
+  {
+   "id": "radiowwrtty",
+   "title": "Radio WW RTTY",
+   "full": "Russian \"Radio\" WW RTTY Contest",
+   "fullEn": "Russian \"Radio\" WW RTTY Contest",
+   "n1mm": [
+    "RADIO-WW-RTTY",
+    "RADIOWWRTTY",
+    "RADIO-RTTY"
+   ],
+   "map": "ru",
+   "unit": "oblast",
+   "unitOne": "oblast",
+   "unitEn": "oblasts",
+   "unitOneEn": "oblast",
+   "prefixes": [
+    "R",
+    "UA",
+    "UB",
+    "UC",
+    "UD",
+    "UE",
+    "UF",
+    "UG",
+    "UH",
+    "UI"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "extras": {
+    "FJ": "Terra di Francesco Giuseppe (RI1FJ)",
+    "AN": "Stazioni russe in Antartide (RI1AN)"
+   },
+   "dxcc": {
+    "count": {
+     "dx": "band",
+     "local": "band"
+    },
+    "note": "Paesi DXCC, per banda.",
+    "noteEn": "DXCC countries, per band."
+   },
+   "dxlog": [
+    "Russian \"Radio\" WW RTTY Contest",
+    "Radio WW RTTY"
+   ],
+   "sch": [
+    "RADIO-WW-RTTY"
+   ],
+   "rare": "",
+   "localNote": "Regioni russe e paesi DXCC, per banda.",
+   "localNoteEn": "Russian regions and DXCC countries, per band.",
+   "rules": "https://srr.ru/wp-content/uploads/2017/08/%D0%A0%D0%90%D0%94%D0%98%D0%9E-RTTY.pdf"
+  },
+  {
+   "id": "gagarin",
+   "title": "Gagarin Cup",
+   "full": "Yuri Gagarin International DX Contest",
+   "fullEn": "Yuri Gagarin International DX Contest",
+   "n1mm": [
+    "GC",
+    "GAGARIN",
+    "GAGARIN-CUP"
+   ],
+   "map": "ituz",
+   "unit": "zone ITU",
+   "unitOne": "zona ITU",
+   "unitEn": "ITU zones",
+   "unitOneEn": "ITU zone",
+   "world": "itu",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Zone ITU, per banda (valgono per tutti).",
+   "localNoteEn": "ITU zones, per band (for everyone).",
+   "rules": "https://gccontest.ru/en/rules-gc-2026/",
+   "dxlog": [
+    "Yuri Gagarin International DX Contest",
+    "Gagarin Cup"
+   ],
+   "sch": [
+    "GC"
+   ],
+   "rare": "",
+   "hub": "gagarin"
+  },
+  {
+   "id": "ubaon",
+   "title": "UBA ON",
+   "full": "UBA ON Contest",
+   "fullEn": "UBA ON Contest",
+   "n1mm": [
+    "UBA-ON-CONTEST",
+    "UBAON",
+    "UBA-ON",
+    "UBA-ON-CW",
+    "UBA-ON-SSB"
+   ],
+   "map": "be",
+   "unit": "sezioni UBA",
+   "unitOne": "sezione UBA",
+   "unitEn": "UBA sections",
+   "unitOneEn": "UBA section",
+   "prefixes": [
+    "ON",
+    "OO",
+    "OP",
+    "OQ",
+    "OR",
+    "OS",
+    "OT"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "groups": {
+    "ACC": "AN",
+    "BRC": "AN",
+    "HOB": "AN",
+    "HRT": "AN",
+    "LIR": "AN",
+    "MCL": "AN",
+    "MTT": "AN",
+    "NOK": "AN",
+    "OSA": "AN",
+    "RCN": "AN",
+    "VHF": "AN",
+    "AAA": "AN",
+    "ARC": "BW BR",
+    "BDX": "BW BR",
+    "BSE": "BW BR",
+    "BTS": "BW BR",
+    "BXE": "BW BR",
+    "WTO": "BW BR",
+    "LSN": "HT",
+    "CLR": "HT",
+    "CPN": "HT",
+    "LLV": "HT",
+    "MNS": "HT",
+    "RAM": "HT",
+    "TOR": "HT",
+    "LGE": "LG",
+    "RAT": "LG",
+    "RBO": "LG",
+    "MLB": "LB",
+    "NLB": "LB",
+    "NOL": "LB",
+    "RST": "LB",
+    "TRC": "LB",
+    "ZLB": "LB",
+    "LUS": "LU",
+    "RAF": "LU",
+    "RCA": "LU",
+    "GBX": "NM",
+    "NMR": "NM",
+    "PHI": "NM",
+    "RAC": "NM",
+    "DNZ": "OV",
+    "DRC": "OV",
+    "EKO": "OV",
+    "ERA": "OV",
+    "GBN": "OV",
+    "GNT": "OV",
+    "GTM": "OV",
+    "NNV": "OV",
+    "ODE": "OV",
+    "GPS": "OV",
+    "REM": "OV",
+    "RSX": "OV",
+    "SNW": "OV",
+    "TLS": "OV",
+    "WLD": "OV",
+    "WRA": "OV",
+    "ZLZ": "OV",
+    "ZTM": "OV",
+    "BLW": "VB BR",
+    "DST": "VB BR",
+    "HCC": "VB BR",
+    "NOB": "VB BR",
+    "LVN": "VB BR",
+    "NBT": "VB BR",
+    "OBR": "VB BR",
+    "ORA": "VB BR",
+    "TWS": "VB BR",
+    "ARA": "WV",
+    "IPR": "WV",
+    "KSD": "WV",
+    "KTK": "WV",
+    "MWV": "WV",
+    "ONZ": "WV",
+    "OSB": "WV",
+    "OST": "WV",
+    "TRA": "WV",
+    "WRC": "WV"
+   },
+   "extras": {
+    "ACC": "Sezione UBA – Antwerpen",
+    "BRC": "Sezione UBA – Antwerpen",
+    "HOB": "Sezione UBA – Antwerpen",
+    "HRT": "Sezione UBA – Antwerpen",
+    "LIR": "Sezione UBA – Antwerpen",
+    "MCL": "Sezione UBA – Antwerpen",
+    "MTT": "Sezione UBA – Antwerpen",
+    "NOK": "Sezione UBA – Antwerpen",
+    "OSA": "Sezione UBA – Antwerpen",
+    "RCN": "Sezione UBA – Antwerpen",
+    "VHF": "Sezione UBA – Antwerpen",
+    "AAA": "Sezione UBA – Antwerpen",
+    "ARC": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BDX": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BSE": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BTS": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BXE": "Sezione UBA – Brabant wallon / Bruxelles",
+    "WTO": "Sezione UBA – Brabant wallon / Bruxelles",
+    "LSN": "Sezione UBA – Hainaut",
+    "CLR": "Sezione UBA – Hainaut",
+    "CPN": "Sezione UBA – Hainaut",
+    "LLV": "Sezione UBA – Hainaut",
+    "MNS": "Sezione UBA – Hainaut",
+    "RAM": "Sezione UBA – Hainaut",
+    "TOR": "Sezione UBA – Hainaut",
+    "LGE": "Sezione UBA – Liège",
+    "RAT": "Sezione UBA – Liège",
+    "RBO": "Sezione UBA – Liège",
+    "MLB": "Sezione UBA – Limburg",
+    "NLB": "Sezione UBA – Limburg",
+    "NOL": "Sezione UBA – Limburg",
+    "RST": "Sezione UBA – Limburg",
+    "TRC": "Sezione UBA – Limburg",
+    "ZLB": "Sezione UBA – Limburg",
+    "LUS": "Sezione UBA – Luxembourg",
+    "RAF": "Sezione UBA – Luxembourg",
+    "RCA": "Sezione UBA – Luxembourg",
+    "GBX": "Sezione UBA – Namur",
+    "NMR": "Sezione UBA – Namur",
+    "PHI": "Sezione UBA – Namur",
+    "RAC": "Sezione UBA – Namur",
+    "DNZ": "Sezione UBA – Oost-Vlaanderen",
+    "DRC": "Sezione UBA – Oost-Vlaanderen",
+    "EKO": "Sezione UBA – Oost-Vlaanderen",
+    "ERA": "Sezione UBA – Oost-Vlaanderen",
+    "GBN": "Sezione UBA – Oost-Vlaanderen",
+    "GNT": "Sezione UBA – Oost-Vlaanderen",
+    "GTM": "Sezione UBA – Oost-Vlaanderen",
+    "NNV": "Sezione UBA – Oost-Vlaanderen",
+    "ODE": "Sezione UBA – Oost-Vlaanderen",
+    "GPS": "Sezione UBA – Oost-Vlaanderen",
+    "REM": "Sezione UBA – Oost-Vlaanderen",
+    "RSX": "Sezione UBA – Oost-Vlaanderen",
+    "SNW": "Sezione UBA – Oost-Vlaanderen",
+    "TLS": "Sezione UBA – Oost-Vlaanderen",
+    "WLD": "Sezione UBA – Oost-Vlaanderen",
+    "WRA": "Sezione UBA – Oost-Vlaanderen",
+    "ZLZ": "Sezione UBA – Oost-Vlaanderen",
+    "ZTM": "Sezione UBA – Oost-Vlaanderen",
+    "BLW": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "DST": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "HCC": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "NOB": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "LVN": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "NBT": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "OBR": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "ORA": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "TWS": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "ARA": "Sezione UBA – West-Vlaanderen",
+    "IPR": "Sezione UBA – West-Vlaanderen",
+    "KSD": "Sezione UBA – West-Vlaanderen",
+    "KTK": "Sezione UBA – West-Vlaanderen",
+    "MWV": "Sezione UBA – West-Vlaanderen",
+    "ONZ": "Sezione UBA – West-Vlaanderen",
+    "OSB": "Sezione UBA – West-Vlaanderen",
+    "OST": "Sezione UBA – West-Vlaanderen",
+    "TRA": "Sezione UBA – West-Vlaanderen",
+    "WRC": "Sezione UBA – West-Vlaanderen",
+    "ALT": "Sezione UBA (provincia non indicata dalla UBA)",
+    "ATH": "Sezione UBA (provincia non indicata dalla UBA)",
+    "ATO": "Sezione UBA (provincia non indicata dalla UBA)",
+    "CDZ": "Sezione UBA (provincia non indicata dalla UBA)",
+    "CRD": "Sezione UBA (provincia non indicata dalla UBA)",
+    "GDV": "Sezione UBA (provincia non indicata dalla UBA)",
+    "HAC": "Sezione UBA (provincia non indicata dalla UBA)",
+    "UBA": "Stazioni della sede UBA (ON4UBA, ON4DIG, ON4YLC)"
+   },
+   "localNote": "Sezioni UBA, per banda.",
+   "localNoteEn": "UBA sections, per band.",
+   "dxlog": [
+    "UBA ON Contest",
+    "UBA ON"
+   ],
+   "sch": [
+    "UBA-ON-CONTEST"
+   ],
+   "rare": "",
+   "rules": "https://www.uba.be/en/hf/contest-rules/on-contest"
+  },
+  {
+   "id": "ubaspring",
+   "title": "UBA Spring",
+   "full": "UBA Spring Contest",
+   "fullEn": "UBA Spring Contest",
+   "n1mm": [
+    "UBA-SPRING-CONTEST",
+    "UBASPRING",
+    "UBA-SPRING",
+    "UBA SPRING CONTEST"
+   ],
+   "map": "be",
+   "unit": "sezioni UBA",
+   "unitOne": "sezione UBA",
+   "unitEn": "UBA sections",
+   "unitOneEn": "UBA section",
+   "prefixes": [
+    "ON",
+    "OO",
+    "OP",
+    "OQ",
+    "OR",
+    "OS",
+    "OT"
+   ],
+   "exclude": [],
+   "bands": [
+    80
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "groups": {
+    "ACC": "AN",
+    "BRC": "AN",
+    "HOB": "AN",
+    "HRT": "AN",
+    "LIR": "AN",
+    "MCL": "AN",
+    "MTT": "AN",
+    "NOK": "AN",
+    "OSA": "AN",
+    "RCN": "AN",
+    "VHF": "AN",
+    "AAA": "AN",
+    "ARC": "BW BR",
+    "BDX": "BW BR",
+    "BSE": "BW BR",
+    "BTS": "BW BR",
+    "BXE": "BW BR",
+    "WTO": "BW BR",
+    "LSN": "HT",
+    "CLR": "HT",
+    "CPN": "HT",
+    "LLV": "HT",
+    "MNS": "HT",
+    "RAM": "HT",
+    "TOR": "HT",
+    "LGE": "LG",
+    "RAT": "LG",
+    "RBO": "LG",
+    "MLB": "LB",
+    "NLB": "LB",
+    "NOL": "LB",
+    "RST": "LB",
+    "TRC": "LB",
+    "ZLB": "LB",
+    "LUS": "LU",
+    "RAF": "LU",
+    "RCA": "LU",
+    "GBX": "NM",
+    "NMR": "NM",
+    "PHI": "NM",
+    "RAC": "NM",
+    "DNZ": "OV",
+    "DRC": "OV",
+    "EKO": "OV",
+    "ERA": "OV",
+    "GBN": "OV",
+    "GNT": "OV",
+    "GTM": "OV",
+    "NNV": "OV",
+    "ODE": "OV",
+    "GPS": "OV",
+    "REM": "OV",
+    "RSX": "OV",
+    "SNW": "OV",
+    "TLS": "OV",
+    "WLD": "OV",
+    "WRA": "OV",
+    "ZLZ": "OV",
+    "ZTM": "OV",
+    "BLW": "VB BR",
+    "DST": "VB BR",
+    "HCC": "VB BR",
+    "NOB": "VB BR",
+    "LVN": "VB BR",
+    "NBT": "VB BR",
+    "OBR": "VB BR",
+    "ORA": "VB BR",
+    "TWS": "VB BR",
+    "ARA": "WV",
+    "IPR": "WV",
+    "KSD": "WV",
+    "KTK": "WV",
+    "MWV": "WV",
+    "ONZ": "WV",
+    "OSB": "WV",
+    "OST": "WV",
+    "TRA": "WV",
+    "WRC": "WV"
+   },
+   "extras": {
+    "ACC": "Sezione UBA – Antwerpen",
+    "BRC": "Sezione UBA – Antwerpen",
+    "HOB": "Sezione UBA – Antwerpen",
+    "HRT": "Sezione UBA – Antwerpen",
+    "LIR": "Sezione UBA – Antwerpen",
+    "MCL": "Sezione UBA – Antwerpen",
+    "MTT": "Sezione UBA – Antwerpen",
+    "NOK": "Sezione UBA – Antwerpen",
+    "OSA": "Sezione UBA – Antwerpen",
+    "RCN": "Sezione UBA – Antwerpen",
+    "VHF": "Sezione UBA – Antwerpen",
+    "AAA": "Sezione UBA – Antwerpen",
+    "ARC": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BDX": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BSE": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BTS": "Sezione UBA – Brabant wallon / Bruxelles",
+    "BXE": "Sezione UBA – Brabant wallon / Bruxelles",
+    "WTO": "Sezione UBA – Brabant wallon / Bruxelles",
+    "LSN": "Sezione UBA – Hainaut",
+    "CLR": "Sezione UBA – Hainaut",
+    "CPN": "Sezione UBA – Hainaut",
+    "LLV": "Sezione UBA – Hainaut",
+    "MNS": "Sezione UBA – Hainaut",
+    "RAM": "Sezione UBA – Hainaut",
+    "TOR": "Sezione UBA – Hainaut",
+    "LGE": "Sezione UBA – Liège",
+    "RAT": "Sezione UBA – Liège",
+    "RBO": "Sezione UBA – Liège",
+    "MLB": "Sezione UBA – Limburg",
+    "NLB": "Sezione UBA – Limburg",
+    "NOL": "Sezione UBA – Limburg",
+    "RST": "Sezione UBA – Limburg",
+    "TRC": "Sezione UBA – Limburg",
+    "ZLB": "Sezione UBA – Limburg",
+    "LUS": "Sezione UBA – Luxembourg",
+    "RAF": "Sezione UBA – Luxembourg",
+    "RCA": "Sezione UBA – Luxembourg",
+    "GBX": "Sezione UBA – Namur",
+    "NMR": "Sezione UBA – Namur",
+    "PHI": "Sezione UBA – Namur",
+    "RAC": "Sezione UBA – Namur",
+    "DNZ": "Sezione UBA – Oost-Vlaanderen",
+    "DRC": "Sezione UBA – Oost-Vlaanderen",
+    "EKO": "Sezione UBA – Oost-Vlaanderen",
+    "ERA": "Sezione UBA – Oost-Vlaanderen",
+    "GBN": "Sezione UBA – Oost-Vlaanderen",
+    "GNT": "Sezione UBA – Oost-Vlaanderen",
+    "GTM": "Sezione UBA – Oost-Vlaanderen",
+    "NNV": "Sezione UBA – Oost-Vlaanderen",
+    "ODE": "Sezione UBA – Oost-Vlaanderen",
+    "GPS": "Sezione UBA – Oost-Vlaanderen",
+    "REM": "Sezione UBA – Oost-Vlaanderen",
+    "RSX": "Sezione UBA – Oost-Vlaanderen",
+    "SNW": "Sezione UBA – Oost-Vlaanderen",
+    "TLS": "Sezione UBA – Oost-Vlaanderen",
+    "WLD": "Sezione UBA – Oost-Vlaanderen",
+    "WRA": "Sezione UBA – Oost-Vlaanderen",
+    "ZLZ": "Sezione UBA – Oost-Vlaanderen",
+    "ZTM": "Sezione UBA – Oost-Vlaanderen",
+    "BLW": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "DST": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "HCC": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "NOB": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "LVN": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "NBT": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "OBR": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "ORA": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "TWS": "Sezione UBA – Vlaams-Brabant / Brussel",
+    "ARA": "Sezione UBA – West-Vlaanderen",
+    "IPR": "Sezione UBA – West-Vlaanderen",
+    "KSD": "Sezione UBA – West-Vlaanderen",
+    "KTK": "Sezione UBA – West-Vlaanderen",
+    "MWV": "Sezione UBA – West-Vlaanderen",
+    "ONZ": "Sezione UBA – West-Vlaanderen",
+    "OSB": "Sezione UBA – West-Vlaanderen",
+    "OST": "Sezione UBA – West-Vlaanderen",
+    "TRA": "Sezione UBA – West-Vlaanderen",
+    "WRC": "Sezione UBA – West-Vlaanderen",
+    "ALT": "Sezione UBA (provincia non indicata dalla UBA)",
+    "ATH": "Sezione UBA (provincia non indicata dalla UBA)",
+    "ATO": "Sezione UBA (provincia non indicata dalla UBA)",
+    "CDZ": "Sezione UBA (provincia non indicata dalla UBA)",
+    "CRD": "Sezione UBA (provincia non indicata dalla UBA)",
+    "GDV": "Sezione UBA (provincia non indicata dalla UBA)",
+    "HAC": "Sezione UBA (provincia non indicata dalla UBA)",
+    "UBA": "Stazioni della sede UBA (ON4UBA, ON4DIG, ON4YLC)"
+   },
+   "localNote": "Sezioni UBA (3 lettere), una volta sola nel contest.",
+   "localNoteEn": "UBA sections (3 letters), once per contest.",
+   "dxlog": [
+    "UBA Spring Contest",
+    "UBA Spring"
+   ],
+   "sch": [
+    "UBA-SPRING-CONTEST"
+   ],
+   "rare": "",
+   "rules": "https://www.uba.be/en/hf/contest-rules/spring-contest-dst"
+  },
+  {
+   "id": "cncw",
+   "title": "CNCW",
+   "full": "CNCW Contest",
+   "n1mm": [
+    "CNCW"
+   ],
+   "map": "it",
+   "unit": "province",
+   "unitOne": "provincia",
+   "prefixes": [
+    "I"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "localNote": "Province italiane, una volta sola nel contest.",
+   "fullEn": "CNCW Contest",
+   "unitEn": "provinces",
+   "unitOneEn": "province",
+   "localNoteEn": "Italian provinces, once per contest.",
+   "dxlog": [
+    "CNCW Contest",
+    "CNCW"
+   ],
+   "sch": [
+    "CNCW"
+   ],
+   "rare": ""
+  },
+  {
+   "id": "qp_nv",
+   "title": "Nevada QP",
+   "full": "Nevada QSO Party",
+   "fullEn": "Nevada QSO Party",
+   "n1mm": [
+    "QSOP_NV",
+    "NV-QSO-PARTY",
+    "NVQP"
+   ],
+   "dxlog": [
+    "Nevada QSO Party"
+   ],
+   "map": "qp_nvqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "DIGI"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Stazione fuori dal Nevada: moltiplicatori = le 17 contee del Nevada, per banda. Stazione in Nevada: sezioni ARRL/RAC e paesi (max 20), una volta; la mappa resta come promemoria.",
+   "localNoteEn": "Station outside Nevada: multipliers are the 17 Nevada counties, per band. Station in Nevada: ARRL/RAC sections and countries (max 20), once; the map stays as a reminder.",
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true,
+   "sch": [
+    "QSOP_NV"
+   ],
+   "rules": "http://nvqso.com/contest-rules/"
+  },
+  {
+   "id": "tenten",
+   "title": "10-10 International QS",
+   "full": "10-10 International QSO Party",
+   "fullEn": "10-10 International QSO Party",
+   "n1mm": [
+    "TENTEN"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "DIGI"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici (nessuno (punti per QSO e numeri 10-10)): la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers (none (points per QSO and 10-10 numbers)): the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "10-10 International QSO Party"
+   ],
+   "sch": [
+    "TENTEN"
+   ],
+   "rules": "https://www.ten-ten.org/qso-party-rules/",
+   "hub": [
+    [
+     "ten-ten-winter",
+     2
+    ],
+    [
+     "ten-ten-summer",
+     8
+    ],
+    [
+     "ten-ten-sprint",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "awt",
+   "title": "A1CLUB Weekly Test (AW",
+   "full": "A1CLUB Weekly Test (AWT)",
+   "fullEn": "A1CLUB Weekly Test (AWT)",
+   "n1mm": [
+    "AWT",
+    "A1CLUB-AWT",
+    "A1CLUBAWT"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: nominativi diversi (una volta). Non geografici: la mappa mostra i paesi DXCC collegati, come promemoria.",
+   "localNoteEn": "Multipliers: each callsign once. Not geographic: the map shows the DXCC countries worked, as a reminder.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "A1CLUB Weekly Test (AWT)"
+   ],
+   "sch": [
+    "AWT"
+   ],
+   "rules": "https://a1club.org/contest/awt/"
+  },
+  {
+   "id": "bccqp",
+   "title": "BCC QSO Party",
+   "full": "BCC QSO Party",
+   "fullEn": "BCC QSO Party",
+   "n1mm": [
+    "QSOP_BCC",
+    "QSOPBCC"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: taglie di maglietta, una volta per modo. Non geografici: la mappa mostra i paesi DXCC collegati, come promemoria.",
+   "localNoteEn": "Multipliers: T-shirt sizes, once per mode. Not geographic: the map shows the DXCC countries worked, as a reminder.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "BCC QSO Party"
+   ],
+   "sch": [
+    "QSOP_BCC"
+   ],
+   "rules": "https://www.bavarian-contest-club.de/"
+  },
+  {
+   "id": "eclipseqp",
+   "title": "Eclipse QSO Party",
+   "full": "Eclipse QSO Party",
+   "fullEn": "Eclipse QSO Party",
+   "n1mm": [
+    "ECLIPSE-QSO",
+    "ECLIPSEQSO"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10,
+    50
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "DIGI"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: quadrati di locator (4 caratteri), per banda.",
+   "localNoteEn": "Multipliers: 4-character grid squares, per band.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "Eclipse QSO Party"
+   ],
+   "sch": [
+    "ECLIPSE-QSO"
+   ],
+   "map": "grids",
+   "grid": 4,
+   "unit": "quadrati di locator",
+   "unitOne": "quadrato",
+   "unitEn": "grid squares",
+   "unitOneEn": "grid square",
+   "prefixes": [],
+   "exclude": [],
+   "rules": "https://hamsci.org/seqp-rules"
+  },
+  {
+   "id": "focbw",
+   "title": "FOC Bill Windle QSO Pa",
+   "full": "FOC Bill Windle QSO Party",
+   "fullEn": "FOC Bill Windle QSO Party",
+   "n1mm": [
+    "FOC-BW",
+    "FOCBW"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers: the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "FOC Bill Windle QSO Party"
+   ],
+   "sch": [
+    "FOC-BW"
+   ]
+  },
+  {
+   "id": "ntcqp",
+   "title": "NTC QSO Party",
+   "full": "NTC QSO Party",
+   "fullEn": "NTC QSO Party",
+   "n1mm": [
+    "NTC-QP",
+    "NTCQP"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Senza moltiplicatori (solo punti QSO): la mappa mostra i paesi DXCC collegati, come promemoria.",
+   "localNoteEn": "No multipliers (QSO points only): the map shows the DXCC countries worked, as a reminder.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "NTC QSO Party"
+   ],
+   "sch": [
+    "NTC-QP"
+   ],
+   "rules": "https://pi4ntc.nl/ntcqp/"
+  },
+  {
+   "id": "cwopen",
+   "title": "CWops CW Open",
+   "full": "CWops CW Open",
+   "fullEn": "CWops CW Open",
+   "n1mm": [
+    "CW-OPEN",
+    "CWOPEN"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers (Each different callsign, once in a session): the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "CWops CW Open"
+   ],
+   "sch": [
+    "CW-OPEN"
+   ],
+   "rules": "https://cwops.org/cwops-tests/cw-open/",
+   "hub": "cw-open"
+  },
+  {
+   "id": "cwt",
+   "title": "CWops Mini-CWT",
+   "full": "CWops Mini-CWT",
+   "fullEn": "CWops Mini-CWT",
+   "n1mm": [
+    "CWOPS",
+    "CW-OPS",
+    "CW-OPS-CWT",
+    "CWOPSCWT"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici (nominativi diversi (una volta per sessione)): la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers (each different callsign (once per session)): the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "CWops Mini-CWT"
+   ],
+   "sch": [
+    "CWOPS"
+   ],
+   "rules": "https://cwops.org/cwops-tests/"
+  },
+  {
+   "id": "fists",
+   "title": "FISTS Sprint",
+   "full": "FISTS Sprint",
+   "fullEn": "FISTS Sprint",
+   "n1mm": [
+    "FISTS"
+   ],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "localNote": "Stati USA, province canadesi e paesi DXCC, una volta sola.",
+   "localNoteEn": "US states, Canadian provinces and DXCC countries, once.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "FISTS Sprint"
+   ],
+   "sch": [
+    "FISTS"
+   ],
+   "map": "na",
+   "unit": "stati/province",
+   "unitOne": "stato/provincia",
+   "unitEn": "states/provinces",
+   "unitOneEn": "state/province",
+   "prefixes": [
+    "K",
+    "W",
+    "N",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AJ",
+    "AK",
+    "VE",
+    "VA",
+    "VO",
+    "VY",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CJ",
+    "CK",
+    "XJ",
+    "XK",
+    "XL",
+    "XM",
+    "XN",
+    "XO"
+   ],
+   "exclude": [
+    "KH",
+    "AH",
+    "NH",
+    "WH",
+    "KL",
+    "AL",
+    "NL",
+    "WL",
+    "KP",
+    "NP",
+    "WP",
+    "KG4",
+    "KC4",
+    "KC6",
+    "KJ",
+    "KX"
+   ],
+   "dxcc": {
+    "count": {
+     "dx": "contest",
+     "local": "contest"
+    },
+    "note": "Paesi DXCC, una volta sola.",
+    "noteEn": "DXCC countries, once."
+   },
+   "rules": "http://fistsna.org/operating.html#sprints"
+  },
+  {
+   "id": "ha3ns",
+   "title": "HA3NS Memorial Sprint",
+   "full": "HA3NS Memorial Sprint",
+   "fullEn": "HA3NS Memorial Sprint",
+   "n1mm": [
+    "HA3NS-SPRINT",
+    "HA3NSSPRINT"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Senza moltiplicatori (solo punti QSO): la mappa mostra i paesi DXCC collegati, come promemoria.",
+   "localNoteEn": "No multipliers (QSO points only): the map shows the DXCC countries worked, as a reminder.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "HA3NS Memorial Sprint"
+   ],
+   "sch": [
+    "HA3NS-SPRINT"
+   ],
+   "rules": "https://radioamator.honlapepites.hu/?p=1280"
+  },
+  {
+   "id": "icwcmst",
+   "title": "ICWC Medium Speed Test",
+   "full": "ICWC Medium Speed Test",
+   "fullEn": "ICWC Medium Speed Test",
+   "n1mm": [
+    "ICWC-MST",
+    "ICWCMST"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici (nominativi diversi): la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers (each different callsign): the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "ICWC Medium Speed Test"
+   ],
+   "sch": [
+    "ICWC-MST"
+   ],
+   "rules": "https://internationalcwcouncil.org/mst-contest/"
+  },
+  {
+   "id": "rttyopssprint",
+   "title": "RTTYOps Sprint",
+   "full": "RTTYOps Sprint",
+   "fullEn": "RTTYOps Sprint",
+   "n1mm": [
+    "RTTYOPS"
+   ],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "contest",
+    "local": "contest"
+   },
+   "localNote": "Punteggio a distanza, con bonus per ogni quadrato nuovo: la mappa mostra i quadrati collegati attorno al tuo QTH.",
+   "localNoteEn": "Distance scoring with a bonus for each new grid square: the map shows the grid squares worked around your QTH.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "RTTYOps Sprint"
+   ],
+   "sch": [
+    "RTTYOPS"
+   ],
+   "map": "grids",
+   "grid": 4,
+   "unit": "quadrati di locator",
+   "unitOne": "quadrato",
+   "unitEn": "grid squares",
+   "unitOneEn": "grid square",
+   "prefixes": [],
+   "exclude": [],
+   "rules": "https://rttyops.wordpress.com/rtty-mini-contests/rttyops-weekend-sprint/"
+  },
+  {
+   "id": "wrt",
+   "title": "Weekly RTTY Test",
+   "full": "Weekly RTTY Test",
+   "fullEn": "Weekly RTTY Test",
+   "n1mm": [
+    "WRT"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: nominativi diversi (una volta). Non geografici: la mappa mostra i paesi DXCC collegati, come promemoria.",
+   "localNoteEn": "Multipliers: each callsign once. Not geographic: the map shows the DXCC countries worked, as a reminder.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "Weekly RTTY Test"
+   ],
+   "sch": [
+    "WRT"
+   ],
+   "rules": "https://radiosport.world/wrt.html"
+  },
+  {
+   "id": "arrleme",
+   "title": "ARRL International EME",
+   "full": "ARRL International EME Contest",
+   "fullEn": "ARRL International EME Contest",
+   "n1mm": [
+    "ARRL-EME",
+    "ARRLEME"
+   ],
+   "bands": [
+    50,
+    144,
+    222,
+    432,
+    902,
+    1296,
+    2304,
+    3456,
+    5760,
+    10368
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "DIGI"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: quadrati di locator, per banda; la mappa mondiale li raggruppa per campo.",
+   "localNoteEn": "Multipliers: grid squares, per band; the world map groups them by field.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "ARRL International EME Contest"
+   ],
+   "sch": [
+    "ARRL-EME"
+   ],
+   "map": "gridf",
+   "grid": 2,
+   "unit": "campi di locator",
+   "unitOne": "campo",
+   "unitEn": "grid fields",
+   "unitOneEn": "grid field",
+   "prefixes": [],
+   "exclude": [],
+   "rules": "https://www.arrl.org/eme-contest"
+  },
+  {
+   "id": "euhfc",
+   "title": "European HF Championsh",
+   "full": "European HF Championship",
+   "fullEn": "European HF Championship",
+   "n1mm": [
+    "EUHFC"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers (Per band: each two-digit licence year): the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "European HF Championship"
+   ],
+   "sch": [
+    "EUHFC"
+   ],
+   "rules": "https://euhf.s5cc.eu/rules/euhfc_rules_latest.pdf",
+   "hub": "euhfc"
+  },
+  {
+   "id": "istra",
+   "title": "Istra Open",
+   "full": "Istra Open Contest",
+   "fullEn": "Istra Open Contest",
+   "n1mm": [
+    "IOC"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers: the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "Istra Open Contest"
+   ],
+   "sch": [
+    "IOC"
+   ]
+  },
+  {
+   "id": "pabekercw",
+   "title": "PA Beker CW",
+   "full": "PA Beker CW",
+   "fullEn": "PA Beker CW",
+   "n1mm": [
+    "PABEKER-CW",
+    "PABEKERCW"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: regioni QSL olandesi, per banda (non c'è una mappa delle regioni QSL: la mappa mostra i paesi DXCC collegati, come promemoria).",
+   "localNoteEn": "Multipliers: Dutch QSL regions, per band (there is no map of the QSL regions: the map shows the DXCC countries worked, as a reminder).",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "PA Beker CW"
+   ],
+   "sch": [
+    "PABEKER-CW"
+   ],
+   "rules": "https://www.veron.nl/wp-content/uploads/2024/03/PA-beker-reglement-2024.pdf"
+  },
+  {
+   "id": "pabekerssb",
+   "title": "PA Beker SSB",
+   "full": "PA Beker SSB",
+   "fullEn": "PA Beker SSB",
+   "n1mm": [
+    "PABEKER-SSB",
+    "PABEKERSSB"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: regioni QSL olandesi, per banda (non c'è una mappa delle regioni QSL: la mappa mostra i paesi DXCC collegati, come promemoria).",
+   "localNoteEn": "Multipliers: Dutch QSL regions, per band (there is no map of the QSL regions: the map shows the DXCC countries worked, as a reminder).",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "PA Beker SSB"
+   ],
+   "sch": [
+    "PABEKER-SSB"
+   ],
+   "rules": "https://www.veron.nl/wp-content/uploads/2024/03/PA-beker-reglement-2024.pdf"
+  },
+  {
+   "id": "rsgbiota",
+   "title": "RSGB IOTA",
+   "full": "RSGB IOTA Contest",
+   "fullEn": "RSGB IOTA Contest",
+   "n1mm": [
+    "RSGB-IOTA",
+    "RSGBIOTA"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers (Per band and mode: each IOTA reference): the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "RSGB IOTA Contest"
+   ],
+   "sch": [
+    "RSGB-IOTA"
+   ],
+   "rules": "https://www.rsgbcc.org/hf/rules/2026/riota.shtml",
+   "hub": "iota"
+  },
+  {
+   "id": "ssbliga",
+   "title": "SSB Liga",
+   "full": "SSB Liga",
+   "fullEn": "SSB Liga",
+   "n1mm": [
+    "SSB-LIGA",
+    "SSBLIGA"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: codici dei distretti OK/OM (okresy); contano solo i QSO con OK/OM. Non c'è una mappa dei distretti: la mappa mostra i paesi DXCC collegati, come promemoria.",
+   "localNoteEn": "Multipliers: OK/OM district codes (okresy); only QSOs with OK/OM count. There is no district map: the map shows the DXCC countries worked, as a reminder.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "SSB Liga"
+   ],
+   "sch": [
+    "SSB-LIGA"
+   ],
+   "rules": "https://cq.sk/de/ssb-liga-2020"
+  },
+  {
+   "id": "teslahf",
+   "title": "Tesla HF",
+   "full": "Tesla HF Contest",
+   "fullEn": "Tesla HF Contest",
+   "n1mm": [
+    "TESLA-HF",
+    "TESLAHF"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers: the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "Tesla HF Contest"
+   ],
+   "sch": [
+    "TESLA-HF"
+   ],
+   "rules": "https://radiosport.yu1srs.org.rs/HFTeslaMemorial/index.php/rules",
+   "hub": "tesla-cw"
+  },
+  {
+   "id": "ukeicc80",
+   "title": "UKEICC 80m",
+   "full": "UKEICC 80m Contest",
+   "fullEn": "UKEICC 80m Contest",
+   "n1mm": [
+    "UKEICC-80M",
+    "UKEICC80M"
+   ],
+   "bands": [
+    80
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "none",
+    "local": "none"
+   },
+   "localNote": "Punteggio a distanza (locator a 6 caratteri), senza moltiplicatori: la mappa mostra i quadrati collegati attorno al tuo QTH.",
+   "localNoteEn": "Distance scoring (6-character locator), no multipliers: the map shows the grid squares worked around your QTH.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "UKEICC 80m Contest"
+   ],
+   "sch": [
+    "UKEICC-80M"
+   ],
+   "map": "grids",
+   "grid": 4,
+   "unit": "quadrati di locator",
+   "unitOne": "quadrato",
+   "unitEn": "grid squares",
+   "unitOneEn": "grid square",
+   "prefixes": [],
+   "exclude": [],
+   "rules": "https://www.ukeicc.com/80m-rules.php"
+  },
+  {
+   "id": "ktsrbije",
+   "title": "KT Prvenstvo Srbije",
+   "full": "KT Prvenstvo Srbije",
+   "fullEn": "KT Prvenstvo Srbije",
+   "n1mm": [
+    "KT-PRVENSTVO-SRBIJE",
+    "KTPRVENSTVOSRBIJE"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers: the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "KT Prvenstvo Srbije"
+   ],
+   "sch": [
+    "KT-PRVENSTVO-SRBIJE"
+   ]
+  },
+  {
+   "id": "yuktm",
+   "title": "YU KTM",
+   "full": "YU KTM Contest",
+   "fullEn": "YU KTM Contest",
+   "n1mm": [
+    "YUKTM"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers: the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "YU KTM Contest"
+   ],
+   "sch": [
+    "YUKTM"
+   ]
+  },
+  {
+   "id": "rfcup",
+   "title": "Russian Cup",
+   "full": "Russian Cup",
+   "fullEn": "Russian Cup",
+   "n1mm": [
+    "RF-CUP",
+    "RFCUP"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers: the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "Russian Cup"
+   ],
+   "sch": [
+    "RF-CUP"
+   ]
+  },
+  {
+   "id": "raem",
+   "title": "RAEM International HF ",
+   "full": "RAEM International HF CW Contest",
+   "fullEn": "RAEM International HF CW Contest",
+   "n1mm": [
+    "RAEM"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers (None. Stations inside the polar circles multiply the score by 1.1): the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "RAEM International HF CW Contest"
+   ],
+   "sch": [
+    "RAEM"
+   ],
+   "rules": "https://raem.srr.ru/rules/",
+   "hub": "raem"
+  },
+  {
+   "id": "ua1dz",
+   "title": "UA1DZ Memorial Cup",
+   "full": "UA1DZ Memorial Cup",
+   "fullEn": "UA1DZ Memorial Cup",
+   "n1mm": [
+    "RUSSIAN-MEMORIAL-CUP-ALRS-UA1DZ",
+    "RUSSIANMEMORIALCUPALRSUA1DZ",
+    "ALRS-UA1DZ-CUP"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Senza moltiplicatori (punti per QSO): la mappa mostra i paesi DXCC collegati, come promemoria.",
+   "localNoteEn": "No multipliers (QSO points only): the map shows the DXCC countries worked, as a reminder.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "UA1DZ Memorial Cup"
+   ],
+   "sch": [
+    "RUSSIAN-MEMORIAL-CUP-ALRS-UA1DZ"
+   ],
+   "rules": "http://ua1dz.ru/articles.php?article_id=79"
+  },
+  {
+   "id": "batavia",
+   "title": "Batavia",
+   "full": "Batavia Contest",
+   "fullEn": "Batavia Contest",
+   "n1mm": [
+    "BATAVIA-CONTEST",
+    "BATAVIACONTEST",
+    "BATAVIA"
+   ],
+   "bands": [
+    80,
+    40,
+    10
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: prefissi e province YB, per banda (la mappa mostra i prefissi).",
+   "localNoteEn": "Multipliers: prefixes and YB provinces, per band (the map shows the prefixes).",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "Batavia Contest"
+   ],
+   "sch": [
+    "BATAVIA-CONTEST"
+   ],
+   "map": "wpx",
+   "wpx": true,
+   "unit": "prefissi WPX",
+   "unitOne": "prefisso",
+   "unitEn": "WPX prefixes",
+   "unitOneEn": "prefix",
+   "prefixes": [],
+   "exclude": [],
+   "rules": "https://batavia.orarilokaljakut.or.id/"
+  },
+  {
+   "id": "bekasi",
+   "title": "Bekasi Merdeka",
+   "full": "Bekasi Merdeka Contest",
+   "fullEn": "Bekasi Merdeka Contest",
+   "n1mm": [
+    "BEKASI-MERDEKA-CONTEST",
+    "BEKASIMERDEKACONTEST"
+   ],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: prefissi per banda e paesi DXCC per banda e modo.",
+   "localNoteEn": "Multipliers: prefixes per band and DXCC countries per band and mode.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "Bekasi Merdeka Contest"
+   ],
+   "sch": [
+    "BEKASI-MERDEKA-CONTEST"
+   ],
+   "map": "wpx",
+   "wpx": true,
+   "unit": "prefissi WPX",
+   "unitOne": "prefisso",
+   "unitEn": "WPX prefixes",
+   "unitOneEn": "prefix",
+   "prefixes": [],
+   "exclude": [],
+   "dxcc": {
+    "count": {
+     "dx": "bandmode",
+     "local": "bandmode"
+    },
+    "note": "Paesi DXCC, per banda e modo.",
+    "noteEn": "DXCC countries, per band and mode."
+   },
+   "rules": "https://bmc.orari-kotabekasi.com/"
+  },
+  {
+   "id": "cisadane",
+   "title": "Cisadane",
+   "full": "Cisadane Contest",
+   "fullEn": "Cisadane Contest",
+   "n1mm": [
+    "CISADANE-CONTEST",
+    "CISADANECONTEST"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "DIGI"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers: the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "Cisadane Contest"
+   ],
+   "sch": [
+    "CISADANE-CONTEST"
+   ]
+  },
+  {
+   "id": "cqws",
+   "title": "CQ World Scout HF",
+   "full": "CQ World Scout Contest HF",
+   "fullEn": "CQ World Scout Contest HF",
+   "n1mm": [
+    "CQWS"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: stati brasiliani (UF), per banda (più un secondo tipo, vedi il regolamento).",
+   "localNoteEn": "Multipliers: Brazilian states (UF), per band (plus a second type, see the rules).",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "CQ World Scout Contest HF"
+   ],
+   "sch": [
+    "CQWS"
+   ],
+   "map": "br",
+   "unit": "stati brasiliani",
+   "unitOne": "stato",
+   "unitEn": "Brazilian states",
+   "unitOneEn": "state",
+   "prefixes": [
+    "PP",
+    "PQ",
+    "PR",
+    "PS",
+    "PT",
+    "PU",
+    "PV",
+    "PW",
+    "PX",
+    "PY",
+    "ZV",
+    "ZW",
+    "ZX",
+    "ZY",
+    "ZZ"
+   ],
+   "exclude": [
+    "PY0F",
+    "PY0S",
+    "PY0T",
+    "PP0F",
+    "PP0S",
+    "PP0T",
+    "ZV0F",
+    "ZW0F",
+    "ZX0F",
+    "ZY0F",
+    "ZZ0F"
+   ],
+   "rules": "https://www.escoteiros.org.br/wp-content/uploads/2025/03/Boletim-1-23°-CQWS-–-Informacoes-Gerais-e-Regulamento-1.pdf"
+  },
+  {
+   "id": "hamspirit",
+   "title": "Ham Spirit",
+   "full": "Ham Spirit Contest",
+   "fullEn": "Ham Spirit Contest",
+   "n1mm": [
+    "HAM-SPIRIT",
+    "HAMSPIRIT"
+   ],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: combinazioni zona ITU + campo di locator, per banda; la mappa mostra le zone ITU.",
+   "localNoteEn": "Multipliers: ITU zone + grid field combinations, per band; the map shows the ITU zones.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "Ham Spirit Contest"
+   ],
+   "sch": [
+    "HAM-SPIRIT"
+   ],
+   "map": "ituz",
+   "world": "itu",
+   "unit": "zone ITU",
+   "unitOne": "zona ITU",
+   "unitEn": "ITU zones",
+   "unitOneEn": "ITU zone",
+   "prefixes": [],
+   "exclude": [],
+   "rules": "https://hamspiritcontest.ru/rules-ham-spirit-contest/"
+  },
+  {
+   "id": "igry",
+   "title": "IG-RY World Wide RTTY",
+   "full": "IG-RY World Wide RTTY Contest",
+   "fullEn": "IG-RY World Wide RTTY Contest",
+   "n1mm": [
+    "IG-WW-RY",
+    "IGWWRY"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers (Per band: licence years): the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "IG-RY World Wide RTTY Contest"
+   ],
+   "sch": [
+    "IG-WW-RY"
+   ],
+   "rules": "https://www.ig-ry.de/ig-ry-ww-contest",
+   "hub": "ig-ry"
+  },
+  {
+   "id": "scry",
+   "title": "RTTYOps WW RTTY (SCRY)",
+   "full": "RTTYOps WW RTTY Contest (SCRY)",
+   "fullEn": "RTTYOps WW RTTY Contest (SCRY)",
+   "n1mm": [
+    "SCRY"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers (Per band and period: licence years. Outside Scandinavia and the Baltic, prefixes too): the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "RTTYOps WW RTTY Contest (SCRY)"
+   ],
+   "sch": [
+    "SCRY"
+   ],
+   "rules": "https://rttyops.com/index.php/contests/cq-rttyops-ww-scry-rtty/cq-rttyops-ww-scry2-rtty-rules",
+   "hub": "scry"
+  },
+  {
+   "id": "wwpdx",
+   "title": "World Wide Argentina D",
+   "full": "World Wide Argentina DX Contest",
+   "fullEn": "World Wide Argentina DX Contest",
+   "n1mm": [
+    "WWPDX"
+   ],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "bandmode"
+   },
+   "localNote": "Moltiplicatori: quadrati di locator (4 caratteri), per banda e modo; la mappa mondiale li raggruppa per campo.",
+   "localNoteEn": "Multipliers: 4-character grid squares, per band and mode; the world map groups them by field.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "World Wide Argentina DX Contest"
+   ],
+   "sch": [
+    "WWPDX"
+   ],
+   "map": "gridf",
+   "grid": 2,
+   "unit": "campi di locator",
+   "unitOne": "campo",
+   "unitEn": "grid fields",
+   "unitOneEn": "grid field",
+   "prefixes": [],
+   "exclude": [],
+   "rules": "https://worldwideargentina.com.ar/"
+  },
+  {
+   "id": "wwpmc",
+   "title": "WW PMC",
+   "full": "WW PMC Contest",
+   "fullEn": "WW PMC Contest",
+   "n1mm": [
+    "WW-PMC",
+    "WWPMC"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers (Per band and mode: PMC references): the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "WW PMC Contest"
+   ],
+   "sch": [
+    "WW-PMC"
+   ],
+   "rules": "http://www.s59dcd.si/index.php/sl/ww-pmc/ww-pmc-contest-rules",
+   "hub": "ww-pmc"
+  },
+  {
+   "id": "yota",
+   "title": "YOTA",
+   "full": "YOTA Contest",
+   "fullEn": "YOTA Contest",
+   "n1mm": [
+    "YOTA"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "DIGI"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Contest con moltiplicatori non geografici: la mappa mostra i paesi DXCC collegati, come promemoria. Punteggio e moltiplicatori veri: vedi il regolamento.",
+   "localNoteEn": "Contest with non-geographic multipliers (Per band: each different age): the map shows the DXCC countries worked, as a reminder. Real score and multipliers: see the rules.",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "YOTA Contest"
+   ],
+   "sch": [
+    "YOTA"
+   ],
+   "rules": "https://yotacontest.mrasz.org/rules-2026/english",
+   "hub": [
+    [
+     "yota-spring",
+     3
+    ],
+    [
+     "yota-summer",
+     7
+    ],
+    [
+     "yota-winter",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "hsc",
+   "title": "HSC CW",
+   "full": "HSC CW Contest",
+   "fullEn": "HSC CW Contest",
+   "n1mm": [
+    "HSC",
+    "HSCCW",
+    "HSC-CW"
+   ],
+   "map": "dxcc",
+   "unit": "paesi DXCC",
+   "unitOne": "paese DXCC",
+   "unitEn": "DXCC countries",
+   "unitOneEn": "DXCC country",
+   "world": "dxcc",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Moltiplicatori: paesi DXCC, per banda (per tutti).",
+   "localNoteEn": "Multipliers: DXCC countries, per band (for everyone).",
+   "rules": "https://hsc.lima-city.de/en/contests.html",
+   "rare": "P5 KH7K KH3 VK0M BS7 KH4 3Y/b CE0X 3Y/p KH1 JD/m ZK3 XF4 KH9 BV9P ZL9 YV0 T33 T31 ZS8 KH5 FT/x ZL8 PY0S FK/c",
+   "rareSource": "Le 25 entità DXCC più ricercate dall'Europa centrale, classifica 2025 (GDXF, gdxf.de/mostwanted)",
+   "dxlog": [
+    "HSC CW Contest",
+    "HSC"
+   ],
+   "sch": [
+    "HSC"
+   ],
+   "hub": [
+    [
+     "hsc-feb",
+     2
+    ],
+    [
+     "hsc-nov",
+     11
+    ]
+   ]
+  },
+  {
+   "prefixes": [],
+   "exclude": [],
+   "dxlog": [
+    "ARRL 222 MHz and Up Distance Contest"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "id": "arrl222",
+   "title": "ARRL 222 MHz and Up Di",
+   "full": "ARRL 222 MHz and Up Distance Contest",
+   "fullEn": "ARRL 222 MHz and Up Distance Contest",
+   "n1mm": [
+    "ARRL-222",
+    "ARRL222"
+   ],
+   "map": "grids",
+   "grid": 4,
+   "unit": "quadrati di locator",
+   "unitOne": "quadrato",
+   "unitEn": "grid squares",
+   "unitOneEn": "grid square",
+   "bands": [
+    222,
+    432,
+    902,
+    1296,
+    2304,
+    3456,
+    5760,
+    10368
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "FM",
+    "DIGI"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Punteggio a distanza: la mappa mostra i quadrati di locator collegati attorno al tuo QTH.",
+   "localNoteEn": "Distance scoring: the map shows the grid squares worked around your QTH.",
+   "sch": [
+    "ARRL-222"
+   ],
+   "rules": "https://www.arrl.org/222-mhz-and-up-distance-contest"
+  },
+  {
+   "prefixes": [],
+   "exclude": [],
+   "dxlog": [
+    "ARRL 10 GHz and Up Contest"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "id": "arrl10ghz",
+   "title": "ARRL 10 GHz and Up",
+   "full": "ARRL 10 GHz and Up Contest",
+   "fullEn": "ARRL 10 GHz and Up Contest",
+   "n1mm": [
+    "ARRL-10-GHZ",
+    "ARRL10GHZ"
+   ],
+   "map": "grids",
+   "grid": 4,
+   "unit": "quadrati di locator",
+   "unitOne": "quadrato",
+   "unitEn": "grid squares",
+   "unitOneEn": "grid square",
+   "bands": [
+    10368
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "FM",
+    "DIGI"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "localNote": "Punteggio a distanza: la mappa mostra i quadrati di locator collegati attorno al tuo QTH.",
+   "localNoteEn": "Distance scoring: the map shows the grid squares worked around your QTH.",
+   "sch": [
+    "ARRL-10-GHZ"
+   ],
+   "rules": "https://www.arrl.org/10-ghz-up"
+  },
+  {
+   "id": "qp_ac",
+   "title": "Atlantic Canada QP",
+   "full": "Atlantic Canada QSO Party",
+   "fullEn": "Atlantic Canada QSO Party",
+   "n1mm": [
+    "QSOP_AC",
+    "ACQP",
+    "AC-QSO-PARTY"
+   ],
+   "dxlog": [],
+   "map": "qp_acqp",
+   "unit": "contee/divisioni",
+   "unitOne": "contea",
+   "unitEn": "counties/divisions",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Fuori dal Canada atlantico: 47 moltiplicatori (contee NS, NB, PE e divisioni NL), per banda. La mappa resta come promemoria per le stazioni dentro l'area del party (i loro moltiplicatori sono diversi, vedi il regolamento).",
+   "localNoteEn": "Outside Atlantic Canada: 47 multipliers (NS, NB, PE counties and NL divisions), per band. For stations inside the party area the map stays as a reminder (their multipliers differ, see the rules).",
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true,
+   "hub": "acqp",
+   "sch": [
+    "QSOP_AC"
+   ],
+   "rules": "https://www.acqp.ca/rules/"
+  },
+  {
+   "id": "qp_bc",
+   "title": "British Columbia QP",
+   "full": "British Columbia QSO Party",
+   "fullEn": "British Columbia QSO Party",
+   "n1mm": [
+    "QSOP_BC",
+    "BCQP",
+    "BC-QSO-PARTY"
+   ],
+   "dxlog": [],
+   "map": "qp_bcqp",
+   "unit": "distretti",
+   "unitOne": "distretto",
+   "unitEn": "districts",
+   "unitOneEn": "district",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "bandmode",
+    "local": "none"
+   },
+   "localNote": "Fuori dalla BC: i 43 distretti elettorali federali (2023), per banda e modo. La mappa resta come promemoria per le stazioni dentro l'area del party (i loro moltiplicatori sono diversi, vedi il regolamento).",
+   "localNoteEn": "Outside BC: the 43 federal electoral districts (2023), per band and mode. For stations inside the party area the map stays as a reminder (their multipliers differ, see the rules).",
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true,
+   "hub": "bcqp",
+   "sch": [
+    "QSOP_BC"
+   ],
+   "rules": "https://www.orcadxcc.org/bcqp_rules.html"
+  },
+  {
+   "id": "qp_cp",
+   "title": "Canadian Prairies QP",
+   "full": "Canadian Prairies QSO Party",
+   "fullEn": "Canadian Prairies QSO Party",
+   "n1mm": [
+    "QSOP_CP",
+    "CPQP",
+    "CP-QSO-PARTY"
+   ],
+   "dxlog": [],
+   "map": "qp_cpqp",
+   "unit": "distretti",
+   "unitOne": "distretto",
+   "unitEn": "districts",
+   "unitOneEn": "district",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Fuori dalle Prairies: i 65 distretti elettorali federali 2023 di AB, SK e MB, per banda. La mappa resta come promemoria per le stazioni dentro l'area del party (i loro moltiplicatori sono diversi, vedi il regolamento).",
+   "localNoteEn": "Outside the Prairies: the 65 federal electoral districts (2023) of AB, SK and MB, per band. For stations inside the party area the map stays as a reminder (their multipliers differ, see the rules).",
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true,
+   "hub": "cpqp",
+   "sch": [
+    "QSOP_CP"
+   ],
+   "rules": "https://cpqp.ve6hams.ca/rules-2/"
+  },
+  {
+   "id": "qp_on",
+   "title": "Ontario QP",
+   "full": "Ontario QSO Party",
+   "fullEn": "Ontario QSO Party",
+   "n1mm": [
+    "QSOP_ON",
+    "ONQP",
+    "ON-QSO-PARTY"
+   ],
+   "dxlog": [],
+   "map": "qp_onqp",
+   "unit": "contee",
+   "unitOne": "contea",
+   "unitEn": "counties",
+   "unitOneEn": "county",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10,
+    50,
+    144
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Fuori dall'Ontario: le 50 contee/distretti dell'Ontario, per banda. Sulla mappa Brant e Brantford (BRA/BFD) e Haldimand e Norfolk (HAL/NFK) sono un'area sola. La mappa resta come promemoria per le stazioni dentro l'area del party (i loro moltiplicatori sono diversi, vedi il regolamento).",
+   "localNoteEn": "Outside Ontario: the 50 Ontario counties/districts, per band. On the map Brant and Brantford (BRA/BFD) and Haldimand and Norfolk (HAL/NFK) share one area. For stations inside the party area the map stays as a reminder (their multipliers differ, see the rules).",
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true,
+   "hub": "onqp",
+   "sch": [
+    "QSOP_ON"
+   ],
+   "rules": "https://www.va3cco.com/oqp/rules.htm",
+   "aliases": {
+    "BFD": "BRA",
+    "NFK": "HAL"
+   }
+  },
+  {
+   "id": "qp_qc",
+   "title": "Quebec QP",
+   "full": "Quebec QSO Party",
+   "fullEn": "Quebec QSO Party",
+   "n1mm": [
+    "QSOP_QC",
+    "QCQP",
+    "QC-QSO-PARTY"
+   ],
+   "dxlog": [],
+   "map": "qp_qcqp",
+   "unit": "regioni",
+   "unitOne": "regione",
+   "unitEn": "regions",
+   "unitOneEn": "region",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10,
+    50,
+    144
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "localNote": "Fuori dal Quebec: le 17 regioni amministrative del Quebec, per banda (un altro modo non vale di più). La mappa resta come promemoria per le stazioni dentro l'area del party (i loro moltiplicatori sono diversi, vedi il regolamento).",
+   "localNoteEn": "Outside Quebec: the 17 Quebec administrative regions, per band (another mode earns nothing extra). For stations inside the party area the map stays as a reminder (their multipliers differ, see the rules).",
+   "rare": "",
+   "rareSource": "",
+   "qsoParty": true,
+   "hub": "qcqp",
+   "sch": [
+    "QSOP_QC"
+   ],
+   "rules": "https://quebecqsoparty.org/rules-quebec-qso-party/"
+  },
+  {
+   "id": "qp_hi",
+   "title": "Hawaii QP",
+   "full": "Hawaii QSO Party",
+   "fullEn": "Hawaii QSO Party",
+   "n1mm": [
+    "QSOP_HI",
+    "HIQP",
+    "HI-QSO-PARTY"
+   ],
+   "dxlog": [],
+   "map": "qp_hiqp",
+   "unit": "distretti",
+   "unitOne": "distretto",
+   "unitEn": "districts",
+   "unitOneEn": "district",
+   "prefixes": [],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB",
+    "DIGI"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "none"
+   },
+   "qsoParty": true,
+   "rare": "",
+   "rareSource": "",
+   "hub": "hiqp",
+   "sch": [
+    "QSOP_HI"
+   ],
+   "rules": "https://www.hawaiiqsoparty.org/rules-page/",
+   "localNote": "Fuori dalle Hawaii: i 14 distretti del HIQP (gruppi di codici ZIP, vedi la Mult Map del sito), per banda. La mappa resta come promemoria per le stazioni hawaiane (i loro moltiplicatori sono diversi, vedi il regolamento).",
+   "localNoteEn": "Outside Hawaii: the 14 HIQP districts (groups of ZIP codes, see the site's Mult Map), per band. For Hawaiian stations the map stays as a reminder (their multipliers differ, see the rules)."
+  },
+  {
+   "id": "nraucw",
+   "title": "NRAU-Baltic CW",
+   "full": "NRAU-Baltic Contest CW",
+   "fullEn": "NRAU-Baltic Contest CW",
+   "n1mm": [
+    "NRAU-BALTIC-CW",
+    "NRAUBALTIC",
+    "NRAU-BALTIC",
+    "NRAUCW"
+   ],
+   "dxlog": [],
+   "hub": "nrau-cw",
+   "sch": [
+    "NRAU-BALTIC-CW"
+   ],
+   "map": "nrau",
+   "unit": "regioni",
+   "unitOne": "regione",
+   "unitEn": "regions",
+   "unitOneEn": "region",
+   "prefixes": [
+    "ES",
+    "LA",
+    "LB",
+    "LC",
+    "LD",
+    "LE",
+    "LF",
+    "LG",
+    "LH",
+    "LI",
+    "LJ",
+    "LK",
+    "LL",
+    "LM",
+    "LN",
+    "JW",
+    "JX",
+    "LY",
+    "OH",
+    "OF",
+    "OG",
+    "OI",
+    "OJ",
+    "OX",
+    "OY",
+    "OZ",
+    "OU",
+    "OV",
+    "OW",
+    "5P",
+    "5Q",
+    "SM",
+    "SA",
+    "SB",
+    "SC",
+    "SD",
+    "SE",
+    "SF",
+    "SG",
+    "SH",
+    "SI",
+    "SJ",
+    "SK",
+    "SL",
+    "7S",
+    "8S",
+    "TF",
+    "YL"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40
+   ],
+   "modes": [
+    "CW"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "rules": "https://www.nraubaltic.eu/rules",
+   "rare": "",
+   "rareSource": "",
+   "localNote": "Moltiplicatori: contee/regioni nordiche e baltiche (codice di 2 lettere), una volta per banda; il CW e l'SSB sono due contest separati. La Groenlandia (GR) è ridotta e spostata sulla mappa.",
+   "localNoteEn": "Multipliers: Nordic and Baltic counties/regions (2-letter code), once per band; CW and SSB are two separate contests. Greenland (GR) is reduced and moved on the map."
+  },
+  {
+   "id": "nraussb",
+   "title": "NRAU-Baltic SSB",
+   "full": "NRAU-Baltic Contest SSB",
+   "fullEn": "NRAU-Baltic Contest SSB",
+   "n1mm": [
+    "NRAU-BALTIC-SSB",
+    "NRAUSSB"
+   ],
+   "dxlog": [],
+   "hub": "nrau-ssb",
+   "sch": [
+    "NRAU-BALTIC-SSB"
+   ],
+   "map": "nrau",
+   "unit": "regioni",
+   "unitOne": "regione",
+   "unitEn": "regions",
+   "unitOneEn": "region",
+   "prefixes": [
+    "ES",
+    "LA",
+    "LB",
+    "LC",
+    "LD",
+    "LE",
+    "LF",
+    "LG",
+    "LH",
+    "LI",
+    "LJ",
+    "LK",
+    "LL",
+    "LM",
+    "LN",
+    "JW",
+    "JX",
+    "LY",
+    "OH",
+    "OF",
+    "OG",
+    "OI",
+    "OJ",
+    "OX",
+    "OY",
+    "OZ",
+    "OU",
+    "OV",
+    "OW",
+    "5P",
+    "5Q",
+    "SM",
+    "SA",
+    "SB",
+    "SC",
+    "SD",
+    "SE",
+    "SF",
+    "SG",
+    "SH",
+    "SI",
+    "SJ",
+    "SK",
+    "SL",
+    "7S",
+    "8S",
+    "TF",
+    "YL"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40
+   ],
+   "modes": [
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "rules": "https://www.nraubaltic.eu/rules",
+   "rare": "",
+   "rareSource": "",
+   "localNote": "Moltiplicatori: contee/regioni nordiche e baltiche (codice di 2 lettere), una volta per banda; il CW e l'SSB sono due contest separati. La Groenlandia (GR) è ridotta e spostata sulla mappa.",
+   "localNoteEn": "Multipliers: Nordic and Baltic counties/regions (2-letter code), once per band; CW and SSB are two separate contests. Greenland (GR) is reduced and moved on the map."
+  },
+  {
+   "id": "undx",
+   "title": "UN DX",
+   "full": "UN DX Contest",
+   "fullEn": "UN DX Contest",
+   "n1mm": [
+    "UNDX",
+    "UN-DX",
+    "UNDXC",
+    "UN-DX-CONTEST"
+   ],
+   "dxlog": [
+    "UN DX Contest"
+   ],
+   "map": "undx",
+   "unit": "distretti KDA",
+   "unitOne": "distretto KDA",
+   "unitEn": "KDA districts",
+   "unitOneEn": "KDA district",
+   "prefixes": [
+    "UN",
+    "UO",
+    "UP",
+    "UQ"
+   ],
+   "exclude": [],
+   "bands": [
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "CW",
+    "SSB"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "dxcc": {
+    "count": {
+     "dx": "band",
+     "local": "band"
+    },
+    "note": "Paesi DXCC, per banda.",
+    "noteEn": "DXCC countries, per band."
+   },
+   "rules": "https://undxc.kz/rules-eng/",
+   "hub": "un-dx",
+   "sch": [
+    "UN-DX"
+   ],
+   "aliases": {
+    "J01": "D04",
+    "J02": "D05",
+    "J08": "D01",
+    "J09": "D07",
+    "J10": "D08",
+    "J12": "D03",
+    "J15": "D10",
+    "J17": "D03",
+    "J19": "D12",
+    "J21": "D11",
+    "J18": "J05",
+    "N05": "N15",
+    "V01": "Q04",
+    "V02": "Q01",
+    "V03": "Q07",
+    "V04": "Q08",
+    "V05": "Q06",
+    "V06": "Q03",
+    "V07": "Q09",
+    "V08": "Q05",
+    "V09": "Q17",
+    "V10": "Q19"
+   },
+   "rare": "",
+   "rareSource": "",
+   "localNote": "Moltiplicatori: distretti KDA del Kazakistan e paesi DXCC, ciascuno per banda. I vecchi codici della regione di Semey (J..) e di Zhetysu (V..) colorano lo stesso distretto dei codici attuali; Samar, Keles, Zhetysai, Kegen, Alatau e Nura sono uniti al distretto da cui sono nati.",
+   "localNoteEn": "Multipliers: Kazakhstan KDA districts and DXCC countries, each per band. Old Semey region (J..) and Zhetysu (V..) codes colour the same district as the current codes; Samar, Keles, Zhetysai, Kegen, Alatau and Nura are merged with the district they came from."
+  },
+  {
+   "id": "urcdxry",
+   "title": "URC DX RTTY",
+   "full": "URC DX RTTY Contest",
+   "fullEn": "URC DX RTTY Contest",
+   "n1mm": [
+    "URCDXRY",
+    "URC-DX-RY",
+    "URC-DX-RTTY",
+    "URCDXRTTY"
+   ],
+   "dxlog": [],
+   "map": "urc",
+   "unit": "territori",
+   "unitOne": "territorio",
+   "unitEn": "territories",
+   "unitOneEn": "territory",
+   "prefixes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "exclude": [],
+   "bands": [
+    160,
+    80,
+    40,
+    20,
+    15,
+    10
+   ],
+   "modes": [
+    "RTTY"
+   ],
+   "count": {
+    "dx": "band",
+    "local": "band"
+   },
+   "rules": "https://unicomradioclub.com/urc-dx-rtty-contest/",
+   "hub": "urc-rtty",
+   "sch": [
+    "URC-DX-RY"
+   ],
+   "rare": "",
+   "rareSource": "",
+   "localNote": "Moltiplicatori: i 1157 territori della URC Territories List (codice di 3 lettere), per banda. I confini sono approssimati: la lista dà solo un punto per territorio, quindi ogni paese è diviso tra i suoi territori attorno a quei punti.",
+   "localNoteEn": "Multipliers: the 1157 territories of the URC Territories List (3-letter code), per band. Borders are approximate: the list gives only one point per territory, so each country is split among its territories around those points."
   }
  ]
 }

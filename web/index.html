@@ -18,7 +18,7 @@ if (window.HCM_REMOTE) {
   document.documentElement.classList.add("remote");
 }
 </script>
-<title>Ham Contest Map v1.2.4 by IU3BTY</title>
+<title>Ham Contest Map v1.2.5 by IU3BTY</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <style>
   :root { --worked: #FFD400; --bg: #f4f4f4; --panel: #fff; --text: #111; --muted: #555; --muted2: #777; --border: #ccc; --btn: #f6f6f6; --btnh: #e8e8e8; --btnb: #888; --danger: #b33; --sea1: #e4f1fa; --sea2: #b6d5ea; --fore: #e3e3e3; --forestroke: #9a9a9a; color-scheme: light; }
@@ -664,6 +664,16 @@ if (window.HCM_REMOTE) {
   #updbar { position: absolute; top: 10px; right: 10px; z-index: 6; display: none; align-items: center; gap: 8px; padding: 7px 8px 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 700;
             background: var(--accent); color: #1a1300; box-shadow: 0 6px 20px rgba(0,0,0,.35); cursor: pointer; }
   #updbar.on { display: flex; }
+  /* v1.2.5: finestra della nuova versione */
+  .updpop { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.55); }
+  .updpop.on { display: flex; }
+  .updbox { width: min(460px, 92vw); background: var(--panel, #131c2e); color: var(--text); border: 1px solid var(--accent); border-radius: 14px; padding: 20px 22px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+  .updh { font-size: 20px; font-weight: 800; color: var(--strong); margin-bottom: 8px; }
+  .updv { font: 700 16px var(--mono, monospace); margin-bottom: 10px; } .updv b { color: var(--accent); }
+  .updbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .updbtns button { padding: 9px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--btn); color: var(--text); font-weight: 700; cursor: pointer; }
+  .updbtns .updgo { background: var(--accent); border-color: var(--accent); color: #1a1a1a; flex: 1 1 auto; }
+  .updskip { display: flex; gap: 6px; align-items: center; margin-top: 12px; font-size: 13px; color: var(--muted); cursor: pointer; }
   #updbar button { border: none; background: rgba(0,0,0,.15); color: #1a1300; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-weight: 800; line-height: 1; }
   #updSt.new { color: var(--green); font-weight: 700; }
   .ssec[data-tab="ch"] .slabel.ctysec { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line, rgba(128,128,128,.25)); } #ctyAutoRow { margin-top: 12px; }
@@ -677,6 +687,35 @@ if (window.HCM_REMOTE) {
   #envbar button { flex: 0 0 auto; border: none; background: rgba(0,0,0,.2); color: inherit; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-weight: 800; }
   #wizWhy li.hide { display: none; }
   #stabs button[data-t="info"] { margin-top: 22px; }
+  /* v1.2.5: collegamenti a HF Contest Hub */
+  .hubbtn { flex: 0 0 auto; width: 34px; padding: 0; font-size: 16px; line-height: 1; background: var(--btn); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+  .hubbtn:hover { border-color: var(--accent); background: var(--btnh); }
+  .hubcard { display: flex; gap: 14px; align-items: center; margin-top: 16px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--btn); max-width: 560px; }
+  .hubcard .ic { font-size: 30px; } .hubcard b { font-size: 16px; color: var(--strong); } .hubcard small { display: block; color: var(--muted); margin-top: 3px; }
+  .hubcard .hubk { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--blue, #2f7fe0); text-transform: uppercase; }
+  .hubcard button { margin-left: auto; background: var(--accent); color: #1a1a1a; border: none; border-radius: 8px; padding: 9px 16px; font-weight: 700; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+  /* v1.2.5: Coffee (donazione libera, in fondo alle schede) */
+  #stabs button[data-t="coffee"] { margin-top: auto; color: var(--accent); border: 1px solid var(--accent); }
+  #stabs button[data-t="coffee"].on, #stabs button[data-t="coffee"]:hover { background: var(--accent); color: #1a1a1a; box-shadow: none; }
+  .cof h3 { margin: 0 0 6px; font-size: 24px; color: var(--strong); }
+  .cof .cofq { display: flex; gap: 18px; align-items: center; background: #f7f7f4; color: #1d2433; border-radius: 12px; border-top: 6px solid var(--accent); padding: 16px 20px; margin: 14px 0 16px; max-width: 560px; }
+  .cof .cofq svg { flex: 0 0 96px; }
+  .cof .cofq small { display: block; color: #5b6475; font-size: 13px; }
+  .cof .cofq .cfrom { font: 800 34px/1.1 var(--mono, monospace); color: #d4202c; letter-spacing: .5px; margin: 2px 0 8px; overflow-wrap: anywhere; }
+  .cof .cofq .crow { display: flex; gap: 22px; border-top: 1px solid #d9dbe0; padding-top: 7px; }
+  .cof .cofq .crow b { display: block; font: 700 14px var(--mono, monospace); color: #1d2433; }
+  .cof .cofamt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 560px; margin: 6px 0 14px; }
+  .cof .cofamt button { background: var(--btn); border: 1px solid var(--border); border-radius: 10px; padding: 12px 6px; color: var(--text); cursor: pointer; text-align: center; font-size: 13px; }
+  .cof .cofamt button b { display: block; font-size: 15px; margin-bottom: 3px; color: var(--strong); }
+  .cof .cofamt button i { display: block; font-style: normal; font: 700 17px var(--mono, monospace); margin-bottom: 3px; }
+  .cof .cofamt button.on { background: var(--accent); border-color: var(--accent); color: #1a1a1a; }
+  .cof .cofamt button.on b, .cof .cofamt button.on i { color: #1a1a1a; }
+  .cof .cofother { display: none; align-items: center; gap: 8px; margin: -4px 0 14px; } .cof .cofother.show { display: flex; }
+  .cof .cofother input { width: 110px; }
+  .cof #cofGo { display: block; width: 100%; max-width: 560px; background: var(--accent); color: #1a1a1a; border: none; border-radius: 10px; padding: 14px; font-size: 17px; font-weight: 700; cursor: pointer; }
+  .cof #cofGo:hover { filter: brightness(1.06); }
+  .cof .shint { max-width: 560px; margin-top: 10px; }
+  @media (max-width: 700px) { .cof .cofamt { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cof .cofq svg { display: none; } }
   /* classifica online (contestonlinescore.com) */
   /* pannello a griglia: riquadri spostabili e ridimensionabili, sempre allineati (colonne + righe da 8 px) */
   #panel.gl, body.bottom #panel.gl { display: grid !important; grid-template-columns: repeat(var(--glc, 4), minmax(0, 1fr)) !important; grid-auto-rows: 8px !important; grid-auto-flow: row !important;
@@ -1043,10 +1082,31 @@ if (window.HCM_REMOTE) {
   details.help summary { color: var(--strong); }
   @media (max-width: 700px) { .stabs { flex-basis: 130px; padding: 10px 6px; } .stabs button { font-size: 14px; padding: 10px; } }
 </style>
+<style id="arabic">
+html[dir="rtl"] body{--ui:"Segoe UI",Tahoma,Arial,sans-serif;font-family:var(--ui)}
+html[dir="rtl"] #mapCount,html[dir="rtl"] #status,html[dir="rtl"] .udph{font-family:var(--ui)}
+html[dir="rtl"] legend,html[dir="rtl"] .slabel,html[dir="rtl"] .stitle,html[dir="rtl"] .wtitle,html[dir="rtl"] .toast .tt,html[dir="rtl"] .qsypop .qt,html[dir="rtl"] .pidx span,html[dir="rtl"] .ptg{letter-spacing:normal}
+html[dir="rtl"] .shint,html[dir="rtl"] .sopt,html[dir="rtl"] .slabel,html[dir="rtl"] .wbody,html[dir="rtl"] .stabs button{line-height:1.6}
+html[dir="rtl"] .stabs{border-right:none;border-left:1px solid var(--border)}
+html[dir="rtl"] .stabs button,html[dir="rtl"] .sbtn,html[dir="rtl"] #propTab td.bd{text-align:right}
+html[dir="rtl"] .stabs button.on{box-shadow:inset -3px 0 0 var(--accent)}
+html[dir="rtl"] #mapLegend i,html[dir="rtl"] .pft i{margin-right:0;margin-left:7px}
+html[dir="rtl"] details.help ol,html[dir="rtl"] #wizWhy ol{padding-left:0;padding-right:20px}
+html[dir="rtl"] #last .q > span,html[dir="rtl"] #cosList th,html[dir="rtl"] #cosList td{text-align:right !important}
+html[dir="rtl"] #bandChecks label,html[dir="rtl"] #propTab td,html[dir="rtl"] #wizLogger span,html[dir="rtl"] #spotlist .sp,html[dir="rtl"] #last .q:not(.qh) > span,html[dir="rtl"] #cosList td.c,html[dir="rtl"] #utcclk,html[dir="rtl"] #phUrl,html[dir="rtl"] #dbPathShow,html[dir="rtl"] .lanaddr,html[dir="rtl"] .udpaddr,html[dir="rtl"] .cmdport{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] #langSel,html[dir="rtl"] #wizLangs{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px}
+html[dir="rtl"] #setDirIn,html[dir="rtl"] #dbPath,html[dir="rtl"] #udpPort,html[dir="rtl"] #wizPort,html[dir="rtl"] #wizPort2,html[dir="rtl"] #myLoc,html[dir="rtl"] #wizLoc{direction:ltr}
+html[dir="rtl"] #missing{unicode-bidi:plaintext;text-align:right}
+html[dir="rtl"] #btnAdif small{direction:ltr;unicode-bidi:isolate;text-align:right}
+html[dir="rtl"] #panel .rsz{right:auto;left:0;cursor:nesw-resize;transform:scaleX(-1)}
+html[dir="rtl"] #spotlist > .c2{border-left:none;padding-left:0;margin-left:0;border-right:1px solid var(--btnb,#555);padding-right:.9em;margin-right:-.9em}
+html[dir="rtl"] .phist .hr span,html[dir="rtl"] .phist .ht span{direction:ltr;unicode-bidi:isolate;text-align:right}
+html[dir="rtl"] #qsocount{direction:ltr;text-align:right}
+</style>
 </head>
 <body>
 <header id="topbar">
-  <div class="brand"><span class="logo">Ham Contest Map</span><span class="ver">v1.2.4</span><span class="by">by IU3BTY</span></div>
+  <div class="brand"><span class="logo">Ham Contest Map</span><span class="ver">v1.2.5</span><span class="by">by IU3BTY</span></div>
   <span class="chip c" id="chipContest" title="Contest in uso">—</span>
   <span class="chip" id="chipRole" title="Tipo della tua stazione">—</span>
   <span class="chip" id="chipCat" title="Categoria letta dal Logger">—</span>
@@ -1127,6 +1187,13 @@ if (window.HCM_REMOTE) {
   <div id="toasts"></div>
   <div id="newmult"></div>
   <div id="updbar" title="Apri la pagina della nuova versione su GitHub"><span id="updtxt"></span><button id="updx" title="Nascondi">×</button></div>
+<div id="updPop" class="updpop" role="dialog" aria-modal="true"><div class="updbox">
+  <div class="updh"><span class="notr">⬆</span> <span id="updPopT">Nuova versione disponibile</span></div>
+  <div class="updv"><span class="notr" id="updPopCur"></span> <span class="notr">→</span> <b class="notr" id="updPopNew"></b></div>
+  <div class="shint">Scarica lo zip, chiudi Ham Contest Map ed estrai i file nella stessa cartella: QSO e impostazioni restano.</div>
+  <div class="updbtns"><button id="updDl" class="updgo">⬇ Scarica la nuova versione</button><button id="updNotes">Novità</button><button id="updLater">Più tardi</button></div>
+  <label class="updskip"><input type="checkbox" id="updSkip"> Non avvisarmi più per questa versione</label>
+</div></div>
   <div id="mapLegend"><span><i class="lm"></i>Mancante</span><span><i class="lw"></i>Collegata</span><span><i class="ln"></i>Nuovo moltiplicatore</span><span><i class="ls"></i>Spot mancante (clic = QSY)</span><span><i class="lr"></i>Rara (call history)</span></div>
   </div>
 </div></div>
@@ -1135,7 +1202,7 @@ if (window.HCM_REMOTE) {
   <fieldset class="rbox mbox" data-key="contest" data-box="contest">
     <legend><span class="grip" title="Trascina: sulla mappa oppure sopra/sotto gli altri riquadri del pannello · doppio clic: rimetti nel pannello">⠿</span>Contest <span class="sz"><button class="szb" data-d="-1" title="Rimpicciolisci">−</button><button class="szb" data-d="1" title="Ingrandisci">+</button></span></legend>
     <div class="zc">
-    <div class="ctrow"><select id="selProfile" title="Contest: Auto = quello aperto nel Logger"></select>
+    <div class="ctrow"><select id="selProfile" title="Contest: Auto = quello aperto nel Logger"></select><button id="hubBtn" class="hubbtn" title="Info sul contest su HF Contest Hub"><span class="notr">🌐</span></button>
       <select id="selRole" title="Tipo della tua stazione per il contest scelto a mano"><option value="auto" hidden>Auto</option><option value="dx">Stazione DX</option><option value="local">Stazione locale</option></select></div>
     <div id="ctinfo"></div>
     </div>
@@ -1227,7 +1294,7 @@ if (window.HCM_REMOTE) {
       <button class="sclose" id="gearClose" title="Chiudi (Esc)">✕</button>
     </div>
     <div class="scols"><nav class="stabs" id="stabs">
-      <button data-t="gen" class="on">Generale</button><button data-t="n1mm">Logger</button><button data-t="adv">Advisor Window</button><button data-t="ch">File di Supporto</button><button data-t="imp">Importa QSO</button><button data-t="phone">Smartphone</button><button data-t="prop">Propagazione</button><button data-t="info">Info</button>
+      <button data-t="gen" class="on">Generale</button><button data-t="n1mm">Logger</button><button data-t="adv">Advisor Window</button><button data-t="ch">File di Supporto</button><button data-t="imp">Importa QSO</button><button data-t="phone">Smartphone</button><button data-t="prop">Propagazione</button><button data-t="info">Info</button><button data-t="coffee" id="stabCoffee"><span class="notr">☕</span> <span class="notr">Coffee</span></button>
     </nav><div class="sbody">
     <div class="ssec" data-tab="n1mm">
       <div class="slabel">Collegamento UDP con il Logger</div>
@@ -1393,6 +1460,9 @@ if (window.HCM_REMOTE) {
     <div class="ssec" data-tab="info" id="secVer">
       <div class="slabel">Versione</div>
       <div class="wportrow"><b id="verTxt">Ham Contest Map</b><button id="updCheck">Controlla aggiornamenti</button><span class="msg" id="updSt"></span></div>
+      <label class="sopt" style="margin-top:8px"><input type="checkbox" id="updAuto"><span><b>Controllo automatico degli aggiornamenti</b><small>all'avvio del programma cerca su GitHub una nuova versione e, se c'è, la propone in una finestra con il download diretto dello zip</small></span></label>
+      <div class="shint" id="freeNote" style="margin-top:8px">Ham Contest Map è gratuito (licenza MIT), senza pubblicità e senza abbonamenti.</div>
+      <div class="hubcard" id="hubCard"><div><small class="hubk">Altri progetti di IU3BTY</small><b class="notr">HF Contest Hub</b><small>Calendario dei contest HF con i regolamenti, record, classifiche e chi era in aria</small></div><button id="hubOpen">Apri ↗</button></div>
       <div class="slabel" style="margin-top:14px">Suggerimenti</div>
       <ul class="tips" data-i18n="helpTips">
         <li><b>Tasto destro</b> in un punto qualsiasi: scegli quali riquadri vedere. Togliendoli tutti resta solo la mappa.</li>
@@ -1403,6 +1473,23 @@ if (window.HCM_REMOTE) {
         <li><b>⤺</b> in alto: riporta tutto com'era all'inizio, compresi i riquadri nascosti.</li>
         <li><b>Disposizioni pronte</b>, colori per daltonici e suono del nuovo moltiplicatore: Impostazioni → Generale.</li>
       </ul>
+    </div>
+    <div class="ssec cof" data-tab="coffee" id="secCoffee">
+      <h3><span class="notr">☕</span> Offrimi un caffè</h3>
+      <div class="shint" style="margin:0;font-size:14px">Ham Contest Map è gratuito e lo resterà. Se ti è stato utile in un contest, un caffè tiene sveglio l'autore per il prossimo aggiornamento.</div>
+      <div class="cofq"><svg viewBox="0 0 96 80" width="96" height="80" aria-hidden="true"><path d="M30 14c6-6 18-6 24 0M24 8c10-9 26-9 36 0" fill="none" stroke="#2f8fe8" stroke-width="4" stroke-linecap="round"/><rect x="14" y="26" width="52" height="40" rx="6" fill="#203a66"/><rect x="14" y="26" width="52" height="8" fill="#7a4a1e"/><path d="M66 36h6a9 9 0 0 1 0 18h-6" fill="none" stroke="#203a66" stroke-width="6"/><path d="M20 48h9l4-9 6 17 5-12 3 4h9" fill="none" stroke="#f5c518" stroke-width="3" stroke-linejoin="round"/><rect x="6" y="70" width="68" height="4" rx="2" fill="#203a66"/></svg><div style="flex:1;min-width:0"><small>Dalla stazione</small><div class="cfrom notr" id="cofFrom">—</div>
+        <div class="crow"><div><small>Alla stazione</small><b class="notr">IU3BTY</b></div><div><small>RST</small><b class="notr">599</b></div><div><small>Caffè</small><b class="notr" id="cofAmtShow">€5</b></div></div></div></div>
+      <div class="slabel">Quanto forte?</div>
+      <div class="cofamt" id="cofAmt">
+        <button data-a="2"><b>QRP</b><i class="notr">€2</i>un caffè veloce</button>
+        <button data-a="5" class="on"><b>Low power</b><i class="notr">€5</i>caffè e brioche</button>
+        <button data-a="10"><b>High power</b><i class="notr">€10</i>caffè per tutta la squadra</button>
+        <button data-a="0"><b>Altro importo</b><i class="notr">€ …</i>scegli tu</button>
+      </div>
+      <div class="cofother" id="cofOther"><span>Importo (€)</span><input type="number" id="cofVal" min="1" max="500" step="1" value="3"></div>
+      <button id="cofGo"><span class="notr">☕</span> Continua con PayPal</button>
+      <div class="shint">Paghi sulla pagina di PayPal, nel browser. Il programma non vede carte né account e non invia nulla. La donazione è libera: il programma resta completo e gratuito per tutti.</div>
+      <div class="msg" id="cofMsg"></div>
     </div>
     <div class="ssec" data-tab="gen" id="secMap">
       <div class="slabel">Mappa</div>
@@ -1445,6 +1532,7 @@ if (window.HCM_REMOTE) {
       <div class="shint" id="chMsg"></div>
       <label class="sopt" id="chAutoRow"><input type="checkbox" id="chAutoOn"><span><b>Scarica ed installa automaticamente Call History</b></span></label>
       <div class="shint" id="chAutoSt"></div>
+      <div class="shint">Fonti: Super Check History (prima), poi il sito di N1MM+.</div>
       <label class="sopt" id="chAddRow"><input type="checkbox" id="chAddOn"><span><b>Aggiungi i nominativi collegati che non conosceva</b></span></label>
       <div class="shint notr" id="chAddFile"></div>
       <div class="slabel ctysec">Prefissi e paesi DXCC (file CTY)</div>
@@ -1514,11 +1602,26 @@ if (window.HCM_REMOTE) {
 <script>
 // ---------- lingua (Italiano / English) ----------
 let LANG = "it";
-try { LANG = localStorage.getItem("hcmlang") || ((navigator.language || "it").toLowerCase().startsWith("it") ? "it" : "en"); } catch (e) {}
+const numLoc = () => LANG === "ar" ? "en-GB" : undefined;   // Arabic: Western digits and Gregorian dates; other languages unchanged
+try { LANG = localStorage.getItem("hcmlang") || ((navigator.language || "it").toLowerCase().startsWith("it") ? "it" : /^ar\b/i.test(navigator.language) ? "ar" : "en"); } catch (e) {}
 if (!/^[a-z]{2,3}$/.test(LANG)) LANG = "it";
 let XL = {}, XLH = {}, XLU = {};   // lingua da file JSON (cartella lang): testi e blocchi di aiuto
+// Arabic only: labels that are not in the language files, and left-to-right marks that keep "N1MM+" and ".adi" in order
+const AR_EXTRA = { "Lingua · Language": "اللغة · Language", "ALL": "الكل", "Logger": "برنامج التسجيل", "Auto": "تلقائي", "auto": "تلقائي", "Manual": "يدوي",
+  "Light": "فاتح", "Dark": "داكن", "Stazione Locale": "محطة محلية", "Extra": "إضافي", "NEW": "جديد", "Grayline": "الخط الرمادي", "s": "ث", "min": "د", "h": "س" };
+const arMarks = s => s.replace(/(N1MM(?: Logger)?\+)(?!\u200e)/g, "$1\u200e").replace(/(^|[\s(\/])(\.[A-Za-z0-9]{2,5}\b)/g, "$1\u200e$2");
+const TA = s => LANG === "ar" ? T(s) : s;   // translated in Arabic only: the other languages keep the original label
+const DX = () => document.documentElement.dir === "rtl" ? -1 : 1;   // horizontal direction for dragging
 const EN = {
   // testi fissi
+  // v1.2.5: fonti del call history
+  "sito di N1MM+": "N1MM+ website", "Fonti: Super Check History (prima), poi il sito di N1MM+.": "Sources: Super Check History (first), then the N1MM+ website.",
+  // v1.2.5: aggiornamenti
+  "Controllo automatico degli aggiornamenti": "Automatic update check", "all'avvio del programma cerca su GitHub una nuova versione e, se c'è, la propone in una finestra con il download diretto dello zip": "when the program starts it looks for a new version on GitHub and, if there is one, offers it in a window with a direct download of the zip", "Nuova versione disponibile": "New version available", "Scarica lo zip, chiudi Ham Contest Map ed estrai i file nella stessa cartella: QSO e impostazioni restano.": "Download the zip, close Ham Contest Map and extract the files into the same folder: QSOs and settings are kept.", "⬇ Scarica la nuova versione": "⬇ Download the new version", "Novità": "What's new", "Più tardi": "Later", "Non avvisarmi più per questa versione": "Don't remind me about this version", "Scarica": "Download", "Controllo automatico spento: premi Controlla aggiornamenti.": "Automatic check off: press Check for updates.",
+  // v1.2.5: HF Contest Hub
+  "Nessun contest aperto nel Logger": "No contest open in the Logger", "Prossimi contest su HF Contest Hub": "Upcoming contests on HF Contest Hub", "Calendario, regolamenti e record su HF Contest Hub": "Calendar, rules and records on HF Contest Hub", "Altri progetti di IU3BTY": "More projects by IU3BTY", "Calendario dei contest HF con i regolamenti, record, classifiche e chi era in aria": "HF contest calendar with rules, records, rankings and who was on the air", "Apri ↗": "Open ↗",
+  // v1.2.5: Coffee
+  "Offrimi un caffè": "Buy me a coffee", "Ham Contest Map è gratuito e lo resterà. Se ti è stato utile in un contest, un caffè tiene sveglio l'autore per il prossimo aggiornamento.": "Ham Contest Map is free and will stay free. If it helped you in a contest, a coffee keeps its author awake for the next update.", "Dalla stazione": "From station", "Alla stazione": "To station", "Caffè": "Coffee", "Quanto forte?": "How strong?", "un caffè veloce": "a short one", "caffè e brioche": "coffee and brioche", "caffè per tutta la squadra": "coffee for the whole team", "Altro importo": "Other amount", "scegli tu": "you choose", "Importo (€)": "Amount (€)", "Continua con PayPal": "Continue with PayPal", "Paghi sulla pagina di PayPal, nel browser. Il programma non vede carte né account e non invia nulla. La donazione è libera: il programma resta completo e gratuito per tutti.": "You pay on the PayPal page, in your browser. The program sees no card and no account and sends nothing. Donating is optional: the program stays complete and free for everyone.", "un amico": "a friend", "Pagina di PayPal aperta nel browser. Grazie! 73": "PayPal page opened in your browser. Thank you! 73", "Non riesco ad aprire il browser: vai su {0}": "I can't open the browser: go to {0}", "Ham Contest Map è gratuito (licenza MIT), senza pubblicità e senza abbonamenti.": "Ham Contest Map is free (MIT licence), with no ads and no subscriptions.",
   "⇆ Auto": "⇆ Auto", "▥ Laterale": "▥ Side", "▤ Sotto": "▤ Bottom",
   "Vista: posizione del pannello": "View: panel position", "Cambia tema": "Change theme",
   "Ripristina il layout originale: riquadri nel pannello, posizioni e dimensioni iniziali": "Restore the original layout: boxes back in the panel, initial positions and sizes", "Chiudi il programma": "Close the program",
@@ -1558,7 +1661,7 @@ const EN = {
   "riquadro «Advisor Window» con avviso e lampeggio urgente sulla mappa": "«Advisor Window» box with warning and urgent blinking on the map",
   "Per quanti minuti dopo lo spot resta attivo l'alert": "For how many minutes after the spot the alert stays active",
   "Rare: Auto (statistica)": "Rare: Auto (statistics)", "Rare: Elenco": "Rare: List", "Province rare": "Rare provinces",
-  "Regola cambio banda del regolamento": "Band-change rule of the contest", "Contest DX": "DX contests", "🔒 Auto": "🔒 Auto", "✋ Manuale": "✋ Manual", "Auto · Logger non collegato: modi e bande a scelta (la categoria si applica quando il Logger trasmette)": "Auto · Logger not connected: modes and bands are free (the category applies when Logger is transmitting)", "Filtri: Auto (categoria di N1MM+) oppure Manuale (scegli tu modi e bande)": "Filters: Auto (N1MM+ category) or Manual (choose modes and bands yourself)", "QSO Party USA": "US QSO Parties",
+  "Regola cambio banda del regolamento": "Band-change rule of the contest", "Contest DX": "DX contests", "🔒 Auto": "🔒 Auto", "✋ Manuale": "✋ Manual", "Auto · Logger non collegato: modi e bande a scelta (la categoria si applica quando il Logger trasmette)": "Auto · Logger not connected: modes and bands are free (the category applies when Logger is transmitting)", "Filtri: Auto (categoria di N1MM+) oppure Manuale (scegli tu modi e bande)": "Filters: Auto (N1MM+ category) or Manual (choose modes and bands yourself)", "QSO Party USA": "US QSO Parties", "QSO Party Canada": "Canadian QSO Parties",
   "se la categoria la prevede (es. multi-single HA DX: 10 min), il QSY verso un'altra banda è segnalato con 🔒 e i minuti che mancano": "if your category has one (e.g. HA DX multi-single: 10 min), a QSY to another band is marked with 🔒 and the minutes left",
   "Spot": "Spots", "Timeout spot mancanti": "Missing spots timeout",
   "Riprendi log da N1MM+": "Resume log from N1MM+", "Database N1MM+": "N1MM+ database", "Riprendi log da {0}": "Resume log from {0}", "Contest in SSB: soglie più basse": "SSB contest: lower thresholds", "vale solo quando la categoria del contest è SSB: in fonia non ci sono skimmer RBN, gli spot arrivano solo dal cluster e sono meno. Abbassa le soglie (5 → 3, su 160 e 80 m 2 → 1) e lo scrive nel riquadro. Con gli altri modi non fa nulla": "applies only when the contest category is SSB: there are no RBN skimmers on phone, spots come only from the cluster and are fewer. It lowers the thresholds (5 → 3, on 160 and 80 m 2 → 1) and says so in the box. With the other modes it does nothing", "SSB: solo spot da cluster, niente dB": "SSB: cluster spots only, no dB", "soglie {0} e {1} (160 e 80 m)": "thresholds {0} and {1} (160 and 80 m)", "Avanzate": "Advanced", "Soglia «aperta» su 160 e 80 m": "«Open» threshold on 160 and 80 m", "sulle bande basse ci sono meno stazioni: basta un numero più piccolo": "there are fewer stations on the low bands: a smaller number is enough", "Quando una casella passa da vuota ad «aperta»": "When a cell turns from empty to «open»", "Ogni stazione DX conta una volta per banda, anche se la spottano tanti skimmer. Verde (blu con i colori per daltonici): almeno la soglia; giallo (arancio): da 1 alla soglia; vuoto: nessuno spot. Una casella vuota non vuol dire per forza banda chiusa: forse nessuno trasmette da lì.": "Each DX station counts once per band, even if many skimmers spot it. Green (blue with the colour-blind colours): at least the threshold; yellow (orange): from 1 up to the threshold; empty: no spots. An empty cell does not always mean the band is closed: maybe nobody is transmitting from there.", "aperta: almeno {0} stazioni (160 e 80 m: {1})": "open: at least {0} stations (160 and 80 m: {1})", "marginale: da 1 alla soglia": "marginal: from 1 up to the threshold", "Solo gli spot di questa banda e continente che ti mancano su questa banda": "Only the spots of this band and continent that you still need on this band", "Avviso di apertura attivo": "Opening alert on", "Filtro propagazione:": "Propagation filter:", "Togli il filtro": "Remove the filter", "Sempre in primo piano": "Always on top", "La finestra di Ham Contest Map resta sopra le altre, anche sopra il Logger (con la finestra propria del programma)": "The Ham Contest Map window stays above the others, even above the Logger (with the program's own window)", "Cosa mostrare": "What to show", "Tendenza ↑ ↓": "Trend ↑ ↓", "freccia accanto al numero: confronta gli ultimi minuti con quelli di prima (banda che si apre o si chiude)": "arrow next to the number: compares the last minutes with the ones before (band opening or closing)", "Segnale medio (dB)": "Average signal (dB)", "media dei dB riportati dagli skimmer RBN: dice se l'apertura è forte o al limite": "average of the dB reported by RBN skimmers: tells whether the opening is strong or marginal", "Storico delle ultime ore": "History of the last hours", "striscia colorata per banda, ogni 10 minuti, verso il continente scelto": "coloured strip per band, every 10 minutes, towards the chosen continent", "2 ore": "2 hours", "3 ore": "3 hours", "Collegamenti": "Links", "Segnala all'Advisor Window": "Report to the Advisor Window", "quando una banda è aperta verso zone o paesi che ti mancano, l'Advisor Window lo mostra in cima alla lista": "when a band is open towards zones or countries you still need, the Advisor Window shows it at the top of the list", "Il clic sulla casella filtra gli Spot mancanti": "Clicking a cell filters the missing spots", "oltre a illuminare la mappa, mostra solo gli spot di quella banda e di quel continente (✕ per togliere il filtro)": "besides lighting up the map, shows only the spots of that band and continent (✕ to remove the filter)", "Avviso di apertura": "Opening alert", "solo sulle bande diverse da quella della radio · al massimo un avviso ogni 10 minuti per banda": "only on bands other than the radio's · at most one alert every 10 minutes per band", "Messaggio": "Message", "Messaggio e suono": "Message and sound", "Solo se ci sono moltiplicatori che mi mancano": "Only if there are multipliers I still need", "niente avviso per aperture verso zone già tutte collegate": "no alert for openings towards zones already all worked", "↑ ↓ rispetto ai {0} min prima": "↑ ↓ compared with the {0} min before", "dB = segnale medio RBN": "dB = average RBN signal", "{0} nei {1} min prima": "{0} in the {1} min before", "segnale medio {0} dB": "average signal {0} dB", "Ultime {0} ore · verso": "Last {0} hours · towards", "{0} stazioni": "{0} stations", "Clic: zone sulla mappa e spot mancanti di questa banda": "Click: areas on the map and missing spots of this band", "{0} m aperta verso {1}": "{0} m open to {1}", "ti mancano": "you still need", "{0} stazioni spottate": "{0} stations spotted", "{0} dB medi": "{0} dB average", "clic: mostra gli spot mancanti": "click: show the missing spots", "ti mancano: {0}": "you still need: {0}", "{0} min fa: nessuna": "{0} min ago: none", "Mostra sulla mappa": "Show on the map", "Propagazione": "Propagation", "Accendi / spegni la propagazione": "Turn propagation on / off", "Spegni la propagazione": "Turn propagation off", "Accendi la propagazione": "Turn propagation on", "Spenta: nessun conteggio degli spot e nessuna richiesta a NOAA": "Off: no spot counting and no requests to NOAA", "aperta": "open", "marginale": "marginal", "nessuno spot": "no spots", "▶ banda del Logger · clic = zone sulla mappa": "▶ Logger band · click = areas on the map", "Riquadro Propagazione acceso": "Propagation box on", "aperture per banda e continente, contate dagli spot RBN / cluster che arrivano dal Logger. Spento: il riquadro si riduce a una riga e non conta nulla": "openings by band and continent, counted from the RBN / cluster spots coming from the Logger. Off: the box shrinks to one line and counts nothing", "Indici solari da NOAA": "Solar indices from NOAA", "SFI, Kp e indice A ogni 30 minuti (serve Internet: services.swpc.noaa.gov)": "SFI, Kp and A index every 30 minutes (needs Internet: services.swpc.noaa.gov)", "Finestra di conteggio": "Counting window", "quanti minuti di spot considerare": "how many minutes of spots to consider", "Soglia «aperta»": "«Open» threshold", "stazioni DX diverse spottate per dire che la banda è aperta verso quel continente": "different DX stations spotted to say the band is open to that continent", "stazioni": "stations", "Spot da contare": "Spots to count", "contano gli spot messi da skimmer e OM del tuo continente: dicono cosa si sente dalle tue parti": "spots placed by skimmers and hams on your continent count: they tell what can be heard where you are", "Solo spotter del mio continente": "Only spotters on my continent", "Tutti gli spotter": "All spotters", "Il tuo continente: {0} ({1})": "Your continent: {0} ({1})", "Continente della tua stazione non ancora noto: finché il Logger non manda il tuo nominativo contano tutti gli spotter.": "Your station's continent is not known yet: until the Logger sends your callsign, all spotters count.", "Spot RBN / cluster · ultimi {0} min": "RBN / cluster spots · last {0} min", "spotter {0}": "{0} spotters", "tutti gli spotter": "all spotters", "NOAA non raggiungibile": "NOAA not reachable", "Flusso solare a 10,7 cm": "10.7 cm solar flux", "Indice Kp: 0–3 calmo, 4 instabile, 5 o più tempesta geomagnetica": "Kp index: 0–3 quiet, 4 unsettled, 5 or more geomagnetic storm", "Indice A": "A index", "Prossima alba o tramonto da {0}": "Next sunrise or sunset at {0}", "Scrivi il tuo locatore per l'ora di alba e tramonto": "Enter your locator for sunrise and sunset times", "Alba": "Sunrise", "Tramonto": "Sunset", "Europa": "Europe", "Nord America": "North America", "Sud America": "South America", "Asia": "Asia", "Africa": "Africa", "Oceania": "Oceania", "{0} m · {1}: {2} stazioni negli ultimi {3} min": "{0} m · {1}: {2} stations in the last {3} min", "{0} stazioni spottate negli ultimi {1} min": "{0} stations spotted in the last {1} min", "{0} sulla mappa": "{0} on the map", "nessuna zona di questa mappa": "no area on this map", "Spot sulla mappa: ordine dei clic": "Spots on the map: click order", "quando in una zona della mappa ci sono più spot, ogni clic fa QSY sullo spot successivo, in quest'ordine": "when an area of the map has several spots, each click QSYs to the next spot, in this order", "Dal più recente al più vecchio": "From newest to oldest", "Dal più vecchio al più recente": "From oldest to newest", "File di Supporto": "Support Files", "Verifica ed aggiorna automaticamente il file CTY": "Check and update the CTY file automatically", "ogni settimana controlla se c'è una versione nuova e la installa da sola": "every week it checks for a new version and installs it by itself", "I prefissi cambiano durante l'anno (nuove licenze, spedizioni DX). Serve agli spot e alle mappe mondiali.": "Prefixes change during the year (new licences, DXpeditions). It is used by spots and world maps.", "Ultimo controllo: {0}": "Last check: {0}", "installata una versione nuova": "new version installed", "già aggiornato": "already up to date", "ultimo tentativo non riuscito ({0}): riprovo più tardi": "last attempt failed ({0}): retrying later", "prossimo controllo: {0}": "next check: {0}", "primo controllo tra poco": "first check shortly", "Nessuno spot: arriveranno da DXLog.net (Send spots to SmartSDR)": "No spots: they will come from DXLog.net (Send spots to SmartSDR)", "Nessun QSO: arriveranno da DXLog.net": "No QSOs: they will come from DXLog.net", "Log di DXLog.net": "DXLog.net log", "oppure percorso del file .dxn": "or path of the .dxn file", "Cerco i log di DXLog.net…": "Looking for the DXLog.net logs…", "ultimo aperto in DXLog.net": "last opened in DXLog.net", "Nessun log di DXLog.net trovato: scrivi il percorso del file .dxn.": "No DXLog.net log found: type the path of the .dxn file.", "Riprendi i QSO dal log di DXLog.net": "Resume the QSOs from the DXLog.net log",
@@ -1740,16 +1843,25 @@ const EN_HTML = {
 function tr(k) { if (LANG === "it") return undefined; if (LANG !== "en" && XL[k] !== undefined && XL[k] !== "") return XL[k]; return EN[k]; }
 function T(t, ...a) {
   const x = tr(t); let r = x !== undefined ? x : t;
-  return r.replace(/\{(\d)\}/g, (m, i) => a[i] !== undefined ? a[i] : "");
+  r = r.replace(/\{(\d)\}/g, (m, i) => a[i] !== undefined ? a[i] : "");
+  return LANG === "ar" ? arMarks(r.replace(/(\d+) محطة(?=\s|$)/g, (m, n) => arFew(n) ? n + " محطات" : m)) : r;
 }
 // nomi del profilo nella lingua scelta
 const U = () => LANG !== "it" && PROF.unitEn ? (XLU[PROF.unitEn] || PROF.unitEn) : PROF.unit;
 const U1 = () => LANG !== "it" && PROF.unitOneEn ? (XLU[PROF.unitOneEn] || PROF.unitOneEn) : PROF.unitOne;
+// Arabic only: the noun after a number is plural for 2-10 (103 too), singular otherwise ("254 محافظة"), with an accusative form after 11-99
+const arFew = n => { const m = n % 100; return +n === 2 || m > 2 && m < 11; };
+const AR_ONE = { "ARRL/RAC sections": "قسم ARRL/RAC", "Asian prefixes": "بادئة آسيوية", "Brazilian states": "ولاية برازيلية", "Chinese provinces": "مقاطعة صينية",
+  "WPX prefixes": "بادئة WPX", "DOKs (DARC districts)": "رمز DOK (منطقة DARC)" };
+const AR_ACC = { "كانتون": "كانتونًا", "بلد": "بلدًا", "إقليم": "إقليمًا", "حقل جغرافي": "حقلًا جغرافيًا", "مربع جغرافي": "مربعًا جغرافيًا",
+  "مقاطعة/إقليم": "مقاطعة/إقليمًا", "إقليم إداري": "إقليمًا إداريًا", "بلد أو منطقة نداء WAE": "بلدًا أو منطقة نداء WAE" };
+const UN = n => { if (LANG !== "ar" || n === "" || arFew(n)) return U(); const o = AR_ONE[PROF.unitEn] || U1(); return n % 100 > 10 && AR_ACC[o] || o; };
 const FULL = p => LANG !== "it" && p.fullEn ? p.fullEn : p.full;
 const LNOTE = () => LANG !== "it" && PROF.localNoteEn ? PROF.localNoteEn : PROF.localNote;
 // testi fissi della pagina: tradotti una volta all'avvio (cambiare lingua ricarica la pagina)
 function translateDOM() {
   document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   if (LANG === "it") return;
   document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n, h = (LANG !== "en" && XLH[k]) || EN_HTML[k]; if (h) el.innerHTML = h; });
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -1788,6 +1900,11 @@ async function loadLangs() {
     const r = await fetch("/api/lang?code=" + encodeURIComponent(LANG));
     if (!r.ok) throw 0;
     const lf = await r.json(); XL = lf.strings || {}; XLH = lf.html || {}; XLU = lf.units || {};
+    if (LANG === "ar") {
+      XL = { ...AR_EXTRA, ...XL };
+      for (const o of [XL, XLH]) for (const k in o) if (typeof o[k] === "string") o[k] = arMarks(o[k]);
+      Object.assign(UDPNAMES, { contactreplace: T("QSO modificato"), contactdelete: T("QSO cancellato"), appinfo: T("info contest") });
+    }
   } catch (e) { LANG = "en"; }
 }
 const NS = "http://www.w3.org/2000/svg";
@@ -1885,9 +2002,10 @@ function initProfileUI() {
   try { const o = localStorage.getItem("hcmprofile"); if (o === "kingea" || o === "ref") localStorage.setItem("hcmprofile", o + "cw"); } catch (e) {}
   const opt = p => `<option value="${p.id}">${esc(FULL(p))}</option>`;
   const byName = (a, b) => FULL(a).localeCompare(FULL(b));
-  sel.innerHTML = `<option value="auto">⇆ Auto</option>` +
+  sel.innerHTML = `<option value="auto">${TA("⇆ Auto")}</option>` +
     `<optgroup label="${T("Contest DX")}">` + PROFILES.filter(p => !p.qsoParty).sort(byName).map(opt).join("") + `</optgroup>` +
-    `<optgroup label="${T("QSO Party USA")}">` + PROFILES.filter(p => p.qsoParty).sort(byName).map(opt).join("") + `</optgroup>`;
+    `<optgroup label="${T("QSO Party USA")}">` + PROFILES.filter(p => p.qsoParty && !QP_CA.has(p.map)).sort(byName).map(opt).join("") + `</optgroup>` +
+    `<optgroup label="${T("QSO Party Canada")}">` + PROFILES.filter(p => p.qsoParty && QP_CA.has(p.map)).sort(byName).map(opt).join("") + `</optgroup>`;
   try { sel.value = localStorage.getItem("hcmprofile") || "auto"; role.value = localStorage.getItem("hcmrole") || "auto"; } catch (e) {}
   if (!sel.value) sel.value = "auto";
   if (!role.value) role.value = "auto";
@@ -1936,7 +2054,8 @@ function showStateInfo() {
   renderDetect();
 }
 // paese della mappa (intestazione)
-const MAPNAMES = { it: ["Italia", "Italy"], itsez: ["Italia · sezioni ARI", "Italy · ARI sections"], pl: ["Polonia", "Poland"], ro: ["Romania", "Romania"], hu: ["Ungheria", "Hungary"], nl: ["Paesi Bassi", "Netherlands"],
+const QP_CA = new Set(["qp_acqp", "qp_bcqp", "qp_cpqp", "qp_onqp", "qp_qcqp"]); // v1.2.5: QSO Party canadesi
+const MAPNAMES = { nrau: ["Paesi nordici e baltici", "Nordic and Baltic countries"], undx: ["Kazakistan · distretti KDA", "Kazakhstan · KDA districts"], urc: ["Mondo · territori URC", "World · URC territories"], it: ["Italia", "Italy"], itsez: ["Italia · sezioni ARI", "Italy · ARI sections"], pl: ["Polonia", "Poland"], ro: ["Romania", "Romania"], hu: ["Ungheria", "Hungary"], nl: ["Paesi Bassi", "Netherlands"],
   ch: ["Svizzera", "Switzerland"], es: ["Spagna", "Spain"], fr: ["Francia", "France"], ru: ["Russia", "Russia"], ua: ["Ucraina", "Ukraine"], na: ["USA e Canada", "USA and Canada"],
   ca: ["Canada", "Canada"], jp: ["Giappone", "Japan"], bg: ["Bulgaria", "Bulgaria"], pt: ["Portogallo", "Portugal"], yu: ["Serbia", "Serbia"], be: ["Belgio", "Belgium"],
   okom: ["Rep. Ceca e Slovacchia", "Czech Rep. and Slovakia"], ukei: ["Regno Unito e Irlanda", "UK and Ireland"], de: ["Germania", "Germany"], mx: ["Messico", "Mexico"],
@@ -1949,19 +2068,37 @@ function countRuleText(rule) {
 // di N1MM+: Operator, Band, Power, Mode, Transmitter (valori non modificati)
 function catText(c) {
   if (!c) return "";
-  return [c.operator, c.band, c.power, c.mode, c.transmitter].map(x => (x || "").trim()).filter(Boolean).join(" ");
+  return [c.operator, c.band, c.power, c.mode, c.transmitter].map(x => (x || "").trim()).filter(Boolean).map(x => x === "ALL" ? TA(x) : x).join(" ");
+}
+// v1.2.5: HF Contest Hub (sito dell'autore): calendario, regolamenti e record
+const HUB_URL = "https://hfcontesthub.com/";
+function hubOpen(hash) { fetch("/api/open?url=" + encodeURIComponent(HUB_URL + (hash || "")), { method: "POST" }); }
+// sezione del contest sul sito (campo "hub" del profilo, dall'elenco dei contest di hfcontesthub.com);
+// piu' edizioni ([id, mese]): quella del mese piu' vicino da adesso. Senza: il calendario
+function hubSlug() {
+  const h = PROF && PROF.hub; if (!h) return "";
+  if (typeof h === "string") return h;
+  const m = new Date().getUTCMonth() + 1;
+  return h.slice().sort((a, b) => (a[1] - m + 12) % 12 - (b[1] - m + 12) % 12)[0][0];
+}
+function renderHub() {   // solo per i contest che hanno la loro pagina sul sito (non per la mappa DXCC generica)
+  const a = document.getElementById("hubBtn"); if (!a) return;
+  const h = hubSlug(); a.style.display = h ? "" : "none"; if (!h) return;
+  a.title = FULL(PROF) + ": " + T("Calendario, regolamenti e record su HF Contest Hub");
+  a.onclick = e => { e.preventDefault(); hubOpen("#" + h); };
 }
 function renderDetect() {
   if (!PROF) return;
   const auto = document.getElementById("selProfile").value === "auto", rauto = document.getElementById("selRole").value === "auto";
+  renderHub();
   const role = STATE.role === "local" ? "local" : "dx", c = catForProfile();
   const rule = (PROF.count || {})[role] || "band", bc = bcRule();
   const nU = openCount() ? "" : PROF.groups ? Object.keys(PROF.extras || {}).length : Object.keys(paths).length + Object.keys(PROF.extras || {}).length;   // gruppi: i moltiplicatori sono le sezioni
   const rows = [
     [T("Contest"), STATE.contestName ? `contestname="${esc(STATE.contestName)}"` : T("nessun contest dal Logger"), esc(FULL(PROF)) + (auto ? "" : ` <i>(${T("manuale")})</i>`), auto ? (STATE.contestKnown ? "ok" : (STATE.contestName ? "warn" : "wait")) : "man"],
-    [T("Ruolo"), STATE.myCall ? `mycall ${esc(STATE.myCall)}` : "—", (role === "local" ? T("Stazione locale") : T("Stazione DX")) + (rauto ? " (auto)" : ` <i>(${T("manuale")})</i>`), rauto ? (STATE.myCall ? "ok" : "wait") : "man"],
+    [T("Ruolo"), STATE.myCall ? `mycall ${esc(STATE.myCall)}` : "—", (role === "local" ? T("Stazione locale") : T("Stazione DX")) + (rauto ? ` (${TA("auto")})` : ` <i>(${T("manuale")})</i>`), rauto ? (STATE.myCall ? "ok" : "wait") : "man"],
     [T("Categoria"), c ? esc(c.contest || "N1MM+") : T("categoria non trovata"), c ? esc(catText(c)) || "—" : (catAuto() ? T("tutti i modi e le bande") : T("manuale")), c ? "ok" : "wait"],
-    [T("Regolamento"), `${PROF.id}`, `${nU} ${esc(U())} · ${countRuleText(rule)}` + (bc ? ` · QSY ${bc.minutes} min` : ""), "ok"],
+    [T("Regolamento"), `${PROF.id}`, `${nU} ${esc(UN(nU))} · ${countRuleText(rule)}` + (bc ? ` · QSY ${bc.minutes} ${TA("min")}` : ""), "ok"],
     [T("Mappa"), role === "dx" ? T("DX → mappa del paese") : T("locale → mappa del paese"), esc(mapCountry()), "ok"],
   ];
   const ic = { ok: "✓", warn: "!", wait: "…", man: "✎" };
@@ -1973,9 +2110,9 @@ function renderDetect() {
   cc.textContent = PROF.title; cc.title = FULL(PROF);
   cc.classList.toggle("r", auto && !!STATE.contestName && !STATE.contestKnown);
   document.getElementById("chipRole").textContent = T("Stazione") + " " + (role === "local" ? T("Locale") : "DX");
-  document.getElementById("chipCat").textContent = T("Categoria") + " " + (c ? catText(c) || "—" : (catAuto() ? "Auto" : T("manuale")));
+  document.getElementById("chipCat").textContent = T("Categoria") + " " + (c ? catText(c) || "—" : (catAuto() ? TA("Auto") : T("manuale")));
   document.getElementById("mapTitle").textContent = FULL(PROF);
-  document.getElementById("mapSub").textContent = T("Mappa") + ": " + mapCountry() + " · " + (nU === "" ? "" : nU + " ") + U();
+  document.getElementById("mapSub").textContent = T("Mappa") + ": " + mapCountry() + " · " + (nU === "" ? "" : nU + " ") + UN(nU);
 }
 async function switchProfile(id, first) {
   BASEPROF = PROFILES.find(p => p.id === id) || PROFILES[0];
@@ -2156,7 +2293,7 @@ function updateUnitTexts() {
   document.querySelectorAll(".u-spot").forEach(e => e.textContent = LANG === "en" ? "Missing " + one + " spots" : T("Spot {0} mancanti", u));
   document.querySelectorAll(".u-rare").forEach(e => e.textContent = T("{0} rare", cap(u)));
   document.querySelectorAll(".u-chsub").forEach(e => e.textContent = T("nuovo file nominativi + {0}", one));
-  document.title = "Ham Contest Map v1.2.4 · " + PROF.title;
+  document.title = "Ham Contest Map v1.2.5 · " + PROF.title;
   renderDetect();
 }
 async function loadMap(id) {
@@ -2237,7 +2374,7 @@ function getFlagStore(key) {
 function setFlagStore(key, f) { const all = getFlagStore(key); all[PROF.id] = f; try { localStorage.setItem(key, JSON.stringify(all)); } catch (e) {} }
 function buildFlags() {
   document.getElementById("modeChecks").innerHTML = [...PROF.modes, "ALL"].map(m =>
-    `<label class="chk"><input type="checkbox" id="m_${m}" checked> ${m}</label>`).join("");
+    `<label class="chk"><input type="checkbox" id="m_${m}" checked> ${m === "ALL" ? TA(m) : m}</label>`).join("");
   document.getElementById("bandChecks").innerHTML = PROF.bands.map(b =>
     `<label class="chk"><input type="checkbox" id="b_${b}" checked> ${BL(b)}</label>`).join("");
   for (const id of FLAGIDS()) document.getElementById(id).addEventListener("change", onFlag);
@@ -2650,7 +2787,7 @@ function initResize() {
         const rows0 = Math.max(2, Math.ceil((R0.height + GL_GAP) / GL_ROW));
         document.getElementById("panel").classList.add("glresizing"); GL.snap = JSON.parse(JSON.stringify(GL.items)); delete GL.snap[k];
         const move = ev => {
-          const w = Math.max(1, Math.min(GL.cols - it.c, Math.round((R0.width + ev.clientX - x0 + GL_GAP) / (m.colW + GL_GAP))));
+          const w = Math.max(1, Math.min(GL.cols - it.c, Math.round((R0.width + DX() * (ev.clientX - x0) + GL_GAP) / (m.colW + GL_GAP))));
           const dy = ev.clientY - y0;
           const h = h0auto && Math.abs(dy) < 6 ? 0 : Math.max(4, Math.round((R0.height + dy + GL_GAP) / GL_ROW));
           if (w !== it.w || h !== it.h) { it.w = w; it.h = h; GL.custom = true; GL.pri = k; glLayout(); GL.pri = null; }
@@ -2673,7 +2810,7 @@ function initResize() {
 const UDPNAMES = { contactinfo: "QSO", contactreplace: T("QSO modificato"), contactdelete: T("QSO cancellato"), spot: "spot", radioinfo: "radio", appinfo: T("info contest") };
 function ago(ms) {
   const s = Math.max(0, Math.round(ms / 1000));
-  if (s < 60) return s + " s"; if (s < 3600) return Math.floor(s / 60) + " min"; return Math.floor(s / 3600) + " h " + Math.floor(s % 3600 / 60) + " min";
+  if (s < 60) return s + " " + TA("s"); if (s < 3600) return Math.floor(s / 60) + " " + TA("min"); return Math.floor(s / 3600) + ` ${TA("h")} ` + Math.floor(s % 3600 / 60) + " " + TA("min");
 }
 async function pollUDP() {
   const box = document.getElementById("udpst"), txt = document.getElementById("udptxt"), det = document.getElementById("udpdet");
@@ -2714,7 +2851,31 @@ function setUdpHead(ok, u) {
   if (ok && u && u.logger && u.logger !== loggerName()) h.title += " · " + T("Nella configurazione guidata è scelto {0}: cambialo al passo «2 · Logger» per usare le funzioni di {1}", loggerName(), u.logger);
 }
 
+// v1.2.5: Coffee: donazione libera con PayPal (paypal.me apre la pagina con l'importo in euro)
+const COFFEE_URL = "https://www.paypal.com/paypalme/IU3BTY";
+let COFA = 5;
+function coffeeAmt() { return COFA > 0 ? COFA : Math.max(1, Math.min(500, Math.round(+document.getElementById("cofVal").value || 0))); }
+function coffeeShow() {
+  const c = cosMyCall(); document.getElementById("cofFrom").textContent = c || T("un amico");
+  document.getElementById("cofAmtShow").textContent = "€" + coffeeAmt();
+}
+function initCoffee() {
+  const box = document.getElementById("cofAmt"); if (!box) return;
+  box.querySelectorAll("button").forEach(b => b.onclick = () => {
+    COFA = +b.dataset.a; box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    document.getElementById("cofOther").classList.toggle("show", COFA === 0); if (COFA === 0) document.getElementById("cofVal").focus();
+    coffeeShow();
+  });
+  document.getElementById("cofVal").oninput = coffeeShow;
+  document.getElementById("cofGo").onclick = async () => {
+    const m = document.getElementById("cofMsg"), u = COFFEE_URL + "/" + coffeeAmt() + "EUR";
+    try { const r = await fetch("/api/open?url=" + encodeURIComponent(u), { method: "POST" }); if (!r.ok) throw 0; m.className = "msg ok"; m.textContent = T("Pagina di PayPal aperta nel browser. Grazie! 73"); }
+    catch (e) { m.className = "msg"; m.textContent = T("Non riesco ad aprire il browser: vai su {0}", u); }
+  };
+}
 function initGear() {
+  initCoffee();
+  { const h = document.getElementById("hubOpen"); if (h) h.onclick = () => hubOpen(""); }
   const m = document.getElementById("gearMenu");
   pollUDP(); setInterval(pollUDP, 3000);   // anche a menu chiuso: aggiorna lo stato in alto
   document.getElementById("udphead").onclick = () => document.getElementById("btnGear").click();
@@ -2726,6 +2887,7 @@ function initGear() {
     if (t === "imp") updImpDest();
     if (t === "phone") phoneShow();
     if (t === "prop") propInfo();
+    if (t === "coffee") coffeeShow();
   };
   m.querySelectorAll("#stabs button").forEach(b => b.onclick = () => showTab(b.dataset.t));
   const g5 = document.getElementById("goHelp5");
@@ -2796,7 +2958,8 @@ async function showCH() {
   if (PROF.id === "ari4080") st.textContent = "";
   else if (a && a.busy) { st.textContent = T("Download in corso ({0})…", a.busy); st.classList.add("dlbusy"); }
   else if (!avail) st.textContent = "";   // nessun file da scaricare: niente vecchi errori
-  else if (e && e.time) st.innerHTML = T("Ultimo download: <b>{0}</b> · {1} · {2} nominativi importati", esc(e.file), new Date(e.time).toLocaleString(), e.added) + (e.error ? `<br>⚠ ${esc(e.error)}` : "");
+  else if (e && e.time) st.innerHTML = T("Ultimo download: <b>{0}</b> · {1} · {2} nominativi importati", esc(e.file), new Date(e.time).toLocaleString(numLoc()), e.added)
+    + " · " + esc(e.src === "sch" ? "Super Check History" : T("sito di N1MM+")) + (e.error ? `<br>⚠ ${esc(e.error)}` : "");
   else if (e && e.error) st.textContent = "⚠ " + e.error;
   else st.textContent = avail ? T("Nessun download ancora: parte da solo quando N1MM+ apre questo contest.") : "";
   try {
@@ -3062,7 +3225,7 @@ function initSuggShow() {
   if (auto) {
     const tot = rarityTotal();
     hint.textContent = tot >= 30
-      ? T("Auto: {0} {1} con rarità ≥ {2}/100, calcolata su {3} nominativi della call history: {4}", RARE.size, U(), RARE_THR, tot, [...RARE].sort().join(" ") || "—")
+      ? T("Auto: {0} {1} con rarità ≥ {2}/100, calcolata su {3} nominativi della call history: {4}", RARE.size, UN(RARE.size), RARE_THR, tot, [...RARE].sort().join(" ") || "—")
       : T("Auto: call history troppo piccola ({0} nominativi) — uso l'elenco predefinito. Scarica o genera la call history.", tot);
     if (auto && tot >= 30) l.value = [...RARE].sort().join(" ");
   } else hint.textContent = T("Elenco manuale: sigle separate da spazio.");
@@ -3109,7 +3272,7 @@ function initSplitter() {
     const bottom = document.body.classList.contains("bottom");
     const move = ev => {
       if (bottom) { const v = Math.min(window.innerHeight * 0.8, Math.max(80, window.innerHeight - ev.clientY - 3)); panel.style.height = v + "px"; panel.style.maxHeight = "none"; }
-      else { const v = Math.min(window.innerWidth * 0.7, Math.max(170, window.innerWidth - ev.clientX - 3)); panel.style.width = v + "px"; }
+      else { const v = Math.min(window.innerWidth * 0.7, Math.max(170, (document.documentElement.dir === "rtl" ? ev.clientX : window.innerWidth - ev.clientX) - 3)); panel.style.width = v + "px"; }
       fitAll(); window.dispatchEvent(new Event("resize"));
     };
     const up = () => {
@@ -3206,7 +3369,7 @@ function glMetrics() {
   const P = glPanel(), cs = getComputedStyle(P);
   const pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pt = parseFloat(cs.paddingTop) || 0;
   const inner = P.clientWidth - pl - pr, colW = (inner - (GL.cols - 1) * GL_GAP) / GL.cols;
-  return { P, R: P.getBoundingClientRect(), pl, pt, colW };
+  return { P, R: P.getBoundingClientRect(), pl, pr, pt, colW };
 }
 function glDefW(k) { const w = GL_W12[k] || 2; return GL.cols === 4 ? 4 : Math.max(GL.cols === 6 ? 2 : 1, Math.min(GL.cols, Math.round(w * GL.cols / 12))); }
 // righe occupate da un riquadro: altezza scelta dall'utente oppure quella naturale del contenuto
@@ -3323,9 +3486,9 @@ function glLayout(drag) {
 let glPending = false;
 function glSoon() { if (glPending) return; glPending = true; requestAnimationFrame(() => { glPending = false; if (!GL.dragging) glLayout(); }); }
 // posizione (colonna/riga) che corrisponde all'angolo in alto a sinistra di un rettangolo sullo schermo
-function glCellAt(left, top, w) {
+function glCellAt(left, top, w, right) {
   const m = glMetrics();
-  const c = Math.round((left - m.R.left - m.pl) / (m.colW + GL_GAP));
+  const c = Math.round((DX() < 0 ? m.R.right - m.pr - right : left - m.R.left - m.pl) / (m.colW + GL_GAP));
   const r = Math.round((top - m.R.top - m.pt + m.P.scrollTop) / GL_ROW) - (GL.top || 0);
   return { c: Math.max(0, Math.min(GL.cols - w, c)), r: Math.max(0, r) };
 }
@@ -3369,7 +3532,7 @@ function initDrag() {
           if (ev.clientY < P.top + 40) panel.scrollTop -= 14; else if (ev.clientY > P.bottom - 40) panel.scrollTop += 14;
         }
         if (inP) {   // il segnaposto mostra dove cadrà, allineato alla griglia; gli altri riquadri si spostano
-          const R2 = el.getBoundingClientRect(), cell = glCellAt(R2.left, R2.top, drag.w);
+          const R2 = el.getBoundingClientRect(), cell = glCellAt(R2.left, R2.top, drag.w, R2.right);
           if (!ph.parentElement) panel.insertBefore(ph, document.getElementById("impmsg"));
           if (cell.c !== drag.c || cell.r !== drag.r || !drag.res) { drag.c = cell.c; drag.r = cell.r; GL.dragging = false; glLayout(drag); GL.dragging = true; }
         }
@@ -3690,10 +3853,11 @@ function render() {
   if (PROF.groups) missing = ex.filter(k => !byProv[k]).sort();
   const OPEN = openCount(), nOpen = Object.keys(byProv).filter(k => !isNoMult(k)).length;   // v1.2.4: WPX / quadrati: solo quanti ne hai
   if (OPEN && PROF.wpxCont && (STATE.role || "dx") === "dx" && PROV.cont) missing = missing.filter(c => PROV.cont[c] === PROF.wpxCont);
+  if (OPEN && PROF.wpxEnts && (STATE.role || "dx") === "dx") { const ok = new Set(); for (const e of PROF.wpxEnts) { ok.add(e); for (const v of Object.values((PROV.areas || {})[e] || {})) ok.add(v); } missing = missing.filter(c => ok.has(c)); }
   SHOTCNT = { done: PROF.groups ? exW : n + exW, tot: PROF.groups ? ex.length : codes.length + ex.length, qsos: qs.length };
   if (OPEN) SHOTCNT = { done: nOpen, tot: 0, qsos: qs.length };
-  document.getElementById("count").innerHTML = OPEN ? nOpen + ` <span>${esc(U())}</span>` : PROF.groups ? exW + ` <span>/ ${ex.length} ${esc(U())}</span>`
-    : (n + exW) + ` <span>/ ${codes.length}${ex.length ? " + " + ex.length : ""} ${esc(U())}</span>`;
+  document.getElementById("count").innerHTML = OPEN ? nOpen + ` <span>${esc(UN(nOpen))}</span>` : PROF.groups ? exW + ` <span>/ ${ex.length} ${esc(UN(ex.length))}</span>`
+    : (n + exW) + ` <span>/ ${codes.length}${ex.length ? " + " + ex.length : ""} ${esc(UN(ex.length || codes.length))}</span>`;
   { const miss = PROF.groups ? ex.length - exW : codes.length + ex.length - n - exW;
     const cm = document.getElementById("countMiss");
     cm.textContent = OPEN ? "" : miss > 0 ? T("mancano {0}", miss) : T("tutte collegate!"); cm.className = miss > 0 || OPEN ? "" : "done"; }
@@ -3711,7 +3875,7 @@ function render() {
   document.getElementById("mapCount").innerHTML = `${esc(T("Molt."))}${selB.length === 1 ? " " + BL(selB[0]) : ""}: ${OPEN ? nOpen : (PROF.groups ? exW : n + exW) + "/" + (PROF.groups ? ex.length : codes.length + ex.length)}`
     + (PROF.isDxccView && CONT !== "WW" && PROV.cont ? ` · ${CONT} ${codes.filter(c => PROV.cont[c] === CONT && byProv[c]).length}/${codes.filter(c => PROV.cont[c] === CONT).length}` : "");
   renderViewTabs();
-  document.getElementById("extras").innerHTML = ex.length && !PROF.groups ? "Extra: " + ex.map(k =>
+  document.getElementById("extras").innerHTML = ex.length && !PROF.groups ? TA("Extra") + ": " + ex.map(k =>
     `<span class="${byProv[k] ? "ok" : ""}" title="${esc(PROF.extras[k])}">${byProv[k] ? "✓" : ""}${k}</span>`).join(" ") : "";
   const rule = (PROF.count || {})[STATE.role || "dx"];
   document.getElementById("rolenote").textContent = rule === "none"
@@ -3731,7 +3895,7 @@ function render() {
   const last = QSOS_RAW.filter(q => q.pid === BASEPROF.id).reverse().sort((a, b) => (b.time || "").localeCompare(a.time || "")).slice(0, 6);
   const nt = newMultTags();
   document.getElementById("last").innerHTML = last.length ? `<div class="q qh"><span>${T("Ora")}</span><span>${T("Nominativo")}</span><span>${T("Banda")}</span><span>${T("Modo")}</span><span>${T("Molt.")}</span><span>${T("Nuovo")}</span></div>` + last.map(q => {
-    const tg = nt.get(q.id), nw = tg ? "NEW " + tg.join(" + ") : "";
+    const tg = nt.get(q.id), nw = tg ? TA("NEW") + " " + tg.join(" + ") : "";
     return `<div class="q"><span class="qt">${esc((q.time || "").slice(11, 16) || "--:--")}</span><span class="qc">${esc(q.call)}</span><span class="qb">${q.band ? BL(q.band).replace(" ", "") : "--"}</span><span class="qm">${esc(q.mode || "")}</span><span class="qx">${esc(q.prov || q.ctry || q.zone || "")}</span><span class="qn" title="${esc(nw)}">${esc(nw)}</span></div>`;
   }).join("") : `<span class="empty">${(loggerId() === "dxlog" ? T("Nessun QSO: arriveranno da DXLog.net") : T("Nessun QSO: arriveranno da N1MM+ (flag Contacts)"))}</span>`;
 }
@@ -3745,7 +3909,7 @@ function showTip(e, code) {
     const secs = Object.keys(PROF.groups).filter(k => shapesOf(k).includes(code)).sort();
     if (secs.length > 40) { // RDA: regioni con molti distretti: conteggio e solo i mancanti
       const ms = secs.filter(k => !wk.has(k));
-      h += `<br><small>${secs.length - ms.length}/${secs.length} ${esc(U())} · ${esc(T("mancano"))}: ` + ms.slice(0, 60).map(k => RARE.has(k) ? "★" + k : k).join(" ") + (ms.length > 60 ? ` … +${ms.length - 60}` : "") + "</small>";
+      h += `<br><small>${secs.length - ms.length}/${secs.length} ${esc(UN(secs.length))} · ${esc(T("mancano"))}: ` + ms.slice(0, 60).map(k => RARE.has(k) ? "★" + k : k).join(" ") + (ms.length > 60 ? ` … +${ms.length - 60}` : "") + "</small>";
     } else h += "<br><small>" + secs.map(k => (wk.has(k) ? "✓" : RARE.has(k) ? "★" : "·") + k).join(" ") + "</small>";
     if (secs.some(k => RARE.has(k) && !wk.has(k))) h += `<br><small>★ ${T("RARA")}</small>`;
   }
@@ -4133,45 +4297,57 @@ async function wizTest() {
   WIZ.timer = setInterval(tick, 1000); tick();
 }
 // ---- nuova versione su GitHub ----
+// v1.2.5: controllo automatico (acceso di default, la scelta resta salvata) e finestra con il download diretto dello zip
+function updAutoOn() { try { return localStorage.getItem("hcmupdauto") !== "0"; } catch (e) { return true; } }
+function updOpen(u) { fetch("/api/open?url=" + encodeURIComponent(u), { method: "POST" }); }
+function updPopup(u) {
+  if (window.HCM_REMOTE) return;   // vista dal telefono: niente finestra
+  const p = document.getElementById("updPop");
+  document.getElementById("updPopT").textContent = T("Nuova versione disponibile");
+  document.getElementById("updPopCur").textContent = "v" + String(u.current || "").replace(/^v/i, "");
+  document.getElementById("updPopNew").textContent = "v" + String(u.latest || "").replace(/^v/i, "");
+  document.getElementById("updSkip").checked = false;
+  const close = () => { if (document.getElementById("updSkip").checked) try { localStorage.setItem("hcmupdskip", u.latest); } catch (e) {} p.classList.remove("on"); };
+  document.getElementById("updDl").onclick = () => { updOpen(u.zip || u.url); close(); };
+  document.getElementById("updNotes").onclick = () => updOpen(u.url);
+  document.getElementById("updLater").onclick = close;
+  p.onclick = e => { if (e.target === p) close(); };
+  p.classList.add("on");
+}
 async function checkUpd(force) {
   const st = document.getElementById("updSt");
   let u = null;
-  try { u = await (await fetch("/api/update" + (force ? "?force=1" : ""), { cache: "no-store" })).json(); } catch (e) {}
+  try { u = await (await fetch(force || updAutoOn() ? "/api/update" + (force ? "?force=1" : "") : "/api/update?cached=1", { cache: "no-store" })).json(); } catch (e) {}
   document.getElementById("verTxt").textContent = "Ham Contest Map" + (u && u.current ? " v." + u.current : "");
   const btn = document.getElementById("updCheck");
   if (!u || !u.repo) { btn.style.display = "none"; st.textContent = ""; return; }
-  st.className = "msg";
+  st.className = "msg"; st.onclick = null; st.style.cursor = "";
   if (u.newer) {
-    st.classList.add("new"); st.textContent = T("Nuova versione disponibile: {0}", u.latest);
+    st.classList.add("new"); st.textContent = T("Nuova versione disponibile: {0}", u.latest) + " · " + T("Scarica");
+    st.onclick = () => updPopup(u); st.style.cursor = "pointer";
     let skip = ""; try { skip = localStorage.getItem("hcmupdskip") || ""; } catch (e) {}
-    if (skip !== u.latest) {
-      const bar = document.getElementById("updbar");
-      document.getElementById("updtxt").textContent = "⬆ " + T("Nuova versione {0} disponibile", u.latest);
-      bar.classList.add("on");
-      bar.onclick = e => { if (e.target.id === "updx") return; fetch("/api/open?url=" + encodeURIComponent(u.url), { method: "POST" }); };
-      document.getElementById("updx").onclick = () => { bar.classList.remove("on"); try { localStorage.setItem("hcmupdskip", u.latest); } catch (e) {} };
-    }
-    st.onclick = () => fetch("/api/open?url=" + encodeURIComponent(u.url), { method: "POST" }); st.style.cursor = "pointer";
+    if (force || (updAutoOn() && skip !== u.latest && !UPDSHOWN)) { UPDSHOWN = true; updPopup(u); }
   } else if (u.err === "norel") st.textContent = T("Nessuna versione pubblicata su GitHub (ancora).");
   else if (u.err) st.textContent = T("Controllo non riuscito ({0})", u.err);
   else if (u.checked) st.textContent = T("È la versione più recente");
-  else st.textContent = "";
+  else st.textContent = updAutoOn() ? "" : T("Controllo automatico spento: premi Controlla aggiornamenti.");
 }
+let UPDSHOWN = false;
 // ---- v1.2.3: file CTY (prefissi e paesi DXCC) ----
 async function ctyShow() {
   let c = null; try { c = await (await fetch("/api/cty", { cache: "no-store" })).json(); } catch (e) {}
   const el = document.getElementById("ctyTxt"); if (!el || !c) return;
   const ao = document.getElementById("ctyAutoOn"), as = document.getElementById("ctyAutoSt");
   ao.checked = c.auto !== false;
-  const dt = ms => new Date(ms).toLocaleString(LANG === "it" ? "it-IT" : undefined, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  const dt = ms => new Date(ms).toLocaleString(LANG === "it" ? "it-IT" : numLoc(), { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
   let t = "";
   if (c.lastCheck) t = T("Ultimo controllo: {0}", dt(c.lastCheck)) + (c.lastResult === "newer" ? " · " + T("installata una versione nuova") : c.lastResult === "same" ? " · " + T("già aggiornato") : "");
   if (c.lastResult && c.lastResult !== "newer" && c.lastResult !== "same" && c.lastTry) t += (t ? " · " : "") + T("ultimo tentativo non riuscito ({0}): riprovo più tardi", dt(c.lastTry));
   if (c.auto !== false) t += (t ? " · " : "") + (c.nextCheck ? T("prossimo controllo: {0}", dt(c.nextCheck)) : T("primo controllo tra poco"));
   as.textContent = t;
   el.textContent = c.source === "file"
-    ? T("Versione {0} · {1} prefissi", c.version || "?", (c.prefixes || 0).toLocaleString())
-    : T("Versione inclusa nel programma · {0} prefissi", (c.prefixes || 0).toLocaleString());
+    ? T("Versione {0} · {1} prefissi", c.version || "?", (c.prefixes || 0).toLocaleString(numLoc()))
+    : T("Versione inclusa nel programma · {0} prefissi", (c.prefixes || 0).toLocaleString(numLoc()));
 }
 async function ctyDo(body) {
   const st = document.getElementById("ctySt"); st.className = "msg"; st.textContent = T("Aggiornamento…");
@@ -4233,7 +4409,9 @@ function initAssist() {
   document.getElementById("updCheck").onclick = () => { document.getElementById("updSt").textContent = T("Controllo…"); checkUpd(true); };
   setInterval(refreshDiagUI, 3000);
   document.getElementById("btnGear").addEventListener("click", () => setTimeout(refreshDiagUI, 50));
-  checkUpd(false); setTimeout(() => checkUpd(false), 30000);
+  { const ua = document.getElementById("updAuto"); ua.checked = updAutoOn();
+    ua.onchange = () => { try { localStorage.setItem("hcmupdauto", ua.checked ? "1" : "0"); } catch (e) {} if (ua.checked) checkUpd(false); else checkUpd(false); }; }
+  checkUpd(false); if (updAutoOn()) setTimeout(() => checkUpd(false), 30000);
   initCty();
 }
 
@@ -4383,7 +4561,7 @@ function cosBorderAt(x, y) {   // indice della colonna il cui bordo destro è so
   const t = document.querySelector("#cosList table"); if (!t) return -1;
   const R = t.getBoundingClientRect(); if (y < R.top || y > R.bottom) return -1;
   const ths = [...t.querySelectorAll("tr:first-child th")];
-  for (let i = 0; i < ths.length; i++) { const r = ths[i].getBoundingClientRect().right; if (Math.abs(x - r) <= 5) return i; }
+  for (let i = 0; i < ths.length; i++) { const r = ths[i].getBoundingClientRect()[DX() < 0 ? "left" : "right"]; if (Math.abs(x - r) <= 5) return i; }
   return -1;
 }
 function initCOSCols() {
@@ -4421,7 +4599,7 @@ function initCOSCols() {
     list.classList.add("colrs"); list.style.cursor = "col-resize"; apply();
     const move = ev => {
       const others = w.reduce((a, b) => a + b, 0) - w[i];
-      w[i] = Math.max(mins[i], Math.min(list.clientWidth - others, w0 + ev.clientX - x0));
+      w[i] = Math.max(mins[i], Math.min(list.clientWidth - others, w0 + DX() * (ev.clientX - x0)));
       apply();
     };
     const up = () => {
@@ -4671,7 +4849,7 @@ function propRender() {
   if (c.noaa) ix += `<div title="${esc(T("Flusso solare a 10,7 cm"))}"><span>SFI</span><b>${n && n.got && n.sfi ? Math.round(n.sfi) : "—"}</b></div>`
     + `<div title="${esc(T("Indice Kp: 0–3 calmo, 4 instabile, 5 o più tempesta geomagnetica"))}"><span>Kp</span><b class="${kc}">${n && n.got ? (+n.kp).toFixed(1).replace(/\.0$/, "") : "—"}</b></div>`
     + `<div title="${esc(T("Indice A"))}"><span>A</span><b>${n && n.got ? v(Math.round(n.a)) : "—"}</b></div>`;
-  ix += `<div title="${esc(SPHOME ? T("Prossima alba o tramonto da {0}", SPHOME.call) : T("Scrivi il tuo locatore per l'ora di alba e tramonto"))}"><span>${sn ? T(sn.up ? "Alba" : "Tramonto") : "Grayline"}</span><b>${sn ? hhmm(sn.t) + "z" : "—"}</b></div>`;
+  ix += `<div title="${esc(SPHOME ? T("Prossima alba o tramonto da {0}", SPHOME.call) : T("Scrivi il tuo locatore per l'ora di alba e tramonto"))}"><span>${sn ? T(sn.up ? "Alba" : "Tramonto") : TA("Grayline")}</span><b>${sn ? hhmm(sn.t) + "z" : "—"}</b></div>`;
   const I = document.getElementById("propIdx"); I.innerHTML = ix; I.classList.toggle("g1", !c.noaa);
   const bands = (d ? d.bands : [160, 80, 40, 20, 15, 10]).filter(b => !PROF || !PROF.bands || PROF.bands.includes(b));
   const conts = d ? d.conts : ["EU", "NA", "SA", "AS", "AF", "OC"];
@@ -4956,7 +5134,7 @@ async function exportMap() {
     URL.revokeObjectURL(url);
     // risultato: "Ho collegato 98/110 province"
     const yb = y0 + mh + 78, pc = SHOTCNT.tot ? Math.round(SHOTCNT.done * 100 / SHOTCNT.tot) : 0;
-    cx.fillStyle = txt; cx.fillText(shotFit(cx, T("Ho collegato {0}/{1} {2}", SHOTCNT.done, SHOTCNT.tot, U()), mw * 0.72, { w: 800, size: 48, fam: "Inter, Arial, sans-serif" }), pad, yb);
+    cx.fillStyle = txt; cx.fillText(shotFit(cx, T("Ho collegato {0}/{1} {2}", SHOTCNT.done, SHOTCNT.tot, UN(SHOTCNT.tot || SHOTCNT.done)), mw * 0.72, { w: 800, size: 48, fam: "Inter, Arial, sans-serif" }), pad, yb);
     cx.font = "700 30px Inter, Arial, sans-serif"; cx.fillStyle = acc; cx.textAlign = "right"; cx.fillText(pc + "% · " + SHOTCNT.qsos + " QSO", W - pad, yb); cx.textAlign = "left";
     cx.fillStyle = "rgba(255,255,255,.12)"; cx.fillRect(pad, yb + 22, mw, 10);
     cx.fillStyle = acc; cx.fillRect(pad, yb + 22, Math.round(mw * pc / 100), 10);
@@ -4982,7 +5160,7 @@ function lastBorderAt(x, y) {
   const L = document.getElementById("last"), R = L.getBoundingClientRect();
   if (y < R.top || y > R.bottom) return -1;
   const c = lastCells();
-  for (let i = 0; i < c.length; i++) { const r = c[i].getBoundingClientRect().right; if (Math.abs(x - r) <= 5) return i; }
+  for (let i = 0; i < c.length; i++) { const r = c[i].getBoundingClientRect()[DX() < 0 ? "left" : "right"]; if (Math.abs(x - r) <= 5) return i; }
   return -1;
 }
 function initLastCols() {
@@ -5004,7 +5182,7 @@ function initLastCols() {
     L.classList.add("colrs"); set();
     const move = ev => {
       const others = w.reduce((a, b) => a + b, 0) - w[i] + gap * (w.length - 1);
-      w[i] = Math.max(mins[i], Math.min(L.clientWidth - others, w0 + ev.clientX - x0)); set();
+      w[i] = Math.max(mins[i], Math.min(L.clientWidth - others, w0 + DX() * (ev.clientX - x0))); set();
     };
     const up = () => {
       document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up);
@@ -5050,7 +5228,7 @@ function setSkin(s) {
     let head = $("clhead");
     if (!head) {
       head = document.createElement("div"); head.id = "clhead"; head.className = "head";
-      head.innerHTML = '<div class="hrow"><h1>Ham Contest Map <small>v1.2.4 by IU3BTY</small></h1></div><div class="hbtn"></div>';
+      head.innerHTML = '<div class="hrow"><h1>Ham Contest Map <small>v1.2.5 by IU3BTY</small></h1></div><div class="hbtn"></div>';
     }
     const panel = $("panel");
     panel.insertBefore(head, panel.firstChild);
@@ -5071,7 +5249,7 @@ function setSkin(s) {
 }
 function setTheme(dark) {
   document.body.classList.toggle("dark", dark);
-  document.getElementById("btnTheme").innerHTML = dark ? '<span class="ti">☀️</span><span class="tt">Light</span>' : '<span class="ti">🌙</span><span class="tt">Dark</span>';
+  document.getElementById("btnTheme").innerHTML = dark ? `<span class="ti">☀️</span><span class="tt">${TA("Light")}</span>` : `<span class="ti">🌙</span><span class="tt">${TA("Dark")}</span>`;
   try { localStorage.setItem("c4080theme", dark ? "dark" : "light"); } catch (e) {}
   document.querySelectorAll('#themeSel input').forEach(r => r.checked = r.value === (dark ? "dark" : "light"));
 }
